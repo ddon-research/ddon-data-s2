@@ -315,16 +315,7 @@ inline uShlMeteoCtrl::uShlMeteoCtrl() {
     this->mShootMat.m[0].y = ::MtMatrix::Identity.m[0].y;
     this->mShootMat.m[0].z = ::MtMatrix::Identity.m[0].z;
     this->mShootMat.m[0].w = ::MtMatrix::Identity.m[0].w;
-    this->mShootMat.m[1].x = ::MtMatrix::Identity.m[1].x;
-    this->mShootMat.m[1].y = ::MtMatrix::Identity.m[1].y;
-    this->mShootMat.m[1].z = ::MtMatrix::Identity.m[1].z;
-    this->mShootMat.m[1].w = ::MtMatrix::Identity.m[1].w;
-    this->mShootMat.m[2].x = ::MtMatrix::Identity.m[2].x;
-    this->mShootMat.m[2].y = ::MtMatrix::Identity.m[2].y;
-    this->mShootMat.m[2].z = ::MtMatrix::Identity.m[2].z;
-    this->mShootMat.m[2].w = ::MtMatrix::Identity.m[2].w;
-    this->mShootMat.m[3].x = ::MtMatrix::Identity.m[3].x;
-    this->mShootMat.m[3].y = ::MtMatrix::Identity.m[3].y;
-    this->mShootMat.m[3].z = ::MtMatrix::Identity.m[3].z;
-    this->mShootMat.m[3].w = ::MtMatrix::Identity.m[3].w;
+    this->mShootMat.m[1] = ::MtMatrix::Identity.m[1];
+    this->mShootMat.m[2] = ::MtMatrix::Identity.m[2];
+    this->mShootMat.m[3] = ::MtMatrix::Identity.m[3];
 }

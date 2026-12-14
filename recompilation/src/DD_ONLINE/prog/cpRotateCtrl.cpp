@@ -6,7 +6,6 @@
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
@@ -29,8 +28,16 @@ void* cpRotateCtrl::operator new(size_t sz, u32 align) {
 }
 
 cpRotateCtrl::cpRotateCtrl() {
-    DDON_STUB("cpRotateCtrl::cpRotateCtrl")
-    /* stub */
+    mpModel = nullptr;
+    mDefaultInterFrame = 10.0f;
+    mDefaultInterSpeed = 0.087266475f;
+    mFinalQuat = MtQuaternion::Identity;
+    mLastQuat = MtQuaternion::Identity;
+    mInterSpeed = 0.087266475f;
+    mIsBusy = false;
+    mDisableReset = false;
+    mInterMode = INTER_MODE_NORMAL;
+    mAngleDiffThreshold = 0.1f;
 }
 
 cpRotateCtrl::~cpRotateCtrl() {
@@ -73,7 +80,6 @@ void cpRotateCtrl::createProperty(MtPropertyList& s) {
 }
 
 void cpRotateCtrl::setFinalQuat(const MtQuaternion& FinalQuat, f32 speed) {
-    // Approximate from the ELF
     if (mpModel == nullptr) {
         return;
     }
@@ -83,18 +89,11 @@ void cpRotateCtrl::setFinalQuat(const MtQuaternion& FinalQuat, f32 speed) {
         mInterSpeed = speed;
     }
     mIsBusy = true;
-    mFinalQuat.x = FinalQuat.x;
-    mFinalQuat.y = FinalQuat.y;
-    mFinalQuat.z = FinalQuat.z;
-    mFinalQuat.w = FinalQuat.w;
-    mLastQuat.x = mpModel->mQuat.x;
-    mLastQuat.y = mpModel->mQuat.y;
-    mLastQuat.z = mpModel->mQuat.z;
-    mLastQuat.w = mpModel->mQuat.w;
+    mFinalQuat = FinalQuat;
+    mLastQuat = mpModel->mQuat;
 }
 
 void cpRotateCtrl::setFinalQuatByFrame(const MtQuaternion& FinalQuat, f32 frame) {
-    // Approximate from the ELF
     f32 speed = convertFrameToSpeed(FinalQuat, frame);
     if (mpModel == nullptr) {
         return;
@@ -105,14 +104,8 @@ void cpRotateCtrl::setFinalQuatByFrame(const MtQuaternion& FinalQuat, f32 frame)
         mInterSpeed = speed;
     }
     mIsBusy = true;
-    mFinalQuat.x = FinalQuat.x;
-    mFinalQuat.y = FinalQuat.y;
-    mFinalQuat.z = FinalQuat.z;
-    mFinalQuat.w = FinalQuat.w;
-    mLastQuat.x = mpModel->mQuat.x;
-    mLastQuat.y = mpModel->mQuat.y;
-    mLastQuat.z = mpModel->mQuat.z;
-    mLastQuat.w = mpModel->mQuat.w;
+    mFinalQuat = FinalQuat;
+    mLastQuat = mpModel->mQuat;
 }
 
 void cpRotateCtrl::setFinalAngleY(f32 AngleY, f32 speed) {
@@ -127,14 +120,8 @@ void cpRotateCtrl::setFinalAngleY(f32 AngleY, f32 speed) {
         mInterSpeed = speed;
     }
     mIsBusy = true;
-    mFinalQuat.x = frame56.x;
-    mFinalQuat.y = frame56.y;
-    mFinalQuat.z = frame56.z;
-    mFinalQuat.w = frame56.w;
-    mLastQuat.x = mpModel->mQuat.x;
-    mLastQuat.y = mpModel->mQuat.y;
-    mLastQuat.z = mpModel->mQuat.z;
-    mLastQuat.w = mpModel->mQuat.w;
+    mFinalQuat = frame56;
+    mLastQuat = mpModel->mQuat;
 }
 
 void cpRotateCtrl::setFinalAngleYByFrame(f32 AngleY, f32 frame) {
@@ -150,14 +137,8 @@ void cpRotateCtrl::setFinalAngleYByFrame(f32 AngleY, f32 frame) {
         mInterSpeed = speed;
     }
     mIsBusy = true;
-    mFinalQuat.x = frame56.x;
-    mFinalQuat.y = frame56.y;
-    mFinalQuat.z = frame56.z;
-    mFinalQuat.w = frame56.w;
-    mLastQuat.x = mpModel->mQuat.x;
-    mLastQuat.y = mpModel->mQuat.y;
-    mLastQuat.z = mpModel->mQuat.z;
-    mLastQuat.w = mpModel->mQuat.w;
+    mFinalQuat = frame56;
+    mLastQuat = mpModel->mQuat;
 }
 
 __attribute__((weak)) void cpRotateCtrl::setFinalDir(const MtVector3& dir, f32 speed) {
@@ -198,8 +179,7 @@ inline cpRotateCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 
 cpRotateCtrl::MyDTI cpRotateCtrl::DTI("cpRotateCtrl", &::cpComponent::DTI, 160ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpRotateCtrl::MyDTI::newInstance() const {
-    DDON_STUB("cpRotateCtrl::MyDTI::newInstance")
-    return nullptr;
+MtObject* cpRotateCtrl::MyDTI::newInstance() const {
+    return new (16u) cpRotateCtrl;
 }
 

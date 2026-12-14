@@ -1540,9 +1540,89 @@ void uGUICraft::clearStatus() {
     }
 }
 
-__attribute__((weak)) void uGUICraft::clearProgressDetail() {
-    DDON_STUB("uGUICraft::clearProgressDetail")
-    /* stub */
+void uGUICraft::clearProgressDetail() {
+    // Approximate from the ELF
+    setObjectMessage(static_cast<cGUIObject*>(mTotal.mpObjMsgTitle), "", 0u, false);
+    setObjectMessage(static_cast<cGUIObject*>(mTotal.mpObjMsgAnalyzeResult), "", 0u, false);
+    if (mTotal.mPawnIcon[0].mpInstAnim != nullptr) {
+        mTotal.mPawnIcon[0].mpInstAnim->setVisible(false);
+    }
+    setObjectMessage(static_cast<cGUIObject*>(mTotal.mPawnIcon[0].mpObjMsgNo), "", 0u, false);
+    if (mTotal.mPawnIcon[1].mpInstAnim != nullptr) {
+        mTotal.mPawnIcon[1].mpInstAnim->setVisible(false);
+    }
+    setObjectMessage(static_cast<cGUIObject*>(mTotal.mPawnIcon[1].mpObjMsgNo), "", 0u, false);
+    if (mTotal.mPawnIcon[2].mpInstAnim != nullptr) {
+        mTotal.mPawnIcon[2].mpInstAnim->setVisible(false);
+    }
+    setObjectMessage(static_cast<cGUIObject*>(mTotal.mPawnIcon[2].mpObjMsgNo), "", 0u, false);
+    if (mTotal.mPawnIcon[3].mpInstAnim != nullptr) {
+        mTotal.mPawnIcon[3].mpInstAnim->setVisible(false);
+    }
+    setObjectMessage(static_cast<cGUIObject*>(mTotal.mPawnIcon[3].mpObjMsgNo), "", 0u, false);
+    for (unsigned int i4_3 = 0; i4_3 != 240; i4_3 = i4_3 + 48u) {
+        setObjectMessage(reinterpret_cast<cGUIObject*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(reinterpret_cast<char*>(this) + i4_3) + 55384)), "", 0u, false);
+        setObjectMessage(reinterpret_cast<cGUIObject*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(reinterpret_cast<char*>(this) + i4_3) + 55392)), "", 0u, false);
+        setObjectMessage(reinterpret_cast<cGUIObject*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(reinterpret_cast<char*>(this) + i4_3) + 55400)), "", 0u, false);
+        setObjectMessage(reinterpret_cast<cGUIObject*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(reinterpret_cast<char*>(this) + i4_3) + 55408)), "", 0u, false);
+        setObjectMessage(reinterpret_cast<cGUIObject*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(reinterpret_cast<char*>(this) + i4_3) + 55416)), "", 0u, false);
+        setObjectMessage(reinterpret_cast<cGUIObject*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(reinterpret_cast<char*>(this) + i4_3) + 55424)), "", 0u, false);
+    }
+    setObjectMessage(static_cast<cGUIObject*>(mTotal.mpObjMsgAnalyzeResult), "", 0u, false);
+    setObjectMessage(static_cast<cGUIObject*>(mTotal.mpObjMsgLegendSkill[0]), "", 0u, false);
+    setObjectMessage(static_cast<cGUIObject*>(mTotal.mpObjMsgLegendSkill[1]), "", 0u, false);
+    setObjectMessage(static_cast<cGUIObject*>(mTotal.mpObjMsgLegendSkill[2]), "", 0u, false);
+    if (mTotal.mpInstAnimLoading != nullptr) {
+        mTotal.mpInstAnimLoading->setVisible(false);
+    }
+    setInstanceVisible(static_cast<cGUIInstance*>(mTotal.mOrder.mpInstAnimAddItemIcon), false);
+    if (mTotal.mOrder.mpObjRootProgress != nullptr) {
+        mTotal.mOrder.mpObjRootProgress->setVisible(false);
+    }
+    if (mTotal.mOrder.mMainIcon.mpInstances.elems[0] != nullptr) {
+        mTotal.mOrder.mMainIcon.mpInstances.elems[0]->cGUIInstance::setVisible(false);
+    }
+    if (mTotal.mOrder.mMainIcon.mpInstances.elems[1] != nullptr) {
+        mTotal.mOrder.mMainIcon.mpInstances.elems[1]->cGUIInstance::setVisible(false);
+    }
+    if (mTotal.mOrder.mMainIcon.mpInstances.elems[2] != nullptr) {
+        mTotal.mOrder.mMainIcon.mpInstances.elems[2]->cGUIInstance::setVisible(false);
+    }
+    setObjectMessage(static_cast<cGUIObject*>(mTotal.mOrder.mpObjMsgMainItem), "", 0u, false);
+    if (mTotal.mOrder.mAddIcon.mpInstances.elems[0] != nullptr) {
+        mTotal.mOrder.mAddIcon.mpInstances.elems[0]->cGUIInstance::setVisible(false);
+    }
+    if (mTotal.mOrder.mAddIcon.mpInstances.elems[1] != nullptr) {
+        mTotal.mOrder.mAddIcon.mpInstances.elems[1]->cGUIInstance::setVisible(false);
+    }
+    if (mTotal.mOrder.mAddIcon.mpInstances.elems[2] != nullptr) {
+        mTotal.mOrder.mAddIcon.mpInstances.elems[2]->cGUIInstance::setVisible(false);
+    }
+    setObjectMessage(static_cast<cGUIObject*>(mTotal.mOrder.mpObjMsgAddItem), "", 0u, false);
+    setObjectMessage(static_cast<cGUIObject*>(mTotal.mOrder.mpObjMsgMember), "", 0u, false);
+    setObjectMessage(static_cast<cGUIObject*>(mTotal.mOrder.mpObjMsgSub00), "", 0u, false);
+    setObjectMessage(static_cast<cGUIObject*>(mTotal.mOrder.mpObjMsgSub01), "", 0u, false);
+    setObjectMessage(static_cast<cGUIObject*>(mTotal.mOrder.mpObjMsgSub02), "", 0u, false);
+    mTotal.mCharge.deleteData();
+    if (mTotal.mCharge.mpInstance != nullptr) {
+        mTotal.mCharge.mpInstance->setVisible(false);
+    }
+    if (mFlowNow != 36) {
+        if (mpCraftDetail != nullptr) {
+            unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpCraftDetail) + 16);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpCraftDetail) + 16) = t0 & 0xFFFFF7FFu;
+            if ((t0 & 18439u) == 18434) {
+                mpCraftDetail->callbackChangeVisibleTrueToFalse();
+            }
+        }
+        if (mpDetail != nullptr) {
+            mpDetail->mIsDraw = false;
+            mpDetail->setCraftMode(false);
+            mpDetail->reqRefresh();
+            mpDetail->setItemParam(static_cast<cItemParam*>(nullptr), static_cast<rItemList::rItemParam*>(nullptr), nCharacterData::EQUIP_SLOT_TYPE_START);
+            return;
+        }
+    }
 }
 
 __attribute__((weak)) void uGUICraft::initPawnPoint() {
@@ -2335,10 +2415,6 @@ __attribute__((weak)) MtObject* uGUICraft::cCreateRecipeSort::MyDTI::newInstance
 
 const MtDTI& uGUICraft::cAddListInfo::getDTI() const {
     return uGUICraft::cAddListInfo::DTI;
-}
-
-uGUICraft::cAddListInfo::~cAddListInfo() {
-    // Approximate from the ELF
 }
 
 inline uGUICraft::cAddListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

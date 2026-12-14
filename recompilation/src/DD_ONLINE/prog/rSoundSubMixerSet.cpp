@@ -21,7 +21,6 @@ const MtDTI& rSoundSubMixerSet::getDTI() const {
 }
 
 rSoundSubMixerSet::~rSoundSubMixerSet() {
-    // Approximate from the ELF
 }
 
 bool rSoundSubMixerSet::load(MtStream& in) {

@@ -49,7 +49,6 @@ inline cAreaMasterSpotDetailData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, s
 cAreaMasterSpotDetailData::MyDTI cAreaMasterSpotDetailData::DTI("cAreaMasterSpotDetailData", &::cUIResource::DTI, 80ul, 0u, 0u);
 
 MtObject* cAreaMasterSpotDetailData::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cAreaMasterSpotDetailData;
 }
 

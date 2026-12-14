@@ -82,10 +82,6 @@ __attribute__((weak)) void cGatherItemList::operator delete(void* p_addr) {
     cGatherItemList::getAllocator()->memFree(p_addr);
 }
 
-cGatherItemList::~cGatherItemList() {
-    // Approximate from the ELF
-}
-
 __attribute__((weak)) bool cGatherItemList::move() {
     DDON_STUB("cGatherItemList::move")
     return {};
@@ -775,6 +771,7 @@ cpOmOnDesk::cpOmOnDesk() {
 }
 
 void cpOmOnDesk::setTouch(uDDOModel* pUnit) {
+    // Approximate from the ELF
     if (pUnit == nullptr) {
         return;
     }

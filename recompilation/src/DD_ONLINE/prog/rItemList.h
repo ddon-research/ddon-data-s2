@@ -1335,6 +1335,10 @@ inline rItemList::rParam::rParam(s16 kind, u16 num1, u16 num2, u16 num3) {
     mParam.mParam3 = num3;
 }
 
+inline u16 rItemList::rParam::getKindParam() {
+    return *reinterpret_cast<u16*>(reinterpret_cast<char*>(this) + 10);
+}
+
 inline void* rItemList::rVsEnemyParam::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }

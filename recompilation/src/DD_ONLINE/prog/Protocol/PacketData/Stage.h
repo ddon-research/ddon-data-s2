@@ -570,11 +570,7 @@ inline void* CDataStageInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataStageInfo::CDataStageInfo() {
-    this->m_ulRandomStageGroupID = 0;
-    this->m_unType = 0;
-    this->m_ulID = 0;
-    this->m_ulStageNo = 0;
+inline CDataStageInfo::CDataStageInfo() : m_ulRandomStageGroupID(0u), m_unType(0u), m_ulID(0u), m_ulStageNo(0u) {
     this->m_bIsAutoSetBloodEnemy = false;
 }
 

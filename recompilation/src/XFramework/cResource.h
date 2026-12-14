@@ -18,6 +18,7 @@ class MtString;
 class MtTime;
 class MtUI;
 class cLayoutSet;
+class cpEffectProvider;
 class rAIConditionTree;
 class rAIFSM;
 class rAIPathBase;
@@ -100,6 +101,7 @@ using u64 = __uint64_t;
 class cResource : public MtObject
 {
     friend class cLayoutSet;
+    friend class cpEffectProvider;
     friend class rAIConditionTree;
     friend class rAIFSM;
     friend class rAIPathBase;

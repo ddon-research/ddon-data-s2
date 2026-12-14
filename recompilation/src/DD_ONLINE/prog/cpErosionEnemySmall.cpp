@@ -252,9 +252,31 @@ bool cpErosionEnemySmall::callbackErosionCancel(cHitInfoAfter* pHitInfo) {
     }
 }
 
-__attribute__((weak)) void cpErosionEnemySmall::setErosionSmallInfoRes(rErosionSmallInfoRes* pRes) {
-    DDON_STUB("cpErosionEnemySmall::setErosionSmallInfoRes")
-    /* stub */
+void cpErosionEnemySmall::setErosionSmallInfoRes(rErosionSmallInfoRes* pRes) {
+    // Approximate from the ELF
+    if (pRes == nullptr) {
+        return;
+    }
+    if (mpErosionSmallInfoRes != nullptr) {
+        mpErosionSmallInfoRes->release();
+        mpErosionSmallInfoRes = nullptr;
+    }
+    mpErosionSmallInfoRes = pRes;
+    pRes->addRef();
+    if (mpErosionSmallInfoRes->getDataNum() == 0) {
+        return;
+    }
+    const cErosionSmallInfoRes* pData = pRes->getData(0u);
+    if (pData == nullptr) {
+        return;
+    }
+    f32 t0 = pData->getCancelWaitTimer();
+    mErosionCancelWaitTimerMax = t0;
+    mErosionCancelWaitTimer = mErosionCancelWaitTimerMax;
+    mErosionCancelTimerMax = pData->getCancelTimer() - t0;
+    if (1.1920929e-7f >= mErosionCancelTimerMax) {
+        mErosionCancelTimerMax = 300.0f;
+    }
 }
 
 f32 cpErosionEnemySmall::getEnemyErosionScaleRate() const {

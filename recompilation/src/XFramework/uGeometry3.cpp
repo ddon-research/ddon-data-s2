@@ -86,8 +86,46 @@ uModel* uGeometry3::getAttachModel() const {
 }
 
 __attribute__((weak)) bool uGeometry3::loadResource(rGeometry3* pRGeometry) {
-    DDON_STUB("uGeometry3::loadResource")
-    return {};
+    // Approximate from the ELF
+    if (pRGeometry != mpRGeometry) {
+        if (mpRGeometry != nullptr) {
+            mpRGeometry->release();
+            mpRGeometry = nullptr;
+        }
+        mpRGeometry = pRGeometry;
+        if (pRGeometry != nullptr) {
+            pRGeometry->addRef();
+            if (mpRGeometry != nullptr) {
+                if (mFlgUseGroupID) {
+                    nCollision::cGeometryJointGroup* t0 = mpRGeometry->getGeometryGroupFromID(mUseGroupID);
+                    if (t0 != nullptr) {
+                        uModel* t2 = mGeometryGroup.getAttachModel();
+                        mGeometryGroup.nCollision::cGeometryJointGroup::copyEx(*t0, true, true, true);
+                        mGeometryGroup.setAttachModel(t2);
+                        return true;
+                    } else {
+                        return true;
+                    }
+                } else {
+                    nCollision::cGeometryJointGroup* t1 = mpRGeometry->getGeometryGroupFromIndex(mUseGroupIndex);
+                    if (t1 != nullptr) {
+                        uModel* t2 = mGeometryGroup.getAttachModel();
+                        mGeometryGroup.nCollision::cGeometryJointGroup::copyEx(*t1, true, true, true);
+                        mGeometryGroup.setAttachModel(t2);
+                        return true;
+                    } else {
+                        return true;
+                    }
+                }
+            } else {
+                return true;
+            }
+        } else {
+            return true;
+        }
+    } else {
+        return true;
+    }
 }
 
 void uGeometry3::restoreGeometryFromResource() {

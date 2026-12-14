@@ -126,8 +126,6 @@ uPointLightExt::uPointLightExt() {
 }
 
 uPointLightExt::~uPointLightExt() {
-    DDON_STUB("uPointLightExt::~uPointLightExt")
-    /* stub */
 }
 
 void uPointLightExt::setup() {
@@ -195,8 +193,6 @@ uSpotLightExt::uSpotLightExt() {
 }
 
 uSpotLightExt::~uSpotLightExt() {
-    DDON_STUB("uSpotLightExt::~uSpotLightExt")
-    /* stub */
 }
 
 void uSpotLightExt::setup() {

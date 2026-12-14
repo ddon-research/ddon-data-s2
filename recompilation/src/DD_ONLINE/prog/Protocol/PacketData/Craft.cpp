@@ -4,7 +4,6 @@
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtCollection.h"
 #include "../../../../MT/MtDTI.h"
-#include "../../../../MT/MtMemoryAllocator.h"
 #include "../../../../MT/MtObject.h"
 #include "../../../../MT/MtString.h"
 #include "../../cPacket.h"
@@ -288,9 +287,8 @@ inline CDataMDataCraftGradeupRecipe::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps
 
 CDataMDataCraftGradeupRecipe::MyDTI CDataMDataCraftGradeupRecipe::DTI("CDataMDataCraftGradeupRecipe", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* CDataMDataCraftGradeupRecipe::MyDTI::newInstance() const {
-    DDON_STUB("CDataMDataCraftGradeupRecipe::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataMDataCraftGradeupRecipe::MyDTI::newInstance() const {
+    return new (16u) CDataMDataCraftGradeupRecipe;
 }
 
 const MtDTI& CDataMDataCraftMaterial::getDTI() const {
@@ -329,8 +327,7 @@ inline CDataMDataCraftRecipe::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 
 CDataMDataCraftRecipe::MyDTI CDataMDataCraftRecipe::DTI("CDataMDataCraftRecipe", &::CPacketDataBase::DTI, 80ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* CDataMDataCraftRecipe::MyDTI::newInstance() const {
-    DDON_STUB("CDataMDataCraftRecipe::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataMDataCraftRecipe::MyDTI::newInstance() const {
+    return new (16u) CDataMDataCraftRecipe;
 }
 

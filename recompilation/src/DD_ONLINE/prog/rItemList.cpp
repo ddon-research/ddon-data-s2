@@ -791,9 +791,12 @@ const MtDTI& rItemList::rParam::getDTI() const {
     return rItemList::rParam::DTI;
 }
 
-__attribute__((weak)) void rItemList::rParam::createProperty(MtPropertyList& s) {
-    DDON_STUB("rItemList::rParam::createProperty")
-    /* stub */
+void rItemList::rParam::createProperty(MtPropertyList& s) {
+    // Approximate from the ELF
+    s << MtProperty(static_cast<MtObject*>(this), "mKindType", &mKindType, 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mParam1", &(*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 10)), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mParam2", &(*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 12)), 0u, 0u);
+    s << MtProperty(static_cast<MtObject*>(this), "mParam3", &(*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(this) + 14)), 0u, 0u);
 }
 
 MtUI* rItemList::rParam::createUI(MtProperty& prop) {

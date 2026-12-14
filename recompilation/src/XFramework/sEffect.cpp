@@ -782,9 +782,25 @@ void sEffect::subtractAdhesionLimitCount() {
     }
 }
 
-__attribute__((weak)) u32 sEffect::isCreateAdhesion() {
-    DDON_STUB("sEffect::isCreateAdhesion")
-    return {};
+u32 sEffect::isCreateAdhesion() {
+    // Approximate from the ELF
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+        }
+        u32 t0 = mAdhesionLimitMax;
+        u32 t1 = mAdhesionLimitCount;
+        if (mThreadSafe || (cSystem::mJobSafe)) {
+            if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                abort();
+            }
+        }
+        return t1 < t0;
+    } else {
+        u32 t0 = mAdhesionLimitMax;
+        u32 t1 = mAdhesionLimitCount;
+        return t1 < t0;
+    }
 }
 
 void sEffect::setAdhesionDivideMax(u32 Max) {

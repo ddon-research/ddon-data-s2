@@ -131,8 +131,16 @@ __attribute__((weak)) void nNetwork::BlockQueue::operator delete(void* p_addr) {
 }
 
 nNetwork::BlockQueue::BlockQueue() {
-    DDON_STUB("nNetwork::BlockQueue::BlockQueue")
-    /* stub */
+    mTail = 0;
+    mBlockTail = 0;
+    mHead = 0;
+    mBlockMax = 0;
+    mBlockHead = 0;
+    mBlockList = nullptr;
+    mpPool = nullptr;
+    mCount = 0;
+    mIndex = -1;
+    mSeek = 0;
 }
 
 void nNetwork::BlockQueue::createProperty(MtPropertyList& s) {
@@ -192,8 +200,7 @@ inline nNetwork::BlockQueue::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 
 nNetwork::BlockQueue::MyDTI nNetwork::BlockQueue::DTI("nNetwork::BlockQueue", &::nNetwork::BlockBuffer::DTI, 64ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nNetwork::BlockQueue::MyDTI::newInstance() const {
-    DDON_STUB("nNetwork::BlockQueue::MyDTI::newInstance")
-    return nullptr;
+MtObject* nNetwork::BlockQueue::MyDTI::newInstance() const {
+    return new (16u) ::nNetwork::BlockQueue;
 }
 

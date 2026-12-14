@@ -161,6 +161,7 @@ namespace nCaplink { class cChatUserInfo; }
 namespace nCaplink { class cUserBaseInfo; }
 namespace nCaplink { class cWebsocketServerInfo; }
 class sGUIExt;
+class uGUICaplinkFriendList;
 class uGUICaplinkProfile;
 class uGUICaplinkTag;
 class uGUICaplinkTalk;
@@ -189,6 +190,7 @@ using u8 = unsigned char;
 class sCaplinkManager : public cSystem
 {
     friend class sGUIExt;
+    friend class uGUICaplinkFriendList;
     friend class uGUICaplinkProfile;
     friend class uGUICaplinkTag;
     friend class uGUICaplinkTalk;

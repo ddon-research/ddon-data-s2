@@ -353,9 +353,108 @@ void uGUI::memFree(void* p_addr) {
     uGUI::getAllocator()->memFree(p_addr);
 }
 
-__attribute__((weak)) void uGUI::updateResolutionAdjustScale(const MtSize& defaultSize, const MtSize& viewSize) {
-    DDON_STUB("uGUI::updateResolutionAdjustScale")
-    /* stub */
+void uGUI::updateResolutionAdjustScale(const MtSize& defaultSize, const MtSize& viewSize) {
+    // Approximate from the ELF
+    unsigned int i0_0 = 0;
+    MtVector2* p0_2 = &mResolutionAdjustScale[0];
+    float v0_3 = static_cast<float>(viewSize.w) / static_cast<float>(defaultSize.w);
+    float v0_4 = static_cast<float>(viewSize.h) / static_cast<float>(defaultSize.h);
+    float v0_5 = !((static_cast<float>(viewSize.w) / static_cast<float>(defaultSize.w)) > (static_cast<float>(viewSize.h) / static_cast<float>(defaultSize.h))) ? (static_cast<float>(viewSize.w) / static_cast<float>(defaultSize.w)) : (static_cast<float>(viewSize.h) / static_cast<float>(defaultSize.h));
+    float v0_6 = !((static_cast<float>(viewSize.h) / static_cast<float>(defaultSize.h)) > (static_cast<float>(viewSize.w) / static_cast<float>(defaultSize.w))) ? (static_cast<float>(viewSize.w) / static_cast<float>(defaultSize.w)) : (static_cast<float>(viewSize.h) / static_cast<float>(defaultSize.h));
+    float v0_7 = !((!((static_cast<float>(viewSize.w) / static_cast<float>(defaultSize.w)) > (static_cast<float>(viewSize.h) / static_cast<float>(defaultSize.h))) ? (static_cast<float>(viewSize.w) / static_cast<float>(defaultSize.w)) : (static_cast<float>(viewSize.h) / static_cast<float>(defaultSize.h))) > 1.0f) ? (!((static_cast<float>(viewSize.w) / static_cast<float>(defaultSize.w)) > (static_cast<float>(viewSize.h) / static_cast<float>(defaultSize.h))) ? (static_cast<float>(viewSize.w) / static_cast<float>(defaultSize.w)) : (static_cast<float>(viewSize.h) / static_cast<float>(defaultSize.h))) : 1.0f;
+    float v0_8 = !(1.0f > (!((static_cast<float>(viewSize.h) / static_cast<float>(defaultSize.h)) > (static_cast<float>(viewSize.w) / static_cast<float>(defaultSize.w))) ? (static_cast<float>(viewSize.w) / static_cast<float>(defaultSize.w)) : (static_cast<float>(viewSize.h) / static_cast<float>(defaultSize.h)))) ? (!((static_cast<float>(viewSize.h) / static_cast<float>(defaultSize.h)) > (static_cast<float>(viewSize.w) / static_cast<float>(defaultSize.w))) ? (static_cast<float>(viewSize.w) / static_cast<float>(defaultSize.w)) : (static_cast<float>(viewSize.h) / static_cast<float>(defaultSize.h))) : 1.0f;
+    float v0_10 = !(1.0f > (!((static_cast<float>(viewSize.w) / static_cast<float>(defaultSize.w)) > (static_cast<float>(viewSize.h) / static_cast<float>(defaultSize.h))) ? (static_cast<float>(viewSize.w) / static_cast<float>(defaultSize.w)) : (static_cast<float>(viewSize.h) / static_cast<float>(defaultSize.h)))) ? (!((static_cast<float>(viewSize.w) / static_cast<float>(defaultSize.w)) > (static_cast<float>(viewSize.h) / static_cast<float>(defaultSize.h))) ? (static_cast<float>(viewSize.w) / static_cast<float>(defaultSize.w)) : (static_cast<float>(viewSize.h) / static_cast<float>(defaultSize.h))) : 1.0f;
+    float v0_11 = !((!((static_cast<float>(viewSize.h) / static_cast<float>(defaultSize.h)) > (static_cast<float>(viewSize.w) / static_cast<float>(defaultSize.w))) ? (static_cast<float>(viewSize.w) / static_cast<float>(defaultSize.w)) : (static_cast<float>(viewSize.h) / static_cast<float>(defaultSize.h))) > 1.0f) ? (!((static_cast<float>(viewSize.h) / static_cast<float>(defaultSize.h)) > (static_cast<float>(viewSize.w) / static_cast<float>(defaultSize.w))) ? (static_cast<float>(viewSize.w) / static_cast<float>(defaultSize.w)) : (static_cast<float>(viewSize.h) / static_cast<float>(defaultSize.h))) : 1.0f;
+    float v0_12 = !(1.0f > (static_cast<float>(viewSize.w) / static_cast<float>(defaultSize.w))) ? (static_cast<float>(viewSize.w) / static_cast<float>(defaultSize.w)) : 1.0f;
+    float v0_13 = !(1.0f > (static_cast<float>(viewSize.h) / static_cast<float>(defaultSize.h))) ? (static_cast<float>(viewSize.h) / static_cast<float>(defaultSize.h)) : 1.0f;
+    float v0_14 = !((static_cast<float>(viewSize.w) / static_cast<float>(defaultSize.w)) > 1.0f) ? (static_cast<float>(viewSize.w) / static_cast<float>(defaultSize.w)) : 1.0f;
+    for (float v0_15 = !((static_cast<float>(viewSize.h) / static_cast<float>(defaultSize.h)) > 1.0f) ? (static_cast<float>(viewSize.h) / static_cast<float>(defaultSize.h)) : 1.0f;;) {
+        switch (i0_0 - 2u) {
+            case 0:
+            {
+                p0_2->x = v0_3;
+                p0_2->y = v0_4;
+                i0_0 += 1u;
+                p0_2 += 1;
+                break;
+            }
+            case 1:
+            {
+                p0_2->x = v0_12;
+                p0_2->y = v0_13;
+                i0_0 += 1u;
+                p0_2 += 1;
+                break;
+            }
+            case 2:
+            {
+                p0_2->x = v0_14;
+                p0_2->y = v0_15;
+                i0_0 += 1u;
+                p0_2 += 1;
+                break;
+            }
+            case 3:
+            {
+                p0_2->y = v0_5;
+                p0_2->x = p0_2->y;
+                i0_0 += 1u;
+                p0_2 += 1;
+                break;
+            }
+            case 4:
+            {
+                p0_2->y = v0_10;
+                p0_2->x = p0_2->y;
+                i0_0 += 1u;
+                p0_2 += 1;
+                break;
+            }
+            case 5:
+            {
+                p0_2->y = v0_7;
+                p0_2->x = p0_2->y;
+                i0_0 += 1u;
+                p0_2 += 1;
+                break;
+            }
+            case 6:
+            {
+                p0_2->y = v0_6;
+                p0_2->x = p0_2->y;
+                i0_0 += 1u;
+                p0_2 += 1;
+                break;
+            }
+            case 7:
+            {
+                p0_2->y = v0_8;
+                p0_2->x = p0_2->y;
+                i0_0 += 1u;
+                p0_2 += 1;
+                break;
+            }
+            case 8:
+            {
+                p0_2->y = v0_11;
+                p0_2->x = p0_2->y;
+                return;
+            }
+            default:
+            {
+                p0_2->x = MtVector2::One.x;
+                p0_2->y = MtVector2::One.y;
+                if ((i0_0 + 1u) == 11) {
+                    goto loop_f04854_end;
+                } else {
+                    i0_0 += 1u;
+                    p0_2 += 1;
+                }
+                break;
+            }
+        }
+    }
+    loop_f04854_end:;
 }
 
 cGUIInstance* uGUI::getInstance(const u32 id, bool isAssert) const {

@@ -1093,11 +1093,17 @@ inline void* cMenuEditCommentEntryBoardItem::operator new(size_t sz, void* p_add
 inline cMenuEditCommentEntryBoardItem::cMenuEditCommentEntryBoardItem() {
 }
 
+inline cMenuEditCommentEntryBoardItem::~cMenuEditCommentEntryBoardItem() {
+}
+
 inline void* cMenuEntryBoardInvite::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
 inline cMenuEntryBoardInvite::cMenuEntryBoardInvite() {
+}
+
+inline cMenuEntryBoardInvite::~cMenuEntryBoardInvite() {
 }
 
 inline void* cMenuEntryBoardItem::operator new(size_t sz, void* p_addr) {
@@ -1106,6 +1112,9 @@ inline void* cMenuEntryBoardItem::operator new(size_t sz, void* p_addr) {
 
 inline cMenuEntryBoardItem::cMenuEntryBoardItem() {
     this->mpBoardInfo = nullptr;
+}
+
+inline cMenuEntryBoardItem::~cMenuEntryBoardItem() {
 }
 
 inline nNet::stEntryBoardItemInfo* cMenuEntryBoardItem::getBoardInfo() {
@@ -1167,11 +1176,17 @@ inline void* cMenuJoinEntryBoardItem::operator new(size_t sz, void* p_addr) {
 inline cMenuJoinEntryBoardItem::cMenuJoinEntryBoardItem() {
 }
 
+inline cMenuJoinEntryBoardItem::~cMenuJoinEntryBoardItem() {
+}
+
 inline void* cMenuLeaveEntryBoardItem::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
 inline cMenuLeaveEntryBoardItem::cMenuLeaveEntryBoardItem() {
+}
+
+inline cMenuLeaveEntryBoardItem::~cMenuLeaveEntryBoardItem() {
 }
 
 inline void* cMenuReadyEntryBoardItem::operator new(size_t sz, void* p_addr) {

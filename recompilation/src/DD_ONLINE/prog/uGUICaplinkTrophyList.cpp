@@ -70,8 +70,29 @@ void uGUICaplinkTrophyList::move() {
 }
 
 __attribute__((weak)) void uGUICaplinkTrophyList::setFlowId(u32 flow_id) {
-    DDON_STUB("uGUICaplinkTrophyList::setFlowId")
-    /* stub */
+    // Approximate from the ELF
+    mFlowId = flow_id;
+    if (mpCancelCtrl != nullptr) {
+        mpCancelCtrl->mCtrlF = mpCancelCtrl->mCtrlF | 8u;
+    }
+    mList.mListCtrl.setEnableKey(false);
+    if (mFlowId == 2) {
+        unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
+        if ((t0 & 18439u) == 18434) {
+            callbackChangeVisibleTrueToFalse();
+        }
+        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICaplinkTrophyList::updateExit);
+    } else {
+        if (mFlowId == 1) {
+            if (mpCancelCtrl != nullptr) {
+                mpCancelCtrl->mCtrlF = mpCancelCtrl->mCtrlF & 0xFFFFFFF7u;
+            }
+            mList.mListCtrl.setEnableKey(true);
+            setupList();
+            setupDetail();
+        }
+    }
 }
 
 void uGUICaplinkTrophyList::moveInput() {

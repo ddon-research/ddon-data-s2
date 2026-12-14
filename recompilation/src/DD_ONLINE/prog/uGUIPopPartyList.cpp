@@ -173,7 +173,7 @@ void uGUIPopPartyList::moveInput() {
     mPulldowns.elems[0].mPulldown.execute();
     cReferenceUIPullDown::STATE t0 = mPulldowns.elems[0].mPulldown.mState;
     mPulldowns.elems[1].mPulldown.execute();
-    if ((static_cast<unsigned long>(t0) | static_cast<unsigned long>(mPulldowns.elems[1].mPulldown.mState)) != 0) {
+    if ((t0 | mPulldowns.elems[1].mPulldown.mState) != 0) {
         return;
     }
     cReferenceUINumBox::MODE t1 = mRefNumBoxs.elems[0].getMode();

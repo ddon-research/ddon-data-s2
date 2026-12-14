@@ -113,7 +113,6 @@ cKeyCustomManager::cKeyCustomManager() {
 }
 
 cKeyCustomManager::~cKeyCustomManager() {
-    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cKeyCustomManager::createProperty(MtPropertyList& s) {

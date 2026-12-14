@@ -201,7 +201,6 @@ class sGame : public cSystem
     friend class cpOmWarp;
     friend class nJobParam::cHumanBaseInfo;
     friend void nNet::setBoardItemInfoRecommend(nNet::stEntryBoardItemInfo& info);
-    friend class nNetBase::cNetBase;
     friend class nSessionManager::cNetSessionManager;
     friend class sAreaExt;
     friend class sCameraExt;

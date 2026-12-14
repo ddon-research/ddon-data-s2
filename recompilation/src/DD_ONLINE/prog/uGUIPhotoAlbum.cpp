@@ -189,9 +189,41 @@ void uGUIPhotoAlbum::updateExit() {
     end();
 }
 
-__attribute__((weak)) void uGUIPhotoAlbum::moveInput() {
-    DDON_STUB("uGUIPhotoAlbum::moveInput")
-    /* stub */
+void uGUIPhotoAlbum::moveInput() {
+    // Approximate from the ELF
+    if (mAlbumMode == UPLOAD_MODE) {
+        return;
+    }
+    if (mpGUISystemMsg != nullptr) {
+        if (mpGUISystemMsg->mResult == RESULT_EXIT) {
+            mpGUISystemMsg->mEndType = 0;
+            mpGUISystemMsg->mpCheckExitGUIFunc = &::uGUIBase::forceExitFunc;
+            unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUISystemMsg) + 16);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUISystemMsg) + 16) = t0 & 0xFFFFF7FFu;
+            if ((t0 & 18439u) == 18434) {
+                mpGUISystemMsg->callbackChangeVisibleTrueToFalse();
+            }
+            mpGUISystemMsg = nullptr;
+        }
+    } else {
+        if (mFlowId == 7) {
+            mFull.mNumPageBtn.execute();
+        } else {
+            if (mFlowId == 3) {
+                mAlbum.mClose.execute();
+                mAlbum.mNumPageBtn.execute();
+                if (mpVCtrl != nullptr) {
+                    mpVCtrl->execute();
+                }
+            }
+        }
+        if (mpHCtrl != nullptr) {
+            if (mpButtonCtrl != nullptr) {
+                mpHCtrl->execute();
+                mpButtonCtrl->execute();
+            }
+        }
+    }
 }
 
 void uGUIPhotoAlbum::moveEvent() {

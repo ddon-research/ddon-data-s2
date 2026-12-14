@@ -529,10 +529,6 @@ const MtDTI& uGUIGiveAndTake::cItemList::getDTI() const {
     return uGUIGiveAndTake::cItemList::DTI;
 }
 
-uGUIGiveAndTake::cItemList::~cItemList() {
-    // Approximate from the ELF
-}
-
 inline uGUIGiveAndTake::cItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uGUIGiveAndTake::cItemList::MyDTI uGUIGiveAndTake::cItemList::DTI("uGUIGiveAndTake::cItemList", &::MtObject::DTI, 528ul, 0u, 0u);

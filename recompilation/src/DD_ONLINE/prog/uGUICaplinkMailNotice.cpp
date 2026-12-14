@@ -98,9 +98,44 @@ void uGUICaplinkMailNotice::moveInput() {
     }
 }
 
-__attribute__((weak)) void uGUICaplinkMailNotice::moveEvent() {
-    DDON_STUB("uGUICaplinkMailNotice::moveEvent")
-    /* stub */
+void uGUICaplinkMailNotice::moveEvent() {
+    // Approximate from the ELF
+    if (getInputEvent() != 68) {
+        if (getInputEvent() == 67) {
+            mFlowId = 3;
+            if (mpDecideCtrl != nullptr) {
+                mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF | 8u;
+            }
+            if (mpCancelCtrl != nullptr) {
+                mpCancelCtrl->mCtrlF = mpCancelCtrl->mCtrlF | 8u;
+            }
+            if (mpListCtrl != nullptr) {
+                mpListCtrl->mCtrlF = mpListCtrl->mCtrlF | 8u;
+            }
+            if (mpBtnCtrl != nullptr) {
+                mpBtnCtrl->mCtrlF = mpBtnCtrl->mCtrlF | 8u;
+                unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+                *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
+                if ((t0 & 18439u) == 18434) {
+                    callbackChangeVisibleTrueToFalse();
+                }
+                mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICaplinkMailNotice::updateExit);
+            } else {
+                unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+                *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
+                if ((t0 & 18439u) == 18434) {
+                    callbackChangeVisibleTrueToFalse();
+                }
+                mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICaplinkMailNotice::updateExit);
+            }
+        } else {
+            if (getInputEvent() == 66) {
+                eventDecide();
+            }
+        }
+    } else {
+        adjustCursor();
+    }
 }
 
 void uGUICaplinkMailNotice::updateMove() {

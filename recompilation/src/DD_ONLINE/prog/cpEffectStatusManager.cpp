@@ -38,11 +38,6 @@ void* cpEffectStatusManager::operator new(size_t sz, u32 align) {
     return cpEffectStatusManager::getAllocator()->memAlloc(sz, align, cpEffectStatusManager::DTI.getID());
 }
 
-cpEffectStatusManager::~cpEffectStatusManager() {
-    // Approximate from the ELF
-    allKill(sEffectExt::EFC_END_TYPE_KILL);
-}
-
 __attribute__((weak)) void cpEffectStatusManager::setup() {
     DDON_STUB("cpEffectStatusManager::setup")
     /* stub */

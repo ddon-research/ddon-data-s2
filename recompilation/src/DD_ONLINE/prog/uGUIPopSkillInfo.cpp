@@ -12,6 +12,7 @@
 #include "cAcquirementData.h"
 #include "cGUIExtNetMgr.h"
 #include "../../XFramework/cGUIInstance.h"
+#include "../../XFramework/cGUIObject.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
 #include "nDDOUtility.h"
@@ -68,9 +69,69 @@ bool uGUIPopSkillInfo::loadResource() {
     return true;
 }
 
-__attribute__((weak)) void uGUIPopSkillInfo::setup() {
-    DDON_STUB("uGUIPopSkillInfo::setup")
-    /* stub */
+void uGUIPopSkillInfo::setup() {
+    // Approximate from the ELF
+    this->uGUIBase::setup();
+    if (!mIsEndLoadResource) {
+        return;
+    }
+    setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(11u), true);
+    setPlay(true);
+    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
+    if ((t0 & 18439u) == 18434) {
+        callbackChangeVisibleTrueToFalse();
+        cGUIInstance* t1 = getInstance(11u, false);
+        mpInstNull = static_cast<cGUIInstNull*>(t1);
+        setInstNull(static_cast<cGUIInstNull*>(t1), true);
+        cGUIInstance* t2 = getInstance(472u, false);
+        cGUIInstance* t3 = getInstance(613u, false);
+        mIcon.setup(static_cast<uGUIBase*>(this), t2, t3, getInstance(473u, false));
+        mIcon.setLevelVisible(false);
+        mpObjMsgTitle = static_cast<cGUIObjMessage*>(getObjectFromId(614u, 3u));
+        cGUIInstance* pInst = getInstance(370u, false);
+        mpObjMsgName = static_cast<cGUIObjMessage*>(getObjectFromId(pInst, 2u));
+        mpObjMsgLv = static_cast<cGUIObjMessage*>(getObjectFromId(pInst, 13u));
+        mpObjMsgLvVal = static_cast<cGUIObjMessage*>(getObjectFromId(pInst, 36u));
+        cGUIInstance* t4 = getInstance(372u, false);
+        mpInstNullLvIcon = static_cast<cGUIInstNull*>(t4);
+        setInstanceVisible(t4, false);
+        cGUIInstance* t5 = getInstance(117u, false);
+        mpObjMsgEffectTitle = static_cast<cGUIObjMessage*>(getObjectFromId(t5, 23u));
+        mpObjMsgEffectText = static_cast<cGUIObjMessage*>(getObjectFromId(t5, 28u));
+        mpObjMsgCaptionTitle = static_cast<cGUIObjMessage*>(getObjectFromId(t5, 30u));
+        mpObjMsgCaptionText = static_cast<cGUIObjMessage*>(getObjectFromId(t5, 32u));
+        mpObjMsgTermTitle = static_cast<cGUIObjMessage*>(getObjectFromId(t5, 34u));
+        mpObjMsgTerm00 = static_cast<cGUIObjMessage*>(getObjectFromId(t5, 35u));
+        mpObjMsgTerm01 = static_cast<cGUIObjMessage*>(getObjectFromId(t5, 37u));
+        mpObjMsgTerm02 = static_cast<cGUIObjMessage*>(getObjectFromId(t5, 38u));
+    } else {
+        cGUIInstance* t1 = getInstance(11u, false);
+        mpInstNull = static_cast<cGUIInstNull*>(t1);
+        setInstNull(static_cast<cGUIInstNull*>(t1), true);
+        cGUIInstance* t2 = getInstance(472u, false);
+        cGUIInstance* t3 = getInstance(613u, false);
+        mIcon.setup(static_cast<uGUIBase*>(this), t2, t3, getInstance(473u, false));
+        mIcon.setLevelVisible(false);
+        mpObjMsgTitle = static_cast<cGUIObjMessage*>(getObjectFromId(614u, 3u));
+        cGUIInstance* pInst = getInstance(370u, false);
+        mpObjMsgName = static_cast<cGUIObjMessage*>(getObjectFromId(pInst, 2u));
+        mpObjMsgLv = static_cast<cGUIObjMessage*>(getObjectFromId(pInst, 13u));
+        mpObjMsgLvVal = static_cast<cGUIObjMessage*>(getObjectFromId(pInst, 36u));
+        cGUIInstance* t4 = getInstance(372u, false);
+        mpInstNullLvIcon = static_cast<cGUIInstNull*>(t4);
+        setInstanceVisible(t4, false);
+        cGUIInstance* t5 = getInstance(117u, false);
+        mpObjMsgEffectTitle = static_cast<cGUIObjMessage*>(getObjectFromId(t5, 23u));
+        mpObjMsgEffectText = static_cast<cGUIObjMessage*>(getObjectFromId(t5, 28u));
+        mpObjMsgCaptionTitle = static_cast<cGUIObjMessage*>(getObjectFromId(t5, 30u));
+        mpObjMsgCaptionText = static_cast<cGUIObjMessage*>(getObjectFromId(t5, 32u));
+        mpObjMsgTermTitle = static_cast<cGUIObjMessage*>(getObjectFromId(t5, 34u));
+        mpObjMsgTerm00 = static_cast<cGUIObjMessage*>(getObjectFromId(t5, 35u));
+        mpObjMsgTerm01 = static_cast<cGUIObjMessage*>(getObjectFromId(t5, 37u));
+        mpObjMsgTerm02 = static_cast<cGUIObjMessage*>(getObjectFromId(t5, 38u));
+    }
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPopSkillInfo::updateMove);
 }
 
 void uGUIPopSkillInfo::kill() {

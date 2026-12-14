@@ -688,7 +688,6 @@ const MtDTI& uGUIMap::cMarker::getDTI() const {
 }
 
 uGUIMap::cMarker::~cMarker() {
-    // Approximate from the ELF
 }
 
 __attribute__((weak)) void uGUIMap::cMarker::setMarkerPos(f32 fZoomRate, f32 fRot, MtFloat2 wh, MtFloat4 rect) {

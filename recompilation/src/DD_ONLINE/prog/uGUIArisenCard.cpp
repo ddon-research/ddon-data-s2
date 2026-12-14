@@ -141,9 +141,60 @@ void uGUIArisenCard::updatePtr() {
     }
 }
 
-__attribute__((weak)) void uGUIArisenCard::setup() {
-    DDON_STUB("uGUIArisenCard::setup")
-    /* stub */
+void uGUIArisenCard::setup() {
+    // Approximate from the ELF
+    this->uGUIBase::setup();
+    if (!mIsEndLoadResource) {
+        return;
+    }
+    setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(11u), true);
+    mpReactiveWindowFunc = static_cast<void(uGUIBase::*)()>(&::uGUIArisenCard::reactiveWindowCallBack);
+    setPlay(true);
+    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFBFFFu;
+    if ((t0 & 18439u) == 18434) {
+        callbackChangeVisibleTrueToFalse();
+        sMenu* t1 = sMenu::getInstance();
+        mIsPlayer = t1->mMenuDispStatus.mCharType == 0;
+        mIsMyData = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCharacterId() == t1->mMenuDispStatus.mMasterId;
+        mIsMan = cContextInterface::getSex(t1->mMenuDispStatus.mpRefContext) == 0;
+        if (mIsPlayer) {
+            if (!mIsMyData) {
+                mInitPage = 0;
+            }
+        } else {
+            if (!t1->mMenuDispStatus.mIsMyPawn) {
+                mInitPage = 0;
+            }
+        }
+        mpSubMenuNull = static_cast<cGUIInstNull*>(getInstance(969u, false));
+        initMockup();
+        initItemDetail();
+        initSkillDetail();
+        mControls.setup(static_cast<uGUIBase*>(this));
+        mSKABControls.setup(static_cast<uGUIBase*>(this));
+    } else {
+        sMenu* t1 = sMenu::getInstance();
+        mIsPlayer = t1->mMenuDispStatus.mCharType == 0;
+        mIsMyData = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCharacterId() == t1->mMenuDispStatus.mMasterId;
+        mIsMan = cContextInterface::getSex(t1->mMenuDispStatus.mpRefContext) == 0;
+        if (mIsPlayer) {
+            if (!mIsMyData) {
+                mInitPage = 0;
+            }
+        } else {
+            if (!t1->mMenuDispStatus.mIsMyPawn) {
+                mInitPage = 0;
+            }
+        }
+        mpSubMenuNull = static_cast<cGUIInstNull*>(getInstance(969u, false));
+        initMockup();
+        initItemDetail();
+        initSkillDetail();
+        mControls.setup(static_cast<uGUIBase*>(this));
+        mSKABControls.setup(static_cast<uGUIBase*>(this));
+    }
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIArisenCard::updateMenuDispWait);
 }
 
 void uGUIArisenCard::kill() {
@@ -502,7 +553,7 @@ __attribute__((weak)) void uGUIArisenCard::initMockup() {
     *reinterpret_cast<bool*>(reinterpret_cast<u8*>(mpMockup) + 0x1cae) = true;
 }
 
-void uGUIArisenCard::initItemDetail() {
+__attribute__((weak)) void uGUIArisenCard::initItemDetail() {
     // Approximate from the ELF
     cGUIInstance* t0 = getInstance(264u, false);
     mpItemDetailNull = static_cast<cGUIInstNull*>(t0);
@@ -1288,8 +1339,43 @@ __attribute__((weak)) void uGUIArisenCard::initCardEdit(const cCharacterData::st
 }
 
 __attribute__((weak)) void uGUIArisenCard::initSkillDetail() {
-    DDON_STUB("uGUIArisenCard::initSkillDetail")
-    /* stub */
+    // Approximate from the ELF
+    uGUIPopSkillInfo* t0 = mpSkillDetail;
+    if (t0 != nullptr) {
+        t0->mEndType = 0;
+        t0->end();
+    }
+    mpSkillDetail = nullptr;
+    if ((mpSkillDetail = new (16u) uGUIPopSkillInfo(mIsChatSubMenu)) == nullptr) {
+        return;
+    }
+    cGUIInstNull* t6 = mpItemDetailNull;
+    MtVector4 frame56(getInstancePositionRoot(static_cast<cGUIInstance*>(t6), static_cast<MtVector3*>(nullptr)));
+    uGUIPopSkillInfo* t7 = mpSkillDetail;
+    f32 t8 = frame56.x;
+    f32 t9 = frame56.y;
+    f32 t10 = frame56.z;
+    t7->mPos.x = t8;
+    t7->mPos.y = t9;
+    t7->mPos.z = t10;
+    t7->mPos.pad_ = 0.0f;
+    t7->mMode = 1;
+    sUnit* t11 = sUnit::getInstance();
+    unsigned int t12 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+    u32 t13 = t11->getNextMoveLineId(mMoveLine);
+    uGUIPopSkillInfo* t15 = mpSkillDetail;
+    u64 t16 = getUnitGroup();
+    t11->addBottom(static_cast<MOVE_LINE>(t13), static_cast<cUnit*>(t15), t16);
+    uGUIPopSkillInfo* t18 = mpSkillDetail;
+    if (t18 == nullptr) {
+        return;
+    }
+    unsigned int t19 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t18) + 16);
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t18) + 16) = t19 & 0xFFFFF7FFu;
+    if ((t19 & 18439u) != 18434) {
+        return;
+    }
+    t18->callbackChangeVisibleTrueToFalse();
 }
 
 __attribute__((weak)) void uGUIArisenCard::updateSkillDetail() {

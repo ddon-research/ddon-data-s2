@@ -16,6 +16,7 @@
 #include "rTexture.h"
 #include "sEffect.h"
 #include "sUnit.h"
+#include "uEffect.h"
 #include "uFilter.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -53,9 +54,40 @@ void cParticleGeneratorFilter::applyWorldOffset(const MtVector3& Offset) {
     applyParticleWorldOffsetLoop(Offset);
 }
 
-__attribute__((weak)) void cParticleGeneratorFilter::update() {
-    DDON_STUB("cParticleGeneratorFilter::update")
-    /* stub */
+void cParticleGeneratorFilter::update() {
+    // Approximate from the ELF
+    if (((mpOwner->mBeFlag & 7u) == 2) && ((mpOwner->mUnitAttr & 18u) == 18)) {
+        if (((sUnit::mpInstance)->mMoveLine[mpOwner->mMoveLine].mDraw & 1u) != 0) {
+            if ((mStatus & 2u) != 0) {
+                switch (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mpParticleParam) + 64)) {
+                    case 0:
+                    {
+                        updateParticleRadialBlurFilterLoop();
+                        break;
+                    }
+                    case 1:
+                    {
+                        updateParticleColorCorrectFilterLoop();
+                        break;
+                    }
+                    case 2:
+                    {
+                        updateParticleGodRaysFilterLoop();
+                        break;
+                    }
+                    case 3:
+                    {
+                        updateParticleBloomFilterLoop();
+                        break;
+                    }
+                    default:
+                    {
+                        break;
+                    }
+                }
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void cParticleGeneratorFilter::draw(cDraw* pDraw, s32, u8*) {

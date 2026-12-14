@@ -178,7 +178,7 @@ void sUnitManager::clear() {
             if (i0_3 == v0_12) {
                 break;
             } else {
-                v0_0 = mRefArray.mLength;
+                v0_0 = getUnitNum();
                 i0_3 += 1u;
             }
         }

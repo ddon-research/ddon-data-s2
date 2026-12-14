@@ -47,9 +47,16 @@ void cpEnemyEffect::updatePtr() {
     this->cpComponent::updatePtr();
 }
 
-__attribute__((weak)) void cpEnemyEffect::setResource(rEmEffectTable* pRes) {
-    DDON_STUB("cpEnemyEffect::setResource")
-    /* stub */
+void cpEnemyEffect::setResource(rEmEffectTable* pRes) {
+    if (pRes == nullptr) {
+        return;
+    }
+    if (mpEmEffectTableRes != nullptr) {
+        mpEmEffectTableRes->release();
+        mpEmEffectTableRes = nullptr;
+    }
+    mpEmEffectTableRes = pRes;
+    pRes->addRef();
 }
 
 void cpEnemyEffect::playEffectResTableIdx(u32 idx) {

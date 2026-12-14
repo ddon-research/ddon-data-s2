@@ -28,7 +28,6 @@ inline CDataActiveJobOrder::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 CDataActiveJobOrder::MyDTI CDataActiveJobOrder::DTI("CDataActiveJobOrder", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* CDataActiveJobOrder::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) CDataActiveJobOrder;
 }
 

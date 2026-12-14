@@ -360,6 +360,9 @@ inline void* uGUIGiveAndTake::cItemList::operator new(size_t sz, void* p_addr) {
 inline uGUIGiveAndTake::cItemList::cItemList() : mpInstNull(static_cast<cGUIInstNull*>(nullptr)) {
 }
 
+inline uGUIGiveAndTake::cItemList::~cItemList() {
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"

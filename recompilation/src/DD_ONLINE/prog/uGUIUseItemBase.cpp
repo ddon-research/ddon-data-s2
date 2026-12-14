@@ -96,9 +96,20 @@ void uGUIUseItemBase::kill() {
     this->uGUIBase::kill();
 }
 
-__attribute__((weak)) void uGUIUseItemBase::move() {
-    DDON_STUB("uGUIUseItemBase::move")
-    /* stub */
+void uGUIUseItemBase::move() {
+    // Approximate from the ELF
+    if (mEndMode) {
+        setStopAllContol(true);
+        unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFBFFFu;
+        if ((t0 & 18439u) == 18434) {
+            callbackChangeVisibleTrueToFalse();
+        }
+        setFlowId(10u);
+        this->uGUIsMenuBase::move();
+    } else {
+        this->uGUIsMenuBase::move();
+    }
 }
 
 void uGUIUseItemBase::updatePtr() {

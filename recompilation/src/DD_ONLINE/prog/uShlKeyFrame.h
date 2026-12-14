@@ -223,3 +223,9 @@ private:
 public:
     static MyDTI DTI;
 };
+
+inline uShlKeyFrame<uShlBase>::~uShlKeyFrame() {
+}
+
+inline uShlKeyFrame<uShlSpeed>::~uShlKeyFrame() {
+}

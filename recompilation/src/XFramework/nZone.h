@@ -1319,6 +1319,10 @@ inline void nZone::ShapeInfoArea::repairHeightAndBottom() {
     }
 }
 
+inline void nZone::ShapeInfoCone::setHeight(f32 height) {
+    this->mHeight = !(height > 0.001f) ? 0.001f : height;
+}
+
 inline void* nZone::ShapeInfoGlobal::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }

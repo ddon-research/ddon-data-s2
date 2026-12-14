@@ -17,6 +17,7 @@ class MtDTI;
 class MtObject;
 class MtString;
 namespace nCaplink { class cUserBaseInfo; }
+class uGUICaplinkFriendList;
 
 // Declarations
 namespace nCaplink { class UserSearchAns; }
@@ -38,6 +39,7 @@ using u64 = __uint64_t;
 namespace nCaplink {
     class UserSearchAns : public nCaplink::ContextListener
     {
+        friend class ::uGUICaplinkFriendList;
     public:
         UserSearchAns();
         virtual void init();  // vtable slot 6

@@ -96,7 +96,7 @@ cFSMCore::cFSMCore() {
     mChangeCountState = -1.0f;
     mFSM.cAIFSM::reset();
     mFSM.setDefaultUpdateFunc(static_cast<cAIUserProcessCallback::CALLBACK_FUNC>(&::cFSMCore::stateDefUpdate), 0u);
-    cAIService* t0 = (sAI::mpInstance)->sAI::getService(cAISvUserProcess::DTI, static_cast<MT_CTSTR>(nullptr));
+    cAIService* t0 = sAI::getInstance()->getService(cAISvUserProcess::DTI, static_cast<MT_CTSTR>(nullptr));
     static_cast<cAISvUserProcess*>(t0)->addContainer(static_cast<cAIUserProcessContainer*>(new (16u) cAIFSMProcessContainer("Finish", static_cast<const MtDTI*>(&cFSMCore::DTI), static_cast<cAIUserProcessCallback::CALLBACK_FUNC>(&::cFSMCore::stateUpdateFinish), static_cast<cAIUserProcessCallback::CALLBACK_FUNC>(0), static_cast<const MtDTI*>(&cAICopiableParameter::DTI), static_cast<MT_CTSTR>(nullptr))));
 }
 

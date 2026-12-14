@@ -35,9 +35,13 @@ __attribute__((weak)) void cSoundCompressor::setEnable(const bool enable) {
     /* stub */
 }
 
-__attribute__((weak)) void cSoundCompressor::setThreshold(const f32 threshold) {
-    DDON_STUB("cSoundCompressor::setThreshold")
-    /* stub */
+void cSoundCompressor::setThreshold(const f32 threshold) {
+    if (-60.0f > threshold) {
+        mThreshold = -60.0f;
+    } else {
+        mThreshold = !(threshold > 0.0f) ? threshold : 0.0f;
+    }
+    updateParam();
 }
 
 __attribute__((weak)) void cSoundCompressor::setRatio(const f32 ratio) {

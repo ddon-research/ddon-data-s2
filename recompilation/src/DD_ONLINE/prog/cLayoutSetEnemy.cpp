@@ -240,7 +240,7 @@ void cLayoutSetEnemy::moveSetUnitSubGroupSever(u32 flagNo, u32 idx) {
                 MtObject* t0 = setLayoutUnitSever(mpRsrc, idx, false, 2u);
                 mUnitArray.mpArray[idx] = t0;
             } else {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(sNetwork::getInstance()) + 3680)) + 712)) == 4) {
+                if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mStatus[176] == sNetworkExt::NET_STAT_ERROR) {
                     static_cast<sNetworkExt*>(sNetwork::getInstance())->isDispErrorDialog();
                 }
             }

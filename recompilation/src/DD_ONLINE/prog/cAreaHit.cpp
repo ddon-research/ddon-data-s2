@@ -54,7 +54,6 @@ __attribute__((noinline)) AreaHitShape::AreaHitShape() {
 }
 
 AreaHitShape::~AreaHitShape() {
-    // Approximate from the ELF
     if (mIsDeleteZone) {
         if (mpZone != nullptr) {
             delete mpZone;

@@ -159,8 +159,6 @@ void* cParticleGeneratorBillboardStrip::operator new(size_t sz, u32 align) {
 }
 
 cParticleGeneratorBillboardStrip::cParticleGeneratorBillboardStrip() {
-    DDON_STUB("cParticleGeneratorBillboardStrip::cParticleGeneratorBillboardStrip")
-    /* stub */
 }
 
 cParticleGeneratorBillboardStrip::~cParticleGeneratorBillboardStrip() {
@@ -247,9 +245,8 @@ inline cParticleGeneratorBillboardStrip::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI
 
 cParticleGeneratorBillboardStrip::MyDTI cParticleGeneratorBillboardStrip::DTI("cParticleGeneratorBillboardStrip", &::cParticleGeneratorBillboard::DTI, 560ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cParticleGeneratorBillboardStrip::MyDTI::newInstance() const {
-    DDON_STUB("cParticleGeneratorBillboardStrip::MyDTI::newInstance")
-    return nullptr;
+MtObject* cParticleGeneratorBillboardStrip::MyDTI::newInstance() const {
+    return new (16u) cParticleGeneratorBillboardStrip;
 }
 
 const MtDTI& cParticleGeneratorLiteBillboard::getDTI() const {
@@ -321,8 +318,6 @@ void* cParticleGeneratorSizeBillboard::operator new(size_t sz, u32 align) {
 }
 
 cParticleGeneratorSizeBillboard::cParticleGeneratorSizeBillboard() {
-    DDON_STUB("cParticleGeneratorSizeBillboard::cParticleGeneratorSizeBillboard")
-    /* stub */
 }
 
 cParticleGeneratorSizeBillboard::~cParticleGeneratorSizeBillboard() {
@@ -398,8 +393,7 @@ inline cParticleGeneratorSizeBillboard::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI*
 
 cParticleGeneratorSizeBillboard::MyDTI cParticleGeneratorSizeBillboard::DTI("cParticleGeneratorSizeBillboard", &::cParticleGeneratorBillboard::DTI, 560ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cParticleGeneratorSizeBillboard::MyDTI::newInstance() const {
-    DDON_STUB("cParticleGeneratorSizeBillboard::MyDTI::newInstance")
-    return nullptr;
+MtObject* cParticleGeneratorSizeBillboard::MyDTI::newInstance() const {
+    return new (16u) cParticleGeneratorSizeBillboard;
 }
 

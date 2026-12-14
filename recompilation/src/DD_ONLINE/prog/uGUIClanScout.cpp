@@ -173,9 +173,55 @@ void uGUIClanScout::onUpdateInit() {
     *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 4396) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 4396)) | 2;
 }
 
-__attribute__((weak)) void uGUIClanScout::onUpdateWait() {
-    DDON_STUB("uGUIClanScout::onUpdateWait")
-    /* stub */
+void uGUIClanScout::onUpdateWait() {
+    // Approximate from the ELF
+    unsigned int v4_8;
+    if (static_cast<unsigned int>(sMenu::getInstance()->mMenuClanScoutEntryList.mMenuRno[0] - 3) > 2) {
+        v4_8 = sMenu::getInstance()->mMenuClanScoutEntryList.mMenuRno[0] - 3;
+    } else {
+        unsigned int v1_8;
+        if (mRefrenceUIArray.mLength == 0) {
+            v1_8 = sMenu::getInstance()->mMenuClanScoutEntryList.mMenuRno[0] - 3;
+        } else {
+            unsigned int i0_3 = 0;
+            for (unsigned int v0_8 = sMenu::getInstance()->mMenuClanScoutEntryList.mMenuRno[0] - 3;;) {
+                static_cast<cReferenceUIBase*>(mRefrenceUIArray.getBuffer()[static_cast<int>(i0_3)])->setFocus(false);
+                if ((i0_3 + 1u) < mRefrenceUIArray.mLength) {
+                    i0_3 += 1u;
+                } else {
+                    v1_8 = v0_8;
+                    break;
+                }
+            }
+        }
+        nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_SEARCH_RES* t0 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getClanScoutEntryListPacket();
+        if (mCursor.mpInstance != nullptr) {
+            mCursor.mpInstance->setVisible(static_cast<int>(t0->m_SearchResult.mLength) > 0);
+        }
+        (&mPageListScoutEntry)->update();
+        mCursor.uGUIBase::cReferenceUIVlCursor::update();
+        if (mRefrenceUIArray.mLength != 0) {
+            for (unsigned int i2_3 = 0;;) {
+                static_cast<cReferenceUIBase*>(mRefrenceUIArray.getBuffer()[static_cast<int>(i2_3)])->update();
+                if ((i2_3 + 1u) < mRefrenceUIArray.mLength) {
+                    i2_3 += 1u;
+                } else {
+                    break;
+                }
+            }
+        }
+        u32 t1 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getClanScoutEntryListPacket()->m_SearchResult.size();
+        if (mpOBJ_msg_no_list_m_txt != nullptr) {
+            mpOBJ_msg_no_list_m_txt->setVisible(static_cast<int>(t1) <= 0);
+        }
+        if (mNumPager.mpInstance != nullptr) {
+            mNumPager.mpInstance->setVisible(static_cast<int>(t1) > 0);
+        }
+        v4_8 = v1_8;
+    }
+    if (mpInstNullDesign != nullptr) {
+        mpInstNullDesign->setVisible(v4_8 <= 2u);
+    }
 }
 
 __attribute__((weak)) void uGUIClanScout::onDecide() {
@@ -439,9 +485,17 @@ u32 uGUIClanScoutEntry::evCtrlMove(cControl::Message* msg) {
     return 0;
 }
 
-__attribute__((weak)) u32 uGUIClanScoutEntry::evCtrlDecide(cControl::Message* msg) {
-    DDON_STUB("uGUIClanScoutEntry::evCtrlDecide")
-    return {};
+u32 uGUIClanScoutEntry::evCtrlDecide(cControl::Message* msg) {
+    // Approximate from the ELF
+    if (msg != nullptr) {
+        if (msg->reason == nGUIExt::MOUSE_LCLICK) {
+            if (msg->click_vol > -1) {
+                mControlMgr.setCurrentPos(0u, msg->click_vol);
+            }
+        }
+    }
+    setInputEvent((static_cast<unsigned int>(mControlMgr.getCurrentPos(0u)) <= 3) ? 67u : 4u);
+    return 0;
 }
 
 u32 uGUIClanScoutEntry::evCtrlCancel(cControl::Message* msg) {

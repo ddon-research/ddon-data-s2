@@ -34,8 +34,19 @@ void* sObjCondition::operator new(size_t sz, u32 align) {
 }
 
 sObjCondition::sObjCondition() {
-    DDON_STUB("sObjCondition::sObjCondition")
-    /* stub */
+    sObjCondition::mpInstance = this;
+    mCntCheatOcdAlter_Gold = 0;
+    mSendInterval = 0.0f;
+    mCntCheatOcdAlter_PL = 0;
+    mCntCheatOcdAlter_EM = 0;
+    mpOcdIrAdjPLRes = nullptr;
+    mpOcdIrAdjRes = nullptr;
+    mpOcdStatusCommonRes.elems[3] = nullptr;
+    mpOcdStatusCommonRes.elems[2] = nullptr;
+    mpOcdStatusCommonRes.elems[1] = nullptr;
+    mpOcdStatusCommonRes.elems[0] = nullptr;
+    mpPriOrityTable = nullptr;
+    mpSystemParamRes = nullptr;
 }
 
 sObjCondition::~sObjCondition() {

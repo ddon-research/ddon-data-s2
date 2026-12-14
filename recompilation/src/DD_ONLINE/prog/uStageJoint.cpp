@@ -91,6 +91,40 @@ void* uStageJointCtrl::operator new(size_t sz, u32 align) {
     return uStageJointCtrl::getAllocator()->memAlloc(sz, align, uStageJointCtrl::DTI.getID());
 }
 
+uStageJointCtrl::uStageJointCtrl() : mPlayerCurrentAreaNo(-1), mIsSetup(false), mpJointArea(static_cast<rStageJoint*>(nullptr)), mpPersistentMdl(static_cast<uStageJointMdl*>(nullptr)), mNaviMeshArea(-1), mpNaviMesh(static_cast<rNavigationMesh*>(nullptr)) {
+    mOldX = -1;
+    mOldZ = -1;
+    mNowX = -1;
+    mNowZ = -1;
+    if (mJointMdlAry.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mJointMdlAry.mpArray));
+    }
+    mJointMdlAry.mpArray = nullptr;
+    mJointMdlAry.mLength = 0;
+    mJointMdlAry.mBufsiz = 0;
+    mSplitData.mStageNo = sGame::getInstance()->getStageNo();
+    mSplitData.mStartPosX = -300000.0f;
+    mSplitData.mStartPosZ = -500000.0f;
+    mSplitData.mSplitNumX = 50;
+    mSplitData.mSplitNumZ = 80;
+    mSplitData.mLengthX = 10000.0f;
+    mSplitData.mLengthZ = 10000.0f;
+    if (mSplitLotAry.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mSplitLotAry.mpArray));
+    }
+    mSplitLotAry.mpArray = nullptr;
+    mSplitLotAry.mBufsiz = 0;
+    mSplitLotAry.mLength = 0;
+    mSplitLotAry.mAutoDelete = true;
+    if (mSplitArcAry.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mSplitArcAry.mpArray));
+    }
+    mSplitArcAry.mpArray = nullptr;
+    mSplitArcAry.mBufsiz = 0;
+    mSplitArcAry.mLength = 0;
+    mSplitArcAry.mAutoDelete = true;
+}
+
 uStageJointCtrl::~uStageJointCtrl() {
     DDON_STUB("uStageJointCtrl::~uStageJointCtrl")
     /* stub */
@@ -414,10 +448,6 @@ MtObject* uStageJointCtrl::MyDTI::newInstance() const {
 
 const MtDTI& uStageJointMdl::getDTI() const {
     return uStageJointMdl::DTI;
-}
-
-uStageJointMdl::~uStageJointMdl() {
-    // Approximate from the ELF
 }
 
 __attribute__((weak)) void uStageJointMdl::setup() {

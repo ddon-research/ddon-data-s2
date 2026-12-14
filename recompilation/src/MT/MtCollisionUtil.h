@@ -294,6 +294,10 @@ namespace MtCollisionUtil {
     };
 }  // namespace MtCollisionUtil
 
+inline u32 MtCollisionUtil::MtArrayBasicBase::length() const {
+    return this->mLength;
+}
+
 inline void* MtCollisionUtil::MtArrayEx::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }

@@ -92,9 +92,16 @@ void cpPartsCtrl::setBitTableRes(rBitTable* pRes) {
     mpBitCtrl->setResource(pRes);
 }
 
-__attribute__((weak)) void cpPartsCtrl::setPartsCrtlTableRes(rPartsCtrlTable* pRes) {
-    DDON_STUB("cpPartsCtrl::setPartsCrtlTableRes")
-    /* stub */
+void cpPartsCtrl::setPartsCrtlTableRes(rPartsCtrlTable* pRes) {
+    if (pRes == nullptr) {
+        return;
+    }
+    if (mpPartsCrtlTableRes != nullptr) {
+        mpPartsCrtlTableRes->release();
+        mpPartsCrtlTableRes = nullptr;
+    }
+    mpPartsCrtlTableRes = pRes;
+    pRes->addRef();
 }
 
 inline cpPartsCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

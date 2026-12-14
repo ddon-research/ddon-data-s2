@@ -160,9 +160,16 @@ bool cpErosionEnemyBase::callbackErosionCancel(cHitInfoAfter* pHitInfo) {
     }
 }
 
-__attribute__((weak)) void cpErosionEnemyBase::setErosionSoundRes(rSoundRequest* pRes) {
-    DDON_STUB("cpErosionEnemyBase::setErosionSoundRes")
-    /* stub */
+void cpErosionEnemyBase::setErosionSoundRes(rSoundRequest* pRes) {
+    if (pRes == nullptr) {
+        return;
+    }
+    if (mpErosionSoundRes != nullptr) {
+        mpErosionSoundRes->release();
+        mpErosionSoundRes = nullptr;
+    }
+    mpErosionSoundRes = pRes;
+    pRes->addRef();
 }
 
 void cpErosionEnemyBase::setErosionAttackParam(rAttackParam* pRes, nErosionEnemyBase::EROSION_LEVEL level) {

@@ -214,6 +214,10 @@ inline void nNetwork::nRanking::Object::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nNetwork::nRanking::Object::DTI)->memFree(p_addr);
 }
 
+inline void* nNetwork::nRanking::Object::StateBase::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nNetwork::nRanking::Object::StateBase::DTI)->memAlloc(sz, align, ::nNetwork::nRanking::Object::StateBase::DTI.::MtDTI::mID);
+}
+
 inline void nNetwork::nRanking::Object::StateBase::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nNetwork::nRanking::Object::StateBase::DTI)->memFree(p_addr);
 }

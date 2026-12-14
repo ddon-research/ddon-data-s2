@@ -28,7 +28,6 @@ inline CDataPartyListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 CDataPartyListInfo::MyDTI CDataPartyListInfo::DTI("CDataPartyListInfo", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* CDataPartyListInfo::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) CDataPartyListInfo;
 }
 

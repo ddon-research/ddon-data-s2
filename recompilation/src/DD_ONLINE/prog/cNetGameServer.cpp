@@ -3512,9 +3512,20 @@ __attribute__((weak)) bool cNetGameServer::getGachaBuy(bool box) {
     return {};
 }
 
-__attribute__((weak)) u32 cNetGameServer::checkGachaBuy() {
-    DDON_STUB("cNetGameServer::checkGachaBuy")
-    return {};
+u32 cNetGameServer::checkGachaBuy() {
+    if (mGachaSettlementId == 2) {
+        if (mGachaPrePriceTicket >= mGachaPrice) {
+            return 0;
+        } else {
+            return 2;
+        }
+    } else {
+        if (mGachaSettlementId == 1) {
+            return mGachaPrePriceGP < mGachaPrice;
+        } else {
+            return 0;
+        }
+    }
 }
 
 void cNetGameServer::setGachaBuy(const u32 gachaId, const u32 settlementId, const u32 price, const u32 drawNum, s32 drawId) {
@@ -4753,7 +4764,7 @@ bool cNetGameServer::startCraft(u32 recipeId, CraftMaterialVec& craftMaterialLis
             if (mpConnection->isLoginSuccess()) {
                 if (mpConnection->Send_C2S_START_CRAFT_REQ(recipeId, craftMaterialList, toppingUId, craftMainPawnId, craftSupportPawnIdList, createCount) != 0) {
                     mStatus[251] = sNetworkExt::NET_STAT_REQ;
-                    static_cast<sNetworkExt*>(sNetwork::mpInstance)->cancelReserveNetworkErrorDialog(251);
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->cancelReserveNetworkErrorDialog(251);
                     mComTimer[251] = 0.0f;
                     return true;
                 }
@@ -4815,7 +4826,7 @@ bool cNetGameServer::startEquipGradeUp(MT_CTSTR equipItemUId, CraftMaterialVec& 
             if (mpConnection->isLoginSuccess()) {
                 if (mpConnection->Send_C2S_START_EQUIP_GRADE_UP_REQ(equipItemUId, craftMaterialList, craftMainPawnId, craftSupportPawnIdList) != 0) {
                     mStatus[255] = sNetworkExt::NET_STAT_REQ;
-                    static_cast<sNetworkExt*>(sNetwork::mpInstance)->cancelReserveNetworkErrorDialog(255);
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->cancelReserveNetworkErrorDialog(255);
                     mComTimer[255] = 0.0f;
                     return true;
                 }
@@ -4834,7 +4845,7 @@ bool cNetGameServer::startAttachElement(MT_CTSTR equipItemUId, CraftElementVec& 
             if (mpConnection->isLoginSuccess()) {
                 if (mpConnection->Send_C2S_START_ATTACH_ELEMENT_REQ(equipItemUId, craftElementList, craftMainPawnId, craftSupportPawnIdList) != 0) {
                     mStatus[256] = sNetworkExt::NET_STAT_REQ;
-                    static_cast<sNetworkExt*>(sNetwork::mpInstance)->cancelReserveNetworkErrorDialog(256);
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->cancelReserveNetworkErrorDialog(256);
                     mComTimer[256] = 0.0f;
                     return true;
                 }
@@ -4853,7 +4864,7 @@ bool cNetGameServer::startDetachElement(MT_CTSTR equipItemUId, CraftElementVec& 
             if (mpConnection->isLoginSuccess()) {
                 if (mpConnection->Send_C2S_START_DETACH_ELEMENT_REQ(equipItemUId, craftElementList, craftMainPawnId, craftSupportPawnIdList) != 0) {
                     mStatus[257] = sNetworkExt::NET_STAT_REQ;
-                    static_cast<sNetworkExt*>(sNetwork::mpInstance)->cancelReserveNetworkErrorDialog(257);
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->cancelReserveNetworkErrorDialog(257);
                     mComTimer[257] = 0.0f;
                     return true;
                 }
@@ -4872,7 +4883,7 @@ bool cNetGameServer::startEquipColorChange(MT_CTSTR equipItemUId, u8 color, Craf
             if (mpConnection->isLoginSuccess()) {
                 if (mpConnection->Send_C2S_START_EQUIP_COLOR_CHANGE_REQ(equipItemUId, color, craftColorantList, craftMainPawnId, craftSupportPawnIdList) != 0) {
                     mStatus[258] = sNetworkExt::NET_STAT_REQ;
-                    static_cast<sNetworkExt*>(sNetwork::mpInstance)->cancelReserveNetworkErrorDialog(258);
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->cancelReserveNetworkErrorDialog(258);
                     mComTimer[258] = 0.0f;
                     return true;
                 }
@@ -7423,7 +7434,7 @@ bool cNetGameServer::createEntryBoardItem(u64 BoardID, MtString& Password, const
             if (mpConnection->isLoginSuccess()) {
                 if (mpConnection->Send_C2S_ENTRY_BOARD_ITEM_CREATE_REQ(BoardID, Password.ptr(), Param) != 0) {
                     mStatus[394] = sNetworkExt::NET_STAT_REQ;
-                    static_cast<sNetworkExt*>(sNetwork::mpInstance)->cancelReserveNetworkErrorDialog(394);
+                    static_cast<sNetworkExt*>(sNetwork::getInstance())->cancelReserveNetworkErrorDialog(394);
                     mComTimer[394] = 0.0f;
                     return true;
                 }
@@ -8289,9 +8300,12 @@ void cNetGameServer::clearGetAttachmentList() {
     mUnGetAttachmentList.m_LegendPawnList.mLength = 0;
 }
 
-__attribute__((weak)) bool cNetGameServer::isEnableMailUpdate() {
-    DDON_STUB("cNetGameServer::isEnableMailUpdate")
-    return {};
+bool cNetGameServer::isEnableMailUpdate() {
+    if (mSysMailList.mLength > 99u) {
+        return false;
+    } else {
+        return !(mEnableUpdateSysMailTimer > 0.0f);
+    }
 }
 
 bool cNetGameServer::getRankingBoardList() {
@@ -11332,7 +11346,6 @@ const MtDTI& cPawnListParam::getDTI() const {
 }
 
 cPawnListParam::~cPawnListParam() {
-    // Approximate from the ELF
     if (mpMyCacheData != nullptr) {
         delete mpMyCacheData;
         mpMyCacheData = nullptr;

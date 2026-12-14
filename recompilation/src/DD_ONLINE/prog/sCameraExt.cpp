@@ -151,7 +151,7 @@ void sCameraExt::setMotionCamera(uCamera* pCam) {
     if (pCam == nullptr) {
         return;
     }
-    mpOldCamera = mViewport[0].mpCamera;
+    mpOldCamera = mViewport[0].getCamera();
     if (mThreadSafe || (cSystem::mJobSafe)) {
         if (scePthreadMutexLock(&mCS.mCSection) != 0) {
             abort();
@@ -265,9 +265,13 @@ const cCamExParam* sCameraExt::getCameraParamTemplate(u32 no) {
     }
 }
 
-__attribute__((weak)) void sCameraExt::setParamListJob(rCameraParamList* pRes) {
-    DDON_STUB("sCameraExt::setParamListJob")
-    /* stub */
+void sCameraExt::setParamListJob(rCameraParamList* pRes) {
+    if (mprParamListJob != nullptr) {
+        mprParamListJob->release();
+        mprParamListJob = nullptr;
+    }
+    mprParamListJob = pRes;
+    pRes->addRef();
 }
 
 void sCameraExt::createQuakeList() {

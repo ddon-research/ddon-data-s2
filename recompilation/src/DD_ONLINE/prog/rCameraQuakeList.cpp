@@ -25,7 +25,6 @@ const MtDTI& cQuakeParam::getDTI() const {
 }
 
 cQuakeParam::~cQuakeParam() {
-    // Approximate from the ELF
 }
 
 MtUI* cQuakeParam::createUI(MtProperty& prop) {

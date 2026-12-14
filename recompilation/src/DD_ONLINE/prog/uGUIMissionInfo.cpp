@@ -319,8 +319,87 @@ __attribute__((weak)) void uGUIMissionInfo::updateWait() {
 }
 
 __attribute__((weak)) void uGUIMissionInfo::updateDetail() {
-    DDON_STUB("uGUIMissionInfo::updateDetail")
-    /* stub */
+    // Approximate from the ELF
+    if (mpDetail == nullptr) {
+        return;
+    } else {
+        *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mpDetail) + 17) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mpDetail) + 17)) & 251;
+        unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpDetail) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpDetail) + 16) = t0 & 0xFFFFBFFFu;
+        if ((t0 & 18439u) == 18434) {
+            mpDetail->callbackChangeVisibleTrueToFalse();
+        }
+    }
+    if (mpItemHCtrl != nullptr) {
+        if (mpItemHCtrl->isMouseOver()) {
+            s32 t1 = mpItemHCtrl->getMouseOverClickVol();
+            if (t1 > -1) {
+                if (t1 < mpItemHCtrl->mItemNum) {
+                    rItemList::rItemParam* t2 = sItemManager::getInstance()->getItemParam(mMissionInfo.mItemID[t1]);
+                    if (t2 != nullptr) {
+                        mpDetail->setItemParam(static_cast<cItemParam*>(nullptr), t2, nCharacterData::EQUIP_SLOT_TYPE_START);
+                        unsigned int t3 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpDetail) + 16);
+                        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpDetail) + 16) = t3 | 16384u;
+                        if ((t3 & 18439u) == 18434) {
+                            if (((t3 | 16384u) & 18439u) != 18434) {
+                                mpDetail->callbackChangeVisibleTrueToFalse();
+                            }
+                        }
+                        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpDetail) + 16) = (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpDetail) + 16)) | 1024u;
+                    }
+                    if (static_cast<int>(mpDetail->mRefPageDot.mDispPageNum) <= 1) {
+                        goto region_b1e584;
+                    } else {
+                        if (mpDetail->isVisible()) {
+                            mIsGuideDetailEnable = true;
+                            return;
+                        } else {
+                            goto region_b1e584;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    s32 v4_0;
+    if (mpVCtrl == nullptr) {
+        v4_0 = 0;
+    } else {
+        v4_0 = mpVCtrl->getCurrentPos();
+    }
+    s32 v5_1;
+    if (mpItemHCtrl == nullptr) {
+        v5_1 = 0;
+    } else {
+        v5_1 = mpItemHCtrl->mCurrentPos;
+    }
+    if (v4_0 != 1) {
+        return;
+    }
+    if (!isWindowActive()) {
+        return;
+    }
+    rItemList::rItemParam* t4;
+    t4 = sItemManager::getInstance()->getItemParam(mMissionInfo.mItemID[v5_1]);
+    if (t4 != nullptr) {
+        mpDetail->setItemParam(static_cast<cItemParam*>(nullptr), t4, nCharacterData::EQUIP_SLOT_TYPE_START);
+        unsigned int t5 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpDetail) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpDetail) + 16) = t5 | 16384u;
+        if ((t5 & 18439u) == 18434) {
+            if (((t5 | 16384u) & 18439u) != 18434) {
+                mpDetail->callbackChangeVisibleTrueToFalse();
+            }
+        }
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpDetail) + 16) = (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpDetail) + 16)) | 1024u;
+    }
+    if (static_cast<int>(mpDetail->mRefPageDot.mDispPageNum) > 1) {
+        if (mpDetail->isVisible()) {
+            mIsGuideDetailEnable = true;
+            return;
+        }
+    }
+    region_b1e584:;
+    mIsGuideDetailEnable = false;
 }
 
 __attribute__((weak)) void uGUIMissionInfo::settingItemInit(f32 offset) {

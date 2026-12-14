@@ -3475,12 +3475,7 @@ inline void* CDataBorderRewardRecord::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataBorderRewardRecord::CDataBorderRewardRecord() {
-    this->m_unBorb = 0;
-    this->m_unExp = 0;
-    this->m_unRim = 0;
-    this->m_unScore = 0;
-    this->m_unGold = 0;
+inline CDataBorderRewardRecord::CDataBorderRewardRecord() : m_unBorb(0u), m_unExp(0u), m_unRim(0u), m_unScore(0u), m_unGold(0u) {
 }
 
 inline void* CDataClearTimePointBonus::operator new(size_t sz, void* p_addr) {
@@ -3496,15 +3491,14 @@ inline void* CDataContentsPlayEnd::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataContentsPlayEnd::CDataContentsPlayEnd() {
-    this->m_unRim = 0;
-    this->m_unPlayTimeMillSec = 0;
-    this->m_unGold = 0;
-    this->m_unExp = 0;
+inline CDataContentsPlayEnd::CDataContentsPlayEnd() : m_unRim(0u), m_unPlayTimeMillSec(0u), m_unGold(0u), m_unExp(0u) {
 }
 
 inline void* CDataContentsPlayStartData::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline CDataContentsPlayStartData::CDataContentsPlayStartData() : m_ucStartPos(static_cast<u8>(0)), m_unQuestId(0u), m_unBaseLevel(0u), m_unKeyId(0u), m_unQuestScheduleId(0u) {
 }
 
 inline void* CDataCycleContentsExtraReward::operator new(size_t sz, void* p_addr) {
@@ -3518,12 +3512,7 @@ inline void* CDataCycleContentsNews::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataCycleContentsNews::CDataCycleContentsNews() {
-    this->m_unCycleContentsScheduleId = 0;
-    this->m_unCategoryType = 0;
-    this->m_ucCategory = 0;
-    this->m_ullEnd = 0;
-    this->m_ullBegin = 0;
+inline CDataCycleContentsNews::CDataCycleContentsNews() : m_unCycleContentsScheduleId(0u), m_unCategoryType(0u), m_ucCategory(static_cast<u8>(0)), m_ullEnd(0ul), m_ullBegin(0ul) {
     this->m_unTotalPoint = 0;
     this->m_unPlayNum = 0;
     this->m_bIsCreateRanking = false;
@@ -3544,6 +3533,9 @@ inline void* CDataCycleContentsNoticeData::operator new(size_t sz, void* p_addr)
     return p_addr;
 }
 
+inline CDataCycleContentsNoticeData::CDataCycleContentsNoticeData() : m_bIsGetReward(false), m_ucNoticeType(static_cast<u8>(0)), m_ucIsSystemNotice(static_cast<u8>(0)), m_ucPartyMemberNum(static_cast<u8>(0)), m_bIsPlay(false), m_ullEnd(0ul), m_unQuestId(0u), m_unCategoryType(0u), m_unCycleContentsScheduleId(0u), m_unQuestScheduleId(0u) {
+}
+
 inline void* CDataCycleContentsPlayEnd::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -3552,13 +3544,7 @@ inline void* CDataCycleContentsPlayStartData::operator new(size_t sz, void* p_ad
     return p_addr;
 }
 
-inline CDataCycleContentsPlayStartData::CDataCycleContentsPlayStartData() {
-    this->m_ucStartPos = 0;
-    this->m_unBaseLevel = 0;
-    this->m_unQuestScheduleId = 0;
-    this->m_unQuestId = 0;
-    this->m_unCycleContentsScheduleId = 0;
-    this->m_unKeyId = 0;
+inline CDataCycleContentsPlayStartData::CDataCycleContentsPlayStartData() : m_ucStartPos(static_cast<u8>(0)), m_unBaseLevel(0u), m_unQuestScheduleId(0u), m_unQuestId(0u), m_unCycleContentsScheduleId(0u), m_unKeyId(0u) {
 }
 
 inline void* CDataCycleContentsRank::operator new(size_t sz, void* p_addr) {
@@ -3643,6 +3629,9 @@ inline CDataExpiredQuestList::CDataExpiredQuestList() {
 
 inline void* CDataFortDefenseNoticeData::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline CDataFortDefenseNoticeData::CDataFortDefenseNoticeData() {
 }
 
 inline void* CDataFortDefensePlayStartData::operator new(size_t sz, void* p_addr) {
@@ -3761,6 +3750,9 @@ inline void* CDataPawnDungeonNoticeData::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline CDataPawnDungeonNoticeData::CDataPawnDungeonNoticeData() {
+}
+
 inline void* CDataPawnDungeonPlayStartData::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -3772,6 +3764,9 @@ inline CDataPawnDungeonPlayStartData::CDataPawnDungeonPlayStartData() {
 
 inline void* CDataPawnDungeonReward::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline CDataPawnDungeonReward::CDataPawnDungeonReward() : m_unRim(0u), m_unDorb(0u), m_unGold(0u), m_unExp(0u) {
 }
 
 inline void* CDataPriorityQuest::operator new(size_t sz, void* p_addr) {
@@ -3833,12 +3828,7 @@ inline void* CDataQuestContentsSituationInfoDetail::operator new(size_t sz, void
     return p_addr;
 }
 
-inline CDataQuestContentsSituationInfoDetail::CDataQuestContentsSituationInfoDetail() {
-    this->m_ucNoticeType = 0;
-    this->m_usContentJoinItemRank = 0;
-    this->m_unBaseLevel = 0;
-    this->m_unQuestScheduleId = 0;
-    this->m_unQuestId = 0;
+inline CDataQuestContentsSituationInfoDetail::CDataQuestContentsSituationInfoDetail() : m_ucNoticeType(static_cast<u8>(0)), m_usContentJoinItemRank(static_cast<u16>(0)), m_unBaseLevel(0u), m_unQuestScheduleId(0u), m_unQuestId(0u) {
     this->m_unClearTimePointBonus = 100;
     this->m_bIsEnable = true;
 }
@@ -3916,8 +3906,40 @@ inline void* CDataQuestList::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline CDataQuestList::CDataQuestList() {
+    this->m_ullEndDistributionDate = 0;
+    this->m_usContentJoinItemRank = 0;
+    this->m_unQuestId = 0;
+    this->m_unBaseLevel = 0;
+    this->m_unKeyId = 0;
+    this->m_unQuestScheduleId = 0;
+    this->m_unNameMsgId = 0;
+    this->m_unDetailMsgId = 0;
+    this->m_unBaseRim = 0;
+    this->m_unOrderNpcId = 0;
+    this->m_unBaseGold = 0;
+    this->m_unBaseExp = 0;
+    this->m_bIsClientOrder = false;
+}
+
 inline void* CDataQuestListDetail::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline CDataQuestListDetail::CDataQuestListDetail() {
+    this->m_unBaseGold = 0;
+    this->m_unBaseRim = 0;
+    this->m_unBaseAreaPoint = 0;
+    this->m_unBaseExp = 0;
+    this->m_unAreaId = 0;
+    this->m_unDetailMsgId = 0;
+    this->m_usExpRatio = 100;
+    this->m_usGoldRatio = 100;
+    this->m_usRimRatio = 100;
+    this->m_ucRepeatRewardValue = 0;
+    this->m_ucRepeatRewardCompleteNum = 0;
+    this->m_usLeaderCompleteNum = 0;
+    this->m_usRepeatRewardType = 0;
 }
 
 inline void* CDataQuestLog::operator new(size_t sz, void* p_addr) {
@@ -3939,6 +3961,26 @@ inline CDataQuestOrderConditionParam::CDataQuestOrderConditionParam() {
 
 inline void* CDataQuestOrderList::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline CDataQuestOrderList::CDataQuestOrderList() {
+    this->m_usContentJoinItemRank = 0;
+    this->m_unBaseLevel = 0;
+    this->m_unQuestId = 0;
+    this->m_unAreaId = 0;
+    this->m_unKeyId = 0;
+    this->m_unQuestScheduleId = 0;
+    this->m_ullEndDistributionDate = 0;
+    this->m_ullOrderDate = 0;
+    this->m_unNameMsgId = 0;
+    this->m_unDetailMsgId = 0;
+    this->m_unBaseRim = 0;
+    this->m_unOrderNpcId = 0;
+    this->m_unBaseGold = 0;
+    this->m_unBaseExp = 0;
+    this->m_bIsClientOrder = false;
+    this->m_bIsEnable = true;
+    this->m_bCanProgress = false;
 }
 
 inline void* CDataQuestPartyBonusInfo::operator new(size_t sz, void* p_addr) {
@@ -4057,6 +4099,11 @@ inline void* CDataRaidBossNoticeData::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline CDataRaidBossNoticeData::CDataRaidBossNoticeData() {
+    this->m_unRaidBossType = 0;
+    this->m_unPlayTimeSec = 0;
+}
+
 inline void* CDataRaidBossPlayStartData::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -4068,12 +4115,7 @@ inline void* CDataRankingRewardRecord::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataRankingRewardRecord::CDataRankingRewardRecord() {
-    this->m_unBorb = 0;
-    this->m_unExp = 0;
-    this->m_unRim = 0;
-    this->m_unRank = 0;
-    this->m_unGold = 0;
+inline CDataRankingRewardRecord::CDataRankingRewardRecord() : m_unBorb(0u), m_unExp(0u), m_unRim(0u), m_unRank(0u), m_unGold(0u) {
 }
 
 inline void* CDataRecommendedQuestInfoList::operator new(size_t sz, void* p_addr) {
@@ -4173,22 +4215,7 @@ inline void* CDataSetQuestInfoList::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataSetQuestInfoList::CDataSetQuestInfoList() {
-    this->m_usContentJoinItemRank = 0;
-    this->m_unImageId = 0;
-    this->m_unBaseLevel = 0;
-    this->m_ullEndDistributionDate = 0;
-    this->m_unQuestScheduleId = 0;
-    this->m_unQuestId = 0;
-    this->m_unQuickPartyPopularity = 0;
-    this->m_unDiscoverRewardBonusExp = 0;
-    this->m_unDiscoverRewardBonusRim = 0;
-    this->m_unDiscoverRewardItemId = 0;
-    this->m_unDiscoverRewardBonusGold = 0;
-    this->m_bIsDiscovery = false;
-    this->m_ucRandomRewardNum = 0;
-    this->m_ucChargeRewardNum = 0;
-    this->m_usCompleteNum = 0;
+inline CDataSetQuestInfoList::CDataSetQuestInfoList() : m_usContentJoinItemRank(static_cast<u16>(0)), m_unImageId(0u), m_unBaseLevel(0u), m_ullEndDistributionDate(0ul), m_unQuestScheduleId(0u), m_unQuestId(0u), m_unQuickPartyPopularity(0u), m_unDiscoverRewardBonusExp(0u), m_unDiscoverRewardBonusRim(0u), m_unDiscoverRewardItemId(0u), m_unDiscoverRewardBonusGold(0u), m_bIsDiscovery(false), m_ucRandomRewardNum(static_cast<u8>(0)), m_ucChargeRewardNum(static_cast<u8>(0)), m_usCompleteNum(static_cast<u16>(0)) {
 }
 
 inline void* CDataSetQuestList::operator new(size_t sz, void* p_addr) {
@@ -4215,6 +4242,15 @@ inline CDataSetQuestOrderList::CDataSetQuestOrderList() {
 
 inline void* CDataTimeGainQuestList::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline CDataTimeGainQuestList::CDataTimeGainQuestList() {
+    this->m_ucJoinPawnNum = 0;
+    this->m_unPlayTimeSec = 0;
+    this->m_bIsNoTimeup = false;
+    this->m_bIsJoinCharacter = false;
+    this->m_bIsJoinPawn = false;
+    this->m_bIsJoinSupportPawn = false;
 }
 
 inline void* CDataTimeGainQuestPlayStartData::operator new(size_t sz, void* p_addr) {
@@ -4276,14 +4312,6 @@ inline CDataWorldManageQuestOrderList::CDataWorldManageQuestOrderList() {
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtMemoryAllocator.h"
 
-inline CDataContentsPlayStartData::CDataContentsPlayStartData() {
-    m_unKeyId = 0;
-    m_unQuestScheduleId = 0;
-    m_unQuestId = 0;
-    m_unBaseLevel = 0;
-    m_ucStartPos = 0;
-}
-
 inline CDataCycleContentsPlayEnd::CDataCycleContentsPlayEnd() {
     m_unGold = 0;
     m_unExp = 0;
@@ -4307,22 +4335,6 @@ inline CDataCycleContentsPlayEnd::CDataCycleContentsPlayEnd() {
     m_bIsCreateRanking = false;
 }
 
-inline CDataQuestListDetail::CDataQuestListDetail() {
-    m_unAreaId = 0;
-    m_unDetailMsgId = 0;
-    m_unBaseAreaPoint = 0;
-    m_unBaseExp = 0;
-    m_unBaseGold = 0;
-    m_unBaseRim = 0;
-    m_usExpRatio = 100;
-    m_usGoldRatio = 100;
-    m_usRimRatio = 100;
-    m_usLeaderCompleteNum = 0;
-    m_usRepeatRewardType = 0;
-    m_ucRepeatRewardValue = 0;
-    m_ucRepeatRewardCompleteNum = 0;
-}
-
 inline MtAllocator* CDataAreaBonus::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataAreaBonus::DTI);
 }
@@ -4341,6 +4353,10 @@ inline MtAllocator* CDataClearTimePointBonus::getAllocator() {
 
 inline MtAllocator* CDataContentsPlayEnd::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataContentsPlayEnd::DTI);
+}
+
+inline void* CDataContentsPlayEnd::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataContentsPlayEnd::DTI)->memAlloc(sz, align, ::CDataContentsPlayEnd::DTI.::MtDTI::getID());
 }
 
 inline MtAllocator* CDataContentsPlayStartData::getAllocator() {
@@ -4367,8 +4383,16 @@ inline MtAllocator* CDataCycleContentsNoticeData::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataCycleContentsNoticeData::DTI);
 }
 
+inline void* CDataCycleContentsNoticeData::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataCycleContentsNoticeData::DTI)->memAlloc(sz, align, ::CDataCycleContentsNoticeData::DTI.::MtDTI::getID());
+}
+
 inline MtAllocator* CDataCycleContentsPlayEnd::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataCycleContentsPlayEnd::DTI);
+}
+
+inline void* CDataCycleContentsPlayEnd::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataCycleContentsPlayEnd::DTI)->memAlloc(sz, align, ::CDataCycleContentsPlayEnd::DTI.::MtDTI::getID());
 }
 
 inline MtAllocator* CDataCycleContentsPlayStartData::getAllocator() {
@@ -4499,6 +4523,10 @@ inline void* CDataPartyQuestProgressInfo::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::CDataPartyQuestProgressInfo::DTI)->memAlloc(sz, align, ::CDataPartyQuestProgressInfo::DTI.::MtDTI::getID());
 }
 
+inline void* CDataPawnDungeonNoticeData::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataPawnDungeonNoticeData::DTI)->memAlloc(sz, align, ::CDataPawnDungeonNoticeData::DTI.::MtDTI::getID());
+}
+
 inline void CDataPawnDungeonNoticeData::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::CDataPawnDungeonNoticeData::DTI)->memFree(p_addr);
 }
@@ -4513,6 +4541,10 @@ inline void CDataPawnDungeonPlayStartData::operator delete(void* p_addr) {
 
 inline MtAllocator* CDataPawnDungeonReward::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataPawnDungeonReward::DTI);
+}
+
+inline void* CDataPawnDungeonReward::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataPawnDungeonReward::DTI)->memAlloc(sz, align, ::CDataPawnDungeonReward::DTI.::MtDTI::getID());
 }
 
 inline MtAllocator* CDataPriorityQuest::getAllocator() {
@@ -4587,8 +4619,16 @@ inline MtAllocator* CDataQuestList::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataQuestList::DTI);
 }
 
+inline void* CDataQuestList::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataQuestList::DTI)->memAlloc(sz, align, ::CDataQuestList::DTI.::MtDTI::getID());
+}
+
 inline MtAllocator* CDataQuestListDetail::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataQuestListDetail::DTI);
+}
+
+inline void* CDataQuestListDetail::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataQuestListDetail::DTI)->memAlloc(sz, align, ::CDataQuestListDetail::DTI.::MtDTI::getID());
 }
 
 inline MtAllocator* CDataQuestLog::getAllocator() {

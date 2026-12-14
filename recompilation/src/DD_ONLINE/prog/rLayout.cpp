@@ -53,7 +53,6 @@ const MtDTI& rLayout::getDTI() const {
 }
 
 rLayout::~rLayout() {
-    // Approximate from the ELF
     destruct();
 }
 

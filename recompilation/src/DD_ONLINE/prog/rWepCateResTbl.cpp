@@ -27,10 +27,6 @@ const MtDTI& cWepCateResTbl::getDTI() const {
     return cWepCateResTbl::DTI;
 }
 
-cWepCateResTbl::~cWepCateResTbl() {
-    // Approximate from the ELF
-}
-
 void cWepCateResTbl::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mCategory", &mCategory, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mComment", &mComment, 0u, 0u);

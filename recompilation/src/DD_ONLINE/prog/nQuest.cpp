@@ -372,7 +372,6 @@ nQuest::cOrderCondition::cOrderCondition(u8 type, u32 param1, u32 param2) {
 }
 
 nQuest::cOrderCondition::~cOrderCondition() {
-    // Approximate from the ELF
 }
 
 __attribute__((weak)) void nQuest::cOrderCondition::createProperty(MtPropertyList& s) {
@@ -583,8 +582,32 @@ nQuest::cQuestDeliverRequestInfo::cQuestDeliverRequestInfo(const nQuest::cQuestD
 }
 
 nQuest::cQuestDeliverRequestInfo::~cQuestDeliverRequestInfo() {
-    DDON_STUB("nQuest::cQuestDeliverRequestInfo::~cQuestDeliverRequestInfo")
-    /* stub */
+    // Approximate from the ELF
+    if (mItemList.mLength != 0) {
+        u32 v0_0 = mItemList.mLength;
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (mItemList.mpArray[i0_3] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                delete mItemList.mpArray[i0_3];
+                v1_0 = mItemList.mLength;
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mItemList.mpArray != nullptr) {
+        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mItemList.mpArray));
+    }
+    mItemList.mpArray = nullptr;
+    mItemList.mBufsiz = 0;
+    mItemList.mLength = 0;
 }
 
 __attribute__((weak)) void nQuest::cQuestDeliverRequestInfo::createProperty(MtPropertyList& s) {
@@ -689,8 +712,32 @@ nQuest::cQuestDeliveredInfo::cQuestDeliveredInfo() {
 }
 
 nQuest::cQuestDeliveredInfo::~cQuestDeliveredInfo() {
-    DDON_STUB("nQuest::cQuestDeliveredInfo::~cQuestDeliveredInfo")
-    /* stub */
+    // Approximate from the ELF
+    if (mItemList.mLength != 0) {
+        u32 v0_0 = mItemList.mLength;
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (mItemList.mpArray[i0_3] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                delete mItemList.mpArray[i0_3];
+                v1_0 = mItemList.mLength;
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mItemList.mpArray != nullptr) {
+        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mItemList.mpArray));
+    }
+    mItemList.mpArray = nullptr;
+    mItemList.mBufsiz = 0;
+    mItemList.mLength = 0;
 }
 
 __attribute__((weak)) void nQuest::cQuestDeliveredInfo::createProperty(MtPropertyList& s) {
@@ -745,9 +792,8 @@ void nQuest::cQuestMarker::setQuestId(nQuest::QUEST_ID questId) {
     mQuestId.mQuestId = questId.mQuestId;
 }
 
-__attribute__((weak)) nQuest::SCHEDULE_ID nQuest::cQuestMarker::getScheduleId() const {
-    DDON_STUB("nQuest::cQuestMarker::getScheduleId")
-    __builtin_unreachable();
+nQuest::SCHEDULE_ID nQuest::cQuestMarker::getScheduleId() const {
+    return mScheduleId;
 }
 
 void nQuest::cQuestMarker::setScheduleId(nQuest::SCHEDULE_ID scheduleId) {
@@ -802,8 +848,6 @@ nQuest::cQuestMarker::cQuestMarker() {
 }
 
 nQuest::cQuestMarker::~cQuestMarker() {
-    DDON_STUB("nQuest::cQuestMarker::~cQuestMarker")
-    /* stub */
 }
 
 void nQuest::cQuestMarker::createProperty(MtPropertyList& s) {
@@ -1034,14 +1078,12 @@ void* nQuest::cGUINewspaperSetQuestInfo::operator new(size_t sz, u32 align) {
     return ::nQuest::cGUINewspaperSetQuestInfo::getAllocator()->memAlloc(sz, align, ::nQuest::cGUINewspaperSetQuestInfo::DTI.getID());
 }
 
-__attribute__((weak)) nQuest::QUEST_ID nQuest::cGUINewspaperSetQuestInfo::getQuestId() const {
-    DDON_STUB("nQuest::cGUINewspaperSetQuestInfo::getQuestId")
-    __builtin_unreachable();
+nQuest::QUEST_ID nQuest::cGUINewspaperSetQuestInfo::getQuestId() const {
+    return mQuestId;
 }
 
-__attribute__((weak)) nQuest::SCHEDULE_ID nQuest::cGUINewspaperSetQuestInfo::getScheduleId() const {
-    DDON_STUB("nQuest::cGUINewspaperSetQuestInfo::getScheduleId")
-    __builtin_unreachable();
+nQuest::SCHEDULE_ID nQuest::cGUINewspaperSetQuestInfo::getScheduleId() const {
+    return mScheduleId;
 }
 
 MT_CTSTR nQuest::cGUINewspaperSetQuestInfo::getQuestName() const {
@@ -1599,7 +1641,6 @@ u32 nQuest::cCycleContentsRankingInfo::getRank() const {
 }
 
 nQuest::cCycleContentsRankingInfo::~cCycleContentsRankingInfo() {
-    // Approximate from the ELF
 }
 
 __attribute__((weak)) void nQuest::cCycleContentsRankingInfo::createProperty(MtPropertyList& s) {
@@ -1916,9 +1957,8 @@ void* nQuest::cGUIListData::operator new(size_t sz, u32 align) {
     return ::nQuest::cGUIListData::getAllocator()->memAlloc(sz, align, ::nQuest::cGUIListData::DTI.getID());
 }
 
-__attribute__((weak)) nQuest::SCHEDULE_ID nQuest::cGUIListData::getScheduleId() const {
-    DDON_STUB("nQuest::cGUIListData::getScheduleId")
-    __builtin_unreachable();
+nQuest::SCHEDULE_ID nQuest::cGUIListData::getScheduleId() const {
+    return mScheduleId;
 }
 
 nQuest::QUEST_ID nQuest::cGUIListData::getQuestId() const {
@@ -2268,8 +2308,6 @@ nQuest::cGUIListData::cGUIListData(nQuest::SCHEDULE_ID scheduleId) : mScheduleId
 }
 
 nQuest::cGUIListData::~cGUIListData() {
-    DDON_STUB("nQuest::cGUIListData::~cGUIListData")
-    /* stub */
 }
 
 __attribute__((weak)) void nQuest::cGUIListData::createProperty(MtPropertyList& s) {
@@ -2288,9 +2326,8 @@ const MtDTI& nQuest::cGUIInfoData::getDTI() const {
     return nQuest::cGUIInfoData::DTI;
 }
 
-__attribute__((weak)) nQuest::SCHEDULE_ID nQuest::cGUIInfoData::getScheduleId() const {
-    DDON_STUB("nQuest::cGUIInfoData::getScheduleId")
-    __builtin_unreachable();
+nQuest::SCHEDULE_ID nQuest::cGUIInfoData::getScheduleId() const {
+    return mScheduleId;
 }
 
 __attribute__((weak)) nQuest::QUEST_ID nQuest::cGUIInfoData::getQuestId() const {
@@ -2621,8 +2658,6 @@ nQuest::cGUIInfoData::cGUIInfoData(nQuest::SCHEDULE_ID scheduleId) : mScheduleId
 }
 
 nQuest::cGUIInfoData::~cGUIInfoData() {
-    DDON_STUB("nQuest::cGUIInfoData::~cGUIInfoData")
-    /* stub */
 }
 
 __attribute__((weak)) void nQuest::cGUIInfoData::createProperty(MtPropertyList& s) {
@@ -2644,9 +2679,8 @@ void* nQuest::cGUIBoardData::operator new(size_t sz, u32 align) {
     return ::nQuest::cGUIBoardData::getAllocator()->memAlloc(sz, align, ::nQuest::cGUIBoardData::DTI.getID());
 }
 
-__attribute__((weak)) nQuest::SCHEDULE_ID nQuest::cGUIBoardData::getScheduleId() const {
-    DDON_STUB("nQuest::cGUIBoardData::getScheduleId")
-    __builtin_unreachable();
+nQuest::SCHEDULE_ID nQuest::cGUIBoardData::getScheduleId() const {
+    return mScheduleId;
 }
 
 MT_CTSTR nQuest::cGUIBoardData::getQuestName() const {
@@ -2732,9 +2766,8 @@ void* nQuest::cGUIDeliveryData::operator new(size_t sz, u32 align) {
     return ::nQuest::cGUIDeliveryData::getAllocator()->memAlloc(sz, align, ::nQuest::cGUIDeliveryData::DTI.getID());
 }
 
-__attribute__((weak)) nQuest::SCHEDULE_ID nQuest::cGUIDeliveryData::getScheduleId() const {
-    DDON_STUB("nQuest::cGUIDeliveryData::getScheduleId")
-    __builtin_unreachable();
+nQuest::SCHEDULE_ID nQuest::cGUIDeliveryData::getScheduleId() const {
+    return mScheduleId;
 }
 
 MT_CTSTR nQuest::cGUIDeliveryData::getQuestName() const {
@@ -2796,9 +2829,8 @@ void* nQuest::cGUIAreaMasterData::operator new(size_t sz, u32 align) {
     return ::nQuest::cGUIAreaMasterData::getAllocator()->memAlloc(sz, align, ::nQuest::cGUIAreaMasterData::DTI.getID());
 }
 
-__attribute__((weak)) nQuest::SCHEDULE_ID nQuest::cGUIAreaMasterData::getScheduleId() const {
-    DDON_STUB("nQuest::cGUIAreaMasterData::getScheduleId")
-    __builtin_unreachable();
+nQuest::SCHEDULE_ID nQuest::cGUIAreaMasterData::getScheduleId() const {
+    return mScheduleId;
 }
 
 nQuest::QUEST_ID nQuest::cGUIAreaMasterData::getQuestId() const {
@@ -3102,8 +3134,6 @@ nQuest::cGUIAreaMasterData::cGUIAreaMasterData(nQuest::SCHEDULE_ID scheduleId) :
 }
 
 nQuest::cGUIAreaMasterData::~cGUIAreaMasterData() {
-    DDON_STUB("nQuest::cGUIAreaMasterData::~cGUIAreaMasterData")
-    /* stub */
 }
 
 __attribute__((weak)) void nQuest::cGUIAreaMasterData::createProperty(MtPropertyList& s) {
@@ -3125,9 +3155,8 @@ void* nQuest::cGUIActiveData::operator new(size_t sz, u32 align) {
     return ::nQuest::cGUIActiveData::getAllocator()->memAlloc(sz, align, ::nQuest::cGUIActiveData::DTI.getID());
 }
 
-__attribute__((weak)) nQuest::SCHEDULE_ID nQuest::cGUIActiveData::getScheduleId() const {
-    DDON_STUB("nQuest::cGUIActiveData::getScheduleId")
-    __builtin_unreachable();
+nQuest::SCHEDULE_ID nQuest::cGUIActiveData::getScheduleId() const {
+    return mScheduleId;
 }
 
 bool nQuest::cGUIActiveData::isOrder() const {
@@ -3159,14 +3188,12 @@ void* nQuest::cCycleContentsSituationInfo::operator new(size_t sz, u32 align) {
     return ::nQuest::cCycleContentsSituationInfo::getAllocator()->memAlloc(sz, align, ::nQuest::cCycleContentsSituationInfo::DTI.getID());
 }
 
-__attribute__((weak)) nQuest::SCHEDULE_ID nQuest::cCycleContentsSituationInfo::getScheduleId() const {
-    DDON_STUB("nQuest::cCycleContentsSituationInfo::getScheduleId")
-    __builtin_unreachable();
+nQuest::SCHEDULE_ID nQuest::cCycleContentsSituationInfo::getScheduleId() const {
+    return mScheduleId;
 }
 
-__attribute__((weak)) nQuest::QUEST_ID nQuest::cCycleContentsSituationInfo::getQuestId() const {
-    DDON_STUB("nQuest::cCycleContentsSituationInfo::getQuestId")
-    __builtin_unreachable();
+nQuest::QUEST_ID nQuest::cCycleContentsSituationInfo::getQuestId() const {
+    return mQuestId;
 }
 
 MT_CTSTR nQuest::cCycleContentsSituationInfo::getContentsName() const {
@@ -3269,8 +3296,32 @@ nQuest::cCycleContentsSituationInfo::cCycleContentsSituationInfo(nQuest::QUEST_I
 }
 
 nQuest::cCycleContentsSituationInfo::~cCycleContentsSituationInfo() {
-    DDON_STUB("nQuest::cCycleContentsSituationInfo::~cCycleContentsSituationInfo")
-    /* stub */
+    // Approximate from the ELF
+    if (mOrderConditions.mLength != 0) {
+        u32 v0_0 = mOrderConditions.mLength;
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (mOrderConditions.mpArray[i0_3] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                delete mOrderConditions.mpArray[i0_3];
+                v1_0 = mOrderConditions.mLength;
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mOrderConditions.mpArray != nullptr) {
+        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mOrderConditions.mpArray));
+    }
+    mOrderConditions.mpArray = nullptr;
+    mOrderConditions.mBufsiz = 0;
+    mOrderConditions.mLength = 0;
 }
 
 inline nQuest::cCycleContentsSituationInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -3290,14 +3341,12 @@ void* nQuest::cEndContentsGroupQuestInfo::operator new(size_t sz, u32 align) {
     return ::nQuest::cEndContentsGroupQuestInfo::getAllocator()->memAlloc(sz, align, ::nQuest::cEndContentsGroupQuestInfo::DTI.getID());
 }
 
-__attribute__((weak)) nQuest::SCHEDULE_ID nQuest::cEndContentsGroupQuestInfo::getScheduleId() const {
-    DDON_STUB("nQuest::cEndContentsGroupQuestInfo::getScheduleId")
-    __builtin_unreachable();
+nQuest::SCHEDULE_ID nQuest::cEndContentsGroupQuestInfo::getScheduleId() const {
+    return mScheduleId;
 }
 
-__attribute__((weak)) nQuest::QUEST_ID nQuest::cEndContentsGroupQuestInfo::getQuestId() const {
-    DDON_STUB("nQuest::cEndContentsGroupQuestInfo::getQuestId")
-    __builtin_unreachable();
+nQuest::QUEST_ID nQuest::cEndContentsGroupQuestInfo::getQuestId() const {
+    return mQuestId;
 }
 
 bool nQuest::cEndContentsGroupQuestInfo::isEnableOrder() const {
@@ -3356,8 +3405,32 @@ nQuest::cEndContentsGroupQuestInfo::cEndContentsGroupQuestInfo(nQuest::QUEST_ID 
 }
 
 nQuest::cEndContentsGroupQuestInfo::~cEndContentsGroupQuestInfo() {
-    DDON_STUB("nQuest::cEndContentsGroupQuestInfo::~cEndContentsGroupQuestInfo")
-    /* stub */
+    // Approximate from the ELF
+    if (mOrderConditions.mLength != 0) {
+        u32 v0_0 = mOrderConditions.mLength;
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (mOrderConditions.mpArray[i0_3] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                delete mOrderConditions.mpArray[i0_3];
+                v1_0 = mOrderConditions.mLength;
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mOrderConditions.mpArray != nullptr) {
+        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mOrderConditions.mpArray));
+    }
+    mOrderConditions.mpArray = nullptr;
+    mOrderConditions.mBufsiz = 0;
+    mOrderConditions.mLength = 0;
 }
 
 inline nQuest::cEndContentsGroupQuestInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -3415,14 +3488,12 @@ const MtDTI& nQuest::cScheduleInfo::getDTI() const {
     return nQuest::cScheduleInfo::DTI;
 }
 
-__attribute__((weak)) nQuest::QUEST_ID nQuest::cScheduleInfo::getQuestId() const {
-    DDON_STUB("nQuest::cScheduleInfo::getQuestId")
-    __builtin_unreachable();
+nQuest::QUEST_ID nQuest::cScheduleInfo::getQuestId() const {
+    return mQuestId;
 }
 
-__attribute__((weak)) nQuest::SCHEDULE_ID nQuest::cScheduleInfo::getScheduleId() const {
-    DDON_STUB("nQuest::cScheduleInfo::getScheduleId")
-    __builtin_unreachable();
+nQuest::SCHEDULE_ID nQuest::cScheduleInfo::getScheduleId() const {
+    return mScheduleId;
 }
 
 nQuest::cScheduleInfo::cScheduleInfo() : mQuestId(::nQuest::INVALID_QUEST_ID), mScheduleId(::nQuest::INVALID_SCHEDULE_ID) {
@@ -3453,9 +3524,8 @@ void* nQuest::cPartyBonusInfo::operator new(size_t sz, u32 align) {
     return ::nQuest::cPartyBonusInfo::getAllocator()->memAlloc(sz, align, ::nQuest::cPartyBonusInfo::DTI.getID());
 }
 
-__attribute__((weak)) nQuest::SCHEDULE_ID nQuest::cPartyBonusInfo::getScheduleId() const {
-    DDON_STUB("nQuest::cPartyBonusInfo::getScheduleId")
-    __builtin_unreachable();
+nQuest::SCHEDULE_ID nQuest::cPartyBonusInfo::getScheduleId() const {
+    return mScheduleId;
 }
 
 u32 nQuest::cPartyBonusInfo::getOrbNum() const {

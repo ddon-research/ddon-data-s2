@@ -47,9 +47,16 @@ void cpEnemySound::updatePtr() {
     this->cpComponent::updatePtr();
 }
 
-__attribute__((weak)) void cpEnemySound::setResource(rEmSoundTable* pRes) {
-    DDON_STUB("cpEnemySound::setResource")
-    /* stub */
+void cpEnemySound::setResource(rEmSoundTable* pRes) {
+    if (pRes == nullptr) {
+        return;
+    }
+    if (mpEmSoundTableRes != nullptr) {
+        mpEmSoundTableRes->release();
+        mpEmSoundTableRes = nullptr;
+    }
+    mpEmSoundTableRes = pRes;
+    pRes->addRef();
 }
 
 void cpEnemySound::playSoundIdx(u32 idx) {

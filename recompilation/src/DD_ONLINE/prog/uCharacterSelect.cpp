@@ -47,8 +47,21 @@ uCharacterSelect::uCharacterSelect() : mMotionWaits() {
 }
 
 uCharacterSelect::~uCharacterSelect() {
-    DDON_STUB("uCharacterSelect::~uCharacterSelect")
-    /* stub */
+    // Approximate from the ELF
+    this->uCharacterEditBase::release();
+    if (mpGUI == nullptr) {
+        return;
+    }
+    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUI) + 16);
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUI) + 16) = t0 & 0xFFFFBFFFu;
+    if ((t0 & 18439u) == 18434) {
+        mpGUI->callbackChangeVisibleTrueToFalse();
+    }
+    if (mpGUI == nullptr) {
+        return;
+    }
+    mpGUI->kill();
+    mpGUI = nullptr;
 }
 
 void uCharacterSelect::setup() {
@@ -75,9 +88,22 @@ void uCharacterSelect::updatePtr() {
     mpGUI = nullptr;
 }
 
-__attribute__((weak)) void uCharacterSelect::release() {
-    DDON_STUB("uCharacterSelect::release")
-    /* stub */
+void uCharacterSelect::release() {
+    // Approximate from the ELF
+    this->uCharacterEditBase::release();
+    if (mpGUI == nullptr) {
+        return;
+    }
+    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUI) + 16);
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUI) + 16) = t0 & 0xFFFFBFFFu;
+    if ((t0 & 18439u) == 18434) {
+        mpGUI->callbackChangeVisibleTrueToFalse();
+    }
+    if (mpGUI == nullptr) {
+        return;
+    }
+    mpGUI->kill();
+    mpGUI = nullptr;
 }
 
 bool uCharacterSelect::moveLoadArc() {

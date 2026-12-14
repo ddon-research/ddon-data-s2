@@ -70,9 +70,28 @@ __attribute__((weak)) void MtGeomAABB::getBoundingSphere(MtSphere& sphere) const
     /* stub */
 }
 
-__attribute__((weak)) bool MtGeomAABB::isIntersect(const MtVector3& pos) const {
-    DDON_STUB("MtGeomAABB::isIntersect")
-    return {};
+bool MtGeomAABB::isIntersect(const MtVector3& pos) const {
+    if (mAABB.minpos.x > pos.x) {
+        return false;
+    } else {
+        if (mAABB.minpos.z > pos.z) {
+            return false;
+        } else {
+            if (pos.x > mAABB.maxpos.x) {
+                return false;
+            } else {
+                if (pos.z > mAABB.maxpos.z) {
+                    return false;
+                } else {
+                    if (mAABB.minpos.y > pos.y) {
+                        return false;
+                    } else {
+                        return !(pos.y > mAABB.maxpos.y);
+                    }
+                }
+            }
+        }
+    }
 }
 
 bool MtGeomAABB::isIntersect(const MtLine& line) const {
@@ -95,9 +114,28 @@ bool MtGeomAABB::isIntersect(const MtCapsule& capsule) const {
     return MtCollision::intersect(capsule, mAABB);
 }
 
-__attribute__((weak)) bool MtGeomAABB::isIntersect(const MtAABB& aabb) const {
-    DDON_STUB("MtGeomAABB::isIntersect")
-    return {};
+bool MtGeomAABB::isIntersect(const MtAABB& aabb) const {
+    if (mAABB.minpos.x > aabb.maxpos.x) {
+        return false;
+    } else {
+        if (aabb.minpos.x > mAABB.maxpos.x) {
+            return false;
+        } else {
+            if (mAABB.minpos.z > aabb.maxpos.z) {
+                return false;
+            } else {
+                if (aabb.minpos.z > mAABB.maxpos.z) {
+                    return false;
+                } else {
+                    if (mAABB.minpos.y > aabb.maxpos.y) {
+                        return false;
+                    } else {
+                        return !(aabb.minpos.y > mAABB.maxpos.y);
+                    }
+                }
+            }
+        }
+    }
 }
 
 bool MtGeomAABB::isIntersect(const MtOBB& obb) const {

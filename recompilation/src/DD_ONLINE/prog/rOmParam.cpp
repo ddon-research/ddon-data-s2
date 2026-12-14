@@ -38,10 +38,6 @@ const MtDTI& cOmParam::getDTI() const {
     return cOmParam::DTI;
 }
 
-cOmParam::~cOmParam() {
-    // Approximate from the ELF
-}
-
 __attribute__((weak)) void cOmParam::createProperty(MtPropertyList& s) {
 }
 

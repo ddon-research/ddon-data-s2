@@ -784,12 +784,12 @@ bool uGUICharacter::requestGetMyPawnData() {
     u32 v0_5 = mMain.mPawnId;
     bool v2_0;
     if (v0_5 != 0) {
-        cNetGameServer* v0_4 = static_cast<sNetworkExt*>(sNetwork::getInstance())->mpGameServer;
+        cNetGameServer* v0_4 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer();
         u32 v0_2 = v0_4->mMyPawnList.mLength;
         if (v0_2 == 0) {
             v2_0 = false;
         } else {
-            MtObject* * v0_3 = v0_4->mMyPawnList.getBuffer();
+            MtObject* * v0_3 = v0_4->mMyPawnList.mpArray;
             for (unsigned int i0_0 = 0;;) {
                 if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_3[static_cast<int>(i0_0)]) + 8)) != v0_5) {
                     if ((i0_0 + 1u) < v0_2) {

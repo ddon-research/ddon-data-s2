@@ -1528,6 +1528,9 @@ inline void* sItemManager::stRequest::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline sItemManager::stRequest::~stRequest() {
+}
+
 inline bool sItemManager::stRequest::getResult() const {
     return this->mResult;
 }
@@ -1598,6 +1601,9 @@ inline sItemManager::cItemBag::cCraftStartData::cCraftStartData() {
     this->mCreateCount = 1;
 }
 
+inline sItemManager::cItemBag::cCraftStartData::~cCraftStartData() {
+}
+
 inline void* sItemManager::cItemBag::cCraftUpGradeData::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -1605,11 +1611,17 @@ inline void* sItemManager::cItemBag::cCraftUpGradeData::operator new(size_t sz, 
 inline sItemManager::cItemBag::cCraftUpGradeData::cCraftUpGradeData() : mMainPawnId(0u) {
 }
 
+inline sItemManager::cItemBag::cCraftUpGradeData::~cCraftUpGradeData() {
+}
+
 inline void* sItemManager::cItemBag::cCraftColorChange::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
 inline sItemManager::cItemBag::cCraftColorChange::cCraftColorChange() : mMainPawnId(0u), mColor(static_cast<u8>(0)) {
+}
+
+inline sItemManager::cItemBag::cCraftColorChange::~cCraftColorChange() {
 }
 
 inline void* sItemManager::cItemBag::cAreaMasterSuppyData::operator new(size_t sz, void* p_addr) {

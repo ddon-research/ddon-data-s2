@@ -71,9 +71,47 @@ __attribute__((weak)) void uGUICaplinkFriendList::setup() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUICaplinkFriendList::kill() {
-    DDON_STUB("uGUICaplinkFriendList::kill")
-    /* stub */
+void uGUICaplinkFriendList::kill() {
+    // Approximate from the ELF
+    sCaplinkManager* v0_10 = sCaplinkManager::getInstance();
+    v0_10->mUserSearchAns.nCaplink::ContextListener::init();
+    v0_10->mUserSearchAns.mUserInfoTbl.mAutoDelete = true;
+    if (v0_10->mUserSearchAns.mUserInfoTbl.mLength != 0) {
+        u32 v0_0 = v0_10->mUserSearchAns.mUserInfoTbl.mLength;
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (v0_10->mUserSearchAns.mUserInfoTbl.mpArray[i0_3] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                delete v0_10->mUserSearchAns.mUserInfoTbl.mpArray[i0_3];
+                v1_0 = v0_10->mUserSearchAns.mUserInfoTbl.mLength;
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (v0_10->mUserSearchAns.mUserInfoTbl.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(v0_10->mUserSearchAns.mUserInfoTbl.mpArray));
+    }
+    v0_10->mUserSearchAns.mUserInfoTbl.mpArray = nullptr;
+    v0_10->mUserSearchAns.mUserInfoTbl.mBufsiz = 0;
+    v0_10->mUserSearchAns.mUserInfoTbl.mLength = 0;
+    if (mpGUICaplinkFilter != nullptr) {
+        mpGUICaplinkFilter->mEndType = 0;
+        mpGUICaplinkFilter->mpCheckExitGUIFunc = &::uGUIBase::forceExitFunc;
+        unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUICaplinkFilter) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUICaplinkFilter) + 16) = t0 & 0xFFFFF7FFu;
+        if ((t0 & 18439u) == 18434) {
+            mpGUICaplinkFilter->callbackChangeVisibleTrueToFalse();
+        }
+    }
+    mpGUICaplinkFilter = nullptr;
+    this->uGUICaplinkMenuBase::kill();
 }
 
 void uGUICaplinkFriendList::move() {
@@ -246,9 +284,35 @@ void uGUICaplinkFriendList::updateExit() {
     end();
 }
 
-__attribute__((weak)) void uGUICaplinkFriendList::setupInit() {
-    DDON_STUB("uGUICaplinkFriendList::setupInit")
-    /* stub */
+void uGUICaplinkFriendList::setupInit() {
+    // Approximate from the ELF
+    u32 t0 = mMode;
+    u32 t1 = mRequestFlowId;
+    if (t0 != 0) {
+        if (t1 != 44) {
+            sCaplinkManager::getInstance()->resetFriendList();
+            sCaplinkManager::getInstance()->reqFriendListUpdate(true);
+            sCaplinkManager::getInstance()->reqFriendContentUpdate(true);
+            sCaplinkManager::getInstance()->reqFriendFreeTagListUpdate(true);
+            sCaplinkManager::getInstance()->reqFriendRecvUpdate(true);
+            sCaplinkManager::getInstance()->reqFriendInviteEnableUpdate(true);
+            setFlowProcess((t0 == 0) ? 3u : 19u);
+        } else {
+            setFlowProcess((t0 == 0) ? 10u : 20u);
+        }
+    } else {
+        sCaplinkManager::getInstance()->resetFriendList();
+        sCaplinkManager::getInstance()->reqFriendListUpdate(true);
+        sCaplinkManager::getInstance()->reqFriendContentUpdate(true);
+        sCaplinkManager::getInstance()->reqFriendFreeTagListUpdate(true);
+        sCaplinkManager::getInstance()->reqFriendRecvUpdate(true);
+        sCaplinkManager::getInstance()->reqFriendInviteEnableUpdate(true);
+        if (t1 == 44) {
+            setFlowProcess((t0 == 0) ? 10u : 20u);
+        } else {
+            setFlowProcess((t0 == 0) ? 3u : 19u);
+        }
+    }
 }
 
 __attribute__((weak)) void uGUICaplinkFriendList::adjustListCursor() {

@@ -1582,6 +1582,7 @@ set(DDON_SOURCES
   src/DD_ONLINE/prog/uGUIInfo.cpp
   src/DD_ONLINE/prog/uGUIInputText.cpp
   src/DD_ONLINE/prog/uGUIItem01.cpp
+  src/DD_ONLINE/prog/uGUIItemBaggageEx.cpp
   src/DD_ONLINE/prog/uGUIJobActivateTask.cpp
   src/DD_ONLINE/prog/uGUIJobMaster.cpp
   src/DD_ONLINE/prog/uGUIJobMaster.placed.cpp
@@ -1703,6 +1704,7 @@ set(DDON_SOURCES
   src/DD_ONLINE/prog/uGUISkill.placed.cpp
   src/DD_ONLINE/prog/uGUISkillLvUp.cpp
   src/DD_ONLINE/prog/uGUIStorage.cpp
+  src/DD_ONLINE/prog/uGUIStorageEx.cpp
   src/DD_ONLINE/prog/uGUISystemMsg.cpp
   src/DD_ONLINE/prog/uGUISystemMsg.placed.cpp
   src/DD_ONLINE/prog/uGUITelop.cpp
@@ -1794,9 +1796,7 @@ set(DDON_SOURCES
   src/DD_ONLINE/prog/uSoundZoneBase.cpp
   src/DD_ONLINE/prog/uStageCraftPawnCtrl.cpp
   src/DD_ONLINE/prog/uStageField.cpp
-  src/DD_ONLINE/prog/uStageField.placed.cpp
   src/DD_ONLINE/prog/uStageJoint.cpp
-  src/DD_ONLINE/prog/uStageJoint.placed.cpp
   src/DD_ONLINE/prog/uStageMyRoom.cpp
   src/DD_ONLINE/prog/uStageParts.cpp
   src/DD_ONLINE/prog/uStageParts.placed.cpp

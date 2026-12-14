@@ -202,9 +202,62 @@ __attribute__((weak)) void uDDOActorModelPl::setCommonState(cDraw* pdraw) {
     /* stub */
 }
 
-__attribute__((weak)) void uDDOActorModelPl::updateWorldMatrix() {
-    DDON_STUB("uDDOActorModelPl::updateWorldMatrix")
-    /* stub */
+void uDDOActorModelPl::updateWorldMatrix() {
+    // Approximate from the ELF
+    cJointOrder* pJointOrder;
+    if (mJointNum != 0) {
+        if (mpBakeJoint != nullptr) {
+            if (mpBakeJoint->isBaked()) {
+                if (mpJointOrder != nullptr) {
+                    if (mpJointOrder->getResource() != nullptr) {
+                        pJointOrder = mpJointOrder->getResource()->getData(mpBakeJoint->getBakeType());
+                        if (pJointOrder != nullptr) {
+                            if (pJointOrder->mpJointTable == nullptr) {
+                                this->uModel::updateWorldMatrix();
+                                return;
+                            } else {
+                                u32 v0_0 = mJointNum;
+                                if (v0_0 != 0) {
+                                    Joint* p0_1 = mJoint;
+                                    for (u32 i = 0;;) {
+                                        if (p0_1 != nullptr) {
+                                            p0_1->mWmat.m[3] = mWmat.m[3];
+                                        }
+                                        if ((i + 1u) < v0_0) {
+                                            p0_1 += 1;
+                                            i += 1u;
+                                        } else {
+                                            break;
+                                        }
+                                    }
+                                }
+                            }
+                        } else {
+                            this->uModel::updateWorldMatrix();
+                            return;
+                        }
+                    } else {
+                        this->uModel::updateWorldMatrix();
+                        return;
+                    }
+                } else {
+                    this->uModel::updateWorldMatrix();
+                    return;
+                }
+            } else {
+                this->uModel::updateWorldMatrix();
+                return;
+            }
+        } else {
+            this->uModel::updateWorldMatrix();
+            return;
+        }
+    } else {
+        this->uBaseModel::updateWorldMatrix();
+        return;
+    }
+    this->uBaseModel::updateWorldMatrix();
+    updateJointWorldMatrixEx(pJointOrder->mpJointTable, pJointOrder->mNum, 0u);
 }
 
 void uDDOActorModelPl::calcWMat(uModel::Joint* pwk) {
@@ -228,9 +281,45 @@ __attribute__((weak)) void uDDOActorModelPl::updateJointWorldMatrixEx(const u8* 
     /* stub */
 }
 
-__attribute__((weak)) void uDDOActorModelPl::setWeaponDisp(uWeapon* pWpn) {
-    DDON_STUB("uDDOActorModelPl::setWeaponDisp")
-    /* stub */
+void uDDOActorModelPl::setWeaponDisp(uWeapon* pWpn) {
+    // Approximate from the ELF
+    if (mpEquip != nullptr) {
+        if (pWpn != nullptr) {
+            unsigned int i0_3 = 0;
+            for (cpEquip* v0_5 = mpEquip;;) {
+                if (pWpn == v0_5->getWeapon(i0_3)) {
+                    if (((mBeFlag & 7u) == 2) && ((mUnitAttr & 18u) == 18)) {
+                        unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pWpn) + 16);
+                        if (((static_cast<unsigned long>(mWpnDispOff) >> static_cast<unsigned long>(i0_3 & 31u)) & 1ul) == 0) {
+                            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pWpn) + 16) = t0 | 2048u;
+                            if ((t0 & 18439u) == 18434) {
+                                if (((t0 | 2048u) & 18439u) != 18434) {
+                                    pWpn->callbackChangeVisibleTrueToFalse();
+                                }
+                            }
+                        } else {
+                            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pWpn) + 16) = t0 & 0xFFFFF7FFu;
+                            if ((t0 & 18439u) == 18434) {
+                                pWpn->callbackChangeVisibleTrueToFalse();
+                            }
+                        }
+                    } else {
+                        unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pWpn) + 16);
+                        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pWpn) + 16) = t1 & 0xFFFFF7FFu;
+                        if ((t1 & 18439u) == 18434) {
+                            pWpn->callbackChangeVisibleTrueToFalse();
+                        }
+                    }
+                }
+                if (i0_3 == 3) {
+                    break;
+                } else {
+                    i0_3 += 1u;
+                    v0_5 = mpEquip;
+                }
+            }
+        }
+    }
 }
 
 rNpcEditData* uDDOActorModelPl::getNpcEquipRes() const {

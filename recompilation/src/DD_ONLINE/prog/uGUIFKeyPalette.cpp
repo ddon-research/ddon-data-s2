@@ -201,9 +201,73 @@ bool uGUIFKeyPalette::isForceSamplerLinear(cGUIObject* pObj) const {
     }
 }
 
-__attribute__((weak)) void uGUIFKeyPalette::setSCMEditMode(u32 uMode) {
-    DDON_STUB("uGUIFKeyPalette::setSCMEditMode")
-    /* stub */
+void uGUIFKeyPalette::setSCMEditMode(u32 uMode) {
+    // Approximate from the ELF
+    mEditMode = uMode;
+    if (uMode != 2) {
+        if (uMode == 1) {
+            replacePriority(11u);
+            setFlowAndInit(16u, false);
+            if (mpInstNullSCCRoot != nullptr) {
+                mpInstNullSCCRoot->setAlignment(9u);
+                unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+                *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t1 & 0xFFFFF7FFu;
+                if ((t1 & 18439u) == 18434) {
+                    callbackChangeVisibleTrueToFalse();
+                }
+                mPosYTargetSCC = mPosYInitSCC;
+            } else {
+                unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+                *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t1 & 0xFFFFF7FFu;
+                if ((t1 & 18439u) == 18434) {
+                    callbackChangeVisibleTrueToFalse();
+                }
+                mPosYTargetSCC = mPosYInitSCC;
+            }
+        } else {
+            if (uMode == 0) {
+                replacePriority(7u);
+                setFlowAndInit(3u, false);
+                if (mpInstNullSCCRoot != nullptr) {
+                    mpInstNullSCCRoot->setAlignment(9u);
+                    unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+                    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t1 & 0xFFFFF7FFu;
+                    if ((t1 & 18439u) == 18434) {
+                        callbackChangeVisibleTrueToFalse();
+                    }
+                    mPosYTargetSCC = mPosYInitSCC;
+                } else {
+                    unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+                    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t1 & 0xFFFFF7FFu;
+                    if ((t1 & 18439u) == 18434) {
+                        callbackChangeVisibleTrueToFalse();
+                    }
+                    mPosYTargetSCC = mPosYInitSCC;
+                }
+            }
+        }
+    } else {
+        replacePriority(11u);
+        setFlowAndInit(17u, false);
+        if (mpInstNullSCCRoot != nullptr) {
+            mpInstNullSCCRoot->setAlignment(8u);
+            unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
+            if ((t0 & 18439u) == 18434) {
+                callbackChangeVisibleTrueToFalse();
+            }
+            mPosYTargetSCC = mPosYInitSCC + mMoveYSCCEdit;
+            mIsEditSCCGuide = false;
+        } else {
+            unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
+            if ((t0 & 18439u) == 18434) {
+                callbackChangeVisibleTrueToFalse();
+            }
+            mPosYTargetSCC = mPosYInitSCC + mMoveYSCCEdit;
+            mIsEditSCCGuide = false;
+        }
+    }
 }
 
 void uGUIFKeyPalette::updateInit() {

@@ -176,6 +176,7 @@ class uGUIHudJob10Gauge;
 class uGUIIndicator;
 class uGUIInfo;
 class uGUIInputText;
+class uGUIItemBaggageEx;
 class uGUIItemBase01;
 class uGUIJobMaster;
 class uGUIKeyConfig;
@@ -293,6 +294,7 @@ class sGUIExt : public sGUI
     friend class uGUICommunityList;
     friend class uGUIGPShop;
     friend class uGUIGauge;
+    friend class uGUIItemBaggageEx;
     friend class uGUIItemBase01;
     friend class uGUIJobMaster;
     friend class uGUIKeyConfig;

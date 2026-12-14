@@ -47,9 +47,39 @@ bool uGUIShakeEnemy::loadResource() {
     return true;
 }
 
-__attribute__((weak)) void uGUIShakeEnemy::setup() {
-    DDON_STUB("uGUIShakeEnemy::setup")
-    /* stub */
+void uGUIShakeEnemy::setup() {
+    // Approximate from the ELF
+    this->uGUIBase::setup();
+    if (!mIsEndLoadResource) {
+        return;
+    }
+    setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(7u), true);
+    setPlay(true);
+    cGUIInstance* t0 = getInstance(24u, false);
+    if ((mpInstNullD = t0) != nullptr) {
+        t0->setVisible(false);
+        mpInstButton = static_cast<cGUIInstAnimation*>(getInstance(2u, false));
+        mpOBJ_btn_m_btn_txt = static_cast<cGUIObjMessage*>(getObjectFromId(2u, 9u));
+        mpInstNullD->setVisible(false);
+        mpInstNullD->setExecute(false);
+        unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t1 & 0xFFFFF7FFu;
+        if ((t1 & 18439u) == 18434) {
+            callbackChangeVisibleTrueToFalse();
+        }
+        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIShakeEnemy::updateInit);
+    } else {
+        mpInstButton = static_cast<cGUIInstAnimation*>(getInstance(2u, false));
+        mpOBJ_btn_m_btn_txt = static_cast<cGUIObjMessage*>(getObjectFromId(2u, 9u));
+        mpInstNullD->setVisible(false);
+        mpInstNullD->setExecute(false);
+        unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t1 & 0xFFFFF7FFu;
+        if ((t1 & 18439u) == 18434) {
+            callbackChangeVisibleTrueToFalse();
+        }
+        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIShakeEnemy::updateInit);
+    }
 }
 
 void uGUIShakeEnemy::kill() {

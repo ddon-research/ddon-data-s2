@@ -1,13 +1,10 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include "cpShlCollision.h"
-#include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
-#include "cpComponent.h"
 #include "cpShlBase.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -67,8 +64,7 @@ inline cpShlCollision::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 
 cpShlCollision::MyDTI cpShlCollision::DTI("cpShlCollision", &::cpShlBase::DTI, 88ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpShlCollision::MyDTI::newInstance() const {
-    DDON_STUB("cpShlCollision::MyDTI::newInstance")
-    return nullptr;
+MtObject* cpShlCollision::MyDTI::newInstance() const {
+    return new (16u) cpShlCollision;
 }
 

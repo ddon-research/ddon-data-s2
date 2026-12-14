@@ -12,7 +12,6 @@
 #include "../../XFramework/cGUIObject.h"
 #include "cGUIUtility.h"
 #include "../../XFramework/cResource.h"
-#include "../../XFramework/cUnit.h"
 #include "nDDOUtility.h"
 #include "../../generated/shared/nKeyCustom.h"
 #include "rArchiveListArray.h"
@@ -106,9 +105,38 @@ void uGUITextHud::erase() {
     mRequestOptionIsIgnoreModifier = false;
 }
 
-__attribute__((weak)) void uGUITextHud::updateMain() {
-    DDON_STUB("uGUITextHud::updateMain")
-    /* stub */
+void uGUITextHud::updateMain() {
+    // Approximate from the ELF
+    bool t0 = updateMessage();
+    if (mpINST_msg_text != nullptr) {
+        mpINST_msg_text->setVisible(t0);
+        if (mpINST_msg_text != nullptr) {
+            mpINST_msg_text->setExecute(t0);
+            unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = !t0 ? (t1 & 0xFFFFF7FFu) : (t1 | 2048u);
+            if ((t1 & 18439u) == 18434) {
+                if (((!t0 ? (t1 & 0xFFFFF7FFu) : (t1 | 2048u)) & 18439u) != 18434) {
+                    callbackChangeVisibleTrueToFalse();
+                }
+            }
+        } else {
+            unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = !t0 ? (t1 & 0xFFFFF7FFu) : (t1 | 2048u);
+            if ((t1 & 18439u) == 18434) {
+                if (((!t0 ? (t1 & 0xFFFFF7FFu) : (t1 | 2048u)) & 18439u) != 18434) {
+                    callbackChangeVisibleTrueToFalse();
+                }
+            }
+        }
+    } else {
+        unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = !t0 ? (t1 & 0xFFFFF7FFu) : (t1 | 2048u);
+        if ((t1 & 18439u) == 18434) {
+            if (((!t0 ? (t1 & 0xFFFFF7FFu) : (t1 | 2048u)) & 18439u) != 18434) {
+                callbackChangeVisibleTrueToFalse();
+            }
+        }
+    }
 }
 
 __attribute__((weak)) bool uGUITextHud::updateMessage() {

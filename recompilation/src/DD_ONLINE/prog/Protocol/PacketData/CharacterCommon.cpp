@@ -165,7 +165,6 @@ inline CDataOrbElementGroup::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 CDataOrbElementGroup::MyDTI CDataOrbElementGroup::DTI("CDataOrbElementGroup", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
 
 MtObject* CDataOrbElementGroup::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) CDataOrbElementGroup;
 }
 
@@ -202,7 +201,6 @@ inline CDataOrbPageStatus::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 CDataOrbPageStatus::MyDTI CDataOrbPageStatus::DTI("CDataOrbPageStatus", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
 
 MtObject* CDataOrbPageStatus::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) CDataOrbPageStatus;
 }
 

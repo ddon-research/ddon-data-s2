@@ -876,9 +876,12 @@ __attribute__((weak)) bool sCraftManager::reqCreateRecipeToBaggage(CommonU32Vec&
     return {};
 }
 
-__attribute__((weak)) sCraftManager::BAGGAGE_MATERIAL_STATE sCraftManager::waitCreateRecipeToBaggage() {
-    DDON_STUB("sCraftManager::waitCreateRecipeToBaggage")
-    return {};
+sCraftManager::BAGGAGE_MATERIAL_STATE sCraftManager::waitCreateRecipeToBaggage() {
+    f32 t0 = sMain::getInstance()->mDeltaTime;
+    f32 t1 = sMain::getInstance()->mFps;
+    f32 t2 = mBaggageReqTimer;
+    mBaggageReqTimer = t2 + (t0 / t1);
+    return static_cast<BAGGAGE_MATERIAL_STATE>(!(1.0f > (t2 + (t0 / t1))) ? 2 : 1);
 }
 
 void sCraftManager::clearCreateRecipeToBaggage() {
@@ -916,9 +919,12 @@ __attribute__((weak)) bool sCraftManager::reqUpGradeRecipeToBaggage(CommonU32Vec
     return {};
 }
 
-__attribute__((weak)) sCraftManager::BAGGAGE_MATERIAL_STATE sCraftManager::waitUpGradeRecipeToBaggage() {
-    DDON_STUB("sCraftManager::waitUpGradeRecipeToBaggage")
-    return {};
+sCraftManager::BAGGAGE_MATERIAL_STATE sCraftManager::waitUpGradeRecipeToBaggage() {
+    f32 t0 = sMain::getInstance()->mDeltaTime;
+    f32 t1 = sMain::getInstance()->mFps;
+    f32 t2 = mBaggageReqTimer;
+    mBaggageReqTimer = t2 + (t0 / t1);
+    return static_cast<BAGGAGE_MATERIAL_STATE>(!(1.0f > (t2 + (t0 / t1))) ? 2 : 1);
 }
 
 void sCraftManager::clearGradeRecipeToBaggage() {
@@ -959,9 +965,12 @@ __attribute__((weak)) void sCraftManager::reqBaggageMaterialInfo(rItemList::MATE
     /* stub */
 }
 
-__attribute__((weak)) sCraftManager::BAGGAGE_MATERIAL_STATE sCraftManager::waitBaggageMaterialInfo() {
-    DDON_STUB("sCraftManager::waitBaggageMaterialInfo")
-    return {};
+sCraftManager::BAGGAGE_MATERIAL_STATE sCraftManager::waitBaggageMaterialInfo() {
+    f32 t0 = sMain::getInstance()->mDeltaTime;
+    f32 t1 = sMain::getInstance()->mFps;
+    f32 t2 = mBaggageReqTimer;
+    mBaggageReqTimer = t2 + (t0 / t1);
+    return static_cast<BAGGAGE_MATERIAL_STATE>(!(1.0f > (t2 + (t0 / t1))) ? 2 : 1);
 }
 
 void sCraftManager::clearPlusItemList() {
@@ -2128,10 +2137,6 @@ const MtDTI& sCraftManager::cCraftUpGrade::getDTI() const {
     return sCraftManager::cCraftUpGrade::DTI;
 }
 
-sCraftManager::cCraftUpGrade::~cCraftUpGrade() {
-    // Approximate from the ELF
-}
-
 __attribute__((weak)) void sCraftManager::cCraftUpGrade::init() {
     DDON_STUB("sCraftManager::cCraftUpGrade::init")
     /* stub */
@@ -2148,10 +2153,6 @@ __attribute__((weak)) MtObject* sCraftManager::cCraftUpGrade::MyDTI::newInstance
 
 const MtDTI& sCraftManager::cCraftUpGradeItemList::getDTI() const {
     return sCraftManager::cCraftUpGradeItemList::DTI;
-}
-
-sCraftManager::cCraftUpGradeItemList::~cCraftUpGradeItemList() {
-    // Approximate from the ELF
 }
 
 inline sCraftManager::cCraftUpGradeItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

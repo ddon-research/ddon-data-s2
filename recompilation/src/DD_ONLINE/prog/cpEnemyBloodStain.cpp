@@ -114,9 +114,30 @@ void cpEnemyBloodStain::updatePtr() {
     mpEnemy = nullptr;
 }
 
-__attribute__((weak)) void cpEnemyBloodStain::setBloodStainRes(rEnemyBloodStain* pRes) {
-    DDON_STUB("cpEnemyBloodStain::setBloodStainRes")
-    /* stub */
+void cpEnemyBloodStain::setBloodStainRes(rEnemyBloodStain* pRes) {
+    if (pRes == nullptr) {
+        return;
+    }
+    if (mpBloodStainRes != nullptr) {
+        mpBloodStainRes->release();
+        mpBloodStainRes = nullptr;
+    }
+    mpBloodStainRes = pRes;
+    pRes->addRef();
+    if (pRes->getDataNum() == 0) {
+        return;
+    }
+    const cEnemyBloodStain* pData = pRes->getData(0u);
+    if (pData == nullptr) {
+        return;
+    }
+    mBloodStainType = static_cast<nEnemy::ENEMY_BLOOD_STAIN_TYPE>(pData->mBloodStainType);
+    mHpRateLv1 = pData->mHpRateLv1;
+    mHpRateLv2 = pData->mHpRateLv2;
+    mHpRateLv3 = pData->mHpRateLv3;
+    mRegionNoLv1 = static_cast<nRegionStatus::P_REGION_TYPE>(pData->mRegionNoLv1);
+    mRegionNoLv2 = static_cast<nRegionStatus::P_REGION_TYPE>(pData->mRegionNoLv2);
+    mRegionNoLv3 = static_cast<nRegionStatus::P_REGION_TYPE>(pData->mRegionNoLv3);
 }
 
 __attribute__((weak)) void cpEnemyBloodStain::setUpResourceAfter() {

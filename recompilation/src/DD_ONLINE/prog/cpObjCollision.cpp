@@ -112,9 +112,13 @@ uDDOModel* cHitInfo::getAttackerUnitPtr() const {
     }
 }
 
-__attribute__((weak)) bool cHitInfo::isAttackerShl() const {
-    DDON_STUB("cHitInfo::isAttackerShl")
-    return {};
+bool cHitInfo::isAttackerShl() const {
+    // Approximate from the ELF
+    if (mpAtkModel != nullptr) {
+        return static_cast<bool>(static_cast<unsigned long>(static_cast<unsigned char>(mpAtkModel->mUnitId) & 32) >> 5);
+    } else {
+        return false;
+    }
 }
 
 inline cHitInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -316,9 +320,21 @@ const MtDTI& cpObjCollisionBase::getDTI() const {
     return cpObjCollisionBase::DTI;
 }
 
-__attribute__((weak)) void cpObjCollisionBase::setResource(rObjCollision* pRes, u32 bank) {
-    DDON_STUB("cpObjCollisionBase::setResource")
-    /* stub */
+void cpObjCollisionBase::setResource(rObjCollision* pRes, u32 bank) {
+    if (bank <= 15u) {
+        if (mpResource[bank] != nullptr) {
+            sObjCollision::getInstance()->releaseResFromObjCol(mpResource[bank]);
+            if (mpResource[bank] != nullptr) {
+                mpResource[bank]->cResource::release();
+                mpResource[bank] = nullptr;
+            }
+        }
+        mpResource[bank] = pRes;
+        if (pRes != nullptr) {
+            sObjCollision::getInstance()->registResFromObjCol(pRes);
+            mpResource[bank]->cResource::addRef();
+        }
+    }
 }
 
 __attribute__((weak)) void cpObjCollisionBase::setAttackParam(rAttackParam* pRes, u32 bank) {

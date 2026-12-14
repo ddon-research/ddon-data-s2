@@ -43,8 +43,41 @@ uGeometry2Group::uGeometry2Group() {
 }
 
 __attribute__((noinline)) uGeometry2Group::~uGeometry2Group() {
-    DDON_STUB("uGeometry2Group::~uGeometry2Group")
-    /* stub */
+    // Approximate from the ELF
+    if (mpRGeometryGroup != nullptr) {
+        mpRGeometryGroup->release();
+        mpRGeometryGroup = nullptr;
+    }
+    if (mGeometryGroupArray.mLength != 0) {
+        u32 v0_0 = mGeometryGroupArray.mLength;
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (mGeometryGroupArray.mpArray[i0_3] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                delete mGeometryGroupArray.mpArray[i0_3];
+                v1_0 = mGeometryGroupArray.mLength;
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mGeometryGroupArray.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mGeometryGroupArray.mpArray));
+    }
+    mGeometryGroupArray.mpArray = nullptr;
+    mGeometryGroupArray.mBufsiz = 0;
+    mGeometryGroupArray.mLength = 0;
+    JOBHANDLE* t0 = mpDelayJobHandle;
+    if (t0 != nullptr) {
+        MtMemoryAllocator::getAllocator(uGeometry2Group::DTI)->memFree(static_cast<void*>(t0));
+        mpDelayJobHandle = nullptr;
+    }
 }
 
 void uGeometry2Group::createProperty(MtPropertyList& s) {
@@ -113,8 +146,50 @@ void uGeometry2Group::registOwner(uModel* pOwner) {
 }
 
 __attribute__((weak)) bool uGeometry2Group::loadResource(rGeometry2Group* pRGeometryGroup) {
-    DDON_STUB("uGeometry2Group::loadResource")
-    return {};
+    // Approximate from the ELF
+    if (mpRGeometryGroup != nullptr) {
+        mpRGeometryGroup->release();
+        mpRGeometryGroup = nullptr;
+    }
+    mpRGeometryGroup = pRGeometryGroup;
+    evLoadResource();
+    if (mpRGeometryGroup != nullptr) {
+        JOBHANDLE* t0 = mpDelayJobHandle;
+        if (t0 != nullptr) {
+            MtMemoryAllocator::getAllocator(uGeometry2Group::DTI)->memFree(static_cast<void*>(t0));
+            mpDelayJobHandle = nullptr;
+        }
+        u32 t1 = mGeometryGroupArray.mLength;
+        mpDelayJobHandle = static_cast<JOBHANDLE*>(MtMemoryAllocator::getAllocator(uGeometry2Group::DTI)->memAlloc(static_cast<size_t>(t1) * 8, 16u));
+        mpRGeometryGroup->addRef();
+    } else {
+        if (mGeometryGroupArray.mLength != 0) {
+            u32 v0_0 = mGeometryGroupArray.mLength;
+            unsigned int i0_3 = 0;
+            u32 v1_0;
+            for (;;) {
+                if (mGeometryGroupArray.mpArray[i0_3] == nullptr) {
+                    v1_0 = v0_0;
+                } else {
+                    delete mGeometryGroupArray.mpArray[i0_3];
+                    v1_0 = mGeometryGroupArray.mLength;
+                }
+                if ((i0_3 + 1u) < v1_0) {
+                    v0_0 = v1_0;
+                    i0_3 += 1u;
+                } else {
+                    break;
+                }
+            }
+        }
+        if (mGeometryGroupArray.mpArray != nullptr) {
+            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mGeometryGroupArray.mpArray));
+        }
+        mGeometryGroupArray.mpArray = nullptr;
+        mGeometryGroupArray.mBufsiz = 0;
+        mGeometryGroupArray.mLength = 0;
+    }
+    return true;
 }
 
 __attribute__((weak)) void uGeometry2Group::restoreGeometryFromResource() {

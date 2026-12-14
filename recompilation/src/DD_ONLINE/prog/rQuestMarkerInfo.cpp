@@ -90,7 +90,6 @@ inline rQuestMarkerInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 rQuestMarkerInfo::MyDTI rQuestMarkerInfo::DTI("rQuestMarkerInfo", &::cResource::DTI, 152ul, 0u, 0u);
 
 MtObject* rQuestMarkerInfo::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) rQuestMarkerInfo;
 }
 

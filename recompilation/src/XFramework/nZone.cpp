@@ -104,9 +104,28 @@ nZone::ShapeInfoBase::SHAPE_TYPE nZone::ShapeInfoAABB::getShapeType() const {
     return SHAPE_TYPE_AABB;
 }
 
-__attribute__((weak)) bool nZone::ShapeInfoAABB::isHit(const MtVector3& pos) const {
-    DDON_STUB("nZone::ShapeInfoAABB::isHit")
-    return {};
+bool nZone::ShapeInfoAABB::isHit(const MtVector3& pos) const {
+    if (mAABB.minpos.x > pos.x) {
+        return false;
+    } else {
+        if (mAABB.minpos.z > pos.z) {
+            return false;
+        } else {
+            if (pos.x > mAABB.maxpos.x) {
+                return false;
+            } else {
+                if (pos.z > mAABB.maxpos.z) {
+                    return false;
+                } else {
+                    if (mAABB.minpos.y > pos.y) {
+                        return false;
+                    } else {
+                        return !(pos.y > mAABB.maxpos.y);
+                    }
+                }
+            }
+        }
+    }
 }
 
 bool nZone::ShapeInfoAABB::isHitLineSegment(const MtLineSegment& ls) const {
@@ -117,9 +136,28 @@ bool nZone::ShapeInfoAABB::isHitConvex(const MtGeomConvex& convex) const {
     return convex.isIntersect(mAABB);
 }
 
-__attribute__((weak)) bool nZone::ShapeInfoAABB::isIntersectAABB(const MtAABB& aabb) const {
-    DDON_STUB("nZone::ShapeInfoAABB::isIntersectAABB")
-    return {};
+bool nZone::ShapeInfoAABB::isIntersectAABB(const MtAABB& aabb) const {
+    if (mAABB.minpos.x > aabb.maxpos.x) {
+        return false;
+    } else {
+        if (aabb.minpos.x > mAABB.maxpos.x) {
+            return false;
+        } else {
+            if (mAABB.minpos.z > aabb.maxpos.z) {
+                return false;
+            } else {
+                if (aabb.minpos.z > mAABB.maxpos.z) {
+                    return false;
+                } else {
+                    if (mAABB.minpos.y > aabb.maxpos.y) {
+                        return false;
+                    } else {
+                        return !(aabb.minpos.y > mAABB.maxpos.y);
+                    }
+                }
+            }
+        }
+    }
 }
 
 __attribute__((weak)) bool nZone::ShapeInfoAABB::getClosest(const MtVector3& pos, MtContact& contact) const {
@@ -1716,10 +1754,7 @@ __attribute__((weak)) f32 nZone::ShapeInfoCone::calcWeight(const MtVector3& pos)
 
 static auto ddon_emit_0x01b88d70 __attribute__((used)) = &nZone::ShapeInfoCone::getHeight;
 
-__attribute__((weak)) void nZone::ShapeInfoCone::setHeight(f32 height) {
-    DDON_STUB("nZone::ShapeInfoCone::setHeight")
-    /* stub */
-}
+static auto ddon_emit_0x01b88d80 __attribute__((used)) = &nZone::ShapeInfoCone::setHeight;
 
 inline nZone::ShapeInfoCone::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
@@ -2781,9 +2816,28 @@ bool nZone::ShapeInfoPoint::isHitConvex(const MtGeomConvex& convex) const {
     return convex.isIntersect(mPos);
 }
 
-__attribute__((weak)) bool nZone::ShapeInfoPoint::isIntersectAABB(const MtAABB& aabb) const {
-    DDON_STUB("nZone::ShapeInfoPoint::isIntersectAABB")
-    return {};
+bool nZone::ShapeInfoPoint::isIntersectAABB(const MtAABB& aabb) const {
+    if (aabb.minpos.x > mPos.x) {
+        return false;
+    } else {
+        if (aabb.minpos.z > mPos.z) {
+            return false;
+        } else {
+            if (mPos.x > aabb.maxpos.x) {
+                return false;
+            } else {
+                if (mPos.z > aabb.maxpos.z) {
+                    return false;
+                } else {
+                    if (aabb.minpos.y > mPos.y) {
+                        return false;
+                    } else {
+                        return !(mPos.y > aabb.maxpos.y);
+                    }
+                }
+            }
+        }
+    }
 }
 
 __attribute__((weak)) bool nZone::ShapeInfoPoint::getClosest(const MtVector3& pos, MtContact& contact) const {
@@ -3073,7 +3127,7 @@ __attribute__((noinline)) nZone::cContentsPool::cContentsPool() {
     mFlgNativeData = false;
 }
 
-__attribute__((noinline)) nZone::cContentsPool::~cContentsPool() {
+nZone::cContentsPool::~cContentsPool() {
     clearContents();
 }
 
@@ -3117,7 +3171,7 @@ bool nZone::cContentsPool::save(MtDataWriter& w) {
     return t1;
 }
 
-void nZone::cContentsPool::clearContents() {
+__attribute__((weak)) void nZone::cContentsPool::clearContents() {
     // Approximate from the ELF
     u32 v0_8 = mContentsListArray.mLength;
     if (mFlgNativeData) {
@@ -3237,11 +3291,19 @@ nZone::cLayoutElement::cLayoutElement() {
 }
 
 nZone::cLayoutElement::~cLayoutElement() {
-    deleteShape();
-    if (mpExtendObj != nullptr) {
-        delete mpExtendObj;
-        mpExtendObj = nullptr;
+    if (!mFlgShallowCopyShape) {
+        if (mpShapeInfo != nullptr) {
+            delete mpShapeInfo;
+            mpShapeInfo = nullptr;
+        }
     }
+    mpShapeInfo = nullptr;
+    mFlgShallowCopyShape = false;
+    if (mpExtendObj == nullptr) {
+        return;
+    }
+    delete mpExtendObj;
+    mpExtendObj = nullptr;
 }
 
 void nZone::cLayoutElement::createProperty(MtPropertyList& s) {

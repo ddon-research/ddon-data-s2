@@ -1,9 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include "cJob10Action.h"
-#include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "cAction.h"
 #include "cContextPlayerInfo.h"
@@ -96,9 +94,8 @@ void cJob10ExecuteBoost::final() {
     mpHuman->mpJob10->isJob10ActionEnd = true;
 }
 
-__attribute__((weak)) MtObject* cJob10ExecuteBoost::MyDTI::newInstance() const {
-    // workaround
-    return new (MtMemoryAllocator::getAllocator(cJob10ExecuteBoost::DTI)->memAlloc(sizeof(cJob10ExecuteBoost), 16u, cJob10ExecuteBoost::DTI.getID())) cJob10ExecuteBoost;
+MtObject* cJob10ExecuteBoost::MyDTI::newInstance() const {
+    return new (16u) cJob10ExecuteBoost;
 }
 
 const MtDTI& cJob10NormalAttackBase::getDTI() const {

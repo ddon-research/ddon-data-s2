@@ -29,9 +29,16 @@ cSoundPhysicsRigidBody::~cSoundPhysicsRigidBody() {
     mpRes = nullptr;
 }
 
-__attribute__((weak)) void cSoundPhysicsRigidBody::setResource(rSoundPhysicsRigidBody* pRes) {
-    DDON_STUB("cSoundPhysicsRigidBody::setResource")
-    /* stub */
+void cSoundPhysicsRigidBody::setResource(rSoundPhysicsRigidBody* pRes) {
+    if (pRes == nullptr) {
+        return;
+    }
+    if (mpRes != nullptr) {
+        mpRes->release();
+        mpRes = nullptr;
+    }
+    mpRes = pRes;
+    pRes->addRef();
 }
 
 void cSoundPhysicsRigidBody::setRequestCallback(void* function, void* argument) {

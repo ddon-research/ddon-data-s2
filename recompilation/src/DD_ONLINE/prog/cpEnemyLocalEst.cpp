@@ -46,9 +46,16 @@ void cpEnemyLocalEst::updatePtr() {
     this->cpComponent::updatePtr();
 }
 
-__attribute__((weak)) void cpEnemyLocalEst::setResource(rEnemyLocalEst* pRes) {
-    DDON_STUB("cpEnemyLocalEst::setResource")
-    /* stub */
+void cpEnemyLocalEst::setResource(rEnemyLocalEst* pRes) {
+    if (pRes == nullptr) {
+        return;
+    }
+    if (mpEnemyLocalEstTableRes != nullptr) {
+        mpEnemyLocalEstTableRes->release();
+        mpEnemyLocalEstTableRes = nullptr;
+    }
+    mpEnemyLocalEstTableRes = pRes;
+    pRes->addRef();
 }
 
 __attribute__((weak)) void cpEnemyLocalEst::checkStatusBit(u32 checkStatus, BitData nowBit, BitData oldBit, bool setUp) {

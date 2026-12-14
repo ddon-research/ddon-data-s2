@@ -754,7 +754,7 @@ __attribute__((weak)) void cpHpDamageCtrl::initParentRegion(rParentRegionStatusP
     /* stub */
 }
 
-void cpHpDamageCtrl::initChildRegion(rChildRegionStatusParam* pChildParamRes) {
+__attribute__((weak)) void cpHpDamageCtrl::initChildRegion(rChildRegionStatusParam* pChildParamRes) {
     // Approximate from the ELF
     if (pChildParamRes != nullptr) {
         if (mChildRegionStatusArray.mLength != 0) {
@@ -798,14 +798,30 @@ void cpHpDamageCtrl::initChildRegion(rChildRegionStatusParam* pChildParamRes) {
     }
 }
 
-__attribute__((weak)) void cpHpDamageCtrl::setResParentRegion(rParentRegionStatusParam* pRes, bool initSet) {
-    DDON_STUB("cpHpDamageCtrl::setResParentRegion")
-    /* stub */
+void cpHpDamageCtrl::setResParentRegion(rParentRegionStatusParam* pRes, bool initSet) {
+    if (pRes == nullptr) {
+        return;
+    }
+    if (mpParentRegionRes != nullptr) {
+        mpParentRegionRes->release();
+        mpParentRegionRes = nullptr;
+    }
+    mpParentRegionRes = pRes;
+    pRes->addRef();
+    initParentRegion(mpParentRegionRes, initSet);
 }
 
-__attribute__((weak)) void cpHpDamageCtrl::setResChildRegion(rChildRegionStatusParam* pRes) {
-    DDON_STUB("cpHpDamageCtrl::setResChildRegion")
-    /* stub */
+void cpHpDamageCtrl::setResChildRegion(rChildRegionStatusParam* pRes) {
+    if (pRes == nullptr) {
+        return;
+    }
+    if (mpChildRegionRes != nullptr) {
+        mpChildRegionRes->release();
+        mpChildRegionRes = nullptr;
+    }
+    mpChildRegionRes = pRes;
+    pRes->addRef();
+    initChildRegion(mpChildRegionRes);
 }
 
 __attribute__((weak)) const cRegionBreakInfo* cpHpDamageCtrl::getRegionBreakInfo(nRegionStatus::P_REGION_TYPE regionNo) const {

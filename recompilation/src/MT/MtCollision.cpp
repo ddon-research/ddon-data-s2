@@ -421,9 +421,16 @@ __attribute__((weak)) bool MtCollision::intersect(const MtTriangle& tri, const M
     return {};
 }
 
-__attribute__((weak)) bool MtCollision::intersectFast(const MtVector3& triPt0, const MtVector3& triPt1, const MtVector3& triPt2, const MtVector3& triNormal, const MtVector3& pos, f32 epsilon) {
-    DDON_STUB("MtCollision::intersectFast")
-    return {};
+bool MtCollision::intersectFast(const MtVector3& triPt0, const MtVector3& triPt1, const MtVector3& triPt2, const MtVector3& triNormal, const MtVector3& pos, f32 epsilon) {
+    if ((-epsilon) > (((triNormal.x * (((triPt0.y - pos.y) * (triPt1.z - triPt0.z)) - ((triPt1.y - triPt0.y) * (triPt0.z - pos.z)))) + (triNormal.y * (((triPt1.x - triPt0.x) * (triPt0.z - pos.z)) - ((triPt0.x - pos.x) * (triPt1.z - triPt0.z))))) + (triNormal.z * (((triPt1.y - triPt0.y) * (triPt0.x - pos.x)) - ((triPt1.x - triPt0.x) * (triPt0.y - pos.y)))))) {
+        return false;
+    } else {
+        if ((-epsilon) > (((triNormal.x * (((triPt1.y - pos.y) * (triPt2.z - triPt1.z)) - ((triPt1.z - pos.z) * (triPt2.y - triPt1.y)))) + (triNormal.y * (((triPt1.z - pos.z) * (triPt2.x - triPt1.x)) - ((triPt1.x - pos.x) * (triPt2.z - triPt1.z))))) + (triNormal.z * (((triPt1.x - pos.x) * (triPt2.y - triPt1.y)) - ((triPt1.y - pos.y) * (triPt2.x - triPt1.x)))))) {
+            return false;
+        } else {
+            return !((-epsilon) > (((triNormal.x * (((triPt0.z - triPt2.z) * (triPt2.y - pos.y)) - ((triPt0.y - triPt2.y) * (triPt2.z - pos.z)))) + (triNormal.y * (((triPt0.x - triPt2.x) * (triPt2.z - pos.z)) - ((triPt0.z - triPt2.z) * (triPt2.x - pos.x))))) + (triNormal.z * (((triPt0.y - triPt2.y) * (triPt2.x - pos.x)) - ((triPt0.x - triPt2.x) * (triPt2.y - pos.y))))));
+        }
+    }
 }
 
 __attribute__((weak)) bool MtCollision::intersect(const MtCylinder& cylinder, const MtVector3& vertex) {
@@ -1552,9 +1559,28 @@ __attribute__((weak)) bool MtCollision::safeClosest(MtTriangle& tri0, MtTriangle
     return {};
 }
 
-__attribute__((weak)) u32 MtCollision::closestSeparateAxis(f32 MinA, f32 MaxA, f32 MinB, f32 MaxB, f32& depth, bool& FlgHitPlusDirection) {
-    DDON_STUB("MtCollision::closestSeparateAxis")
-    return {};
+u32 MtCollision::closestSeparateAxis(f32 MinA, f32 MaxA, f32 MinB, f32 MaxB, f32& depth, bool& FlgHitPlusDirection) {
+    if ((MinA == MaxA) && (MinB == MaxB)) {
+        return 2;
+    }
+    if ((MinA == MinB) && (MaxA == MaxB)) {
+        return 2;
+    }
+    if (MinA >= MaxB) {
+        depth = MinA - MaxB;
+        FlgHitPlusDirection = false;
+        return 0;
+    } else {
+        if (MinB >= MaxA) {
+            depth = MinB - MaxA;
+            FlgHitPlusDirection = true;
+            return 0;
+        } else {
+            depth = !((MinB - MaxA) > (MinA - MaxB)) ? (MinA - MaxB) : (MinB - MaxA);
+            FlgHitPlusDirection = (MinB - MaxA) > (MinA - MaxB);
+            return 1;
+        }
+    }
 }
 
 __attribute__((weak)) u32 MtCollision::getCoGId(const MtTriangle& tri, const MtVector3& pos, f32* pu, f32* pv, f32* pw) {

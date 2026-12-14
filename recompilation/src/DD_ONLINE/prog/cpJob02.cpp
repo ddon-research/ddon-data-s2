@@ -431,9 +431,29 @@ void cpJob02::callbackCaughtTest(cHitInfo* pHitInfo) {
     mIsAvoid_CS03 = true;
 }
 
-__attribute__((weak)) void cpJob02::callbackCreateShl(uShlBase* pShl) {
-    DDON_STUB("cpJob02::callbackCreateShl")
-    /* stub */
+void cpJob02::callbackCreateShl(uShlBase* pShl) {
+    // Approximate from the ELF
+    if (pShl != nullptr) {
+        const MtDTI& t0 = pShl->getDTI();
+        MT_CTSTR v0_1 = uShlBakuensen::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 != v0_0->mName) {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            } else {
+                if (mpShlBakuensen != nullptr) {
+                    mpShlBakuensen->kill();
+                    mpShlBakuensen = nullptr;
+                }
+                mpShlBakuensen = static_cast<uShlBakuensen*>(pShl);
+                mIsBakuensenSet = true;
+                return;
+            }
+        }
+    }
 }
 
 void cpJob02::callbackOcdSeal() {

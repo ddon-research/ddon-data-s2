@@ -98,9 +98,25 @@ void uGUIBazaarPopBuy::begin(bool isSelect) {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBazaarPopBuy::updateInit);
 }
 
-__attribute__((weak)) void uGUIBazaarPopBuy::hide() {
-    DDON_STUB("uGUIBazaarPopBuy::hide")
-    /* stub */
+void uGUIBazaarPopBuy::hide() {
+    // Approximate from the ELF
+    mFocus = false;
+    mpMenuCtrl->setFocus(false);
+    mpDecToCanCtrl->setFocus(false);
+    mpBagNumBoxCtrl->setFocus(false);
+    mpStorageNumBoxCtrl->setFocus(false);
+    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
+    if ((t0 & 18439u) == 18434) {
+        callbackChangeVisibleTrueToFalse();
+    }
+    mIsBegin = false;
+    mBagBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
+    mStorageBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
+    mDecideBtn.uGUIBase::cReferenceUIButton::setFocus(false);
+    mCancelBtn.uGUIBase::cReferenceUIButton::setFocus(false);
+    setWindowActive(false);
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBazaarPopBuy::updateWait);
 }
 
 __attribute__((weak)) void uGUIBazaarPopBuy::setFocus(bool isFocus) {

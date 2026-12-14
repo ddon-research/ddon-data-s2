@@ -64,7 +64,6 @@ inline cOmLoadList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 cOmLoadList::MyDTI cOmLoadList::DTI("cOmLoadList", &::MtObject::DTI, 48ul, 0u, 0u);
 
 MtObject* cOmLoadList::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cOmLoadList;
 }
 

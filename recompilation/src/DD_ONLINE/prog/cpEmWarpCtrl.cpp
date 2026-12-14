@@ -48,9 +48,16 @@ void cpEmWarpCtrl::setOwner(MtObject* pOwner) {
     mpModel = static_cast<uDDOModel*>(pOwner);
 }
 
-__attribute__((weak)) void cpEmWarpCtrl::setResource(rEmWarpParam* pRes) {
-    DDON_STUB("cpEmWarpCtrl::setResource")
-    /* stub */
+void cpEmWarpCtrl::setResource(rEmWarpParam* pRes) {
+    if (mprEmWarpParam != nullptr) {
+        mprEmWarpParam->release();
+        mprEmWarpParam = nullptr;
+    }
+    mprEmWarpParam = pRes;
+    if (pRes == nullptr) {
+        return;
+    }
+    pRes->addRef();
 }
 
 void cpEmWarpCtrl::setup() {

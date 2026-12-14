@@ -687,6 +687,10 @@ inline uStageMyRoom* aStage::getStageMyRoom() const {
     return this->mpStageMyRoom;
 }
 
+inline rOccluderEx* aStage::getOCC() {
+    return this->mprOCC;
+}
+
 inline u32 aStage::getStageMsgId() const {
     return this->mStageMsgId;
 }

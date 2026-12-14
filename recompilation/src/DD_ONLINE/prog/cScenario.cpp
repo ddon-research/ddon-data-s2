@@ -87,9 +87,12 @@ cScenarioParam* cScenario::getParam() {
     return mpParam;
 }
 
-__attribute__((weak)) void cScenario::setParam(cScenarioParam* pParam) {
-    DDON_STUB("cScenario::setParam")
-    /* stub */
+void cScenario::setParam(cScenarioParam* pParam) {
+    if (mpParam != nullptr) {
+        delete mpParam;
+        mpParam = nullptr;
+    }
+    mpParam = pParam;
 }
 
 cAreaHit* cScenario::createArea() {
@@ -165,9 +168,16 @@ MT_CTSTR cScenario::getName() {
     return "";
 }
 
-__attribute__((weak)) void cScenario::setArg(cScenarioArg* pArg) {
-    DDON_STUB("cScenario::setArg")
-    /* stub */
+void cScenario::setArg(cScenarioArg* pArg) {
+    if (mpArg != nullptr) {
+        delete mpArg;
+        mpArg = nullptr;
+    }
+    mpArg = pArg;
+    if (pArg == nullptr) {
+        return;
+    }
+    pArg->mpScenario = this;
 }
 
 cScenarioArg* cScenario::getArg() {

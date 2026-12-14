@@ -190,6 +190,7 @@ public:
 
 class cScenarioArg : public MtObject
 {
+    friend class cScenario;
 public:
     class MyDTI;
 public:

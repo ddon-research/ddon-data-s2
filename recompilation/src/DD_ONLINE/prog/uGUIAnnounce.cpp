@@ -71,9 +71,23 @@ __attribute__((weak)) void uGUIAnnounce::setup() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIAnnounce::callbackAnimationEvent(u32 instanceID, u32 animationID, u32 eventNo) {
-    DDON_STUB("uGUIAnnounce::callbackAnimationEvent")
-    /* stub */
+void uGUIAnnounce::callbackAnimationEvent(u32 instanceID, u32 animationID, u32 eventNo) {
+    // Approximate from the ELF
+    if (instanceID != 3) {
+        return;
+    }
+    if (animationID != 1) {
+        return;
+    }
+    if (eventNo != 0) {
+        return;
+    }
+    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
+    if ((t0 & 18439u) != 18434) {
+        return;
+    }
+    callbackChangeVisibleTrueToFalse();
 }
 
 bool uGUIAnnounce::checkSameMsg(MT_CTSTR pMsg, MT_CTSTR pAnalyze0, MT_CTSTR pAnalyze1, u32 analyzeNum1, u32 analyzeNum2) {

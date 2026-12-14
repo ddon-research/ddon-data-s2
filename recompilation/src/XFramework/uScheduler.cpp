@@ -78,9 +78,20 @@ void uScheduler::kill() {
     }
 }
 
-__attribute__((weak)) void uScheduler::setData(rScheduler* pr) {
-    DDON_STUB("uScheduler::setData")
-    /* stub */
+void uScheduler::setData(rScheduler* pr) {
+    if (pr != mpScheduler) {
+        if (mpScheduler != nullptr) {
+            mpScheduler->release();
+            mpScheduler = nullptr;
+        }
+        mpScheduler = pr;
+        if (pr != nullptr) {
+            pr->addRef();
+        }
+    }
+    mFrame = 0.0f;
+    mPrevFrame = -1.0f;
+    mapping();
 }
 
 static auto ddon_emit_0x01b63ba0 __attribute__((used)) = &uScheduler::getData;

@@ -91,7 +91,6 @@ inline CDataCharacterMsgSet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 CDataCharacterMsgSet::MyDTI CDataCharacterMsgSet::DTI("CDataCharacterMsgSet", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* CDataCharacterMsgSet::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) CDataCharacterMsgSet;
 }
 

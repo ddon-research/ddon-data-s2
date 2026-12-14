@@ -895,15 +895,36 @@ const MtDTI& rAIConditionTreeNode::getDTI() const {
     return rAIConditionTreeNode::DTI;
 }
 
-__attribute__((noinline)) rAIConditionTreeNode::~rAIConditionTreeNode() {
+rAIConditionTreeNode::~rAIConditionTreeNode() {
+    // Approximate from the ELF
     if (mpChildList != nullptr) {
-        for (u32 i = 0; i < mChildNum; ++i) {
-            if (mpChildList != nullptr && mpChildList[i] != nullptr) {
-                delete mpChildList[i];
-                mpChildList[i] = nullptr;
+        if (mChildNum != 0) {
+            u32 v0_0 = mChildNum;
+            rAIConditionTreeNode* * v0_1 = mpChildList;
+            for (unsigned int i0_3 = 1;;) {
+                if (v0_1 != nullptr) {
+                    if (v0_1[i0_3 - 1u] != nullptr) {
+                        delete v0_1[i0_3 - 1u];
+                        mpChildList[i0_3 - 1u] = nullptr;
+                        if (i0_3 >= mChildNum) {
+                            break;
+                        }
+                        v0_0 = mChildNum;
+                    } else {
+                        if (i0_3 >= v0_0) {
+                            break;
+                        }
+                    }
+                } else {
+                    if (i0_3 >= v0_0) {
+                        break;
+                    }
+                }
+                v0_1 = mpChildList;
+                i0_3 += 1u;
             }
         }
-        MtMemoryAllocator::getAllocator(rAIConditionTreeNode::DTI)->memFree(mpChildList);
+        MtMemoryAllocator::getAllocator(rAIConditionTreeNode::DTI)->memFree(static_cast<void*>(mpChildList));
     }
     mChildNum = 0;
     mpChildList = nullptr;

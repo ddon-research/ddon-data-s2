@@ -21,8 +21,6 @@ const MtDTI& rSoundDirectionalCurveXml::getDTI() const {
 }
 
 rSoundDirectionalCurveXml::~rSoundDirectionalCurveXml() {
-    DDON_STUB("rSoundDirectionalCurveXml::~rSoundDirectionalCurveXml")
-    /* stub */
 }
 
 void rSoundDirectionalCurveXml::createProperty(MtPropertyList& s) {
@@ -66,8 +64,6 @@ const MtDTI& rSoundDirectionalCurveXml::Curve::getDTI() const {
 }
 
 rSoundDirectionalCurveXml::Curve::~Curve() {
-    DDON_STUB("rSoundDirectionalCurveXml::Curve::~Curve")
-    /* stub */
 }
 
 void rSoundDirectionalCurveXml::Curve::createProperty(MtPropertyList& s) {

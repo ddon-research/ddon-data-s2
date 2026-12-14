@@ -82,15 +82,11 @@ void uGUIPopCnvWnd::adjustScale() {
 }
 
 void uGUIPopCnvWnd::applyCandidateList(const nInputText::CandidateList& candidateList, const MtRectF& compositionRect, bool isDispCompositionRectSide) {
-    // Approximate from the ELF
     if (candidateList.getCandidateListCount() == 0) {
         return;
     }
     mCandidateList = candidateList;
-    mCompositionRect.l = compositionRect.l;
-    mCompositionRect.t = compositionRect.t;
-    mCompositionRect.r = compositionRect.r;
-    mCompositionRect.b = compositionRect.b;
+    mCompositionRect = compositionRect;
     mIsDispCompositionRectSide = isDispCompositionRectSide;
     mIsVisible = true;
     replacePriority(14u);

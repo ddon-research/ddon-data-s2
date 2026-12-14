@@ -46,8 +46,7 @@ void* cpItemThrow::operator new(size_t sz, u32 align) {
     return cpItemThrow::getAllocator()->memAlloc(sz, align, cpItemThrow::DTI.getID());
 }
 
-cpItemThrow::cpItemThrow() : mBackUpItemTblList() {
-    // Approximate from the ELF
+cpItemThrow::cpItemThrow() {
     mIsItemMode = false;
     mIsRequestThrowAct = false;
     mpItemModel = nullptr;
@@ -55,6 +54,10 @@ cpItemThrow::cpItemThrow() : mBackUpItemTblList() {
     mThrowItemUId = "";
     mItemReqKeepTime = 0.0f;
     mThrowItemId = 0;
+    mBackUpItemTblList.elems[3] = nullptr;
+    mBackUpItemTblList.elems[2] = nullptr;
+    mBackUpItemTblList.elems[1] = nullptr;
+    mBackUpItemTblList.elems[0] = nullptr;
 }
 
 cpItemThrow::~cpItemThrow() {
@@ -212,7 +215,6 @@ inline cpItemThrow::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 cpItemThrow::MyDTI cpItemThrow::DTI("cpItemThrow", &::cpComponent::DTI, 152ul, 0u, 0u);
 
 MtObject* cpItemThrow::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cpItemThrow;
 }
 

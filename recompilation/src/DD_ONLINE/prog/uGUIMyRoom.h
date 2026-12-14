@@ -585,6 +585,9 @@ inline void* uGUIMyRoom::cList::cInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGUIMyRoom::cList::cInfo::~cInfo() {
+}
+
 inline void* uGUIMyRoomBase::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }

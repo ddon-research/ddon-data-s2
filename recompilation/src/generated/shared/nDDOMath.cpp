@@ -200,9 +200,8 @@ __attribute__((weak)) const MtQuaternion nDDOMath::calcQuaternionFromRotationXYZ
     __builtin_unreachable();
 }
 
-__attribute__((weak)) f32 nDDOMath::accelerate(f32 speed, f32 acc) {
-    DDON_STUB("nDDOMath::accelerate")
-    return {};
+f32 nDDOMath::accelerate(f32 speed, f32 acc) {
+    return !(0.0f > (speed + acc)) ? (speed + acc) : 0.0f;
 }
 
 __attribute__((weak)) const MtVector3 nDDOMath::accelerateXZ(const MtVector3& vel, f32 acc) {

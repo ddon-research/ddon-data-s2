@@ -340,18 +340,9 @@ void uCnsIK::setEffectorRot(const MtMatrix& mat) {
     mEffectorMat.m[0].y = mat.m[0].y;
     mEffectorMat.m[0].z = mat.m[0].z;
     mEffectorMat.m[0].w = mat.m[0].w;
-    mEffectorMat.m[1].x = mat.m[1].x;
-    mEffectorMat.m[1].y = mat.m[1].y;
-    mEffectorMat.m[1].z = mat.m[1].z;
-    mEffectorMat.m[1].w = mat.m[1].w;
-    mEffectorMat.m[2].x = mat.m[2].x;
-    mEffectorMat.m[2].y = mat.m[2].y;
-    mEffectorMat.m[2].z = mat.m[2].z;
-    mEffectorMat.m[2].w = mat.m[2].w;
-    mEffectorMat.m[3].x = mat.m[3].x;
-    mEffectorMat.m[3].y = mat.m[3].y;
-    mEffectorMat.m[3].z = mat.m[3].z;
-    mEffectorMat.m[3].w = mat.m[3].w;
+    mEffectorMat.m[1] = mat.m[1];
+    mEffectorMat.m[2] = mat.m[2];
+    mEffectorMat.m[3] = mat.m[3];
 }
 
 __attribute__((weak)) MtMatrix uCnsIK::getEffectorMat() {

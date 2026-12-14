@@ -36,9 +36,15 @@ uGUIHudJob10Gauge::uGUIHudJob10Gauge() {
 uGUIHudJob10Gauge::~uGUIHudJob10Gauge() {
 }
 
-__attribute__((weak)) void uGUIHudJob10Gauge::updateState(nGUIHudJob10::GAUGE_MODE gaugeMode, f32 gaugeValue, f32 gaugeValueMax) {
-    DDON_STUB("uGUIHudJob10Gauge::updateState")
-    /* stub */
+void uGUIHudJob10Gauge::updateState(nGUIHudJob10::GAUGE_MODE gaugeMode, f32 gaugeValue, f32 gaugeValueMax) {
+    mNextState.mGaugeMode = gaugeMode;
+    if (gaugeValueMax > 0.0f) {
+        mNextState.mGaugeValue = !((!(0.0f > gaugeValue) ? gaugeValue : 0.0f) > gaugeValueMax) ? (!(0.0f > gaugeValue) ? gaugeValue : 0.0f) : gaugeValueMax;
+        mNextState.mGaugeValueMax = gaugeValueMax;
+    }
+    if (!isShow()) {
+        show();
+    }
 }
 
 __attribute__((weak)) MT_CTSTR uGUIHudJob10Gauge::getLoadArcTagName(u32 arcIndex) const {

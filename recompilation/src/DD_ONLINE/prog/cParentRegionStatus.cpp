@@ -71,9 +71,117 @@ __attribute__((weak)) void cParentRegionStatus::addDamage(HP_DATATYPE damage, bo
     /* stub */
 }
 
-__attribute__((weak)) void cParentRegionStatus::setParamFromRes(cParentRegionStatusParam* paramRes, bool initSet) {
-    DDON_STUB("cParentRegionStatus::setParamFromRes")
-    /* stub */
+void cParentRegionStatus::setParamFromRes(cParentRegionStatusParam* paramRes, bool initSet) {
+    // Approximate from the ELF
+    if (paramRes == nullptr) {
+        return;
+    }
+    u32 t0 = paramRes->mNo;
+    mNo = t0;
+    mRegionCategory = static_cast<nRegionStatus::P_REGION_CATEGORY>(paramRes->mRegionCategory);
+    mIsReGenerate = paramRes->mIsReGenerate;
+    mRegenerateProprirty = static_cast<nRegionStatus::REGION_REGENERATE_PRIORITY>(paramRes->mRegenerateProprirty);
+    mIsDamageToMain = paramRes->mIsDamageToMain;
+    mBreakReactionNo = paramRes->mBreakReactionNo;
+    f32 t1 = paramRes->mShPMax;
+    mShrinkInfo.mEnduranceMax = t1;
+    mShrinkInfo.mEndurance = mShrinkInfo.mEnduranceMax;
+    mShrinkInfo.mCureSpeed = paramRes->mShPSpeed;
+    f32 t2 = paramRes->mShPResetTimerMax;
+    mShrinkInfo.mResetTimerMax = t2;
+    mShrinkInfo.mResetTimer = mShrinkInfo.mResetTimerMax;
+    f32 t3 = paramRes->mBlPMax;
+    mBlowInfo.mEnduranceMax = t3;
+    mBlowInfo.mEndurance = mBlowInfo.mEnduranceMax;
+    mBlowInfo.mCureSpeed = paramRes->mBlPSpeed;
+    f32 t4 = paramRes->mBlResetTimerMax;
+    mBlowInfo.mResetTimerMax = t4;
+    mBlowInfo.mResetTimer = mBlowInfo.mResetTimerMax;
+    if (initSet) {
+        if (mpOwnerModel != nullptr) {
+            cContextInterface::setHp(mpOwnerModel->mContextInterface.mpContextInstance, mpOwnerModel->mContextInterface.mpContextCharacter, paramRes->mHpMax, t0);
+            if (mpOwnerModel != nullptr) {
+                cContextInterface::setHpMax(mpOwnerModel->mContextInterface.mpContextInstance, mpOwnerModel->mContextInterface.mpContextCharacter, paramRes->mHpMax, mNo);
+                rRegionBreakInfo* t5 = paramRes->mpBreakInfo;
+                if (t5 != mpRegionBreakInfo) {
+                    if (mpRegionBreakInfo != nullptr) {
+                        mpRegionBreakInfo->release();
+                        mpRegionBreakInfo = nullptr;
+                    }
+                    mpRegionBreakInfo = t5;
+                    if (mpRegionBreakInfo != nullptr) {
+                        t5->addRef();
+                    }
+                }
+            } else {
+                rRegionBreakInfo* t5 = paramRes->mpBreakInfo;
+                if (t5 != mpRegionBreakInfo) {
+                    if (mpRegionBreakInfo != nullptr) {
+                        mpRegionBreakInfo->release();
+                        mpRegionBreakInfo = nullptr;
+                    }
+                    mpRegionBreakInfo = t5;
+                    if (mpRegionBreakInfo != nullptr) {
+                        t5->addRef();
+                    }
+                }
+            }
+        } else {
+            if (mpOwnerModel != nullptr) {
+                cContextInterface::setHpMax(mpOwnerModel->mContextInterface.mpContextInstance, mpOwnerModel->mContextInterface.mpContextCharacter, paramRes->mHpMax, t0);
+                rRegionBreakInfo* t5 = paramRes->mpBreakInfo;
+                if (t5 != mpRegionBreakInfo) {
+                    if (mpRegionBreakInfo != nullptr) {
+                        mpRegionBreakInfo->release();
+                        mpRegionBreakInfo = nullptr;
+                    }
+                    mpRegionBreakInfo = t5;
+                    if (mpRegionBreakInfo != nullptr) {
+                        t5->addRef();
+                    }
+                }
+            } else {
+                rRegionBreakInfo* t5 = paramRes->mpBreakInfo;
+                if (t5 != mpRegionBreakInfo) {
+                    if (mpRegionBreakInfo != nullptr) {
+                        mpRegionBreakInfo->release();
+                        mpRegionBreakInfo = nullptr;
+                    }
+                    mpRegionBreakInfo = t5;
+                    if (mpRegionBreakInfo != nullptr) {
+                        t5->addRef();
+                    }
+                }
+            }
+        }
+    } else {
+        if (mpOwnerModel != nullptr) {
+            cContextInterface::setHpMax(mpOwnerModel->mContextInterface.mpContextInstance, mpOwnerModel->mContextInterface.mpContextCharacter, paramRes->mHpMax, t0);
+            rRegionBreakInfo* t5 = paramRes->mpBreakInfo;
+            if (t5 != mpRegionBreakInfo) {
+                if (mpRegionBreakInfo != nullptr) {
+                    mpRegionBreakInfo->release();
+                    mpRegionBreakInfo = nullptr;
+                }
+                mpRegionBreakInfo = t5;
+                if (mpRegionBreakInfo != nullptr) {
+                    t5->addRef();
+                }
+            }
+        } else {
+            rRegionBreakInfo* t5 = paramRes->mpBreakInfo;
+            if (t5 != mpRegionBreakInfo) {
+                if (mpRegionBreakInfo != nullptr) {
+                    mpRegionBreakInfo->release();
+                    mpRegionBreakInfo = nullptr;
+                }
+                mpRegionBreakInfo = t5;
+                if (mpRegionBreakInfo != nullptr) {
+                    t5->addRef();
+                }
+            }
+        }
+    }
 }
 
 void cParentRegionStatus::setHp(HP_DATATYPE hp) {

@@ -41,9 +41,16 @@ void cpEnemyMaterial::updatePtr() {
     this->cpComponent::updatePtr();
 }
 
-__attribute__((weak)) void cpEnemyMaterial::setResource(rEnemyMaterialTable* pRes) {
-    DDON_STUB("cpEnemyMaterial::setResource")
-    /* stub */
+void cpEnemyMaterial::setResource(rEnemyMaterialTable* pRes) {
+    if (pRes == nullptr) {
+        return;
+    }
+    if (mpEnemyMaterialTableRes != nullptr) {
+        mpEnemyMaterialTableRes->release();
+        mpEnemyMaterialTableRes = nullptr;
+    }
+    mpEnemyMaterialTableRes = pRes;
+    pRes->addRef();
 }
 
 __attribute__((weak)) void cpEnemyMaterial::playResTableIdx(u32 idx) {

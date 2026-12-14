@@ -161,7 +161,6 @@ cpTalk::cpTalk() {
 }
 
 cpTalk::~cpTalk() {
-    // Approximate from the ELF
     if (mpVoice != nullptr) {
         mpVoice->release();
         mpVoice = nullptr;

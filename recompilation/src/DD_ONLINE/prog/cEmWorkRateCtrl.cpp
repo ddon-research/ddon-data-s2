@@ -99,9 +99,16 @@ void cEmWorkRateCtrl::changeWorkRateNo(u32 statusNo, nStatusEnemy::WORKRATE_CHAN
     }
 }
 
-__attribute__((weak)) void cEmWorkRateCtrl::setEmWorkRateRes(rEmWorkRateTable* pRes) {
-    DDON_STUB("cEmWorkRateCtrl::setEmWorkRateRes")
-    /* stub */
+void cEmWorkRateCtrl::setEmWorkRateRes(rEmWorkRateTable* pRes) {
+    if (pRes == nullptr) {
+        return;
+    }
+    if (mpEmWorkRateTableRes != nullptr) {
+        mpEmWorkRateTableRes->release();
+        mpEmWorkRateTableRes = nullptr;
+    }
+    mpEmWorkRateTableRes = pRes;
+    pRes->addRef();
 }
 
 __attribute__((weak)) void cEmWorkRateCtrl::updateEmWorkRate() {

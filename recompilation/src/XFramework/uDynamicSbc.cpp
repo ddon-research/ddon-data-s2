@@ -124,9 +124,16 @@ __attribute__((weak)) MtVector3 uDynamicSbc::getTriangleNormal(u32 PartsIndex, u
     __builtin_unreachable();
 }
 
-__attribute__((weak)) bool uDynamicSbc::isUse() {
-    DDON_STUB("uDynamicSbc::isUse")
-    return {};
+bool uDynamicSbc::isUse() {
+    // Approximate from the ELF
+    if (mpOwner != nullptr) {
+        if (mpOwner->mpModel != nullptr) {
+            if (mFlgSetup) {
+                return ((mBeFlag & 7u) == 2) && ((mUnitAttr & 1u) == 1);
+            }
+        }
+    }
+    return false;
 }
 
 rDynamicSbc* uDynamicSbc::getStaticData() {

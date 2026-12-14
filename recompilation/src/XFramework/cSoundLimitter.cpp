@@ -48,13 +48,89 @@ void cSoundLimitter::setEnable(const bool enable) {
     }
 }
 
-__attribute__((weak)) void cSoundLimitter::setThreshold(const f32 threshold) {
-    DDON_STUB("cSoundLimitter::setThreshold")
-    /* stub */
+void cSoundLimitter::setThreshold(const f32 threshold) {
+    // Approximate from the ELF
+    if (-60.0f > threshold) {
+        mThreshold = -60.0f;
+        if (scePthreadMutexLock(&mParamSection.mCSection) != 0) {
+            abort();
+        }
+        f32 t0 = mThreshold;
+        if (-96.0f >= t0) {
+            mThresholdRatio = 0.0f;
+        } else {
+            mThresholdRatio = powf(10.0f, t0 / 20.0f);
+        }
+        if (-96.0f >= (mOutCeiling - t0)) {
+            mOutCeilingRatio = 0.0f;
+        } else {
+            mOutCeilingRatio = powf(10.0f, (mOutCeiling - t0) / 20.0f);
+        }
+        if (scePthreadMutexUnlock(&mParamSection.mCSection) != 0) {
+            abort();
+        }
+    } else {
+        mThreshold = !(threshold > 0.0f) ? threshold : 0.0f;
+        if (scePthreadMutexLock(&mParamSection.mCSection) != 0) {
+            abort();
+        }
+        f32 t0 = mThreshold;
+        if (-96.0f >= t0) {
+            mThresholdRatio = 0.0f;
+        } else {
+            mThresholdRatio = powf(10.0f, t0 / 20.0f);
+        }
+        if (-96.0f >= (mOutCeiling - t0)) {
+            mOutCeilingRatio = 0.0f;
+        } else {
+            mOutCeilingRatio = powf(10.0f, (mOutCeiling - t0) / 20.0f);
+        }
+        if (scePthreadMutexUnlock(&mParamSection.mCSection) != 0) {
+            abort();
+        }
+    }
 }
 
-__attribute__((weak)) void cSoundLimitter::setOutCeiling(const f32 outCeiling) {
-    DDON_STUB("cSoundLimitter::setOutCeiling")
-    /* stub */
+void cSoundLimitter::setOutCeiling(const f32 outCeiling) {
+    // Approximate from the ELF
+    if (-30.0f > outCeiling) {
+        mOutCeiling = -30.0f;
+        if (scePthreadMutexLock(&mParamSection.mCSection) != 0) {
+            abort();
+        }
+        f32 t0 = mThreshold;
+        if (-96.0f >= t0) {
+            mThresholdRatio = 0.0f;
+        } else {
+            mThresholdRatio = powf(10.0f, t0 / 20.0f);
+        }
+        if (-96.0f >= (mOutCeiling - t0)) {
+            mOutCeilingRatio = 0.0f;
+        } else {
+            mOutCeilingRatio = powf(10.0f, (mOutCeiling - t0) / 20.0f);
+        }
+        if (scePthreadMutexUnlock(&mParamSection.mCSection) != 0) {
+            abort();
+        }
+    } else {
+        mOutCeiling = !(outCeiling > 0.0f) ? outCeiling : 0.0f;
+        if (scePthreadMutexLock(&mParamSection.mCSection) != 0) {
+            abort();
+        }
+        f32 t0 = mThreshold;
+        if (-96.0f >= t0) {
+            mThresholdRatio = 0.0f;
+        } else {
+            mThresholdRatio = powf(10.0f, t0 / 20.0f);
+        }
+        if (-96.0f >= (mOutCeiling - t0)) {
+            mOutCeilingRatio = 0.0f;
+        } else {
+            mOutCeilingRatio = powf(10.0f, (mOutCeiling - t0) / 20.0f);
+        }
+        if (scePthreadMutexUnlock(&mParamSection.mCSection) != 0) {
+            abort();
+        }
+    }
 }
 

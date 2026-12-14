@@ -100,9 +100,17 @@ __attribute__((weak)) void uScrollCollisionGeometryGroupModel::moveAfter() {
     /* stub */
 }
 
-__attribute__((weak)) bool uScrollCollisionGeometryGroupModel::registResource(rGeometry2Group* pRGeometry2) {
-    DDON_STUB("uScrollCollisionGeometryGroupModel::registResource")
-    return {};
+bool uScrollCollisionGeometryGroupModel::registResource(rGeometry2Group* pRGeometry2) {
+    if (mpRGeometryGroup != nullptr) {
+        mpRGeometryGroup->release();
+        mpRGeometryGroup = nullptr;
+    }
+    mpRGeometryGroup = pRGeometry2;
+    if (pRGeometry2 != nullptr) {
+        pRGeometry2->addRef();
+    }
+    registMemberToUnit();
+    return true;
 }
 
 rGeometry2Group* uScrollCollisionGeometryGroupModel::getRegistResource() {

@@ -292,9 +292,22 @@ __attribute__((weak)) void cpOcdCtrl::setOcdList(u32 bank, cOcdInfo* pList, u32 
     /* stub */
 }
 
-__attribute__((weak)) void cpOcdCtrl::setStatusCommonParamRes(rOcdStatusParamRes* pRes) {
-    DDON_STUB("cpOcdCtrl::setStatusCommonParamRes")
-    /* stub */
+void cpOcdCtrl::setStatusCommonParamRes(rOcdStatusParamRes* pRes) {
+    if (isInvalid()) {
+        return;
+    }
+    if (pRes == nullptr) {
+        return;
+    }
+    if (pRes == mpOcdStatusCommonParamRes) {
+        return;
+    }
+    if (mpOcdStatusCommonParamRes != nullptr) {
+        mpOcdStatusCommonParamRes->release();
+        mpOcdStatusCommonParamRes = nullptr;
+    }
+    mpOcdStatusCommonParamRes = pRes;
+    pRes->addRef();
 }
 
 __attribute__((weak)) const cOcdStatusParamRes* cpOcdCtrl::getOcdStatusParamResData(u32 OcdUID) {
@@ -302,14 +315,67 @@ __attribute__((weak)) const cOcdStatusParamRes* cpOcdCtrl::getOcdStatusParamResD
     return nullptr;
 }
 
-__attribute__((weak)) void cpOcdCtrl::setStatusParamRes(rOcdStatusParamRes* pRes) {
-    DDON_STUB("cpOcdCtrl::setStatusParamRes")
-    /* stub */
+void cpOcdCtrl::setStatusParamRes(rOcdStatusParamRes* pRes) {
+    if (isInvalid()) {
+        return;
+    }
+    if (pRes == nullptr) {
+        return;
+    }
+    if (pRes == mpOcdStatusParamRes) {
+        return;
+    }
+    if (mpOcdStatusParamRes != nullptr) {
+        mpOcdStatusParamRes->release();
+        mpOcdStatusParamRes = nullptr;
+    }
+    mpOcdStatusParamRes = pRes;
+    pRes->addRef();
+    setupStatusParam();
 }
 
-__attribute__((weak)) void cpOcdCtrl::setImmuneParamRes(rOcdImmuneParamRes* pRes) {
-    DDON_STUB("cpOcdCtrl::setImmuneParamRes")
-    /* stub */
+void cpOcdCtrl::setImmuneParamRes(rOcdImmuneParamRes* pRes) {
+    // Approximate from the ELF
+    if (!isInvalid()) {
+        if (pRes != nullptr) {
+            if (pRes != mpOcdImmuneParamRes) {
+                if (mpOcdImmuneParamRes != nullptr) {
+                    mpOcdImmuneParamRes->release();
+                    mpOcdImmuneParamRes = nullptr;
+                }
+                mpOcdImmuneParamRes = pRes;
+                pRes->addRef();
+                u32 dataNum = pRes->getDataNum();
+                if (dataNum != 0) {
+                    for (unsigned int i0_3 = 0;;) {
+                        cOcdImmuneParamRes* t0 = pRes->getData(i0_3);
+                        if (t0 != nullptr) {
+                            if (((t0->getOcdUID() >> 12) & 15u) > 6u) {
+                                break;
+                            } else {
+                                if (mOcdList[(t0->getOcdUID() >> 12) & 15u].mLength != 0) {
+                                    if (((t0->getOcdUID() & 0xFFFF0FFFu) - 1u) >= mOcdList[(t0->getOcdUID() >> 12) & 15u].mLength) {
+                                        break;
+                                    } else {
+                                        if (mOcdList[(t0->getOcdUID() >> 12) & 15u].getBuffer()[static_cast<int>((t0->getOcdUID() & 0xFFFF0FFFu) - 1u)] != nullptr) {
+                                            if (t0->getOcdUID() == (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mOcdList[(t0->getOcdUID() >> 12) & 15u].getBuffer()[static_cast<int>((t0->getOcdUID() & 0xFFFF0FFFu) - 1u)]) + 16))) {
+                                                static_cast<cOcdInfo*>(mOcdList[(t0->getOcdUID() >> 12) & 15u].getBuffer()[static_cast<int>((t0->getOcdUID() & 0xFFFF0FFFu) - 1u)])->setImuuneParamRes(*t0);
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                        if ((i0_3 + 1u) < dataNum) {
+                            i0_3 += 1u;
+                        } else {
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 MtTypedArray<cOcdInfo>& cpOcdCtrl::getOcdList(u32 bank) {
@@ -395,8 +461,48 @@ __attribute__((weak)) void cpOcdCtrl::checkTimerEndNextOcd(cOcdInfo* pOcdInfo) {
 }
 
 __attribute__((weak)) void cpOcdCtrl::checkReqestOcdMode(cOcdInfo* pOcdInfo) {
-    DDON_STUB("cpOcdCtrl::checkReqestOcdMode")
-    /* stub */
+    // Approximate from the ELF
+    if (pOcdInfo == nullptr) {
+        return;
+    }
+    if (pOcdInfo->mpObjCondition == nullptr) {
+        return;
+    }
+    switch (static_cast<unsigned int>(pOcdInfo->getOcdModeReq() - 1)) {
+        case 0:
+        {
+            pOcdInfo->setOcdReqResult(checkOcdInit(pOcdInfo));
+            break;
+        }
+        case 1:
+        {
+            if (pOcdInfo->mpObjCondition->isEnableFinal()) {
+                pOcdInfo->setOcdReqResult(static_cast<nObjCondition::OCD_MODE_REQ_RESULT>(static_cast<unsigned long>(pOcdInfo->mpObjCondition->isEnableEndAction()) | 4));
+            } else {
+                pOcdInfo->setOcdReqResult(nObjCondition::OCD_RESULT_NONE);
+            }
+            break;
+        }
+        case 2:
+        {
+            pOcdInfo->setOcdReqResult(!pOcdInfo->mpObjCondition->isEnableMultiInit() ? nObjCondition::OCD_RESULT_NONE : nObjCondition::OCD_RESULT_MULTI);
+            break;
+        }
+        case 3:
+        {
+            if (pOcdInfo->mpObjCondition->isEnableFinal()) {
+                pOcdInfo->setOcdReqResult(static_cast<nObjCondition::OCD_MODE_REQ_RESULT>(pOcdInfo->mpObjCondition->isEnableEndAction() + 7));
+            } else {
+                pOcdInfo->setOcdReqResult(nObjCondition::OCD_RESULT_NONE);
+            }
+            break;
+        }
+        default:
+        {
+            pOcdInfo->setOcdReqResult(nObjCondition::OCD_RESULT_NONE);
+            break;
+        }
+    }
 }
 
 __attribute__((weak)) nObjCondition::OCD_MODE_REQ_RESULT cpOcdCtrl::checkOcdInit(const cOcdInfo* pOcdInfo) {
@@ -709,8 +815,9 @@ void cpOcdCtrl::addOcdSystemFlag(u32 flag) {
 bool cpOcdCtrl::isOcdSystemFlagActive(nObjCondition::OCD_SYSTEM_FLAG flag) const {
     if (mIsInvalid) {
         return false;
+    } else {
+        return (flag & mOcdSystemFlag) != 0;
     }
-    return (mOcdSystemFlag & flag) != 0;
 }
 
 void cpOcdCtrl::cancelOcdReqest() {
@@ -849,9 +956,22 @@ __attribute__((weak)) u32 cpOcdCtrl::checkResetActOcd(const cOcdActiveReqArray& 
     return {};
 }
 
-__attribute__((weak)) void cpOcdCtrl::setOcdElectricRes(rOcdElectricParam* pResOcdElec) {
-    DDON_STUB("cpOcdCtrl::setOcdElectricRes")
-    /* stub */
+void cpOcdCtrl::setOcdElectricRes(rOcdElectricParam* pResOcdElec) {
+    if (mIsInvalid) {
+        return;
+    }
+    if (pResOcdElec == mpOcdElectricParam) {
+        return;
+    }
+    if (mpOcdElectricParam != nullptr) {
+        mpOcdElectricParam->release();
+        mpOcdElectricParam = nullptr;
+    }
+    mpOcdElectricParam = pResOcdElec;
+    if (pResOcdElec == nullptr) {
+        return;
+    }
+    pResOcdElec->addRef();
 }
 
 void cpOcdCtrl::registOcdShader(nDDOShader::SHADER_MODE_ENUM shaderType, u32 priority, s32 lv) {

@@ -44,9 +44,16 @@ void cpEmDmgTimer::setOwner(MtObject* pOwner) {
     mpModel = static_cast<uDDOModel*>(pOwner);
 }
 
-__attribute__((weak)) void cpEmDmgTimer::setResource(rEmDmgTimerTbl* pRes) {
-    DDON_STUB("cpEmDmgTimer::setResource")
-    /* stub */
+void cpEmDmgTimer::setResource(rEmDmgTimerTbl* pRes) {
+    if (mprEmDmgTimer != nullptr) {
+        mprEmDmgTimer->release();
+        mprEmDmgTimer = nullptr;
+    }
+    mprEmDmgTimer = pRes;
+    if (pRes == nullptr) {
+        return;
+    }
+    pRes->addRef();
 }
 
 void cpEmDmgTimer::setup() {

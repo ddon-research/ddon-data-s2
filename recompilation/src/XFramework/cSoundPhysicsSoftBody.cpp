@@ -22,9 +22,16 @@ cSoundPhysicsSoftBody::~cSoundPhysicsSoftBody() {
     mpRes = nullptr;
 }
 
-__attribute__((weak)) void cSoundPhysicsSoftBody::setResource(rSoundPhysicsSoftBody* pRes) {
-    DDON_STUB("cSoundPhysicsSoftBody::setResource")
-    /* stub */
+void cSoundPhysicsSoftBody::setResource(rSoundPhysicsSoftBody* pRes) {
+    if (pRes == nullptr) {
+        return;
+    }
+    if (mpRes != nullptr) {
+        mpRes->release();
+        mpRes = nullptr;
+    }
+    mpRes = pRes;
+    pRes->addRef();
 }
 
 __attribute__((weak)) void cSoundPhysicsSoftBody::requestSe(u32 id, f32 physics_param, uCoord* pCoord, s32 jointNo, uintptr thisId) {

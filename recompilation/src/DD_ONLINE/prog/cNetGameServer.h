@@ -189,6 +189,7 @@ class cContextInterface;
 class cEditChargeInfoUpdator;
 class cEditParam;
 class cItemParam;
+class cLayoutSetEnemy;
 class cMainQuestManager;
 class cMenuBlackList;
 class cMenuCancelClanScoutEntry;
@@ -222,6 +223,7 @@ class cSeedLoginSvConnection;
 namespace nJobParam { class cHumanBaseInfo; }
 namespace nJobParam { class cJobInfo; }
 namespace nNet { struct stPawnFeedback; }
+namespace nQuest { class SCHEDULE_ID; }
 namespace nSessionManager { class cNetSessionManager; }
 namespace nUserSession { class CPacket_S2C_ACHIEVEMENT_GET_FURNITURE_REWARD_LIST_RES; }
 namespace nUserSession { class CPacket_S2C_ACHIEVEMENT_GET_PROGRESS_LIST_RES; }
@@ -684,6 +686,9 @@ using u16 = unsigned short;
 using u32 = unsigned int;
 using u64 = __uint64_t;
 using u8 = unsigned char;
+
+// Functions the classes below befriend, declared first
+namespace nQuest { bool isDispActiveQuest(SCHEDULE_ID ScheduleId); }
 
 class cCompleteQuest : public MtObject
 {
@@ -2512,6 +2517,7 @@ class cNetGameServer : public MtObject
     friend class cContextInterface;
     friend class cEditChargeInfoUpdator;
     friend class cItemParam;
+    friend class cLayoutSetEnemy;
     friend class cMainQuestManager;
     friend class cMenuBlackList;
     friend class cMenuCancelClanScoutEntry;
@@ -2543,6 +2549,7 @@ class cNetGameServer : public MtObject
     friend class cQuestTask;
     friend class cSeedGameSvConnection;
     friend class cSeedLoginSvConnection;
+    friend bool nQuest::isDispActiveQuest(nQuest::SCHEDULE_ID ScheduleId);
     friend class nSessionManager::cNetSessionManager;
     friend class sBazaarManager;
     friend class sClanKyoten;
@@ -5185,6 +5192,23 @@ inline cEditSalonInfo::cEditSalonInfo() {
     this->mEditPrice = 5;
 }
 
+inline cGameTimeWeatherMoonInfo::cGameTimeWeatherMoonInfo() {
+    this->mBaseInfo.m_unGameTimeOneDayMin = 90;
+    this->mBaseInfo.m_unGameTimeYearMonth = 12;
+    this->mBaseInfo.m_unGameTimeMonthDay = 30;
+    this->mBaseInfo.m_unGameTimeDayHour = 24;
+    this->mBaseInfo.m_unGameTimeWeekDay = 7;
+    this->mBaseInfo.m_unGameTimeMoonAge = 30;
+    this->mBaseInfo.m_unOriginalWeek = 0;
+    this->mBaseInfo.m_unOriginalMoonAge = 0;
+    this->mBaseInfo.m_llOriginalGameTimeSec = 0;
+    this->mBaseInfo.m_llOriginalRealTimeSec = 0;
+    this->mMoonAgeLoopSec = 0x127500;
+    this->mWeatherLoops.::MtArray::mAutoDelete = true;
+    this->mWeatherSchedules.::MtArray::mAutoDelete = true;
+    this->mMoonSchedules.::MtArray::mAutoDelete = true;
+}
+
 inline void* cNetGameServer::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -5523,6 +5547,9 @@ inline cPawnListParam::cPawnListParam() {
     this->m_ucCraftCount = 0;
     this->m_nPawnId = 0;
     this->m_unSlotNo = 0;
+    this->mpRentedCacheData = nullptr;
+    this->mpRegisterdCacheData = nullptr;
+    this->mpMyCacheData = nullptr;
 }
 
 inline void* cPawnVoiceData::operator new(size_t sz, void* p_addr) {

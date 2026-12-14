@@ -144,7 +144,7 @@ void uShlHitReactionConditionStick::initSub() {
     if (getOwner() == nullptr) {
         return;
     }
-    mHitReaction.mCheckHitEfcCtrl[0].uId = getOwner()->mUnitParam;
+    mHitReaction.mCheckHitEfcCtrl[0].uId = getOwner()->getUnitParam();
     mHitReaction.mCheckHitEfcCtrl[0].clearTimer = 2.0f;
 }
 
@@ -175,7 +175,7 @@ void uShlHitReactionSpline::initSub() {
     if (getOwner() == nullptr) {
         return;
     }
-    mHitReaction.mCheckHitEfcCtrl[0].uId = getOwner()->mUnitParam;
+    mHitReaction.mCheckHitEfcCtrl[0].uId = getOwner()->getUnitParam();
     mHitReaction.mCheckHitEfcCtrl[0].clearTimer = 2.0f;
 }
 
@@ -211,7 +211,7 @@ void uShlHitReactionStick::initSub() {
     if (getOwner() == nullptr) {
         return;
     }
-    mHitReaction.mCheckHitEfcCtrl[0].uId = getOwner()->mUnitParam;
+    mHitReaction.mCheckHitEfcCtrl[0].uId = getOwner()->getUnitParam();
     mHitReaction.mCheckHitEfcCtrl[0].clearTimer = 2.0f;
 }
 

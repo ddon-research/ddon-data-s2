@@ -812,11 +812,7 @@ __attribute__((weak)) MtObject* uGodRaysFilter::MyDTI::newInstance() const {
 }
 
 void uGodRaysFilter::GodRaysParam::init() {
-    // Approximate from the ELF
-    mColor.x = MtVector4::One.x;
-    mColor.y = MtVector4::One.y;
-    mColor.z = MtVector4::One.z;
-    mColor.w = MtVector4::One.w;
+    mColor = MtVector4::One;
     mDirection.x = MtVector3::AxisY.x;
     mDirection.y = MtVector3::AxisY.y;
     mDirection.z = MtVector3::AxisY.z;
@@ -1098,9 +1094,16 @@ u32 uRadialBlurFilter::getBlendStateType() {
 
 static auto ddon_emit_0x01b5e9f0 __attribute__((used)) = &uRadialBlurFilter::getMaskTexture;
 
-__attribute__((weak)) void uRadialBlurFilter::setMaskTexture(rTexture* ptex) {
-    DDON_STUB("uRadialBlurFilter::setMaskTexture")
-    /* stub */
+void uRadialBlurFilter::setMaskTexture(rTexture* ptex) {
+    if (mParam.mpMaskTexture != nullptr) {
+        mParam.mpMaskTexture->release();
+        mParam.mpMaskTexture = nullptr;
+    }
+    mParam.mpMaskTexture = ptex;
+    if (ptex == nullptr) {
+        return;
+    }
+    ptex->addRef();
 }
 
 __attribute__((weak)) const MtFloat2 uRadialBlurFilter::getMaskLT() {

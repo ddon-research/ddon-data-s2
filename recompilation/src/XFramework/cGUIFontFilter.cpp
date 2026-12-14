@@ -218,17 +218,19 @@ bool cGUIFontFilterGradationOverlay::isChangeLine() const {
 
 static auto ddon_emit_0x01bd6db0 __attribute__((used)) = &cGUIFontFilterGradationOverlay::getTexture;
 
-__attribute__((weak)) void cGUIFontFilterGradationOverlay::setTexture(rTexture* pTexture) {
-    if (mpTexture != pTexture) {
-        if (mpTexture != nullptr) {
-            mpTexture->release();
-            mpTexture = nullptr;
-        }
-        mpTexture = pTexture;
-        if (mpTexture != nullptr) {
-            mpTexture->addRef();
-        }
+void cGUIFontFilterGradationOverlay::setTexture(rTexture* pTexture) {
+    if (pTexture == mpTexture) {
+        return;
     }
+    if (mpTexture != nullptr) {
+        mpTexture->release();
+        mpTexture = nullptr;
+    }
+    mpTexture = pTexture;
+    if (pTexture == nullptr) {
+        return;
+    }
+    pTexture->addRef();
 }
 
 inline cGUIFontFilterGradationOverlay::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -368,9 +370,19 @@ void cGUIFontFilterTextureBlend::setType(u32 type) {
     mType = type;
 }
 
-__attribute__((weak)) void cGUIFontFilterTextureBlend::setTexture(rTexture* pTexture) {
-    DDON_STUB("cGUIFontFilterTextureBlend::setTexture")
-    /* stub */
+void cGUIFontFilterTextureBlend::setTexture(rTexture* pTexture) {
+    if (pTexture == mpTexture) {
+        return;
+    }
+    if (mpTexture != nullptr) {
+        mpTexture->release();
+        mpTexture = nullptr;
+    }
+    mpTexture = pTexture;
+    if (pTexture == nullptr) {
+        return;
+    }
+    pTexture->addRef();
 }
 
 inline cGUIFontFilterTextureBlend::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

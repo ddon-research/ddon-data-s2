@@ -27,7 +27,6 @@ cFSMRelate::cFSMRelate() {
 }
 
 cFSMRelate::~cFSMRelate() {
-    // Approximate from the ELF
 }
 
 void cFSMRelate::createProperty(MtPropertyList& s) {

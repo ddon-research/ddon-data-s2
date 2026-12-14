@@ -138,6 +138,26 @@ MtObject* cQuestSvReqGetAreaBonusList::MyDTI::newInstance() const {
     return new (16u) cQuestSvReqGetAreaBonusList;
 }
 
+const MtDTI& cQuestSvReqGetAreaInfoList::getDTI() const {
+    return cQuestSvReqGetAreaInfoList::DTI;
+}
+
+u32 cQuestSvReqGetAreaInfoList::getComId() const {
+    return 50;
+}
+
+bool cQuestSvReqGetAreaInfoList::serverRequest() const {
+    return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getAreaInfoList();
+}
+
+inline cQuestSvReqGetAreaInfoList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cQuestSvReqGetAreaInfoList::MyDTI cQuestSvReqGetAreaInfoList::DTI("cQuestSvReqGetAreaInfoList", &::cQuestSvRequest::DTI, 40ul, 0u, 0u);
+
+MtObject* cQuestSvReqGetAreaInfoList::MyDTI::newInstance() const {
+    return new (16u) cQuestSvReqGetAreaInfoList;
+}
+
 const MtDTI& cQuestSvReqGetAreaQuestInfoList::getDTI() const {
     return cQuestSvReqGetAreaQuestInfoList::DTI;
 }
@@ -188,6 +208,31 @@ cQuestSvReqGetCycleContentsBorderRewardList::MyDTI cQuestSvReqGetCycleContentsBo
 __attribute__((weak)) MtObject* cQuestSvReqGetCycleContentsBorderRewardList::MyDTI::newInstance() const {
     DDON_STUB("cQuestSvReqGetCycleContentsBorderRewardList::MyDTI::newInstance")
     return nullptr;
+}
+
+const MtDTI& cQuestSvReqGetCycleContentsNewsList::getDTI() const {
+    return cQuestSvReqGetCycleContentsNewsList::DTI;
+}
+
+u32 cQuestSvReqGetCycleContentsNewsList::getComId() const {
+    return 128;
+}
+
+bool cQuestSvReqGetCycleContentsNewsList::serverRequest() const {
+    return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCycleContentsList();
+}
+
+__attribute__((weak)) void cQuestSvReqGetCycleContentsNewsList::executeCallbackFunc(u32 errorCode) {
+    DDON_STUB("cQuestSvReqGetCycleContentsNewsList::executeCallbackFunc")
+    /* stub */
+}
+
+inline cQuestSvReqGetCycleContentsNewsList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
+
+cQuestSvReqGetCycleContentsNewsList::MyDTI cQuestSvReqGetCycleContentsNewsList::DTI("cQuestSvReqGetCycleContentsNewsList", &::cQuestSvRequest::DTI, 40ul, 0u, 0u);
+
+MtObject* cQuestSvReqGetCycleContentsNewsList::MyDTI::newInstance() const {
+    return new (16u) cQuestSvReqGetCycleContentsNewsList;
 }
 
 const MtDTI& cQuestSvReqGetCycleContentsPointList::getDTI() const {

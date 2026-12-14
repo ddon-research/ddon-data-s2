@@ -69,9 +69,16 @@ MtUI* sVibration::createUI(MtProperty& prop) {
 
 static auto ddon_emit_0x01ba9540 __attribute__((used)) = &sVibration::getVibration;
 
-__attribute__((weak)) void sVibration::setVibration(rVibration* pVibration) {
-    DDON_STUB("sVibration::setVibration")
-    /* stub */
+void sVibration::setVibration(rVibration* pVibration) {
+    if (mpVibration != nullptr) {
+        mpVibration->release();
+        mpVibration = nullptr;
+    }
+    mpVibration = pVibration;
+    if (pVibration == nullptr) {
+        return;
+    }
+    pVibration->addRef();
 }
 
 u32 sVibration::getPadVibrationNum() const {

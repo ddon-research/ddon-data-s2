@@ -3670,18 +3670,9 @@ bool cSetInfoOmWall::applyParam(cOmControl::InputLot& param) const {
     param.mNavOBB.coord.m[0].y = mNavOBB.coord.m[0].y;
     param.mNavOBB.coord.m[0].z = mNavOBB.coord.m[0].z;
     param.mNavOBB.coord.m[0].w = mNavOBB.coord.m[0].w;
-    param.mNavOBB.coord.m[1].x = mNavOBB.coord.m[1].x;
-    param.mNavOBB.coord.m[1].y = mNavOBB.coord.m[1].y;
-    param.mNavOBB.coord.m[1].z = mNavOBB.coord.m[1].z;
-    param.mNavOBB.coord.m[1].w = mNavOBB.coord.m[1].w;
-    param.mNavOBB.coord.m[2].x = mNavOBB.coord.m[2].x;
-    param.mNavOBB.coord.m[2].y = mNavOBB.coord.m[2].y;
-    param.mNavOBB.coord.m[2].z = mNavOBB.coord.m[2].z;
-    param.mNavOBB.coord.m[2].w = mNavOBB.coord.m[2].w;
-    param.mNavOBB.coord.m[3].x = mNavOBB.coord.m[3].x;
-    param.mNavOBB.coord.m[3].y = mNavOBB.coord.m[3].y;
-    param.mNavOBB.coord.m[3].z = mNavOBB.coord.m[3].z;
-    param.mNavOBB.coord.m[3].w = mNavOBB.coord.m[3].w;
+    param.mNavOBB.coord.m[1] = mNavOBB.coord.m[1];
+    param.mNavOBB.coord.m[2] = mNavOBB.coord.m[2];
+    param.mNavOBB.coord.m[3] = mNavOBB.coord.m[3];
     return true;
 }
 

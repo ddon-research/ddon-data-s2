@@ -613,10 +613,6 @@ const MtDTI& cpDDMrlMgr::cMaterialAnimationRequestData::getDTI() const {
     return cpDDMrlMgr::cMaterialAnimationRequestData::DTI;
 }
 
-cpDDMrlMgr::cMaterialAnimationRequestData::~cMaterialAnimationRequestData() {
-    // Approximate from the ELF
-}
-
 inline cpDDMrlMgr::cMaterialAnimationRequestData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cpDDMrlMgr::cMaterialAnimationRequestData::MyDTI cpDDMrlMgr::cMaterialAnimationRequestData::DTI("cpDDMrlMgr::cMaterialAnimationRequestData", &::MtObject::DTI, 32ul, 0u, 0u);

@@ -53,9 +53,32 @@ __attribute__((weak)) void MtGeomCapsule::createProperty(MtPropertyList& s) {
     /* stub */
 }
 
-__attribute__((weak)) void MtGeomCapsule::getBoundingAABB(MtAABB& aabb) const {
-    DDON_STUB("MtGeomCapsule::getBoundingAABB")
-    /* stub */
+void MtGeomCapsule::getBoundingAABB(MtAABB& aabb) const {
+    // Approximate from the ELF
+    const f32 t0 = mCapsule.p0.x;
+    const f32 t1 = mCapsule.p0.y;
+    const f32 t2 = mCapsule.p1.x;
+    const f32 t3 = mCapsule.p1.y;
+    const f32 t4 = mCapsule.p0.z;
+    const f32 t5 = mCapsule.p1.z;
+    aabb.minpos.x = !(t2 > t0) ? t2 : t0;
+    aabb.minpos.y = !(t3 > t1) ? t3 : t1;
+    aabb.minpos.z = !(t5 > t4) ? t5 : t4;
+    aabb.minpos.pad_ = 0.0f;
+    const f32 t6 = mCapsule.p0.x;
+    const f32 t7 = mCapsule.p0.y;
+    const f32 t8 = mCapsule.p1.x;
+    const f32 t9 = mCapsule.p1.y;
+    const f32 t10 = mCapsule.p0.z;
+    const f32 t11 = mCapsule.p1.z;
+    aabb.maxpos.pad_ = 0.0f;
+    const f32 t12 = mCapsule.r;
+    aabb.minpos.x = (!(t2 > t0) ? t2 : t0) - t12;
+    aabb.minpos.y = (!(t3 > t1) ? t3 : t1) - t12;
+    aabb.minpos.z = (!(t5 > t4) ? t5 : t4) - t12;
+    aabb.maxpos.x = t12 + (!(t6 > t8) ? t8 : t6);
+    aabb.maxpos.y = t12 + (!(t7 > t9) ? t9 : t7);
+    aabb.maxpos.z = t12 + (!(t10 > t11) ? t11 : t10);
 }
 
 __attribute__((weak)) void MtGeomCapsule::getBoundingSphere(MtSphere& sphere) const {

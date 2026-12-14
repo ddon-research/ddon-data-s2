@@ -49,8 +49,94 @@ void* uGUIMissionResult::operator new(size_t sz, u32 align) {
 }
 
 __attribute__((noinline)) uGUIMissionResult::~uGUIMissionResult() {
-    DDON_STUB("uGUIMissionResult::~uGUIMissionResult")
-    /* stub */
+    // Approximate from the ELF
+    if (mpGUIRes != nullptr) {
+        mpGUIRes->release();
+        mpGUIRes = nullptr;
+    }
+    if (mpGUISystemMsg != nullptr) {
+        mpGUISystemMsg->kill();
+        mpGUISystemMsg = nullptr;
+    }
+    if (mpGUIPopDetail != nullptr) {
+        mpGUIPopDetail->kill();
+        mpGUIPopDetail = nullptr;
+    }
+    if (mResultData.mResPointList.mLength != 0) {
+        u32 v0_0 = mResultData.mResPointList.mLength;
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (mResultData.mResPointList.mpArray[i0_3] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                delete mResultData.mResPointList.mpArray[i0_3];
+                v1_0 = mResultData.mResPointList.mLength;
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mResultData.mResPointList.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mResultData.mResPointList.mpArray));
+    }
+    mResultData.mResPointList.mpArray = nullptr;
+    mResultData.mResPointList.mBufsiz = 0;
+    mResultData.mResPointList.mLength = 0;
+    if (mResultData.mRewardList.mLength != 0) {
+        u32 v3_0 = mResultData.mRewardList.mLength;
+        unsigned int i3_3 = 0;
+        u32 v4_0;
+        for (;;) {
+            if (mResultData.mRewardList.mpArray[i3_3] == nullptr) {
+                v4_0 = v3_0;
+            } else {
+                delete mResultData.mRewardList.mpArray[i3_3];
+                v4_0 = mResultData.mRewardList.mLength;
+            }
+            if ((i3_3 + 1u) < v4_0) {
+                v3_0 = v4_0;
+                i3_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mResultData.mRewardList.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mResultData.mRewardList.mpArray));
+    }
+    mResultData.mRewardList.mpArray = nullptr;
+    mResultData.mRewardList.mBufsiz = 0;
+    mResultData.mRewardList.mLength = 0;
+    if (mResultData.mDestRewardList.mLength != 0) {
+        u32 v6_0 = mResultData.mDestRewardList.mLength;
+        unsigned int i6_3 = 0;
+        u32 v7_0;
+        for (;;) {
+            if (mResultData.mDestRewardList.mpArray[i6_3] == nullptr) {
+                v7_0 = v6_0;
+            } else {
+                delete mResultData.mDestRewardList.mpArray[i6_3];
+                v7_0 = mResultData.mDestRewardList.mLength;
+            }
+            if ((i6_3 + 1u) < v7_0) {
+                v6_0 = v7_0;
+                i6_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mResultData.mDestRewardList.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mResultData.mDestRewardList.mpArray));
+    }
+    mResultData.mDestRewardList.mpArray = nullptr;
+    mResultData.mDestRewardList.mBufsiz = 0;
+    mResultData.mDestRewardList.mLength = 0;
 }
 
 bool uGUIMissionResult::loadResource() {
@@ -177,9 +263,22 @@ void uGUIMissionResult::updatePtr() {
     mpGUIPopDetail = nullptr;
 }
 
-__attribute__((weak)) void uGUIMissionResult::updateInit() {
-    DDON_STUB("uGUIMissionResult::updateInit")
-    /* stub */
+void uGUIMissionResult::updateInit() {
+    // Approximate from the ELF
+    mIsSetup = true;
+    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 | 16384u;
+    if ((t0 & 18439u) == 18434) {
+        if (((t0 | 16384u) & 18439u) != 18434) {
+            callbackChangeVisibleTrueToFalse();
+        }
+    }
+    mScrollList.setFocus(false);
+    if (mResultScrollItem[1].mpInstBase != nullptr) {
+        mResultScrollItem[1].mpInstBase->setVisible(false);
+    }
+    mNowTab = 0;
+    setRewardTab();
 }
 
 __attribute__((weak)) void uGUIMissionResult::updateWaitRwdDialog() {
@@ -285,8 +384,31 @@ void uGUIMissionResult::moveEvent() {
 }
 
 __attribute__((weak)) void uGUIMissionResult::evTabMove() {
-    DDON_STUB("uGUIMissionResult::evTabMove")
-    /* stub */
+    // Approximate from the ELF
+    mCountScoreT = 0.0f;
+    mCountScore = 0.0f;
+    mCountScoreTechB = 0.0f;
+    s32 t0 = mpCtrlTab->getCurrentPos();
+    unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t1 | 16384u;
+    if ((t1 & 18439u) == 18434) {
+        if (((t1 | 16384u) & 18439u) != 18434) {
+            callbackChangeVisibleTrueToFalse();
+        }
+    }
+    mScrollList.setFocus(false);
+    if (mResultScrollItem[1].mpInstBase != nullptr) {
+        mResultScrollItem[1].mpInstBase->setVisible(false);
+    }
+    if (t0 == 1) {
+        mNowTab = 1;
+        setScoreTab();
+    } else {
+        if (t0 == 0) {
+            mNowTab = 0;
+            setRewardTab();
+        }
+    }
 }
 
 u32 uGUIMissionResult::evVLCtrlMove(cControl::Message* msg) {
@@ -406,7 +528,7 @@ __attribute__((weak)) void uGUIMissionResult::initResultController() {
     /* stub */
 }
 
-void uGUIMissionResult::setRewardTab() {
+__attribute__((weak)) void uGUIMissionResult::setRewardTab() {
     // Approximate from the ELF
     mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
     setPlayingFlow(getFlow(3u), true);
@@ -507,7 +629,7 @@ void uGUIMissionResult::setRewardTab() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIMissionResult::updateRewardWait);
 }
 
-void uGUIMissionResult::setScoreTab() {
+__attribute__((weak)) void uGUIMissionResult::setScoreTab() {
     mTab.uGUIBase::cReferenceUITab::setFocus(1u, true, true);
     setPlayingFlow(getFlow(5u), true);
     setCommon();

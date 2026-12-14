@@ -97,8 +97,16 @@ cpCatchCtrl::cpCatchCtrl() {
 }
 
 cpCatchCtrl::~cpCatchCtrl() {
-    DDON_STUB("cpCatchCtrl::~cpCatchCtrl")
-    /* stub */
+    // Approximate from the ELF
+    if (mpCatchInfoParam != nullptr) {
+        mpCatchInfoParam->release();
+        mpCatchInfoParam = nullptr;
+    }
+    if (mpCaughtInfoParam == nullptr) {
+        return;
+    }
+    mpCaughtInfoParam->release();
+    mpCaughtInfoParam = nullptr;
 }
 
 void cpCatchCtrl::setOwner(MtObject* pOwner) {
@@ -106,14 +114,28 @@ void cpCatchCtrl::setOwner(MtObject* pOwner) {
     mpModel = static_cast<uDDOModel*>(pOwner);
 }
 
-__attribute__((weak)) void cpCatchCtrl::setResource(rCatchInfoParam* pRes) {
-    DDON_STUB("cpCatchCtrl::setResource")
-    /* stub */
+void cpCatchCtrl::setResource(rCatchInfoParam* pRes) {
+    if (mpCatchInfoParam != nullptr) {
+        mpCatchInfoParam->release();
+        mpCatchInfoParam = nullptr;
+    }
+    mpCatchInfoParam = pRes;
+    if (pRes == nullptr) {
+        return;
+    }
+    pRes->addRef();
 }
 
-__attribute__((weak)) void cpCatchCtrl::setResource(rCaughtInfoParam* pRes) {
-    DDON_STUB("cpCatchCtrl::setResource")
-    /* stub */
+void cpCatchCtrl::setResource(rCaughtInfoParam* pRes) {
+    if (mpCaughtInfoParam != nullptr) {
+        mpCaughtInfoParam->release();
+        mpCaughtInfoParam = nullptr;
+    }
+    mpCaughtInfoParam = pRes;
+    if (pRes == nullptr) {
+        return;
+    }
+    pRes->addRef();
 }
 
 __attribute__((weak)) void cpCatchCtrl::setup() {
@@ -412,10 +434,7 @@ void cpCatchCtrl::setThrowOm() {
     t3->mVelocity.pad_ = 0.0f;
     uDDOModel* t5 = mpModel;
     MtQuaternion frame104(cContextInterface::getOmReleaseQuat(t2->mContextInterface.mpContextInstance, t2->mContextInterface.mpContextCharacter));
-    t5->mQuat.x = frame104.x;
-    t5->mQuat.y = frame104.y;
-    t5->mQuat.z = frame104.z;
-    t5->mQuat.w = frame104.w;
+    t5->mQuat = frame104;
     cpActionManager* pc_act = mpModel->getActMgrPtr();
     pc_act->setAction(3u, false, 0u, 0u, 0u, 0u, 0.0f, 0.0f, 0.0f, 0.0f);
     if (t0 == nullptr) {

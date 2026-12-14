@@ -329,10 +329,6 @@ const MtDTI& rStageCustomPartsEx::Pattern::getDTI() const {
     return rStageCustomPartsEx::Pattern::DTI;
 }
 
-rStageCustomPartsEx::Pattern::~Pattern() {
-    // Approximate from the ELF
-}
-
 void rStageCustomPartsEx::Pattern::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mColorFogNo", &mColorFogNo, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mHemiSphLightNo", &mHemiSphLightNo, 0u, 0u);
@@ -350,10 +346,6 @@ MtObject* rStageCustomPartsEx::Pattern::MyDTI::newInstance() const {
 
 const MtDTI& rStageCustomPartsEx::ColorFog::getDTI() const {
     return rStageCustomPartsEx::ColorFog::DTI;
-}
-
-rStageCustomPartsEx::ColorFog::~ColorFog() {
-    // Approximate from the ELF
 }
 
 void rStageCustomPartsEx::ColorFog::createProperty(MtPropertyList& s) {
@@ -443,10 +435,6 @@ const MtDTI& rStageCustomPartsEx::HemiSphLight::getDTI() const {
     return rStageCustomPartsEx::HemiSphLight::DTI;
 }
 
-rStageCustomPartsEx::HemiSphLight::~HemiSphLight() {
-    // Approximate from the ELF
-}
-
 void rStageCustomPartsEx::HemiSphLight::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mLightColor", &mLightColor, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mRevColor", &mRevColor, 0u, 0u);
@@ -466,10 +454,6 @@ MtObject* rStageCustomPartsEx::HemiSphLight::MyDTI::newInstance() const {
 
 const MtDTI& rStageCustomPartsEx::InfiLight::getDTI() const {
     return rStageCustomPartsEx::InfiLight::DTI;
-}
-
-rStageCustomPartsEx::InfiLight::~InfiLight() {
-    // Approximate from the ELF
 }
 
 void rStageCustomPartsEx::InfiLight::createProperty(MtPropertyList& s) {
@@ -507,7 +491,6 @@ inline rStageCustomPartsEx::AreaParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* 
 rStageCustomPartsEx::AreaParam::MyDTI rStageCustomPartsEx::AreaParam::DTI("rStageCustomPartsEx::AreaParam", &::MtObject::DTI, 64ul, 0u, 0u);
 
 MtObject* rStageCustomPartsEx::AreaParam::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) rStageCustomPartsEx::AreaParam;
 }
 
@@ -535,16 +518,11 @@ inline rStageCustomPartsEx::InfoEx::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps,
 rStageCustomPartsEx::InfoEx::MyDTI rStageCustomPartsEx::InfoEx::DTI("rStageCustomPartsEx::InfoEx", &::rStageCustomParts::Info::DTI, 872ul, 0u, 0u);
 
 MtObject* rStageCustomPartsEx::InfoEx::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) rStageCustomPartsEx::InfoEx;
 }
 
 const MtDTI& rStageCustomPartsEx::FilterEx::getDTI() const {
     return rStageCustomPartsEx::FilterEx::DTI;
-}
-
-rStageCustomPartsEx::FilterEx::~FilterEx() {
-    // Approximate from the ELF
 }
 
 void rStageCustomPartsEx::FilterEx::createProperty(MtPropertyList& s) {

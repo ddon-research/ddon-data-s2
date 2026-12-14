@@ -190,9 +190,16 @@ void uSky::draw(cDraw* pdraw) {
 
 static auto ddon_emit_0x01b64e10 __attribute__((used)) = &uSky::getResource;
 
-__attribute__((weak)) void uSky::setResource(rSky* pres) {
-    DDON_STUB("uSky::setResource")
-    /* stub */
+void uSky::setResource(rSky* pres) {
+    if (mpResource != nullptr) {
+        mpResource->release();
+        mpResource = nullptr;
+    }
+    mpResource = pres;
+    if (pres == nullptr) {
+        return;
+    }
+    pres->addRef();
 }
 
 void uSky::setNorthAxis(uSky::NORTH_AXIS n) {
@@ -291,9 +298,16 @@ rStarCatalog* uSky::getStarCatalog() const {
     return mpStarCatalog;
 }
 
-__attribute__((weak)) void uSky::setStarCatalog(rStarCatalog* pres) {
-    DDON_STUB("uSky::setStarCatalog")
-    /* stub */
+void uSky::setStarCatalog(rStarCatalog* pres) {
+    if (mpStarCatalog != nullptr) {
+        mpStarCatalog->release();
+        mpStarCatalog = nullptr;
+    }
+    mpStarCatalog = pres;
+    if (pres != nullptr) {
+        pres->addRef();
+    }
+    createStar();
 }
 
 u32 uSky::getStarRandomSeed() const {

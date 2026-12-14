@@ -173,8 +173,8 @@ inline nNetwork::nRanking::Object::StateBase::MyDTI::MyDTI(MT_CTSTR class_name, 
 
 nNetwork::nRanking::Object::StateBase::MyDTI nNetwork::nRanking::Object::StateBase::DTI("nNetwork::nRanking::Object::StateBase", &::cStateMachineBase::StateBase::DTI, 72ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nNetwork::nRanking::Object::StateBase::MyDTI::newInstance() const {
-    return new (MtMemoryAllocator::getAllocator(nNetwork::nRanking::Object::StateBase::DTI)->memAlloc(sizeof(nNetwork::nRanking::Object::StateBase), 16u, nNetwork::nRanking::Object::StateBase::DTI.getID())) nNetwork::nRanking::Object::StateBase;
+MtObject* nNetwork::nRanking::Object::StateBase::MyDTI::newInstance() const {
+    return new (16u) ::nNetwork::nRanking::Object::StateBase;
 }
 
 template void TStateMachine<nNetwork::nRanking::Object>::initializeStateMachine(nNetwork::nRanking::Object*);

@@ -131,14 +131,35 @@ __attribute__((weak)) void uGUIRetry::initDown() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIRetry::initDownDialog() {
-    DDON_STUB("uGUIRetry::initDownDialog")
-    /* stub */
+void uGUIRetry::initDownDialog() {
+    // Approximate from the ELF
+    initDialog("救援要請せずに復活方法を選択します\nよろしいですか？\n<COL FF0000FF>戦闘不能状態になり、救助ができなくなります</COL>", static_cast<MT_CTSTR>(nullptr));
+    mIsDecide = false;
+    mIsCancel = false;
+    setInstanceVisible(static_cast<cGUIInstance*>(mpInstNullList), false);
+    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 | 2048u;
+    if ((t0 & 18439u) == 18434) {
+        if (((t0 | 2048u) & 18439u) != 18434) {
+            callbackChangeVisibleTrueToFalse();
+        }
+    }
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIRetry::updateConfirm);
 }
 
-__attribute__((weak)) void uGUIRetry::restartDown() {
-    DDON_STUB("uGUIRetry::restartDown")
-    /* stub */
+void uGUIRetry::restartDown() {
+    // Approximate from the ELF
+    mIsDecide = false;
+    mIsCancel = false;
+    setInstanceVisible(static_cast<cGUIInstance*>(mpInstNullList), true);
+    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 | 2048u;
+    if ((t0 & 18439u) == 18434) {
+        if (((t0 | 2048u) & 18439u) != 18434) {
+            callbackChangeVisibleTrueToFalse();
+        }
+    }
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIRetry::updateCountDown);
 }
 
 __attribute__((weak)) void uGUIRetry::initDialog(MT_CTSTR text, MT_CTSTR analyze) {
@@ -161,9 +182,37 @@ __attribute__((weak)) void uGUIRetry::restartRevive() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIRetry::hideRevive() {
-    DDON_STUB("uGUIRetry::hideRevive")
-    /* stub */
+void uGUIRetry::hideRevive() {
+    // Approximate from the ELF
+    uGUIRetrySelect* t0 = mpGUISelect;
+    if (t0 != nullptr) {
+        t0->setFlowId(1u);
+        unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 16) = t1 & 0xFFFFF7FFu;
+        if ((t1 & 18439u) == 18434) {
+            t0->callbackChangeVisibleTrueToFalse();
+            unsigned int t2 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t2 & 0xFFFFF7FFu;
+            if ((t2 & 18439u) == 18434) {
+                callbackChangeVisibleTrueToFalse();
+            }
+            mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIRetry::updateHide);
+        } else {
+            unsigned int t2 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t2 & 0xFFFFF7FFu;
+            if ((t2 & 18439u) == 18434) {
+                callbackChangeVisibleTrueToFalse();
+            }
+            mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIRetry::updateHide);
+        }
+    } else {
+        unsigned int t2 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t2 & 0xFFFFF7FFu;
+        if ((t2 & 18439u) == 18434) {
+            callbackChangeVisibleTrueToFalse();
+        }
+        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIRetry::updateHide);
+    }
 }
 
 __attribute__((weak)) void uGUIRetry::setTimer(s32 timer) {

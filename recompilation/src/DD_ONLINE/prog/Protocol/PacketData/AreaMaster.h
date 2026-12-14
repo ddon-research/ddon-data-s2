@@ -585,12 +585,7 @@ inline void* CDataSpotInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataSpotInfo::CDataSpotInfo() {
-    this->m_bIsRelease = false;
-    this->m_bIsNew = false;
-    this->m_unStageID = 0;
-    this->m_unSpotID = 0;
-    this->m_unTextIndex = 0;
+inline CDataSpotInfo::CDataSpotInfo() : m_bIsRelease(false), m_bIsNew(false), m_unStageID(0u), m_unSpotID(0u), m_unTextIndex(0u) {
     this->m_unQuickPartyPopularity = 0;
 }
 

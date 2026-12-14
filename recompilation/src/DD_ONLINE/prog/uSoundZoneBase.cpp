@@ -262,11 +262,7 @@ cZoneLayout* uSoundZoneBase::getZoneLayout() {
 }
 
 void uSoundZoneBase::setQuat(MtQuaternion& quat) {
-    // Approximate from the ELF
-    mQuat.x = quat.x;
-    mQuat.y = quat.y;
-    mQuat.z = quat.z;
-    mQuat.w = quat.w;
+    mQuat = quat;
 }
 
 uSoundZoneBase::cGroupManager* uSoundZoneBase::getGroupManagerFromLayout(nZone::cLayoutElement* pLayoutElement) {

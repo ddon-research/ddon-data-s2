@@ -338,9 +338,41 @@ void uGUIGPShop::updateHistory() {
     updateStatusMenuPointer();
 }
 
-__attribute__((weak)) void uGUIGPShop::updateChangePage() {
-    DDON_STUB("uGUIGPShop::updateChangePage")
-    /* stub */
+void uGUIGPShop::updateChangePage() {
+    // Approximate from the ELF
+    if (mRoutine != 2) {
+        if (mRoutine == 1) {
+            mCount = mCount - mDeltaTime;
+            if (0.0f >= mCount) {
+                mCount = 0.2f;
+                mRoutine = 2;
+            }
+        } else {
+            if (mRoutine == 0) {
+                mRoutine = 1;
+                mCount = sMain::getInstance()->getFps() * 0.3f;
+                unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+                *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t1 & 0xFFFFBFFFu;
+                if ((t1 & 18439u) == 18434) {
+                    callbackChangeVisibleTrueToFalse();
+                }
+            }
+        }
+    } else {
+        mCount = mCount - mDeltaTime;
+        if (0.0f >= mCount) {
+            mIsPageChange = false;
+            setType(mType);
+            startType();
+            unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 | 16384u;
+            if ((t0 & 18439u) == 18434) {
+                if (((t0 | 16384u) & 18439u) != 18434) {
+                    callbackChangeVisibleTrueToFalse();
+                }
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void uGUIGPShop::initCommon() {

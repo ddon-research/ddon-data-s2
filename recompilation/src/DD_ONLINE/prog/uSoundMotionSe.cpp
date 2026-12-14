@@ -218,9 +218,20 @@ void uSoundMotionSe::setAttributeRequest(rSoundRequest* pReq, u32 index, bool is
 __attribute__((weak)) void uSoundMotionSe::setRequestNum() {
 }
 
-__attribute__((weak)) void uSoundMotionSe::setRequest(rSoundRequest* pReq, u32 type) {
-    DDON_STUB("uSoundMotionSe::setRequest")
-    /* stub */
+void uSoundMotionSe::setRequest(rSoundRequest* pReq, u32 type) {
+    if (type <= 15u) {
+        if (pReq != mpRequest[type]) {
+            if (mpRequest[type] != nullptr) {
+                mpRequest[type]->cResource::release();
+                mpRequest[type] = nullptr;
+            }
+            mpRequest[type] = pReq;
+            if (pReq != nullptr) {
+                pReq->addRef();
+            }
+            mRequestAllow[type] = true;
+        }
+    }
 }
 
 rSoundRequest* uSoundMotionSe::getRequest(u32 type) {

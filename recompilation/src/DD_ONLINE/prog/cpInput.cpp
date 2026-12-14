@@ -91,7 +91,7 @@ cpInput::STICK_ANGLE_TYPE cpInput::getLeftStickRelativeAngle() const {
             if (__builtin_fabsf(mMoveInfo.relativeAngle) >= 2.3561947f) {
                 return LV_DOWN;
             } else {
-                return static_cast<STICK_ANGLE_TYPE>((mMoveInfo.relativeAngle > 0.0f) + 3);
+                return static_cast<STICK_ANGLE_TYPE>(!(mMoveInfo.relativeAngle > 0.0f) ? 3 : 4);
             }
         }
     } else {
@@ -99,9 +99,12 @@ cpInput::STICK_ANGLE_TYPE cpInput::getLeftStickRelativeAngle() const {
     }
 }
 
-__attribute__((weak)) cpInput::STICK_ANGLE_TYPE cpInput::getLeftStickRelativeAngleFB() const {
-    DDON_STUB("cpInput::getLeftStickRelativeAngleFB")
-    return {};
+cpInput::STICK_ANGLE_TYPE cpInput::getLeftStickRelativeAngleFB() const {
+    if (mMoveInfo.type != 0) {
+        return static_cast<STICK_ANGLE_TYPE>(!(_FSin(mMoveInfo.relativeAngle, 1u, 0) >= 0.0f) ? 2 : 1);
+    } else {
+        return LV_NONE;
+    }
 }
 
 __attribute__((weak)) void cpInput::startRendaCheck(f32 TimeLimit, u32 MaxCount, cpInput::unBtnInfo btnInfo, f32 TimerSpeed) {
@@ -148,9 +151,8 @@ __attribute__((weak)) bool cpInput::checkCommandList(const cpInput::KEY_CMD_DEF*
     return {};
 }
 
-__attribute__((weak)) void cpInput::startupCheckCommand() {
-    DDON_STUB("cpInput::startupCheckCommand")
-    /* stub */
+void cpInput::startupCheckCommand() {
+    mCheckStartIndex = mForcus + ((mForcus <= 1u) ? 14u : 0xFFFFFFFEu);
 }
 
 __attribute__((weak)) void cpInput::setupToggleSetting() {

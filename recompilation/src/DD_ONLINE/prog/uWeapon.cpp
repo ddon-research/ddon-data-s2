@@ -128,9 +128,34 @@ void uWeapon::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mWeaponScale", &mWeaponScale, 0u, 0u);
 }
 
-__attribute__((weak)) void uWeapon::move() {
-    DDON_STUB("uWeapon::move")
-    /* stub */
+void uWeapon::move() {
+    // Approximate from the ELF
+    if (mpOwner == nullptr) {
+        unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t1 & 0xFFFFF7FFu;
+        if ((t1 & 18439u) == 18434) {
+            callbackChangeVisibleTrueToFalse();
+            return;
+        }
+    } else {
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpOwner) + 16)) & 0x3FF0000u) | ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) & 0xFC00FFFFu);
+        this->uDDOModel::move();
+        moveMotion();
+        const MtDTI& t0 = mpOwner->getDTI();
+        MT_CTSTR v0_1 = uDDOActorModelPl::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 == v0_0->mName) {
+                static_cast<uDDOActorModelPl*>(mpOwner)->setWeaponDisp(this);
+                return;
+            } else {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
 }
 
 void uWeapon::moveAfter() {

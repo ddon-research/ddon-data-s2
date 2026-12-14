@@ -80,9 +80,24 @@ __attribute__((weak)) void sOccluderEx::updateCameraArea() {
     /* stub */
 }
 
-__attribute__((weak)) void sOccluderEx::stageInit() {
-    DDON_STUB("sOccluderEx::stageInit")
-    /* stub */
+void sOccluderEx::stageInit() {
+    mpFilterTarget = nullptr;
+    if (sArea::getInstance()->mpArea[2] == nullptr) {
+        return;
+    }
+    rOccluderEx* prOCC = static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getOCC();
+    if (prOCC == nullptr) {
+        return;
+    }
+    if (prOCC == mprOCC) {
+        return;
+    }
+    if (mprOCC != nullptr) {
+        mprOCC->release();
+        mprOCC = nullptr;
+    }
+    mprOCC = prOCC;
+    prOCC->addRef();
 }
 
 void sOccluderEx::stageFinal() {
@@ -94,9 +109,23 @@ void sOccluderEx::stageFinal() {
     mprOCC = nullptr;
 }
 
-__attribute__((weak)) void sOccluderEx::partsInit(rOccluderEx* prOCC) {
-    DDON_STUB("sOccluderEx::partsInit")
-    /* stub */
+void sOccluderEx::partsInit(rOccluderEx* prOCC) {
+    mpFilterTarget = nullptr;
+    if (sArea::getInstance()->mpArea[2] == nullptr) {
+        return;
+    }
+    if (prOCC == nullptr) {
+        return;
+    }
+    if (prOCC == mprOCC) {
+        return;
+    }
+    if (mprOCC != nullptr) {
+        mprOCC->release();
+        mprOCC = nullptr;
+    }
+    mprOCC = prOCC;
+    prOCC->addRef();
 }
 
 void sOccluderEx::partsFinal() {
@@ -231,13 +260,14 @@ nZone::ShapeInfoBase* sOccluderEx::Shape::getZone() {
 }
 
 void sOccluderEx::Shape::setZone(nZone::ShapeInfoBase* pInfo) {
-    if (mpZShape != pInfo) {
-        if (mpZShape != nullptr) {
-            delete mpZShape;
-            mpZShape = nullptr;
-        }
-        mpZShape = pInfo;
+    if (pInfo == mpZShape) {
+        return;
     }
+    if (mpZShape != nullptr) {
+        delete mpZShape;
+        mpZShape = nullptr;
+    }
+    mpZShape = pInfo;
 }
 
 inline sOccluderEx::Shape::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

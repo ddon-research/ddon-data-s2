@@ -2584,14 +2584,10 @@ __attribute__((weak)) MtQuaternion cContextInterface::getOmReleaseQuat(const cCo
 }
 
 void cContextInterface::setOmReleaseQuat(cContextInstance* pInst, cContextCharacter* pChara, const MtQuaternion& quat) {
-    // Approximate from the ELF
     if (pChara == nullptr) {
         return;
     }
-    pChara->mOmReleaseQuat.x = quat.x;
-    pChara->mOmReleaseQuat.y = quat.y;
-    pChara->mOmReleaseQuat.z = quat.z;
-    pChara->mOmReleaseQuat.w = quat.w;
+    pChara->mOmReleaseQuat = quat;
 }
 
 f32 cContextInterface::getLostTimer(const cContextInstance* pInst, const cContextCharacter* pChara) {

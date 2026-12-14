@@ -59,9 +59,38 @@ __attribute__((weak)) void MtGeomTriangle::createProperty(MtPropertyList& s) {
     /* stub */
 }
 
-__attribute__((weak)) void MtGeomTriangle::getBoundingAABB(MtAABB& aabb) const {
-    DDON_STUB("MtGeomTriangle::getBoundingAABB")
-    /* stub */
+void MtGeomTriangle::getBoundingAABB(MtAABB& aabb) const {
+    // Approximate from the ELF
+    const f32 t0 = mTriangle.p0.x;
+    const f32 t1 = mTriangle.p0.y;
+    const f32 t2 = mTriangle.p1.x;
+    const f32 t3 = mTriangle.p1.y;
+    const f32 t4 = mTriangle.p0.z;
+    const f32 t5 = mTriangle.p1.z;
+    aabb.minpos.x = !(t2 > t0) ? t2 : t0;
+    aabb.minpos.y = !(t3 > t1) ? t3 : t1;
+    aabb.minpos.z = !(t5 > t4) ? t5 : t4;
+    const f32 t6 = mTriangle.p0.x;
+    const f32 t7 = mTriangle.p0.y;
+    const f32 t8 = mTriangle.p1.x;
+    const f32 t9 = mTriangle.p1.y;
+    const f32 t10 = mTriangle.p0.z;
+    const f32 t11 = mTriangle.p1.z;
+    aabb.maxpos.x = !(t6 > t8) ? t8 : t6;
+    aabb.maxpos.y = !(t7 > t9) ? t9 : t7;
+    aabb.maxpos.z = !(t10 > t11) ? t11 : t10;
+    const f32 t12 = mTriangle.p2.y;
+    const f32 t13 = mTriangle.p2.z;
+    aabb.minpos.x = !(mTriangle.p2.x > (!(t2 > t0) ? t2 : t0)) ? mTriangle.p2.x : (!(t2 > t0) ? t2 : t0);
+    aabb.minpos.y = !(t12 > (!(t3 > t1) ? t3 : t1)) ? t12 : (!(t3 > t1) ? t3 : t1);
+    aabb.minpos.z = !(t13 > (!(t5 > t4) ? t5 : t4)) ? t13 : (!(t5 > t4) ? t5 : t4);
+    aabb.minpos.pad_ = 0.0f;
+    const f32 t14 = mTriangle.p2.y;
+    const f32 t15 = mTriangle.p2.z;
+    aabb.maxpos.x = !((!(t6 > t8) ? t8 : t6) > mTriangle.p2.x) ? mTriangle.p2.x : (!(t6 > t8) ? t8 : t6);
+    aabb.maxpos.y = !((!(t7 > t9) ? t9 : t7) > t14) ? t14 : (!(t7 > t9) ? t9 : t7);
+    aabb.maxpos.z = !((!(t10 > t11) ? t11 : t10) > t15) ? t15 : (!(t10 > t11) ? t11 : t10);
+    aabb.maxpos.pad_ = 0.0f;
 }
 
 void MtGeomTriangle::getBoundingSphere(MtSphere& sphere) const {

@@ -17,7 +17,6 @@
 #include "cEquipData.h"
 #include "cHumanAction.h"
 #include "../../XFramework/cResource.h"
-#include "../../XFramework/cUnit.h"
 #include "cpAISensor.h"
 #include "cpActionManager.h"
 #include "cpActionRequest.h"
@@ -221,9 +220,20 @@ __attribute__((weak)) void uNpc::setTalkMotAct(s16 talkMotNo) {
     /* stub */
 }
 
-__attribute__((weak)) void uNpc::setDispGauge(bool disp) {
-    DDON_STUB("uNpc::setDispGauge")
-    /* stub */
+void uNpc::setDispGauge(bool disp) {
+    // Approximate from the ELF
+    if (mpGUIGaugeNpc == nullptr) {
+        return;
+    }
+    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUIGaugeNpc) + 16);
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUIGaugeNpc) + 16) = !disp ? (t0 & 0xFFFFBFFFu) : (t0 | 16384u);
+    if ((t0 & 18439u) != 18434) {
+        return;
+    }
+    if (((!disp ? (t0 & 0xFFFFBFFFu) : (t0 | 16384u)) & 18439u) == 18434) {
+        return;
+    }
+    mpGUIGaugeNpc->callbackChangeVisibleTrueToFalse();
 }
 
 void uNpc::setHeadCtrlSpeedRate(f32 speedRate) {
@@ -450,10 +460,6 @@ void uNpc::setGripFinger() {
     } else {
         setMotionEx(3u, 3302u, -1.0f, 0.0f, 1.0f, 0u);
     }
-}
-
-uNpc::~uNpc() {
-    // Approximate from the ELF
 }
 
 void uNpc::createProperty(MtPropertyList& s) {

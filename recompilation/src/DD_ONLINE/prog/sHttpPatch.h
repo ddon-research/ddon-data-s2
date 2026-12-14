@@ -196,6 +196,10 @@ inline void* sHttpPatch::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline bool sHttpPatch::isAbort() {
+    return this->mIsAbort;
+}
+
 inline s32 sHttpPatch::getErrorCode() {
     return this->mErrorCode;
 }

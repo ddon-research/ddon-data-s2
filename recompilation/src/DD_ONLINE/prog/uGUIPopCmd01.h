@@ -28,6 +28,7 @@ class rGUI;
 class uGUIArisenCard;
 class uGUIBase;
 class uGUICharacter;
+class uGUIItemBaggageEx;
 class uGUIItemBase01;
 class uGUISkill;
 
@@ -46,6 +47,7 @@ class uGUIPopCmd01 : public uGUIPopBase
 {
     friend class uGUIArisenCard;
     friend class uGUICharacter;
+    friend class uGUIItemBaggageEx;
     friend class uGUIItemBase01;
     friend class uGUISkill;
 public:

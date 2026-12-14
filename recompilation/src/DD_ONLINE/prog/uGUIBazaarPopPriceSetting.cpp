@@ -101,9 +101,22 @@ void uGUIBazaarPopPriceSetting::begin() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBazaarPopPriceSetting::updateInit);
 }
 
-__attribute__((weak)) void uGUIBazaarPopPriceSetting::hide() {
-    DDON_STUB("uGUIBazaarPopPriceSetting::hide")
-    /* stub */
+void uGUIBazaarPopPriceSetting::hide() {
+    // Approximate from the ELF
+    setWindowActive(false);
+    mGoldBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
+    mNumBoxBtn.uGUIBase::cReferenceUINumBox::setFocus(false);
+    mDecideBtn.uGUIBase::cReferenceUIButton::setFocus(false);
+    mCancelBtn.uGUIBase::cReferenceUIButton::setFocus(false);
+    mFocus = false;
+    mStay = false;
+    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
+    if ((t0 & 18439u) == 18434) {
+        callbackChangeVisibleTrueToFalse();
+    }
+    mIsBegin = false;
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBazaarPopPriceSetting::updateWait);
 }
 
 void uGUIBazaarPopPriceSetting::stay() {

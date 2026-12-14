@@ -48,7 +48,6 @@ namespace nNetwork { namespace nRanking { class Object; } }
 namespace nNetwork { namespace nSharedMemory2 { class Object; } }
 namespace nSessionManager { class cNetSessionManager; }
 class sBazaarManager;
-class sEventManager;
 class sGame;
 class sNetworkExt;
 class sQuestManagerExt;
@@ -86,7 +85,6 @@ class sNetwork : public cSystem
     friend class nNetwork::nRanking::Object;
     friend class nSessionManager::cNetSessionManager;
     friend class sBazaarManager;
-    friend class sEventManager;
     friend class sGame;
     friend class sNetworkExt;
     friend class sQuestManagerExt;

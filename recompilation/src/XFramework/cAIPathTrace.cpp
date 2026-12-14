@@ -16,6 +16,7 @@
 #include "../MT/MtRandom.h"
 #include "cAI.h"
 #include "cAIObject.h"
+#include "cAIService.h"
 #include "cAISvDynamicPathFinding.h"
 #include "cAISvPathFinding.h"
 #include "cAITask.h"
@@ -176,8 +177,66 @@ cAIPathTrace::cAIPathTrace() {
 }
 
 __attribute__((noinline)) cAIPathTrace::~cAIPathTrace() {
-    DDON_STUB("cAIPathTrace::~cAIPathTrace")
-    /* stub */
+    // Approximate from the ELF
+    if (mTracePoint.mLength != 0) {
+        u32 v0_0 = mTracePoint.mLength;
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (mTracePoint.mpArray[i0_3] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                delete mTracePoint.mpArray[i0_3];
+                v1_0 = mTracePoint.mLength;
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+        if (mTracePoint.mpArray != nullptr) {
+            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mTracePoint.mpArray));
+        }
+        mTracePoint.mpArray = nullptr;
+        mTracePoint.mBufsiz = 0;
+        mTracePoint.mLength = 0;
+    }
+    if (mpGroupIndex != nullptr) {
+        MtMemoryAllocator::getAllocator(cAIPathTrace::DTI)->memFree(static_cast<void*>(mpGroupIndex));
+    }
+    if (mDynamicTracePoint.mLength != 0) {
+        u32 v4_0 = mDynamicTracePoint.mLength;
+        unsigned int i4_3 = 0;
+        u32 v5_0;
+        for (;;) {
+            if (mDynamicTracePoint.mpArray[i4_3] == nullptr) {
+                v5_0 = v4_0;
+            } else {
+                delete mDynamicTracePoint.mpArray[i4_3];
+                v5_0 = mDynamicTracePoint.mLength;
+            }
+            if ((i4_3 + 1u) < v5_0) {
+                v4_0 = v5_0;
+                i4_3 += 1u;
+            } else {
+                break;
+            }
+        }
+        if (mDynamicTracePoint.mpArray != nullptr) {
+            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mDynamicTracePoint.mpArray));
+        }
+        mDynamicTracePoint.mpArray = nullptr;
+        mDynamicTracePoint.mBufsiz = 0;
+        mDynamicTracePoint.mLength = 0;
+    }
+    cAIService* t0 = (sAI::mpInstance)->sAI::getService(cAISvDynamicPathFinding::DTI, static_cast<MT_CTSTR>(nullptr));
+    if (t0 != nullptr) {
+        if (mDynamicPathEnable) {
+            static_cast<cAISvDynamicPathFinding*>(t0)->removeTrace(this);
+        }
+    }
 }
 
 __attribute__((weak)) void cAIPathTrace::createProperty(MtPropertyList& s) {
@@ -222,9 +281,53 @@ __attribute__((weak)) bool cAIPathTrace::isInterruption(cAISvPathFinding* pFind)
     return {};
 }
 
-__attribute__((weak)) bool cAIPathTrace::DynamicPathJudge(const MtVector3& pos) {
-    DDON_STUB("cAIPathTrace::DynamicPathJudge")
-    return {};
+bool cAIPathTrace::DynamicPathJudge(const MtVector3& pos) {
+    // Approximate from the ELF
+    const f32 t0 = pos.x;
+    const f32 t1 = pos.y;
+    const f32 t2 = pos.z;
+    sAI* t3 = sAI::mpInstance;
+    cAIService* t4 = t3->getService(cAISvDynamicPathFinding::DTI, static_cast<MT_CTSTR>(nullptr));
+    unsigned int v3_3;
+    if (t4 == nullptr) {
+        v3_3 = 0;
+    } else {
+        u32 GroupNum = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t4) + 68);
+        if (GroupNum == 0) {
+            v3_3 = 0;
+        } else {
+            float t6 = 1.0f;
+            for (unsigned int i0_3 = 0;;) {
+                s32 t7 = mCurrentGroup;
+                if (t7 != static_cast<int>(i0_3)) {
+                    cAISvDynamicPathFinding::GroupManagement::Group* pGroup = static_cast<cAISvDynamicPathFinding*>(t4)->getGroupPath(i0_3);
+                    float t8 = 20.0f;
+                    f32 t9 = pGroup->mAABB.maxpos.x;
+                    f32 t10 = pGroup->mAABB.maxpos.y;
+                    f32 t11 = pGroup->mAABB.maxpos.z;
+                    float t12 = -20.0f;
+                    f32 t13 = pGroup->mAABB.minpos.x;
+                    f32 t14 = pGroup->mAABB.minpos.y;
+                    f32 t15 = pGroup->mAABB.minpos.z;
+                    if ((t1 + 1.0f) > (t8 + t10)) {
+                    } else {
+                        if ((((!(t0 > (t8 + t9)) && !(t2 > (t8 + t11))) && !((t12 + t13) > t0)) && !((t12 + t14) > (t1 + 1.0f))) && !((t12 + t15) > t2)) {
+                            mCurrentGroup = static_cast<s32>(i0_3);
+                            v3_3 = (i0_3 & 0xFFFFFF00u) | 1u;
+                            return static_cast<bool>(static_cast<unsigned char>(v3_3));
+                        }
+                    }
+                }
+                if ((i0_3 + 1u) < GroupNum) {
+                    i0_3 += 1u;
+                } else {
+                    break;
+                }
+            }
+            v3_3 = 0;
+        }
+    }
+    return static_cast<bool>(static_cast<unsigned char>(v3_3));
 }
 
 __attribute__((weak)) u32 cAIPathTrace::pathComposition(u32 sIndex, u32 gIndex, const MtVector3& pos) {

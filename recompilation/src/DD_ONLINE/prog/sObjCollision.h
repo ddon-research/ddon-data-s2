@@ -445,6 +445,13 @@ inline sObjCollision* sObjCollision::getInstance() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../XFramework/cResource.h"
+#include "rAdjustParam.h"
+#include "rCalcDamage.h"
+#include "rCaughtDamageRateRefTbl.h"
+#include "rCaughtDamageRateTbl.h"
+#include "rDmVecWeightParam.h"
+#include "rEmDamageDirInfo.h"
 
 inline MtAllocator* sObjCollision::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sObjCollision::DTI);
@@ -452,4 +459,220 @@ inline MtAllocator* sObjCollision::getAllocator() {
 
 inline void sObjCollision::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sObjCollision::DTI)->memFree(p_addr);
+}
+
+inline void sObjCollision::setDmLvAdjRes(rCalcDamageLvAdj* pRes) {
+    if (pRes == this->mpDmLvAdjRes) {
+        return;
+    }
+    if (this->mpDmLvAdjRes != nullptr) {
+        this->mpDmLvAdjRes->::cResource::release();
+        this->mpDmLvAdjRes = nullptr;
+    }
+    this->mpDmLvAdjRes = pRes;
+    pRes->::cResource::addRef();
+}
+
+inline void sObjCollision::setDmAtdmAdjResHM(rCalcDamageAtdmAdj* pRes) {
+    if (pRes == this->mpDmAtdmAdjResHM) {
+        return;
+    }
+    if (this->mpDmAtdmAdjResHM != nullptr) {
+        this->mpDmAtdmAdjResHM->::cResource::release();
+        this->mpDmAtdmAdjResHM = nullptr;
+    }
+    this->mpDmAtdmAdjResHM = pRes;
+    pRes->::cResource::addRef();
+}
+
+inline void sObjCollision::setDmAtdmAdjResEM(rCalcDamageAtdmAdj* pRes) {
+    if (pRes == this->mpDmAtdmAdjResEM) {
+        return;
+    }
+    if (this->mpDmAtdmAdjResEM != nullptr) {
+        this->mpDmAtdmAdjResEM->::cResource::release();
+        this->mpDmAtdmAdjResEM = nullptr;
+    }
+    this->mpDmAtdmAdjResEM = pRes;
+    pRes->::cResource::addRef();
+}
+
+inline void sObjCollision::setDmAtdmAdjRateRes(rCalcDamageAtdmAdjRate* pRes) {
+    if (pRes == this->mpDmAtdmAdjRateRes) {
+        return;
+    }
+    if (this->mpDmAtdmAdjRateRes != nullptr) {
+        this->mpDmAtdmAdjRateRes->::cResource::release();
+        this->mpDmAtdmAdjRateRes = nullptr;
+    }
+    this->mpDmAtdmAdjRateRes = pRes;
+    pRes->::cResource::addRef();
+}
+
+inline void sObjCollision::setShrinkBlowValue(rShrinkBlowValue* pRes) {
+    if (pRes == this->mpShBlValue) {
+        return;
+    }
+    if (this->mpShBlValue != nullptr) {
+        this->mpShBlValue->::cResource::release();
+        this->mpShBlValue = nullptr;
+    }
+    this->mpShBlValue = pRes;
+    pRes->::cResource::addRef();
+}
+
+inline void sObjCollision::setSystemRes(rAdjustParam* pRes) {
+    if (pRes == this->mpSystemParamRes) {
+        return;
+    }
+    if (this->mpSystemParamRes != nullptr) {
+        this->mpSystemParamRes->::cResource::release();
+        this->mpSystemParamRes = nullptr;
+    }
+    this->mpSystemParamRes = pRes;
+    pRes->::cResource::addRef();
+}
+
+inline void sObjCollision::setPawnConstantParamRes(rAdjustParam* pRes) {
+    if (pRes == this->mpPawnConstantParamRes) {
+        return;
+    }
+    if (this->mpPawnConstantParamRes != nullptr) {
+        this->mpPawnConstantParamRes->::cResource::release();
+        this->mpPawnConstantParamRes = nullptr;
+    }
+    this->mpPawnConstantParamRes = pRes;
+    pRes->::cResource::addRef();
+}
+
+inline void sObjCollision::setJobAdjRes(rDmJobAdjParam* pRes) {
+    if (pRes == this->mpJobAdjRes) {
+        return;
+    }
+    if (this->mpJobAdjRes != nullptr) {
+        this->mpJobAdjRes->::cResource::release();
+        this->mpJobAdjRes = nullptr;
+    }
+    this->mpJobAdjRes = pRes;
+    pRes->::cResource::addRef();
+}
+
+inline void sObjCollision::setEmDamageDirInfoRes(rEmDamageDirInfo* pRes) {
+    if (pRes == this->mpEmDamageDirInfo) {
+        return;
+    }
+    if (this->mpEmDamageDirInfo != nullptr) {
+        this->mpEmDamageDirInfo->::cResource::release();
+        this->mpEmDamageDirInfo = nullptr;
+    }
+    this->mpEmDamageDirInfo = pRes;
+    pRes->::cResource::addRef();
+}
+
+inline void sObjCollision::setDmVecWeightParamRes(rDmVecWeightParam* pRes) {
+    if (pRes == this->mpDmVecWeightParam) {
+        return;
+    }
+    if (this->mpDmVecWeightParam != nullptr) {
+        this->mpDmVecWeightParam->::cResource::release();
+        this->mpDmVecWeightParam = nullptr;
+    }
+    this->mpDmVecWeightParam = pRes;
+    pRes->::cResource::addRef();
+}
+
+inline void sObjCollision::setJobPawnAdjParamRes(rDmJobPawnAdjParam* pRes) {
+    if (pRes == this->mpJobPawnAdjParamRes) {
+        return;
+    }
+    if (this->mpJobPawnAdjParamRes != nullptr) {
+        this->mpJobPawnAdjParamRes->::cResource::release();
+        this->mpJobPawnAdjParamRes = nullptr;
+    }
+    this->mpJobPawnAdjParamRes = pRes;
+    pRes->::cResource::addRef();
+}
+
+inline void sObjCollision::setLvPawnAdjParamRes(rDmLvPawnAdjParam* pRes) {
+    if (pRes == this->mpLvPawnAdjParamRes) {
+        return;
+    }
+    if (this->mpLvPawnAdjParamRes != nullptr) {
+        this->mpLvPawnAdjParamRes->::cResource::release();
+        this->mpLvPawnAdjParamRes = nullptr;
+    }
+    this->mpLvPawnAdjParamRes = pRes;
+    pRes->::cResource::addRef();
+}
+
+inline void sObjCollision::setDamageSaveEmLvParam(rDamageSaveEmLvParam* pRes) {
+    if (pRes == this->mpDamageSaveEmLvParam) {
+        return;
+    }
+    if (this->mpDamageSaveEmLvParam != nullptr) {
+        this->mpDamageSaveEmLvParam->::cResource::release();
+        this->mpDamageSaveEmLvParam = nullptr;
+    }
+    this->mpDamageSaveEmLvParam = pRes;
+    pRes->::cResource::addRef();
+}
+
+inline void sObjCollision::setBlowSaveEmLvParam(rBlowSaveEmLvParam* pRes) {
+    if (pRes == this->mpBlowSaveEmLvParam) {
+        return;
+    }
+    if (this->mpBlowSaveEmLvParam != nullptr) {
+        this->mpBlowSaveEmLvParam->::cResource::release();
+        this->mpBlowSaveEmLvParam = nullptr;
+    }
+    this->mpBlowSaveEmLvParam = pRes;
+    pRes->::cResource::addRef();
+}
+
+inline void sObjCollision::setDamageSpecialAdj(rDamageSpecialAdj* pRes) {
+    if (pRes == this->mpDamageSpecialAdj) {
+        return;
+    }
+    if (this->mpDamageSpecialAdj != nullptr) {
+        this->mpDamageSpecialAdj->::cResource::release();
+        this->mpDamageSpecialAdj = nullptr;
+    }
+    this->mpDamageSpecialAdj = pRes;
+    pRes->::cResource::addRef();
+}
+
+inline void sObjCollision::setCaughtDamageRateRefTbl(rCaughtDamageRateRefTbl* pRes) {
+    if (pRes == this->mpCaughtDamageRateRefTbl) {
+        return;
+    }
+    if (this->mpCaughtDamageRateRefTbl != nullptr) {
+        this->mpCaughtDamageRateRefTbl->::cResource::release();
+        this->mpCaughtDamageRateRefTbl = nullptr;
+    }
+    this->mpCaughtDamageRateRefTbl = pRes;
+    pRes->::cResource::addRef();
+}
+
+inline void sObjCollision::setCaughtDamageRateTbl(rCaughtDamageRateTbl* pRes) {
+    if (pRes == this->mpCaughtDamageRateTbl) {
+        return;
+    }
+    if (this->mpCaughtDamageRateTbl != nullptr) {
+        this->mpCaughtDamageRateTbl->::cResource::release();
+        this->mpCaughtDamageRateTbl = nullptr;
+    }
+    this->mpCaughtDamageRateTbl = pRes;
+    pRes->::cResource::addRef();
+}
+
+inline void sObjCollision::setErosionShakeConvert(rErosionShakeConvert* pRes) {
+    if (pRes == this->mpErosionShakeConvert) {
+        return;
+    }
+    if (this->mpErosionShakeConvert != nullptr) {
+        this->mpErosionShakeConvert->::cResource::release();
+        this->mpErosionShakeConvert = nullptr;
+    }
+    this->mpErosionShakeConvert = pRes;
+    pRes->::cResource::addRef();
 }

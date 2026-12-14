@@ -29,9 +29,26 @@ void* nCaplink::UserIgnoreRemoveReqCtx::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nCaplink::UserIgnoreRemoveReqCtx::DTI)->memAlloc(sz, align, ::nCaplink::UserIgnoreRemoveReqCtx::DTI.mID);
 }
 
-nCaplink::UserIgnoreRemoveReqCtx::UserIgnoreRemoveReqCtx(MT_CTSTR unique_id) {
-    DDON_STUB("nCaplink::UserIgnoreRemoveReqCtx::UserIgnoreRemoveReqCtx")
-    /* stub */
+nCaplink::UserIgnoreRemoveReqCtx::UserIgnoreRemoveReqCtx(MT_CTSTR unique_id) : nCaplink::HttpRequestContext(11) {
+    // Approximate from the ELF
+    mUniqueId.value = nullptr;
+    if (unique_id == "") {
+        return;
+    }
+    if (unique_id != nullptr) {
+        size_t t0 = ::strlen(unique_id);
+        if (static_cast<unsigned int>(t0) != 0) {
+            void* t1 = (::MtString::mpAllocator)->memAlloc(static_cast<size_t>(static_cast<unsigned int>(t0)) + 12, 16u);
+            mUniqueId.value = static_cast<MtString::STRING*>(t1);
+            mUniqueId.value->ref = 1;
+            mUniqueId.value->length = static_cast<unsigned int>(t0);
+            ::strcpy(reinterpret_cast<char*>(mUniqueId.value->str), unique_id);
+        } else {
+            mUniqueId.value = nullptr;
+        }
+    } else {
+        mUniqueId.value = nullptr;
+    }
 }
 
 __attribute__((weak)) void nCaplink::UserIgnoreRemoveReqCtx::update() {

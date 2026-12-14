@@ -106,7 +106,6 @@ inline CDataEntryRecruitData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 CDataEntryRecruitData::MyDTI CDataEntryRecruitData::DTI("CDataEntryRecruitData", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
 
 MtObject* CDataEntryRecruitData::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) CDataEntryRecruitData;
 }
 

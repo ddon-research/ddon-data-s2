@@ -379,7 +379,6 @@ inline cFSMOrderParamCallEvent::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 cFSMOrderParamCallEvent::MyDTI cFSMOrderParamCallEvent::DTI("cFSMOrderParamCallEvent", &::cFSMOrderParam::DTI, 48ul, 0u, 0u);
 
 MtObject* cFSMOrderParamCallEvent::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cFSMOrderParamCallEvent;
 }
 

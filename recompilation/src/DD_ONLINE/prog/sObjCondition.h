@@ -131,6 +131,9 @@ inline sObjCondition* sObjCondition::getInstance() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../XFramework/cResource.h"
+#include "rOcdIrAdj.h"
+#include "rOcdPriority.h"
 
 inline MtAllocator* sObjCondition::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sObjCondition::DTI);
@@ -138,4 +141,40 @@ inline MtAllocator* sObjCondition::getAllocator() {
 
 inline void sObjCondition::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sObjCondition::DTI)->memFree(p_addr);
+}
+
+inline void sObjCondition::setPriorityRes(rOcdPriorityParam* pRes) {
+    if (pRes == this->mpPriOrityTable) {
+        return;
+    }
+    if (this->mpPriOrityTable != nullptr) {
+        this->mpPriOrityTable->::cResource::release();
+        this->mpPriOrityTable = nullptr;
+    }
+    this->mpPriOrityTable = pRes;
+    pRes->::cResource::addRef();
+}
+
+inline void sObjCondition::setOcdIrAdjRes(rOcdIrAdj* pRes) {
+    if (pRes == this->mpOcdIrAdjRes) {
+        return;
+    }
+    if (this->mpOcdIrAdjRes != nullptr) {
+        this->mpOcdIrAdjRes->::cResource::release();
+        this->mpOcdIrAdjRes = nullptr;
+    }
+    this->mpOcdIrAdjRes = pRes;
+    pRes->::cResource::addRef();
+}
+
+inline void sObjCondition::setOcdIrAdjPLRes(rOcdIrAdjPL* pRes) {
+    if (pRes == this->mpOcdIrAdjPLRes) {
+        return;
+    }
+    if (this->mpOcdIrAdjPLRes != nullptr) {
+        this->mpOcdIrAdjPLRes->::cResource::release();
+        this->mpOcdIrAdjPLRes = nullptr;
+    }
+    this->mpOcdIrAdjPLRes = pRes;
+    pRes->::cResource::addRef();
 }

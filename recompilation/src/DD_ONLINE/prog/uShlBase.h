@@ -723,6 +723,9 @@ inline void* cShlParamBase::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline cShlParamBase::~cShlParamBase() {
+}
+
 inline nShlBase::SHL_AXIS cShlParamBase::getShlAxis() const {
     return this->axis;
 }

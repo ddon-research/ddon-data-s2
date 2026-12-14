@@ -212,9 +212,23 @@ __attribute__((weak)) void uSimSoftBody::callDrawModel(cDraw* pdraw, rModel* pmo
     /* stub */
 }
 
-__attribute__((weak)) void uSimSoftBody::setDeformWeightMap(rDeformWeightMap* p) {
-    DDON_STUB("uSimSoftBody::setDeformWeightMap")
-    /* stub */
+void uSimSoftBody::setDeformWeightMap(rDeformWeightMap* p) {
+    if (mpResWeightMap != nullptr) {
+        mpResWeightMap->release();
+        mpResWeightMap = nullptr;
+    }
+    mpResWeightMap = p;
+    if (p == nullptr) {
+        return;
+    }
+    p->addRef();
+    if (!hasTarget()) {
+        return;
+    }
+    if ((mpResWeightMap->mAttr & 16u) == 0) {
+        return;
+    }
+    createSimData();
 }
 
 static auto ddon_emit_0x01b64760 __attribute__((used)) = &uSimSoftBody::getDeformWeightMap;

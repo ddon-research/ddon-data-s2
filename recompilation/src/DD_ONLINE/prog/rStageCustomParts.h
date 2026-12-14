@@ -284,6 +284,9 @@ inline void* rStageCustomParts::Info::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline rStageCustomParts::Info::~Info() {
+}
+
 inline MT_CTSTR rStageCustomParts::Info::getModelName() const {
     return &this->mModel[0];
 }
@@ -354,6 +357,10 @@ inline void* rStageCustomParts::Param::operator new(size_t sz, u32 align) {
 
 inline void rStageCustomParts::Param::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::rStageCustomParts::Param::DTI)->memFree(p_addr);
+}
+
+inline void* rStageCustomParts::Info::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::rStageCustomParts::Info::DTI)->memAlloc(sz, align, ::rStageCustomParts::Info::DTI.::MtDTI::getID());
 }
 
 inline u64 rStageCustomParts::Info::getEfcColorZone() const {

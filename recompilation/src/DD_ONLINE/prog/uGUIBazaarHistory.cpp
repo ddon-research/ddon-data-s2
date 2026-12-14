@@ -132,9 +132,19 @@ void uGUIBazaarHistory::begin() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBazaarHistory::updateInit);
 }
 
-__attribute__((weak)) void uGUIBazaarHistory::hide() {
-    DDON_STUB("uGUIBazaarHistory::hide")
-    /* stub */
+void uGUIBazaarHistory::hide() {
+    // Approximate from the ELF
+    mFocus = false;
+    mpCtrl->setFocus(false);
+    (&mBtnGuide)->setFocus(false);
+    mStay = false;
+    mIsBegin = false;
+    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
+    if ((t0 & 18439u) == 18434) {
+        callbackChangeVisibleTrueToFalse();
+    }
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBazaarHistory::updateWait);
 }
 
 void uGUIBazaarHistory::moveInput() {

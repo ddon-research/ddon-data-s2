@@ -39,7 +39,6 @@ uGUIIndicator::uGUIIndicator() : uGUIBase(0u, false) {
 }
 
 uGUIIndicator::~uGUIIndicator() {
-    // Approximate from the ELF
     if (mpGUIRes == nullptr) {
         return;
     }

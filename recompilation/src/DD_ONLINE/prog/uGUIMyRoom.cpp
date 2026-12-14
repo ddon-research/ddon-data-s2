@@ -254,10 +254,6 @@ const MtDTI& uGUIMyRoom::cList::cInfo::getDTI() const {
     return uGUIMyRoom::cList::cInfo::DTI;
 }
 
-uGUIMyRoom::cList::cInfo::~cInfo() {
-    // Approximate from the ELF
-}
-
 inline uGUIMyRoom::cList::cInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uGUIMyRoom::cList::cInfo::MyDTI uGUIMyRoom::cList::cInfo::DTI("uGUIMyRoom::cList::cInfo", &::uGUIBase::cScrollListInfoBase::DTI, 48ul, 0u, 0u);

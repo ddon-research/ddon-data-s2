@@ -33,7 +33,6 @@ inline CDataFreeRentalPawnList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 CDataFreeRentalPawnList::MyDTI CDataFreeRentalPawnList::DTI("CDataFreeRentalPawnList", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
 
 MtObject* CDataFreeRentalPawnList::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) CDataFreeRentalPawnList;
 }
 
@@ -71,7 +70,6 @@ inline CDataNoraPawnInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 CDataNoraPawnInfo::MyDTI CDataNoraPawnInfo::DTI("CDataNoraPawnInfo", &::CPacketDataBase::DTI, 200ul, 0u, 0u);
 
 MtObject* CDataNoraPawnInfo::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) CDataNoraPawnInfo;
 }
 
@@ -139,9 +137,8 @@ inline CDataPawnCraftData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 
 CDataPawnCraftData::MyDTI CDataPawnCraftData::DTI("CDataPawnCraftData", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* CDataPawnCraftData::MyDTI::newInstance() const {
-    DDON_STUB("CDataPawnCraftData::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataPawnCraftData::MyDTI::newInstance() const {
+    return new (16u) CDataPawnCraftData;
 }
 
 const MtDTI& CDataPawnCraftSkill::getDTI() const {
@@ -276,7 +273,6 @@ inline CDataPawnListData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 CDataPawnListData::MyDTI CDataPawnListData::DTI("CDataPawnListData", &::CPacketDataBase::DTI, 72ul, 0u, 0u);
 
 MtObject* CDataPawnListData::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) CDataPawnListData;
 }
 
@@ -346,7 +342,6 @@ inline CDataPawnTotalScore::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 CDataPawnTotalScore::MyDTI CDataPawnTotalScore::DTI("CDataPawnTotalScore", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* CDataPawnTotalScore::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) CDataPawnTotalScore;
 }
 
@@ -367,7 +362,6 @@ inline CDataRegisterdPawnList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 CDataRegisterdPawnList::MyDTI CDataRegisterdPawnList::DTI("CDataRegisterdPawnList", &::CPacketDataBase::DTI, 112ul, 0u, 0u);
 
 MtObject* CDataRegisterdPawnList::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) CDataRegisterdPawnList;
 }
 

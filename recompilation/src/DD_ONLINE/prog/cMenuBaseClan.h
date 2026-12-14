@@ -2513,11 +2513,17 @@ inline void* cMenuApplyClan::operator new(size_t sz, void* p_addr) {
 inline cMenuApplyClan::cMenuApplyClan() {
 }
 
+inline cMenuApplyClan::~cMenuApplyClan() {
+}
+
 inline void* cMenuApproveClan::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
 inline cMenuApproveClan::cMenuApproveClan() {
+}
+
+inline cMenuApproveClan::~cMenuApproveClan() {
 }
 
 inline void* cMenuApproveInvitedClan::operator new(size_t sz, void* p_addr) {
@@ -2527,11 +2533,17 @@ inline void* cMenuApproveInvitedClan::operator new(size_t sz, void* p_addr) {
 inline cMenuApproveInvitedClan::cMenuApproveInvitedClan() {
 }
 
+inline cMenuApproveInvitedClan::~cMenuApproveInvitedClan() {
+}
+
 inline void* cMenuCancelApplyClan::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
 inline cMenuCancelApplyClan::cMenuCancelApplyClan() {
+}
+
+inline cMenuCancelApplyClan::~cMenuCancelApplyClan() {
 }
 
 inline void* cMenuCancelClanScoutEntry::operator new(size_t sz, void* p_addr) {
@@ -2569,11 +2581,17 @@ inline void* cMenuClanApproveDirectInvite::operator new(size_t sz, void* p_addr)
 inline cMenuClanApproveDirectInvite::cMenuClanApproveDirectInvite() {
 }
 
+inline cMenuClanApproveDirectInvite::~cMenuClanApproveDirectInvite() {
+}
+
 inline void* cMenuClanAuthority::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
 inline cMenuClanAuthority::cMenuClanAuthority() {
+}
+
+inline cMenuClanAuthority::~cMenuClanAuthority() {
 }
 
 inline void* cMenuClanChangeMaster::operator new(size_t sz, void* p_addr) {
@@ -2583,11 +2601,17 @@ inline void* cMenuClanChangeMaster::operator new(size_t sz, void* p_addr) {
 inline cMenuClanChangeMaster::cMenuClanChangeMaster() {
 }
 
+inline cMenuClanChangeMaster::~cMenuClanChangeMaster() {
+}
+
 inline void* cMenuClanDirectInvite::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
 inline cMenuClanDirectInvite::cMenuClanDirectInvite() {
+}
+
+inline cMenuClanDirectInvite::~cMenuClanDirectInvite() {
 }
 
 inline void* cMenuClanDirectInvitedList::operator new(size_t sz, void* p_addr) {
@@ -2602,6 +2626,9 @@ inline void* cMenuClanExpelMember::operator new(size_t sz, void* p_addr) {
 }
 
 inline cMenuClanExpelMember::cMenuClanExpelMember() {
+}
+
+inline cMenuClanExpelMember::~cMenuClanExpelMember() {
 }
 
 inline void* cMenuClanHistory::operator new(size_t sz, void* p_addr) {
@@ -2667,6 +2694,9 @@ inline void* cMenuClanScoutEntry::operator new(size_t sz, void* p_addr) {
 inline cMenuClanScoutEntry::cMenuClanScoutEntry() {
 }
 
+inline cMenuClanScoutEntry::~cMenuClanScoutEntry() {
+}
+
 inline void* cMenuClanScoutEntryList::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -2679,6 +2709,9 @@ inline void* cMenuClanSetMemberRank::operator new(size_t sz, void* p_addr) {
 }
 
 inline cMenuClanSetMemberRank::cMenuClanSetMemberRank() {
+}
+
+inline cMenuClanSetMemberRank::~cMenuClanSetMemberRank() {
 }
 
 inline void* cMenuCreateClan::operator new(size_t sz, void* p_addr) {
@@ -2785,6 +2818,9 @@ inline void* cMenuInviteClan::operator new(size_t sz, void* p_addr) {
 }
 
 inline cMenuInviteClan::cMenuInviteClan() {
+}
+
+inline cMenuInviteClan::~cMenuInviteClan() {
 }
 
 inline void* cMenuQuitClan::operator new(size_t sz, void* p_addr) {

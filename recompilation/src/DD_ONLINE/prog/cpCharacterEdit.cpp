@@ -273,23 +273,44 @@ __attribute__((weak)) void cpCharacterEdit::setResource(rCharacterEdit* pRes) {
 
 static auto ddon_emit_0x01a58380 __attribute__((used)) = &cpCharacterEdit::getResource;
 
-__attribute__((weak)) void cpCharacterEdit::setJobFatAdjust(rFatAdjust* pRes) {
-    DDON_STUB("cpCharacterEdit::setJobFatAdjust")
-    /* stub */
+void cpCharacterEdit::setJobFatAdjust(rFatAdjust* pRes) {
+    if (mpJobFatAdjust != nullptr) {
+        mpJobFatAdjust->release();
+        mpJobFatAdjust = nullptr;
+    }
+    mpJobFatAdjust = pRes;
+    if (pRes == nullptr) {
+        return;
+    }
+    pRes->addRef();
 }
 
 static auto ddon_emit_0x01a58410 __attribute__((used)) = &cpCharacterEdit::getJobFatAdjust;
 
-__attribute__((weak)) void cpCharacterEdit::setCustomFatAdjust(rFatAdjust* pRes) {
-    DDON_STUB("cpCharacterEdit::setCustomFatAdjust")
-    /* stub */
+void cpCharacterEdit::setCustomFatAdjust(rFatAdjust* pRes) {
+    if (mpCustomFatAdjust != nullptr) {
+        mpCustomFatAdjust->release();
+        mpCustomFatAdjust = nullptr;
+    }
+    mpCustomFatAdjust = pRes;
+    if (pRes == nullptr) {
+        return;
+    }
+    pRes->addRef();
 }
 
 static auto ddon_emit_0x01a58420 __attribute__((used)) = &cpCharacterEdit::getCustomFatAdjust;
 
-__attribute__((weak)) void cpCharacterEdit::setEventFatAdjust(rFatAdjust* pRes) {
-    DDON_STUB("cpCharacterEdit::setEventFatAdjust")
-    /* stub */
+void cpCharacterEdit::setEventFatAdjust(rFatAdjust* pRes) {
+    if (mpEventFatAdjust != nullptr) {
+        mpEventFatAdjust->release();
+        mpEventFatAdjust = nullptr;
+    }
+    mpEventFatAdjust = pRes;
+    if (pRes == nullptr) {
+        return;
+    }
+    pRes->addRef();
 }
 
 static auto ddon_emit_0x01a58430 __attribute__((used)) = &cpCharacterEdit::getEventFatAdjust;
@@ -414,27 +435,48 @@ bool cpCharacterEdit::isLoading() {
 
 static auto ddon_emit_0x01a583e0 __attribute__((used)) = &cpCharacterEdit::getColorDef;
 
-__attribute__((weak)) void cpCharacterEdit::setMuscleConstRes(rCharacterEditMuscle* pRes) {
-    DDON_STUB("cpCharacterEdit::setMuscleConstRes")
-    /* stub */
+void cpCharacterEdit::setMuscleConstRes(rCharacterEditMuscle* pRes) {
+    if (mpMuscleConstRes != nullptr) {
+        mpMuscleConstRes->release();
+        mpMuscleConstRes = nullptr;
+    }
+    mpMuscleConstRes = pRes;
+    if (pRes == nullptr) {
+        return;
+    }
+    pRes->addRef();
 }
 
 rCharacterEditMuscle* cpCharacterEdit::getMuscleConstRes() {
     return mpMuscleConstRes;
 }
 
-__attribute__((weak)) void cpCharacterEdit::setOrgJointPresetRes(rFacialEditJointPreset* pRes) {
-    DDON_STUB("cpCharacterEdit::setOrgJointPresetRes")
-    /* stub */
+void cpCharacterEdit::setOrgJointPresetRes(rFacialEditJointPreset* pRes) {
+    if (mpOrgJointPresetRes != nullptr) {
+        mpOrgJointPresetRes->release();
+        mpOrgJointPresetRes = nullptr;
+    }
+    mpOrgJointPresetRes = pRes;
+    if (pRes == nullptr) {
+        return;
+    }
+    pRes->addRef();
 }
 
 rFacialEditJointPreset* cpCharacterEdit::getOrgJointPresetRes() {
     return mpOrgJointPresetRes;
 }
 
-__attribute__((weak)) void cpCharacterEdit::setFacialEditJointPresetRes(rFacialEditJointPreset* pRes, u32 type) {
-    DDON_STUB("cpCharacterEdit::setFacialEditJointPresetRes")
-    /* stub */
+void cpCharacterEdit::setFacialEditJointPresetRes(rFacialEditJointPreset* pRes, u32 type) {
+    if (mpFacialEditJointPreset[type] != nullptr) {
+        mpFacialEditJointPreset[type]->cResource::release();
+        mpFacialEditJointPreset[type] = nullptr;
+    }
+    mpFacialEditJointPreset[type] = pRes;
+    if (pRes == nullptr) {
+        return;
+    }
+    pRes->addRef();
 }
 
 rFacialEditJointPreset* cpCharacterEdit::getFacialEditJointPresetRes(u32 type) {
@@ -448,9 +490,16 @@ u32 cpCharacterEdit::getFacialEditJointPresetResNum() {
     return 3;
 }
 
-__attribute__((weak)) void cpCharacterEdit::setColorDef(rCharacterEditColorDef* pRes, u32 type) {
-    DDON_STUB("cpCharacterEdit::setColorDef")
-    /* stub */
+void cpCharacterEdit::setColorDef(rCharacterEditColorDef* pRes, u32 type) {
+    if (mpColorDef[type] != nullptr) {
+        mpColorDef[type]->cResource::release();
+        mpColorDef[type] = nullptr;
+    }
+    mpColorDef[type] = pRes;
+    if (pRes == nullptr) {
+        return;
+    }
+    pRes->addRef();
 }
 
 __attribute__((weak)) void cpCharacterEdit::setColorDefNum() {

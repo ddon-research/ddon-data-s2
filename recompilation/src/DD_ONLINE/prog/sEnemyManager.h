@@ -170,6 +170,8 @@ inline f32 sEnemyManager::cEnemyDistanceInfo::getNearestDistanceSuperErosion() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../XFramework/cResource.h"
+#include "rEmBaseInfoSv.h"
 
 inline MtAllocator* sEnemyManager::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sEnemyManager::DTI);
@@ -177,4 +179,16 @@ inline MtAllocator* sEnemyManager::getAllocator() {
 
 inline void sEnemyManager::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sEnemyManager::DTI)->memFree(p_addr);
+}
+
+inline void sEnemyManager::setEmBaseInfoSv(rEmBaseInfoSv* pEmBaseInfo) {
+    if (pEmBaseInfo == this->mpEmBaseInfoSv) {
+        return;
+    }
+    if (this->mpEmBaseInfoSv != nullptr) {
+        this->mpEmBaseInfoSv->::cResource::release();
+        this->mpEmBaseInfoSv = nullptr;
+    }
+    this->mpEmBaseInfoSv = pEmBaseInfo;
+    pEmBaseInfo->::cResource::addRef();
 }

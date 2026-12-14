@@ -153,6 +153,9 @@ inline void* cCharacterEditCameraParam::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline cCharacterEditCameraParam::~cCharacterEditCameraParam() {
+}
+
 inline void* cCharacterEditCameraParam::cCameraParam::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }

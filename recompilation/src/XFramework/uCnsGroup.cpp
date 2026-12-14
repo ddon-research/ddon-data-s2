@@ -216,9 +216,17 @@ __attribute__((weak)) bool uCnsGroup::deleteGroup(u32 idx) {
     return {};
 }
 
-__attribute__((weak)) void uCnsGroup::setResourceNextMove(cResource* pRes) {
-    DDON_STUB("uCnsGroup::setResourceNextMove")
-    /* stub */
+void uCnsGroup::setResourceNextMove(cResource* pRes) {
+    if (mpTmpResource != nullptr) {
+        mpTmpResource->release();
+        mpTmpResource = nullptr;
+    }
+    mpTmpResource = pRes;
+    if (pRes != nullptr) {
+        pRes->addRef();
+    } else {
+        setResource(static_cast<cResource*>(nullptr));
+    }
 }
 
 inline uCnsGroup::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

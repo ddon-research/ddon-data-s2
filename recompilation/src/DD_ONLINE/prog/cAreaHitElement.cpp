@@ -463,9 +463,8 @@ __attribute__((weak)) AreaHitShape& AHShapeSphere::operator=(const AreaHitShape&
     __builtin_unreachable();
 }
 
-__attribute__((weak)) bool AHShapeSphere::hitCheck(const MtVector3& pos) const {
-    DDON_STUB("AHShapeSphere::hitCheck")
-    return {};
+bool AHShapeSphere::hitCheck(const MtVector3& pos) const {
+    return !(((((pos.x - mCenterPos.x) * (pos.x - mCenterPos.x)) + ((pos.y - mCenterPos.y) * (pos.y - mCenterPos.y))) + ((pos.z - mCenterPos.z) * (pos.z - mCenterPos.z))) > (mRadius * mRadius));
 }
 
 MtVector3 AHShapeSphere::getCenter() const {
@@ -511,9 +510,28 @@ __attribute__((weak)) AreaHitShape& AHShapeTriangle::operator=(const AreaHitShap
     __builtin_unreachable();
 }
 
-__attribute__((weak)) bool AHShapeTriangle::hitCheck(const MtVector3& pos) const {
-    DDON_STUB("AHShapeTriangle::hitCheck")
-    return {};
+bool AHShapeTriangle::hitCheck(const MtVector3& pos) const {
+    if (mCorePos != nullptr) {
+        if (mSubPos[0] != nullptr) {
+            if (mSubPos[1] != nullptr) {
+                if (((pos.z - mCorePos->z) * (mSubPos[0]->x - mCorePos->x)) > ((pos.x - mCorePos->x) * (mSubPos[0]->z - mCorePos->z))) {
+                    return false;
+                } else {
+                    if (((pos.x - mCorePos->x) * (mSubPos[1]->z - mCorePos->z)) > ((pos.z - mCorePos->z) * (mSubPos[1]->x - mCorePos->x))) {
+                        return false;
+                    } else {
+                        return !(((pos.x - mSubPos[1]->x) * (mSubPos[0]->z - mSubPos[1]->z)) > ((pos.z - mSubPos[1]->z) * (mSubPos[0]->x - mSubPos[1]->x)));
+                    }
+                }
+            } else {
+                return false;
+            }
+        } else {
+            return false;
+        }
+    } else {
+        return false;
+    }
 }
 
 inline AHShapeTriangle::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

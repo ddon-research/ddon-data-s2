@@ -110,9 +110,19 @@ void uDDOActorModel::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_S32, "mEquipColorId", reinterpret_cast<MT_MFUNC>(&::uDDOActorModel::getEquipColorId), reinterpret_cast<MT_MFUNC>(&::uDDOActorModel::setEquipColorId), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
 }
 
-__attribute__((weak)) void uDDOActorModel::setEquipMontage(rDDOModelMontage* pRes) {
-    DDON_STUB("uDDOActorModel::setEquipMontage")
-    /* stub */
+void uDDOActorModel::setEquipMontage(rDDOModelMontage* pRes) {
+    if (pRes == mpEquipMontage) {
+        return;
+    }
+    if (mpEquipMontage != nullptr) {
+        mpEquipMontage->release();
+        mpEquipMontage = nullptr;
+    }
+    mpEquipMontage = pRes;
+    if (pRes == nullptr) {
+        return;
+    }
+    pRes->addRef();
 }
 
 static auto ddon_emit_0x01ad44d0 __attribute__((used)) = &uDDOActorModel::getEquipMontage;

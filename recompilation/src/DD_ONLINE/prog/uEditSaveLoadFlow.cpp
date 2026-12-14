@@ -162,9 +162,19 @@ __attribute__((weak)) void uEditSaveLoadFlow::setEditParam(cEditParam& editParam
     /* stub */
 }
 
-__attribute__((weak)) void uEditSaveLoadFlow::setGmdDialog(rGUIMessage* pGmdDialog) {
-    DDON_STUB("uEditSaveLoadFlow::setGmdDialog")
-    /* stub */
+void uEditSaveLoadFlow::setGmdDialog(rGUIMessage* pGmdDialog) {
+    if (pGmdDialog == mpGmdDialog) {
+        return;
+    }
+    if (mpGmdDialog != nullptr) {
+        mpGmdDialog->release();
+        mpGmdDialog = nullptr;
+    }
+    mpGmdDialog = pGmdDialog;
+    if (pGmdDialog == nullptr) {
+        return;
+    }
+    pGmdDialog->addRef();
 }
 
 void uEditSaveLoadFlow::createProperty(MtPropertyList& s) {

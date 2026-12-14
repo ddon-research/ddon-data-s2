@@ -34,8 +34,8 @@
 #include "sEffectExt.h"
 #include "../../XFramework/sSound.h"
 #include "sSoundExt.h"
+#include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
-#include "uHuman.h"
 #include "uShlBase.h"
 #include "uShlSpeed.h"
 #ifndef DDON_STUB
@@ -209,9 +209,28 @@ __attribute__((weak)) void uShlArrow::setShlEfct() {
     /* stub */
 }
 
-__attribute__((weak)) void uShlArrow::requestShotSE() {
-    DDON_STUB("uShlArrow::requestShotSE")
-    /* stub */
+void uShlArrow::requestShotSE() {
+    // Approximate from the ELF
+    this->uShlBase::requestShotSE();
+    if (mIsSkipShotEffect) {
+        return;
+    }
+    u32 t0 = mExplosionLv;
+    if (t0 == 0) {
+        return;
+    }
+    uDDOModel* t1 = mpOwner;
+    if (t1 == nullptr) {
+        return;
+    }
+    if (t1->isEnable()) {
+        if ((t1->mUnitId & 16u) != 0) {
+            if (t1->mpMotionSe != nullptr) {
+                sSound* t2 = sSound::getInstance();
+                static_cast<sSoundExt*>(t2)->requestSeEx(t1->mpMotionSe->getRequest(3u), (t0 == 1) ? 121u : 221u, static_cast<MtObject*>(t1), static_cast<const uCoord*>(this), -1);
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void uShlArrow::setSPShl() {

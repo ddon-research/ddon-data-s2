@@ -131,16 +131,12 @@ void uRigidBody::setBlendRate(const f32 blend_rate) {
 }
 
 void uRigidBody::setPosture(const MtVector3& position, const MtQuaternion& rotation) {
-    // Approximate from the ELF
     uBaseModel* t0 = mBaseModelUnit;
     t0->mPos.x = position.x;
     t0->mPos.y = position.y;
     t0->mPos.z = position.z;
     t0->mPos.pad_ = 0.0f;
-    t0->mQuat.x = rotation.x;
-    t0->mQuat.y = rotation.y;
-    t0->mQuat.z = rotation.z;
-    t0->mQuat.w = rotation.w;
+    t0->mQuat = rotation;
     if (mRigidBodyResource == nullptr) {
         return;
     }

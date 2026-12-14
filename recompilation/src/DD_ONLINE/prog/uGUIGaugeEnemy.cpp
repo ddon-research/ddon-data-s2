@@ -125,9 +125,12 @@ void uGUIGaugeEnemy::move() {
     mWorldOffset = MtVector3::Zero;
 }
 
-__attribute__((weak)) void uGUIGaugeEnemy::moveAfter() {
-    DDON_STUB("uGUIGaugeEnemy::moveAfter")
-    /* stub */
+void uGUIGaugeEnemy::moveAfter() {
+    // Approximate from the ELF
+    this->uGUIBase::moveAfter();
+    if (((mBeFlag & 7u) == 2) && ((mUnitAttr & 18u) == 18)) {
+        setPriority(mPrioIssueIdx, true);
+    }
 }
 
 void uGUIGaugeEnemy::draw(cDraw* pDraw) {

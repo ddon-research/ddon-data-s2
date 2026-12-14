@@ -130,6 +130,7 @@
 #include "uGUIGPShop.h"
 #include "uGUIGPShopDialog.h"
 #include "uGUIGachaAnnounce.h"
+#include "uGUIItemBaggageEx.h"
 #include "uGUIKeyConfig.h"
 #include "uGUIMail.h"
 #include "uGUIMailDetail.h"
@@ -319,10 +320,6 @@ const MtDTI& cMenuApplyFriend::getDTI() const {
     return cMenuApplyFriend::DTI;
 }
 
-cMenuApplyFriend::~cMenuApplyFriend() {
-    // Approximate from the ELF
-}
-
 __attribute__((weak)) void cMenuApplyFriend::initApplyFriend(u32 charId, MtString& friendFirstName, MtString& friendLastName) {
     DDON_STUB("cMenuApplyFriend::initApplyFriend")
     /* stub */
@@ -349,10 +346,6 @@ MtObject* cMenuApplyFriend::MyDTI::newInstance() const {
 
 const MtDTI& cMenuApproveFriend::getDTI() const {
     return cMenuApproveFriend::DTI;
-}
-
-cMenuApproveFriend::~cMenuApproveFriend() {
-    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cMenuApproveFriend::initApproveFriend(u32 type, u32 reqId, MtString& charFirstName, MtString& charLastName) {
@@ -651,23 +644,7 @@ MtObject* cMenuBaggageMenu::MyDTI::newInstance() const {
     return new (16u) cMenuBaggageMenu;
 }
 
-cMenuCancelFriend::~cMenuCancelFriend() {
-    // Approximate from the ELF
-}
-
 cMenuCustomize::~cMenuCustomize() {
-    // Approximate from the ELF
-}
-
-__attribute__((noinline)) cMenuEditBlackList::~cMenuEditBlackList() {
-    // Approximate from the ELF
-}
-
-cMenuEditFavoritePawn::~cMenuEditFavoritePawn() {
-    // Approximate from the ELF
-}
-
-cMenuFavoriteFriend::~cMenuFavoriteFriend() {
     // Approximate from the ELF
 }
 
@@ -729,10 +706,6 @@ cMenuGetItemListToServer::~cMenuGetItemListToServer() {
     mStorageList.mLength = 0;
 }
 
-cMenuInviteGroupChat::~cMenuInviteGroupChat() {
-    // Approximate from the ELF
-}
-
 cMenuKeyConfig::~cMenuKeyConfig() {
     DDON_STUB("cMenuKeyConfig::~cMenuKeyConfig")
     /* stub */
@@ -741,18 +714,6 @@ cMenuKeyConfig::~cMenuKeyConfig() {
 __attribute__((noinline)) cMenuKeyJobLink::~cMenuKeyJobLink() {
     DDON_STUB("cMenuKeyJobLink::~cMenuKeyJobLink")
     /* stub */
-}
-
-cMenuKickGroupChat::~cMenuKickGroupChat() {
-    // Approximate from the ELF
-}
-
-cMenuLostPawnRevive::~cMenuLostPawnRevive() {
-    // Approximate from the ELF
-}
-
-cMenuMailCreate::~cMenuMailCreate() {
-    // Approximate from the ELF
 }
 
 cMenuPawnPoint::~cMenuPawnPoint() {
@@ -782,14 +743,6 @@ cMenuPawnPoint::~cMenuPawnPoint() {
     mUseSupportPointVec.mpArray = nullptr;
     mUseSupportPointVec.mBufsiz = 0;
     mUseSupportPointVec.mLength = 0;
-}
-
-cMenuQuickMatch::~cMenuQuickMatch() {
-    // Approximate from the ELF
-}
-
-cMenuRemoveFriend::~cMenuRemoveFriend() {
-    // Approximate from the ELF
 }
 
 __attribute__((noinline)) cMenuSubMenu::~cMenuSubMenu() {
@@ -3426,9 +3379,28 @@ __attribute__((weak)) void cMenuKeyConfig::onKeyListSubMenu(uGUIKeyConfig& guiKe
     /* stub */
 }
 
-__attribute__((weak)) void cMenuKeyConfig::onCategoryListSubMenu(uGUIKeyConfig& guiKeyConfig, u32 categoryListIndex) {
-    DDON_STUB("cMenuKeyConfig::onCategoryListSubMenu")
-    /* stub */
+void cMenuKeyConfig::onCategoryListSubMenu(uGUIKeyConfig& guiKeyConfig, u32 categoryListIndex) {
+    // Approximate from the ELF
+    sMenu* t0 = sMenu::getInstance();
+    t0->mMenuKeyConfigSubMenuCategoryList.initMenu();
+    t0->mMenuKeyConfigSubMenuCategoryList.mMenuRno[0] = 0;
+    uGUIPopCmd01* t1 = cGUIUtility::createPopCmd01(static_cast<MOVE_LINE>(sUnit::getInstance()->getNextMoveLineId(guiKeyConfig.mMoveLine)), guiKeyConfig.mBasePointerPrio - guiKeyConfig.mPointerPrioRange, guiKeyConfig.getUnitGroup(), false, false);
+    if (t1 != nullptr) {
+        t0->mMenuKeyConfigSubMenuCategoryList.mpGUIMenu = static_cast<uGUIBase*>(t1);
+        t0->mMenuKeyConfigSubMenuCategoryList.mUseGUIMenu = true;
+        unsigned int t2 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t1) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t1) + 16) = t2 & 0xFFFFF7FFu;
+        if ((t2 & 18439u) == 18434) {
+            t1->callbackChangeVisibleTrueToFalse();
+        }
+        t0->mMenuKeyConfigSubMenuCategoryList.mItemIndex = cMenuKeyConfigSubMenuCategoryList::ITEM_INVALID;
+        mMenuRno[0] = 10;
+        guiKeyConfig.pauseInput(true);
+    } else {
+        t0->mMenuKeyConfigSubMenuCategoryList.mItemIndex = cMenuKeyConfigSubMenuCategoryList::ITEM_INVALID;
+        mMenuRno[0] = 10;
+        guiKeyConfig.pauseInput(true);
+    }
 }
 
 __attribute__((weak)) void cMenuKeyConfig::initializeSetting(uGUIKeyConfig& guiKeyConfig) {
@@ -4988,10 +4960,10 @@ const MtDTI& cMenuPawnDelete::getDTI() const {
 nMenu::MENU_RET cMenuPawnDelete::movePawnDelete() {
     // Approximate from the ELF
     moveMenu();
-    u32 v0_0 = static_cast<sNetworkExt*>(sNetwork::getInstance())->mpGameServer->mMyPawnList.mLength;
+    u32 v0_0 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mMyPawnList.mLength;
     if (v0_0 != 0) {
         u32 v0_1 = mPawnId;
-        MtObject* * v0_2 = static_cast<sNetworkExt*>(sNetwork::getInstance())->mpGameServer->mMyPawnList.getBuffer();
+        MtObject* * v0_2 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mMyPawnList.mpArray;
         for (unsigned int i0_3 = 0;;) {
             if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_2[static_cast<int>(i0_3)]) + 8)) == v0_1) {
                 mpPawnParam = static_cast<cPawnListParam*>(v0_2[static_cast<int>(i0_3)]);
@@ -5551,10 +5523,10 @@ const MtDTI& cMenuPawnSetPartner::getDTI() const {
 nMenu::MENU_RET cMenuPawnSetPartner::movePawnSetPartner() {
     // Approximate from the ELF
     moveMenu();
-    u32 v0_0 = static_cast<sNetworkExt*>(sNetwork::getInstance())->mpGameServer->mMyPawnList.mLength;
+    u32 v0_0 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mMyPawnList.mLength;
     if (v0_0 != 0) {
         u32 v0_1 = mPawnId;
-        MtObject* * v0_2 = static_cast<sNetworkExt*>(sNetwork::getInstance())->mpGameServer->mMyPawnList.getBuffer();
+        MtObject* * v0_2 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mMyPawnList.mpArray;
         for (unsigned int i0_3 = 0;;) {
             if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_2[static_cast<int>(i0_3)]) + 8)) == v0_1) {
                 mpPawnParam = static_cast<cPawnListParam*>(v0_2[static_cast<int>(i0_3)]);
@@ -5725,7 +5697,7 @@ void cMenuQuickMatch::checkMenuPartsParam(cMenuSupportMenu* pMenu, nMenu::MENU_P
     switch (static_cast<unsigned int>(menuId)) {
         case 0:
         {
-            if ((static_cast<unsigned long>(mType) | 2) == 2) {
+            if ((mType | 2) == 2) {
                 pParts->attr = 1;
             }
             break;

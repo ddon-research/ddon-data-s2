@@ -303,9 +303,16 @@ void cpStatusChange::setScaleBit(rBitTable* pRes) {
     mEmScaleBitCtrl.setResource(pRes);
 }
 
-__attribute__((weak)) void cpStatusChange::setScaleTable(rEmScaleTable* pRes) {
-    DDON_STUB("cpStatusChange::setScaleTable")
-    /* stub */
+void cpStatusChange::setScaleTable(rEmScaleTable* pRes) {
+    if (pRes == nullptr) {
+        return;
+    }
+    if (mpEmScaleTableResource != nullptr) {
+        mpEmScaleTableResource->release();
+        mpEmScaleTableResource = nullptr;
+    }
+    mpEmScaleTableResource = pRes;
+    pRes->addRef();
 }
 
 void cpStatusChange::setLocalBit(rBitTable* pRes) {
@@ -342,9 +349,16 @@ void cpStatusChange::setCollisionBitProgMask(BitData mask) {
     mCollsionBitProgMask = mask;
 }
 
-__attribute__((weak)) void cpStatusChange::setEmMotageResource(rDDOModelMontageEm* pRes) {
-    DDON_STUB("cpStatusChange::setEmMotageResource")
-    /* stub */
+void cpStatusChange::setEmMotageResource(rDDOModelMontageEm* pRes) {
+    if (pRes == nullptr) {
+        return;
+    }
+    if (mpMontageEmResource != nullptr) {
+        mpMontageEmResource->release();
+        mpMontageEmResource = nullptr;
+    }
+    mpMontageEmResource = pRes;
+    pRes->addRef();
 }
 
 void cpStatusChange::setEmMotageBit(rBitTable* pRes) {

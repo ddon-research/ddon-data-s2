@@ -996,7 +996,9 @@ inline void uCharacterEditCameraBase::cLimit::set(f32 _max, f32 _min) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "cEditParam.h"
+#include "../../XFramework/cResource.h"
 #include "rCharacterEdit.h"
+#include "rEquipPresetPalette.h"
 #include "uGUICharacterEdit.h"
 
 inline void* cEditParamList::operator new(size_t sz, u32 align) {
@@ -1047,6 +1049,18 @@ inline void uCharacterEdit::notifyChangeScr_Off() {
 
 inline void uCharacterEdit::setParlorEquipData(nCharacterData::stEquipData& data) {
     this->mPalorParam.mEquipData.::nCharacterData::stEquipData::copyData(data);
+}
+
+inline void uCharacterEdit::setEquipPresetPalette(rEquipPresetPalette* pRes) {
+    if (pRes == this->mpEquipPresetPalette) {
+        return;
+    }
+    if (this->mpEquipPresetPalette != nullptr) {
+        this->mpEquipPresetPalette->::cResource::release();
+        this->mpEquipPresetPalette = nullptr;
+    }
+    this->mpEquipPresetPalette = pRes;
+    pRes->::cResource::addRef();
 }
 
 inline uCharacterEdit::cParlorParam::cParlorParam() {

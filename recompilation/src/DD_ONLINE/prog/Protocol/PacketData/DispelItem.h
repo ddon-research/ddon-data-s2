@@ -394,12 +394,7 @@ inline void* CDataDispelBaseItem::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataDispelBaseItem::CDataDispelBaseItem() {
-    this->m_unId = 0;
-    this->m_llEnd = 0;
-    this->m_llBegin = 0;
-    this->m_bIsHide = false;
-    this->m_unSortId = 0;
+inline CDataDispelBaseItem::CDataDispelBaseItem() : m_unId(0u), m_llEnd(0l), m_llBegin(0l), m_bIsHide(false), m_unSortId(0u) {
     this->m_ucCategory = 0;
 }
 
@@ -468,11 +463,7 @@ inline void* CDataDispelResultInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataDispelResultInfo::CDataDispelResultInfo() {
-    this->m_ucColor = 0;
-    this->m_ucPlus = 0;
-    this->m_unItemID = 0;
-    this->m_unItemNum = 0;
+inline CDataDispelResultInfo::CDataDispelResultInfo() : m_ucColor(static_cast<u8>(0)), m_ucPlus(static_cast<u8>(0)), m_unItemID(0u), m_unItemNum(0u) {
 }
 
 inline void* CDataGetDispelItem::operator new(size_t sz, void* p_addr) {

@@ -99,14 +99,84 @@ void uGUIRetrySelect::moveEvent() {
     }
 }
 
-__attribute__((weak)) void uGUIRetrySelect::updateInit() {
-    DDON_STUB("uGUIRetrySelect::updateInit")
-    /* stub */
+void uGUIRetrySelect::updateInit() {
+    // Approximate from the ELF
+    if (!mIsBegin) {
+        return;
+    }
+    setPlay(false);
+    setPlay(true);
+    play(0.0f);
+    mFlowId = 2;
+    if (mpDecideCtrl != nullptr) {
+        mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF | 8u;
+    }
+    if (mpListCtrl != nullptr) {
+        mpListCtrl->mCtrlF = mpListCtrl->mCtrlF | 8u;
+        unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 | 2048u;
+        if ((t0 & 18439u) == 18434) {
+            if (((t0 | 2048u) & 18439u) != 18434) {
+                callbackChangeVisibleTrueToFalse();
+            }
+        }
+        setWindowActive(true);
+        if (mpDecideCtrl != nullptr) {
+            mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF & 0xFFFFFFF7u;
+        }
+        if (mpListCtrl != nullptr) {
+            mpListCtrl->mCtrlF = mpListCtrl->mCtrlF & 0xFFFFFFF7u;
+        }
+        setupSelect();
+    } else {
+        unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 | 2048u;
+        if ((t0 & 18439u) == 18434) {
+            if (((t0 | 2048u) & 18439u) != 18434) {
+                callbackChangeVisibleTrueToFalse();
+            }
+        }
+        setWindowActive(true);
+        if (mpDecideCtrl != nullptr) {
+            mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF & 0xFFFFFFF7u;
+        }
+        if (mpListCtrl != nullptr) {
+            mpListCtrl->mCtrlF = mpListCtrl->mCtrlF & 0xFFFFFFF7u;
+        }
+        setupSelect();
+    }
+    mIsBegin = false;
 }
 
-__attribute__((weak)) void uGUIRetrySelect::updateFinish() {
-    DDON_STUB("uGUIRetrySelect::updateFinish")
-    /* stub */
+void uGUIRetrySelect::updateFinish() {
+    // Approximate from the ELF
+    nGUI::FLOW* pFlow = getPlayingFlow();
+    if (pFlow == nullptr) {
+        return;
+    }
+    if (pFlow->id != 2) {
+        return;
+    }
+    mFlowId = 4;
+    if (mpDecideCtrl != nullptr) {
+        mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF | 8u;
+    }
+    if (mpListCtrl != nullptr) {
+        mpListCtrl->mCtrlF = mpListCtrl->mCtrlF | 8u;
+        unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
+        if ((t0 & 18439u) == 18434) {
+            callbackChangeVisibleTrueToFalse();
+        }
+        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIRetrySelect::updateExit);
+    } else {
+        unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
+        if ((t0 & 18439u) == 18434) {
+            callbackChangeVisibleTrueToFalse();
+        }
+        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIRetrySelect::updateExit);
+    }
 }
 
 void uGUIRetrySelect::updateExit() {

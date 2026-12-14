@@ -267,7 +267,6 @@ inline nFurnitureMenuFlow::cFurnitureListItems::cItem::MyDTI::MyDTI(MT_CTSTR cla
 nFurnitureMenuFlow::cFurnitureListItems::cItem::MyDTI nFurnitureMenuFlow::cFurnitureListItems::cItem::DTI("cFurnitureListItems::cItem", &::nFurnitureMenuFlow::cElement::DTI, 48ul, 0u, 0u);
 
 MtObject* nFurnitureMenuFlow::cFurnitureListItems::cItem::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nFurnitureMenuFlow::cFurnitureListItems::cItem;
 }
 

@@ -250,3 +250,7 @@ inline void nNetwork::BlockBuffer::operator delete(void* p_addr) {
 inline void* nNetwork::BlockPool::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nNetwork::BlockPool::DTI)->memAlloc(sz, align, ::nNetwork::BlockPool::DTI.::MtDTI::mID);
 }
+
+inline void* nNetwork::BlockQueue::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nNetwork::BlockQueue::DTI)->memAlloc(sz, align, ::nNetwork::BlockQueue::DTI.::MtDTI::mID);
+}

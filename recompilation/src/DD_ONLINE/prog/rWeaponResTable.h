@@ -136,6 +136,9 @@ inline void* cWeaponResTable::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline cWeaponResTable::~cWeaponResTable() {
+}
+
 inline void* rWeaponResTable::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }

@@ -24,12 +24,13 @@ void* uGUIHudCustomSkillPallet::operator new(size_t sz, u32 align) {
     return uGUIHudCustomSkillPallet::getAllocator()->memAlloc(sz, align, uGUIHudCustomSkillPallet::DTI.getID());
 }
 
-uGUIHudCustomSkillPallet::uGUIHudCustomSkillPallet() : mINST_msg_skillsets() {
-    // Approximate from the ELF
+uGUIHudCustomSkillPallet::uGUIHudCustomSkillPallet() {
     mCustomSkillGroup = nHuman::CUSTOM_SKILL_GROUP_NONE;
     mCustomSkillGroupSwitchRequest = nHuman::CUSTOM_SKILL_GROUP_NONE;
     mEndType = 0;
     mDefaultPriority = 0;
+    mINST_msg_skillsets.elems[1] = nullptr;
+    mINST_msg_skillsets.elems[0] = nullptr;
 }
 
 uGUIHudCustomSkillPallet::~uGUIHudCustomSkillPallet() {
@@ -142,7 +143,6 @@ inline uGUIHudCustomSkillPallet::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, si
 uGUIHudCustomSkillPallet::MyDTI uGUIHudCustomSkillPallet::DTI("uGUIHudCustomSkillPallet", &::uGUIBaseExtHud::DTI, 2352ul, 0u, 0u);
 
 MtObject* uGUIHudCustomSkillPallet::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) uGUIHudCustomSkillPallet;
 }
 

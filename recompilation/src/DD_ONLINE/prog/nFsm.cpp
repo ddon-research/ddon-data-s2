@@ -181,8 +181,72 @@ void nFsm::cCameraCtrl::move() {
 }
 
 __attribute__((weak)) bool nFsm::cCameraCtrl::moveUpdate() {
-    DDON_STUB("nFsm::cCameraCtrl::moveUpdate")
-    return {};
+    // Approximate from the ELF
+    uCameraGame* pCamera = static_cast<sCameraExt*>(::sCamera::getInstance())->getGameCamera();
+    if (pCamera != nullptr) {
+        if (pCamera->isInitial()) {
+            if (::sArea::getInstance()->mpArea[2] != nullptr) {
+                if (::sEventManager::getInstance() != nullptr) {
+                    if (mRno1 == 1) {
+                        if (mCamRes != 0) {
+                            if (pCamera->isEventCamera(mCamId)) {
+                                ::sEventManager::getInstance()->requestEventCamera(mCamId, static_cast<const uDDOModel*>(nullptr));
+                                return false;
+                            }
+                        } else {
+                            if (pCamera->isStageCamera(mCamId)) {
+                                static_cast<aStage*>(::sArea::getInstance()->mpArea[2])->requestCameraEvt(mCamId, static_cast<const uDDOModel*>(nullptr));
+                                return false;
+                            }
+                        }
+                        return true;
+                    } else {
+                        if (mRno1 == 0) {
+                            if (mCamRes != 0) {
+                                ::sEventManager::getInstance()->requestEventCamera(mCamId, static_cast<const uDDOModel*>(nullptr));
+                                if (pCamera->isEventCamera(mCamId)) {
+                                    mRno1 = 1;
+                                    return false;
+                                } else {
+                                    uCameraGame* pPlCam = static_cast<sCameraExt*>(::sCamera::getInstance())->getGameCamera();
+                                    if (pPlCam != nullptr) {
+                                        if (((pPlCam->mBeFlag & 7u) == 2) && ((pPlCam->mUnitAttr & 1u) == 1)) {
+                                            ::sUnit::getInstance()->isGroupMove(static_cast<const cUnit*>(pPlCam));
+                                        }
+                                    }
+                                    return false;
+                                }
+                            } else {
+                                static_cast<aStage*>(::sArea::getInstance()->mpArea[2])->requestCameraEvt(mCamId, static_cast<const uDDOModel*>(nullptr));
+                                if (pCamera->isStageCamera(mCamId)) {
+                                    mRno1 = 1;
+                                    return false;
+                                } else {
+                                    uCameraGame* pPlCam = static_cast<sCameraExt*>(::sCamera::getInstance())->getGameCamera();
+                                    if (pPlCam != nullptr) {
+                                        if (((pPlCam->mBeFlag & 7u) == 2) && ((pPlCam->mUnitAttr & 1u) == 1)) {
+                                            ::sUnit::getInstance()->isGroupMove(static_cast<const cUnit*>(pPlCam));
+                                        }
+                                    }
+                                    return false;
+                                }
+                            }
+                        } else {
+                            return false;
+                        }
+                    }
+                } else {
+                    return true;
+                }
+            } else {
+                return true;
+            }
+        } else {
+            return true;
+        }
+    } else {
+        return true;
+    }
 }
 
 nFsm::cCameraCtrl::cCameraCtrl() {

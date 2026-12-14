@@ -613,9 +613,42 @@ u32 uGUINewspaper::evCtrlRankingListClick(cControl::Message* pMsg) {
     return 1;
 }
 
-__attribute__((weak)) void uGUINewspaper::startGetQuestInfo() {
-    DDON_STUB("uGUINewspaper::startGetQuestInfo")
-    /* stub */
+void uGUINewspaper::startGetQuestInfo() {
+    // Approximate from the ELF
+    if (cQuestSvRequestManager::canRequest(true)) {
+        if (mFirstOpenType != 1) {
+            unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 | 16384u;
+            if ((t0 & 18439u) == 18434) {
+                if (((t0 | 16384u) & 18439u) != 18434) {
+                    callbackChangeVisibleTrueToFalse();
+                }
+            }
+        }
+        cQuestSvRequest* t1 = cQuestSvRequestManager::pushRequest(cQuestSvReqGetCycleContentsNewsList::DTI);
+        if (t1 != nullptr) {
+            t1->setFromClass(static_cast<MtObject*>(this));
+        }
+        cQuestSvRequest* t2 = cQuestSvRequestManager::pushRequest(cQuestSvReqGetAreaInfoList::DTI);
+        if (t2 != nullptr) {
+            t2->setFromClass(static_cast<MtObject*>(this)).setCallbackFunc(static_cast<cQuestSvRequest::PCallbackFunc>(&::uGUINewspaper::initCallback));
+        }
+        mStatus = mStatus | 1u;
+        if (mpServerRequestFunc != static_cast<uGUIBase::ServerRequestFunc>(0)) {
+            mpServerRequestFuncRsv = static_cast<ServerRequestFunc>(&::uGUINewspaper::questwarplistRequestServer);
+            mServerCommandStatusRsv = 268;
+            mpServerSuccessFuncRsv = static_cast<ServerSuccessCallBack>(&::uGUINewspaper::questwarplistCallBack);
+            mpServerFailedFuncRsv = static_cast<uGUIBase::ServerFailedCallBack>(0);
+        } else {
+            mpServerRequestFunc = static_cast<ServerRequestFunc>(&::uGUINewspaper::questwarplistRequestServer);
+            mServerCommandStatus = 268;
+            mpServerSuccessFunc = static_cast<ServerSuccessCallBack>(&::uGUINewspaper::questwarplistCallBack);
+            mpServerFailedFunc = static_cast<uGUIBase::ServerFailedCallBack>(0);
+            *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 2108) = 0;
+        }
+    } else {
+        end();
+    }
 }
 
 __attribute__((weak)) void uGUINewspaper::initCallback(u32 ErrorCode) {
@@ -1419,9 +1452,36 @@ __attribute__((weak)) void uGUINewspaper::setQuestRewardIcons(const nQuest::cGUI
     /* stub */
 }
 
-__attribute__((weak)) void uGUINewspaper::setRewardIconControl(bool isRewardIconControl, s32 buttonPos) {
-    DDON_STUB("uGUINewspaper::setRewardIconControl")
-    /* stub */
+void uGUINewspaper::setRewardIconControl(bool isRewardIconControl, s32 buttonPos) {
+    // Approximate from the ELF
+    mControls.disablePadControl(1u);
+    mControls.disablePadControl(2u);
+    if (isRewardIconControl) {
+        mControls.enablePadControl(2u);
+        unFocusButton();
+        updateRewardIconCursor();
+    } else {
+        mControls.enablePadControl(1u);
+        mQuestSelectButton = static_cast<u32>(buttonPos);
+        mControls.setCurrentPos(1u, buttonPos);
+        if (mControls.isEnablePadControl(1u)) {
+            updateJumpButton();
+            updateQuickMatchButton();
+        } else {
+            unFocusButton();
+        }
+        if (mpGUIPopDetail != nullptr) {
+            mpGUIPopDetail->mIsDraw = false;
+            unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUIPopDetail) + 16);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUIPopDetail) + 16) = t0 & 0xFFFFBFFFu;
+            if ((t0 & 18439u) == 18434) {
+                mpGUIPopDetail->callbackChangeVisibleTrueToFalse();
+            }
+            updateRewardIconCursor();
+        } else {
+            updateRewardIconCursor();
+        }
+    }
 }
 
 __attribute__((weak)) void uGUINewspaper::updateRewardIconCursor() {
@@ -1583,9 +1643,24 @@ __attribute__((weak)) bool uGUINewspaper::isEnableJoinContents() {
     }
 }
 
-__attribute__((weak)) void uGUINewspaper::updateEntryBoard() {
-    DDON_STUB("uGUINewspaper::updateEntryBoard")
-    /* stub */
+void uGUINewspaper::updateEntryBoard() {
+    // Approximate from the ELF
+    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFBFFFu;
+    if ((t0 & 18439u) == 18434) {
+        callbackChangeVisibleTrueToFalse();
+    }
+    if (sMenu::getInstance()->mMenuContentsExecutor.moveContentsExecutor() != nMenu::MENU_RET_EXIT) {
+        return;
+    }
+    unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t1 | 16384u;
+    if ((t1 & 18439u) == 18434) {
+        if (((t1 | 16384u) & 18439u) != 18434) {
+            callbackChangeVisibleTrueToFalse();
+        }
+    }
+    setType(1);
 }
 
 void uGUINewspaper::setNoEntryAnnounce() {
@@ -1994,7 +2069,7 @@ __attribute__((weak)) void uGUINewspaper::unFocusButton() {
     /* stub */
 }
 
-void uGUINewspaper::updateJumpButton() {
+__attribute__((weak)) void uGUINewspaper::updateJumpButton() {
     if (mQuestSelectButton == 0) {
         if (mMode == 2) {
             if (mIsEnableQuestWarp) {
@@ -2225,7 +2300,7 @@ void uGUINewspaper::updateJumpButton() {
     }
 }
 
-void uGUINewspaper::updateQuickMatchButton() {
+__attribute__((weak)) void uGUINewspaper::updateQuickMatchButton() {
     if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getSessionManager()->isEnableQuickParty()) {
         if (mQuestSelectButton == 1) {
             if (mMode == 2) {
@@ -2415,10 +2490,6 @@ const MtDTI& uGUINewspaper::cCycleContentsNewsInfo::getDTI() const {
     return uGUINewspaper::cCycleContentsNewsInfo::DTI;
 }
 
-uGUINewspaper::cCycleContentsNewsInfo::~cCycleContentsNewsInfo() {
-    // Approximate from the ELF
-}
-
 inline uGUINewspaper::cCycleContentsNewsInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uGUINewspaper::cCycleContentsNewsInfo::MyDTI uGUINewspaper::cCycleContentsNewsInfo::DTI("uGUINewspaper::cCycleContentsNewsInfo", &::MtObject::DTI, 32ul, 0u, 0u);
@@ -2491,10 +2562,6 @@ const MtDTI& uGUINewspaper::cScrollAreaItemList::getDTI() const {
     return uGUINewspaper::cScrollAreaItemList::DTI;
 }
 
-uGUINewspaper::cScrollAreaItemList::~cScrollAreaItemList() {
-    // Approximate from the ELF
-}
-
 inline uGUINewspaper::cScrollAreaItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uGUINewspaper::cScrollAreaItemList::MyDTI uGUINewspaper::cScrollAreaItemList::DTI("uGUINewspaper::cScrollAreaItemList", &::uGUIBase::cScrollListInfoBase::DTI, 56ul, 0u, 0u);
@@ -2506,10 +2573,6 @@ __attribute__((weak)) MtObject* uGUINewspaper::cScrollAreaItemList::MyDTI::newIn
 
 const MtDTI& uGUINewspaper::cScrollQuestItemList::getDTI() const {
     return uGUINewspaper::cScrollQuestItemList::DTI;
-}
-
-uGUINewspaper::cScrollQuestItemList::~cScrollQuestItemList() {
-    // Approximate from the ELF
 }
 
 inline uGUINewspaper::cScrollQuestItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

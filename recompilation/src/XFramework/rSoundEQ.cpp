@@ -2,6 +2,7 @@
 #include <new>
 #include <string.h>
 #include "rSoundEQ.h"
+#include "../MT/MtAllocator.h"
 #include "../MT/MtCollection.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtMemory.h"

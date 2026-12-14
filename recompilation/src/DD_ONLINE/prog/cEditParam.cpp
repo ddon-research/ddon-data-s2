@@ -1046,7 +1046,7 @@ void cEditParam::copyFromCharacterData(const cCharacterData::stCharacterEdit* pS
     const u8 t0 = pSrc->mBodyType;
     mBodyType = t0;
     if (t0 != 0) {
-        cResource* t1 = (sArchiveManager::mpInstance)->sArchiveManager::createRes("character_edit_common", "RES_ID_HUMAN_F_PRESET_EDT", 1u, false);
+        cResource* t1 = sArchiveManager::getInstance()->createRes("character_edit_common", "RES_ID_HUMAN_F_PRESET_EDT", 1u, false);
         if (t1 != nullptr) {
             copy(reinterpret_cast<const cEditParam*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t1) + 112)), false);
             t1->release();
@@ -1132,7 +1132,7 @@ void cEditParam::copyFromCharacterData(const cCharacterData::stCharacterEdit* pS
             }
         }
     } else {
-        cResource* t1 = (sArchiveManager::mpInstance)->sArchiveManager::createRes("character_edit_common", "RES_ID_HUMAN_M_PRESET_EDT", 1u, false);
+        cResource* t1 = sArchiveManager::getInstance()->createRes("character_edit_common", "RES_ID_HUMAN_M_PRESET_EDT", 1u, false);
         if (t1 != nullptr) {
             copy(reinterpret_cast<const cEditParam*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t1) + 112)), false);
             t1->release();

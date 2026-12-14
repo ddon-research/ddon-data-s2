@@ -131,7 +131,7 @@ void uGUIBazaarItem::move() {
 u32 uGUIBazaarItem::evCtrlCatch(cControl::Message* msg) {
     // Approximate from the ELF
     if (static_cast<unsigned int>(msg->reason) <= 42) {
-        if (((0x54000000000ul >> (static_cast<unsigned long>(msg->reason) & 63)) & 1ul) != 0) {
+        if (((0x54000000000ul >> static_cast<unsigned long>(msg->reason & 63)) & 1ul) != 0) {
             mCtrlFocus = 0;
             evCtrlChangeBoxCore(msg, msg->reason);
         }
@@ -1998,7 +1998,7 @@ __attribute__((weak)) u32 uGUIItemBase01::evCtrlCheckMode(cControl::Message* msg
 u32 uGUIItemBase01::evCtrlCatch(cControl::Message* msg) {
     // Approximate from the ELF
     if (static_cast<unsigned int>(msg->reason) <= 42) {
-        if (((0x54000000000ul >> (static_cast<unsigned long>(msg->reason) & 63)) & 1ul) != 0) {
+        if (((0x54000000000ul >> static_cast<unsigned long>(msg->reason & 63)) & 1ul) != 0) {
             mCtrlFocus = 0;
             evCtrlChangeBoxCore(msg, msg->reason);
         }

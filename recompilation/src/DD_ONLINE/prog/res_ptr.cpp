@@ -6,18 +6,19 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void cResPtrBase::setPtr(cResource* & pDst, cResource* pRes) {
-    if (pDst == pRes) {
+void cResPtrBase::setPtr(cResource* & pDst, cResource* pRes) {
+    if (pRes == (pDst)) {
         return;
     }
-    if (pDst != nullptr) {
-        pDst->cResource::release();
+    if ((pDst) != nullptr) {
+        (pDst)->cResource::release();
         pDst = nullptr;
     }
     pDst = pRes;
-    if (pRes != nullptr) {
-        pRes->addRef();
+    if (pRes == nullptr) {
+        return;
     }
+    pRes->addRef();
 }
 
 void cResPtrBase::releasePtr(cResource* & pRes) {

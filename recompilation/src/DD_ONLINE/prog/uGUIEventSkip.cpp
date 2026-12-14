@@ -87,9 +87,33 @@ void uGUIEventSkip::updateInit() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIEventSkip::updateWait);
 }
 
-__attribute__((weak)) void uGUIEventSkip::updateWait() {
-    DDON_STUB("uGUIEventSkip::updateWait")
-    /* stub */
+void uGUIEventSkip::updateWait() {
+    // Approximate from the ELF
+    if (mpInstSkip == nullptr) {
+        return;
+    }
+    if (mMode == GENERAL_SKIP_MODE) {
+        unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+        if (mIsDisp) {
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 | 16384u;
+            if ((t0 & 18439u) == 18434) {
+                if (((t0 | 16384u) & 18439u) != 18434) {
+                    callbackChangeVisibleTrueToFalse();
+                }
+            }
+            mBtnGuide.setVisible(true);
+        } else {
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFBFFFu;
+            if ((t0 & 18439u) == 18434) {
+                callbackChangeVisibleTrueToFalse();
+            }
+            mBtnGuide.setVisible(false);
+        }
+    } else {
+        if (mMode == EVENT_SKIP_MODE) {
+            updateEventMode();
+        }
+    }
 }
 
 __attribute__((weak)) void uGUIEventSkip::updateAlpha() {

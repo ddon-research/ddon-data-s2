@@ -248,8 +248,54 @@ __attribute__((weak)) void uGUIQuestBoard::checkDisableFocusGpComplate(u32 input
 }
 
 __attribute__((weak)) void uGUIQuestBoard::enableGpComplete() {
-    DDON_STUB("uGUIQuestBoard::enableGpComplete")
-    /* stub */
+    // Approximate from the ELF
+    if (mIsGpComplete) {
+        if (mList.mCursor.mpInstance != nullptr) {
+            mList.mCursor.mpInstance->setVisible(false);
+        }
+        if (mList.mListCtrl.length() != 0) {
+            u32 v0_0 = mList.mListCtrl.length();
+            unsigned int i0_3 = 0;
+            u32 v1_0;
+            for (;;) {
+                if (mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(i0_3)] == nullptr) {
+                    v1_0 = v0_0;
+                } else {
+                    unsigned long t0 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(i0_3)]) + 8);
+                    if (t0 == 0) {
+                        v1_0 = v0_0;
+                    } else {
+                        setSequenceId(reinterpret_cast<cGUIInstAnimation*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 104)), 1u, true);
+                        setSequenceId(reinterpret_cast<cGUIInstAnimation*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 96)), 1u, true);
+                        v1_0 = mList.mListCtrl.length();
+                    }
+                }
+                if ((i0_3 + 1u) < v1_0) {
+                    v0_0 = v1_0;
+                    i0_3 += 1u;
+                } else {
+                    break;
+                }
+            }
+        }
+        if (mpGUIQuestInfo != nullptr) {
+            mpGUIQuestInfo->cancelInfo();
+            unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUIQuestInfo) + 16);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUIQuestInfo) + 16) = t1 & 0xFFFFF7FFu;
+            if ((t1 & 18439u) == 18434) {
+                mpGUIQuestInfo->callbackChangeVisibleTrueToFalse();
+            }
+        }
+        mMain.mButton.uGUIBase::cReferenceUIButton::setFocus(true);
+        mIsFocusGpComplete = true;
+        mList.mListCtrl.setEnableKey(false);
+        if (mpDecideCtrl != nullptr) {
+            mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF | 8u;
+        }
+        if (mpGpCompleteCtrl != nullptr) {
+            mpGpCompleteCtrl->mCtrlF = mpGpCompleteCtrl->mCtrlF & 0xFFFFFFF7u;
+        }
+    }
 }
 
 __attribute__((weak)) void uGUIQuestBoard::updateDialog() {

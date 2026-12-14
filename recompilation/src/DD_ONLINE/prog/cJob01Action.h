@@ -85,6 +85,10 @@ inline u32 cJob01Custom05::getLoopCnt() const {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void* cJob01Custom05::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cJob01Custom05::DTI)->memAlloc(sz, align, ::cJob01Custom05::DTI.::MtDTI::getID());
+}
+
 inline void cJob01Custom05::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cJob01Custom05::DTI)->memFree(p_addr);
 }

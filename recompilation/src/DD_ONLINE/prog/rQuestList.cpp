@@ -56,7 +56,6 @@ const MtDTI& cQuestSet::getDTI() const {
 }
 
 cQuestSet::~cQuestSet() {
-    // Approximate from the ELF
     if (mpSetInfo == nullptr) {
         return;
     }

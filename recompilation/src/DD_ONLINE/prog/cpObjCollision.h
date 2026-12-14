@@ -46,6 +46,7 @@ class rBitTable;
 class rObjCollision;
 class uDDOModel;
 class uNpc;
+class uShlAlchemy;
 class uShlBase;
 class uShlJob08CS13;
 
@@ -174,6 +175,7 @@ class cpObjCollisionBase : public cpComponent
     friend class cpStatusChange;
     friend class uDDOModel;
     friend class uNpc;
+    friend class uShlAlchemy;
     friend class uShlBase;
     friend class uShlJob08CS13;
 public:

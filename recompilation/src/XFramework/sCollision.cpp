@@ -1856,18 +1856,9 @@ const sCollision::cSbcMoveReserveInfo& sCollision::cSbcMoveReserveInfo::operator
     mRegistMatrix.m[0].y = src.mRegistMatrix.m[0].y;
     mRegistMatrix.m[0].z = src.mRegistMatrix.m[0].z;
     mRegistMatrix.m[0].w = src.mRegistMatrix.m[0].w;
-    mRegistMatrix.m[1].x = src.mRegistMatrix.m[1].x;
-    mRegistMatrix.m[1].y = src.mRegistMatrix.m[1].y;
-    mRegistMatrix.m[1].z = src.mRegistMatrix.m[1].z;
-    mRegistMatrix.m[1].w = src.mRegistMatrix.m[1].w;
-    mRegistMatrix.m[2].x = src.mRegistMatrix.m[2].x;
-    mRegistMatrix.m[2].y = src.mRegistMatrix.m[2].y;
-    mRegistMatrix.m[2].z = src.mRegistMatrix.m[2].z;
-    mRegistMatrix.m[2].w = src.mRegistMatrix.m[2].w;
-    mRegistMatrix.m[3].x = src.mRegistMatrix.m[3].x;
-    mRegistMatrix.m[3].y = src.mRegistMatrix.m[3].y;
-    mRegistMatrix.m[3].z = src.mRegistMatrix.m[3].z;
-    mRegistMatrix.m[3].w = src.mRegistMatrix.m[3].w;
+    mRegistMatrix.m[1] = src.mRegistMatrix.m[1];
+    mRegistMatrix.m[2] = src.mRegistMatrix.m[2];
+    mRegistMatrix.m[3] = src.mRegistMatrix.m[3];
     return *this;
 }
 
@@ -2102,18 +2093,9 @@ bool sCollision::cSbcMoveReserveInfoAll::registReserveInfo(sCollision::Sbc& Targ
             mRegistMatrix.m[0].y = MoveMatrix.m[0].y;
             mRegistMatrix.m[0].z = MoveMatrix.m[0].z;
             mRegistMatrix.m[0].w = MoveMatrix.m[0].w;
-            mRegistMatrix.m[1].x = MoveMatrix.m[1].x;
-            mRegistMatrix.m[1].y = MoveMatrix.m[1].y;
-            mRegistMatrix.m[1].z = MoveMatrix.m[1].z;
-            mRegistMatrix.m[1].w = MoveMatrix.m[1].w;
-            mRegistMatrix.m[2].x = MoveMatrix.m[2].x;
-            mRegistMatrix.m[2].y = MoveMatrix.m[2].y;
-            mRegistMatrix.m[2].z = MoveMatrix.m[2].z;
-            mRegistMatrix.m[2].w = MoveMatrix.m[2].w;
-            mRegistMatrix.m[3].x = MoveMatrix.m[3].x;
-            mRegistMatrix.m[3].y = MoveMatrix.m[3].y;
-            mRegistMatrix.m[3].z = MoveMatrix.m[3].z;
-            mRegistMatrix.m[3].w = MoveMatrix.m[3].w;
+            mRegistMatrix.m[1] = MoveMatrix.m[1];
+            mRegistMatrix.m[2] = MoveMatrix.m[2];
+            mRegistMatrix.m[3] = MoveMatrix.m[3];
             mFlgResetSet = FlgResetSet;
             return true;
         }
@@ -2129,18 +2111,9 @@ const sCollision::cSbcMoveReserveInfoAll& sCollision::cSbcMoveReserveInfoAll::op
     mRegistMatrix.m[0].y = src.mRegistMatrix.m[0].y;
     mRegistMatrix.m[0].z = src.mRegistMatrix.m[0].z;
     mRegistMatrix.m[0].w = src.mRegistMatrix.m[0].w;
-    mRegistMatrix.m[1].x = src.mRegistMatrix.m[1].x;
-    mRegistMatrix.m[1].y = src.mRegistMatrix.m[1].y;
-    mRegistMatrix.m[1].z = src.mRegistMatrix.m[1].z;
-    mRegistMatrix.m[1].w = src.mRegistMatrix.m[1].w;
-    mRegistMatrix.m[2].x = src.mRegistMatrix.m[2].x;
-    mRegistMatrix.m[2].y = src.mRegistMatrix.m[2].y;
-    mRegistMatrix.m[2].z = src.mRegistMatrix.m[2].z;
-    mRegistMatrix.m[2].w = src.mRegistMatrix.m[2].w;
-    mRegistMatrix.m[3].x = src.mRegistMatrix.m[3].x;
-    mRegistMatrix.m[3].y = src.mRegistMatrix.m[3].y;
-    mRegistMatrix.m[3].z = src.mRegistMatrix.m[3].z;
-    mRegistMatrix.m[3].w = src.mRegistMatrix.m[3].w;
+    mRegistMatrix.m[1] = src.mRegistMatrix.m[1];
+    mRegistMatrix.m[2] = src.mRegistMatrix.m[2];
+    mRegistMatrix.m[3] = src.mRegistMatrix.m[3];
     return *this;
 }
 
@@ -2418,8 +2391,32 @@ sCollision::cSbcHeightField::cSbcHeightField() {
 }
 
 sCollision::cSbcHeightField::~cSbcHeightField() {
-    DDON_STUB("sCollision::cSbcHeightField::~cSbcHeightField")
-    /* stub */
+    // Approximate from the ELF
+    if (mHeightFieldArray.mLength != 0) {
+        u32 v0_0 = mHeightFieldArray.mLength;
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (mHeightFieldArray.mpArray[i0_3] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                delete mHeightFieldArray.mpArray[i0_3];
+                v1_0 = mHeightFieldArray.mLength;
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mHeightFieldArray.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mHeightFieldArray.mpArray));
+    }
+    mHeightFieldArray.mpArray = nullptr;
+    mHeightFieldArray.mBufsiz = 0;
+    mHeightFieldArray.mLength = 0;
 }
 
 __attribute__((weak)) sCollision::cSbcHeightField::cHeightField* sCollision::cSbcHeightField::getArrayElementByHandle(sCollision::SBC_HANDLE_HF TargetHandle) {
@@ -2510,8 +2507,6 @@ sCollision::Collider::Collider() {
 }
 
 sCollision::Collider::~Collider() {
-    DDON_STUB("sCollision::Collider::~Collider")
-    /* stub */
 }
 
 void sCollision::Collider::initialize(u32 NodeListNum) {
@@ -3332,10 +3327,7 @@ sCollision::Param& sCollision::Param::operator=(const sCollision::Param& src) {
     AdjPosAxisCheckLS.p1.y = src.AdjPosAxisCheckLS.p1.y;
     AdjPosAxisCheckLS.p1.z = src.AdjPosAxisCheckLS.p1.z;
     AdjPosAxisCheckLS.p1.pad_ = 0.0f;
-    AdjPosAxisCheckSphere.pos.x = src.AdjPosAxisCheckSphere.pos.x;
-    AdjPosAxisCheckSphere.pos.y = src.AdjPosAxisCheckSphere.pos.y;
-    AdjPosAxisCheckSphere.pos.z = src.AdjPosAxisCheckSphere.pos.z;
-    AdjPosAxisCheckSphere.r = src.AdjPosAxisCheckSphere.r;
+    AdjPosAxisCheckSphere = src.AdjPosAxisCheckSphere;
     AdjPosAxisCheckConvexMoveVec.x = src.AdjPosAxisCheckConvexMoveVec.x;
     AdjPosAxisCheckConvexMoveVec.y = src.AdjPosAxisCheckConvexMoveVec.y;
     AdjPosAxisCheckConvexMoveVec.z = src.AdjPosAxisCheckConvexMoveVec.z;

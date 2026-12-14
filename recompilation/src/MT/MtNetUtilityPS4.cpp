@@ -184,8 +184,7 @@ MtObject* MtNet::Utility::PS4::MtNetString::MyDTI::newInstance() const {
 }
 
 MtNet::Utility::PS4::WebApi::~WebApi() {
-    DDON_STUB("MtNet::Utility::PS4::WebApi::~WebApi")
-    /* stub */
+    mIsProcess = false;
 }
 
 const MtDTI& MtNet::Utility::PS4::MtNetThread::getDTI() const {

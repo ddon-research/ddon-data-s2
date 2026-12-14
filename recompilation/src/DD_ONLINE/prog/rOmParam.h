@@ -205,6 +205,9 @@ inline void* cOmParam::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline cOmParam::~cOmParam() {
+}
+
 inline void* rOmParam::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }

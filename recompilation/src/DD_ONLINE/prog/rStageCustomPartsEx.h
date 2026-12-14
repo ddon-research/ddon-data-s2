@@ -513,16 +513,28 @@ inline void* rStageCustomPartsEx::Pattern::operator new(size_t sz, void* p_addr)
 inline rStageCustomPartsEx::Pattern::Pattern() : mColorFogNo(-1), mHemiSphLightNo(-1), mInfiLightNo(-1) {
 }
 
+inline rStageCustomPartsEx::Pattern::~Pattern() {
+}
+
 inline void* rStageCustomPartsEx::ColorFog::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline rStageCustomPartsEx::ColorFog::~ColorFog() {
 }
 
 inline void* rStageCustomPartsEx::HemiSphLight::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline rStageCustomPartsEx::HemiSphLight::~HemiSphLight() {
+}
+
 inline void* rStageCustomPartsEx::InfiLight::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline rStageCustomPartsEx::InfiLight::~InfiLight() {
 }
 
 inline void* rStageCustomPartsEx::AreaParam::operator new(size_t sz, void* p_addr) {
@@ -546,6 +558,9 @@ inline void* rStageCustomPartsEx::FilterEx::operator new(size_t sz, void* p_addr
 }
 
 inline rStageCustomPartsEx::FilterEx::FilterEx() : mAddVersion(512u) {
+}
+
+inline rStageCustomPartsEx::FilterEx::~FilterEx() {
 }
 
 // Included after the classes: the generic bodies below need these complete.

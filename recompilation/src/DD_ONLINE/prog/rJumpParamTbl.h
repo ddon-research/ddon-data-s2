@@ -110,6 +110,9 @@ inline void* cJumpParam::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline cJumpParam::~cJumpParam() {
+}
+
 inline void* rJumpParamTbl::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }

@@ -59,9 +59,26 @@ void* nCaplink::ContentAchievementGetReqCtx::operator new(size_t sz, u32 align) 
     return ::MtMemoryAllocator::getAllocator(::nCaplink::ContentAchievementGetReqCtx::DTI)->memAlloc(sz, align, ::nCaplink::ContentAchievementGetReqCtx::DTI.mID);
 }
 
-nCaplink::ContentAchievementGetReqCtx::ContentAchievementGetReqCtx(MT_CTSTR content_id) {
-    DDON_STUB("nCaplink::ContentAchievementGetReqCtx::ContentAchievementGetReqCtx")
-    /* stub */
+nCaplink::ContentAchievementGetReqCtx::ContentAchievementGetReqCtx(MT_CTSTR content_id) : nCaplink::HttpRequestContext(38) {
+    // Approximate from the ELF
+    mContentId.value = nullptr;
+    if (content_id == "") {
+        return;
+    }
+    if (content_id != nullptr) {
+        size_t t0 = ::strlen(content_id);
+        if (static_cast<unsigned int>(t0) != 0) {
+            void* t1 = (::MtString::mpAllocator)->memAlloc(static_cast<size_t>(static_cast<unsigned int>(t0)) + 12, 16u);
+            mContentId.value = static_cast<MtString::STRING*>(t1);
+            mContentId.value->ref = 1;
+            mContentId.value->length = static_cast<unsigned int>(t0);
+            ::strcpy(reinterpret_cast<char*>(mContentId.value->str), content_id);
+        } else {
+            mContentId.value = nullptr;
+        }
+    } else {
+        mContentId.value = nullptr;
+    }
 }
 
 __attribute__((weak)) void nCaplink::ContentAchievementGetReqCtx::update() {

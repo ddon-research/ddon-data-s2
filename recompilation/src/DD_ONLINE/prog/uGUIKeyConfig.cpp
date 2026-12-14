@@ -972,10 +972,6 @@ const MtDTI& uGUIKeyConfig::cKeySettingInfo::getDTI() const {
     return uGUIKeyConfig::cKeySettingInfo::DTI;
 }
 
-uGUIKeyConfig::cKeySettingInfo::~cKeySettingInfo() {
-    // Approximate from the ELF
-}
-
 void uGUIKeyConfig::cKeySettingInfo::addMouseTouchList(cControl* control, s32 pos) {
     if (mpItem == nullptr) {
         return;

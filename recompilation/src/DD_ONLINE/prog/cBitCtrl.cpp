@@ -49,9 +49,16 @@ __attribute__((weak)) BitData cBitCtrl::doBitCommand(u32 index, u32 commandSet) 
     return {};
 }
 
-__attribute__((weak)) void cBitCtrl::setResource(rBitTable* pRes) {
-    DDON_STUB("cBitCtrl::setResource")
-    /* stub */
+void cBitCtrl::setResource(rBitTable* pRes) {
+    if (pRes == nullptr) {
+        return;
+    }
+    if (mpBitTableRes != nullptr) {
+        mpBitTableRes->release();
+        mpBitTableRes = nullptr;
+    }
+    mpBitTableRes = pRes;
+    pRes->addRef();
 }
 
 static auto ddon_emit_0x01951250 __attribute__((used)) = &cBitCtrl::getResource;

@@ -60,9 +60,19 @@ __attribute__((weak)) void cZoneLayout::move() {
     /* stub */
 }
 
-__attribute__((weak)) void cZoneLayout::setValueFromResource(rZone* pSourceResource) {
-    DDON_STUB("cZoneLayout::setValueFromResource")
-    /* stub */
+void cZoneLayout::setValueFromResource(rZone* pSourceResource) {
+    if (pSourceResource == nullptr) {
+        return;
+    }
+    if (pSourceResource != mpNativeResource) {
+        if (mpNativeResource != nullptr) {
+            mpNativeResource->release();
+            mpNativeResource = nullptr;
+        }
+        mpNativeResource = pSourceResource;
+        pSourceResource->addRef();
+    }
+    repairValueFromResource();
 }
 
 __attribute__((weak)) void cZoneLayout::repairValueFromResource() {

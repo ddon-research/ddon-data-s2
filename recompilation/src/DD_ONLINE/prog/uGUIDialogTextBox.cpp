@@ -33,7 +33,6 @@ void* uGUIDialogTextBox::operator new(size_t sz, u32 align) {
 }
 
 uGUIDialogTextBox::~uGUIDialogTextBox() {
-    // Approximate from the ELF
     if (mpGUIRes == nullptr) {
         return;
     }

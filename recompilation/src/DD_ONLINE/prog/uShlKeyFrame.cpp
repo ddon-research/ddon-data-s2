@@ -30,18 +30,6 @@ inline void cShlParamKeyFrame<uShlKeyFrame<uShlBase>, cShlParamBase>::operator d
 cShlParamKeyFrame<uShlKeyFrame<uShlBase>, cShlParamBase>::~cShlParamKeyFrame() {
 }
 
-const MtDTI& cShlParamKeyFrame<uShlKeyFrame<uShlBase>, cShlParamBase>::getDTI() const {
-    return cShlParamKeyFrame<uShlKeyFrame<uShlBase>, cShlParamBase>::DTI;
-}
-
-void cShlParamKeyFrame<uShlKeyFrame<uShlBase>, cShlParamBase>::createProperty(MtPropertyList& s) {
-    this->::cShlParamBase::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "type", reinterpret_cast<s32*>(&type), 0, 0);
-    s << MtProperty(static_cast<MtObject*>(this), "curve", reinterpret_cast<s32*>(&curve), 0, 0);
-    s << MtProperty(static_cast<MtObject*>(this), "valueScale", &valueScale, 0, 0);
-    s << MtProperty(static_cast<MtObject*>(this), "keyFrame", static_cast<MtObject*>(&keyFrame), 0, 0);
-}
-
 inline cShlParamKeyFrame<uShlKeyFrame<uShlBase>, cShlParamBase>::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cShlParamKeyFrame<uShlKeyFrame<uShlBase>, cShlParamBase>::MyDTI cShlParamKeyFrame<uShlKeyFrame<uShlBase>, cShlParamBase>::DTI("cShlParamKeyFrameBase", &::cShlParamBase::DTI, 448ul, 0u, 0u);
@@ -61,23 +49,95 @@ inline void cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>::operator
 cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>::~cShlParamKeyFrame() {
 }
 
-const MtDTI& cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>::getDTI() const {
-    return cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>::DTI;
-}
-
-void cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>::createProperty(MtPropertyList& s) {
-    this->::cShlParamSpeed::createProperty(s);
-    s << MtProperty(static_cast<MtObject*>(this), "type", reinterpret_cast<s32*>(&type), 0, 0);
-    s << MtProperty(static_cast<MtObject*>(this), "curve", reinterpret_cast<s32*>(&curve), 0, 0);
-    s << MtProperty(static_cast<MtObject*>(this), "valueScale", &valueScale, 0, 0);
-    s << MtProperty(static_cast<MtObject*>(this), "keyFrame", static_cast<MtObject*>(&keyFrame), 0, 0);
-}
-
 inline cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>::MyDTI cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>::DTI("cShlParamKeyFrameSpeed", &::cShlParamSpeed::DTI, 592ul, 0u, 0u);
 
 MtObject* cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>::MyDTI::newInstance() const {
     return new (16u) cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>;
+}
+
+const MtDTI& cShlParamKeyFrame<uShlKeyFrame<uShlBase>, cShlParamBase>::getDTI() const {
+    return cShlParamKeyFrame<uShlKeyFrame<uShlBase>, cShlParamBase>::DTI;
+}
+
+MtDTI& cShlParamKeyFrame<uShlKeyFrame<uShlBase>, cShlParamBase>::getShlDTI() const {
+    return ::uShlKeyFrame<uShlBase>::DTI;
+}
+
+void cShlParamKeyFrame<uShlKeyFrame<uShlBase>, cShlParamBase>::createProperty(MtPropertyList& s) {
+    this->::cShlParamBase::createProperty(s);
+    s << ::MtProperty(static_cast<MtObject*>(this), "type", reinterpret_cast<s32*>(&this->type), 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "curve", reinterpret_cast<s32*>(&this->curve), 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "valueScale", &this->valueScale, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "keyFrame", &this->keyFrame, 0u, 0u);
+}
+
+MtUI* cShlParamKeyFrame<uShlKeyFrame<uShlBase>, cShlParamBase>::createUI(MtProperty& prop) {
+    return this->::MtObject::createUI(prop);
+}
+
+void cShlParamKeyFrame<uShlKeyFrame<uShlBase>, cShlParamBase>::copy(const cShlParamBase* pParamBase) {
+    this->::cShlParamBase::copy(pParamBase);
+    const cShlParamKeyFrame<uShlKeyFrame<uShlBase>, cShlParamBase>::ThisClass* pParam = static_cast<const cShlParamKeyFrame<uShlKeyFrame<uShlBase>, cShlParamBase>::ThisClass*>(pParamBase);
+    this->type = pParam->type;
+    this->curve = pParam->curve;
+    this->valueScale = pParam->valueScale;
+    this->keyFrame.keyNum = pParam->keyFrame.keyNum;
+    this->keyFrame.value[0] = pParam->keyFrame.value[0];
+    this->keyFrame.value[1] = pParam->keyFrame.value[1];
+    this->keyFrame.value[2] = pParam->keyFrame.value[2];
+    this->keyFrame.value[3] = pParam->keyFrame.value[3];
+    this->keyFrame.value[4] = pParam->keyFrame.value[4];
+    this->keyFrame.value[5] = pParam->keyFrame.value[5];
+    this->keyFrame.value[6] = pParam->keyFrame.value[6];
+    this->keyFrame.value[7] = pParam->keyFrame.value[7];
+    this->effectTimer = pParam->effectTimer;
+}
+
+const MtDTI& cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>::getDTI() const {
+    return cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>::DTI;
+}
+
+MtDTI& cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>::getShlDTI() const {
+    return ::uShlKeyFrame<uShlSpeed>::DTI;
+}
+
+void cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>::createProperty(MtPropertyList& s) {
+    this->::cShlParamSpeed::createProperty(s);
+    s << ::MtProperty(static_cast<MtObject*>(this), "type", reinterpret_cast<s32*>(&this->type), 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "curve", reinterpret_cast<s32*>(&this->curve), 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "valueScale", &this->valueScale, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "keyFrame", &this->keyFrame, 0u, 0u);
+}
+
+MtUI* cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>::createUI(MtProperty& prop) {
+    return this->::MtObject::createUI(prop);
+}
+
+void cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>::copy(const cShlParamBase* pParamBase) {
+    this->::cShlParamSpeed::copy(pParamBase);
+    const cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>::ThisClass* pParam = static_cast<const cShlParamKeyFrame<uShlKeyFrame<uShlSpeed>, cShlParamSpeed>::ThisClass*>(pParamBase);
+    this->type = pParam->type;
+    this->curve = pParam->curve;
+    this->valueScale = pParam->valueScale;
+    this->keyFrame.keyNum = pParam->keyFrame.keyNum;
+    this->keyFrame.value[0] = pParam->keyFrame.value[0];
+    this->keyFrame.value[1] = pParam->keyFrame.value[1];
+    this->keyFrame.value[2] = pParam->keyFrame.value[2];
+    this->keyFrame.value[3] = pParam->keyFrame.value[3];
+    this->keyFrame.value[4] = pParam->keyFrame.value[4];
+    this->keyFrame.value[5] = pParam->keyFrame.value[5];
+    this->keyFrame.value[6] = pParam->keyFrame.value[6];
+    this->keyFrame.value[7] = pParam->keyFrame.value[7];
+    this->effectTimer = pParam->effectTimer;
+}
+
+const MtDTI& uShlKeyFrame<uShlBase>::getDTI() const {
+    return uShlKeyFrame<uShlBase>::DTI;
+}
+
+const MtDTI& uShlKeyFrame<uShlSpeed>::getDTI() const {
+    return uShlKeyFrame<uShlSpeed>::DTI;
 }
 

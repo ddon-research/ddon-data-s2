@@ -25,6 +25,7 @@ class cCraftParam;
 class cItemParam;
 class cOmControl;
 class uGUIBase;
+class uGUIItemBaggageEx;
 class uGUIItemBase01;
 class uGUIPick01;
 class uGUIUseItemBase;
@@ -92,6 +93,7 @@ public:
 namespace nGUIItem {
     class cItem : public ::cUIObject
     {
+        friend class ::uGUIItemBaggageEx;
         friend class ::uGUIItemBase01;
     public:
         class MyDTI;
@@ -351,6 +353,9 @@ inline nGUIItem::cItem::cItem() {
     this->mLoadFrom = static_cast<nGUIItem::LOAD_FROM>(0);
     this->mBagType = static_cast<nItem::E_STORAGE_TYPE>(0);
     this->mToBagType = static_cast<nItem::E_STORAGE_TYPE>(0);
+}
+
+inline nGUIItem::cItem::~cItem() {
 }
 
 inline u32 nGUIItem::cItem::getItemNo() const {

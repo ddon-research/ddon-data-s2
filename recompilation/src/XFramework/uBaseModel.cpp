@@ -142,9 +142,26 @@ __attribute__((weak)) void uBaseModel::setModel(rModel* pmod) {
 
 static auto ddon_emit_0x01b5d290 __attribute__((used)) = &uBaseModel::getModel;
 
-__attribute__((weak)) void uBaseModel::setMaterialData(rMaterial* pmat) {
-    DDON_STUB("uBaseModel::setMaterialData")
-    /* stub */
+void uBaseModel::setMaterialData(rMaterial* pmat) {
+    if (pmat == mpMaterialData) {
+        return;
+    }
+    if (mpMaterialData != nullptr) {
+        mpMaterialData->release();
+        mpMaterialData = nullptr;
+    }
+    mpMaterialData = pmat;
+    if (pmat != nullptr) {
+        pmat->addRef();
+    }
+    if (mMaterialNum == 0) {
+        return;
+    }
+    unsigned int i3 = 0;
+    do {
+        resetMaterial(i3);
+        i3 += 1u;
+    } while (i3 < mMaterialNum);
 }
 
 static auto ddon_emit_0x01b5d2a0 __attribute__((used)) = &uBaseModel::getMaterialData;

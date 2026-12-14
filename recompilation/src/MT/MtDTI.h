@@ -194,6 +194,7 @@ class cpFsmItem;
 class cpHmHeadCtrl;
 class cpHumanWarpCtrl;
 class cpIKCtrl;
+class cpJob02;
 class cpJob09;
 class cpJobBase;
 class cpOmBase;
@@ -313,6 +314,7 @@ namespace nGUI { class Draw; }
 namespace nNetBase { class cNetBase; }
 namespace nNetwork { class BlockBuffer; }
 namespace nNetwork { class BlockPool; }
+namespace nNetwork { class BlockQueue; }
 namespace nNetwork { class Callback; }
 namespace nNetwork { class Connect; }
 namespace nNetwork { class Match; }
@@ -463,6 +465,7 @@ class uGUICharacter;
 class uGUICharacterEdit;
 class uGUICommunityList;
 class uGUIItem01;
+class uGUIItemBaggageEx;
 class uGUIItemBase01;
 class uGUIMap;
 class uGUINpcWindow;
@@ -507,6 +510,7 @@ class uSpotShadow;
 class uSynchroGrassWindDirection;
 class uSynchroPointLight;
 class uSynchroSpotLight;
+class uWeapon;
 
 // Declarations
 class MtDTI;
@@ -715,6 +719,7 @@ class MtDTI
     friend class cpHmHeadCtrl;
     friend class cpHumanWarpCtrl;
     friend class cpIKCtrl;
+    friend class cpJob02;
     friend class cpJob09;
     friend class cpJobBase;
     friend class cpOmBase;
@@ -834,6 +839,7 @@ class MtDTI
     friend class nNetBase::cNetBase;
     friend class nNetwork::BlockBuffer;
     friend class nNetwork::BlockPool;
+    friend class nNetwork::BlockQueue;
     friend class nNetwork::Callback;
     friend class nNetwork::Connect;
     friend class nNetwork::Match;
@@ -991,6 +997,7 @@ class MtDTI
     friend class uGUICharacterEdit;
     friend class uGUICommunityList;
     friend class uGUIItem01;
+    friend class uGUIItemBaggageEx;
     friend class uGUIItemBase01;
     friend class uGUIMap;
     friend class uGUINpcWindow;
@@ -1035,6 +1042,7 @@ class MtDTI
     friend class uSynchroGrassWindDirection;
     friend class uSynchroPointLight;
     friend class uSynchroSpotLight;
+    friend class uWeapon;
 public:
     enum ATTR
     {

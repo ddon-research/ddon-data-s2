@@ -100,7 +100,7 @@ u32 uScrBaseModel::getLODLevel(s32 dist) {
         if (static_cast<float>(dist) > (mLODLowDist * 3.0f)) {
             return 4;
         } else {
-            return static_cast<u32>((static_cast<float>(dist) > (mLODMidDist * 3.0f)) + 1);
+            return static_cast<u32>(!(static_cast<float>(dist) > (mLODMidDist * 3.0f)) ? 1 : 2);
         }
     } else {
         return static_cast<u32>(mLODType);

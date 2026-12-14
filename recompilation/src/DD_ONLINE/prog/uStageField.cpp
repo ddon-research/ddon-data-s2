@@ -46,14 +46,69 @@ void* uStageFieldCtrl::operator new(size_t sz, u32 align) {
     return uStageFieldCtrl::getAllocator()->memAlloc(sz, align, uStageFieldCtrl::DTI.getID());
 }
 
+uStageFieldCtrl::uStageFieldCtrl() : mIsSetup(false), mIsSetupOffsetModel(false), mIsSetupOffsetLight(false) {
+    mOldZ = -1;
+    mNowZ = -1;
+    mOldX = -1;
+    mAreaNo = -1;
+    mNowX = -1;
+    mSplitData.mStageNo = 100;
+    mSplitData.mStartPosX = -300000.0f;
+    mSplitData.mStartPosZ = -500000.0f;
+    mSplitData.mSplitNumX = 50;
+    mSplitData.mSplitNumZ = 80;
+    mSplitData.mLengthX = 10000.0f;
+    mSplitData.mLengthZ = 10000.0f;
+    if (mSplitLotAry.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mSplitLotAry.mpArray));
+    }
+    mSplitLotAry.mpArray = nullptr;
+    mSplitLotAry.mBufsiz = 0;
+    mSplitLotAry.mLength = 0;
+    mSplitLotAry.mAutoDelete = true;
+    if (mSplitArcAry.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mSplitArcAry.mpArray));
+    }
+    mSplitArcAry.mpArray = nullptr;
+    mSplitArcAry.mBufsiz = 0;
+    mSplitArcAry.mLength = 0;
+    mSplitArcAry.mAutoDelete = true;
+}
+
 uStageFieldCtrl::~uStageFieldCtrl() {
     DDON_STUB("uStageFieldCtrl::~uStageFieldCtrl")
     /* stub */
 }
 
-__attribute__((weak)) void uStageFieldCtrl::setup() {
-    DDON_STUB("uStageFieldCtrl::setup")
-    /* stub */
+void uStageFieldCtrl::setup() {
+    // Approximate from the ELF
+    this->cUnit::setup();
+    if (updateLot(true, false)) {
+        if (mSplitLotAry.mLength != 0) {
+            u32 v0_0 = mSplitLotAry.mLength;
+            unsigned int i0_3 = 0;
+            u32 v1_0;
+            for (;;) {
+                if (mSplitLotAry.getBuffer()[static_cast<int>(i0_3)] == nullptr) {
+                    v1_0 = v0_0;
+                } else {
+                    static_cast<cSplitLot*>(mSplitLotAry.getBuffer()[static_cast<int>(i0_3)])->setLotResource();
+                    v1_0 = mSplitLotAry.mLength;
+                }
+                if ((i0_3 + 1u) < v1_0) {
+                    v0_0 = v1_0;
+                    i0_3 += 1u;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
+    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
+    if ((t0 & 18439u) == 18434) {
+        callbackChangeVisibleTrueToFalse();
+    }
 }
 
 __attribute__((weak)) void uStageFieldCtrl::move() {

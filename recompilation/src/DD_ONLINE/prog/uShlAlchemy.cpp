@@ -160,9 +160,77 @@ uShlAlchemy::~uShlAlchemy() {
     // Approximate from the ELF
 }
 
-__attribute__((weak)) void uShlAlchemy::setup() {
-    DDON_STUB("uShlAlchemy::setup")
-    /* stub */
+void uShlAlchemy::setup() {
+    // Approximate from the ELF
+    this->uShlBase::setup();
+    uDDOModel* t0 = mpOwner;
+    if (t0 != nullptr) {
+        if (t0->isMaster()) {
+            if ((t0->mUnitId & 8u) == 0) {
+                unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+                *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t1 & 0xFFFFF7FFu;
+                if ((t1 & 18439u) == 18434) {
+                    callbackChangeVisibleTrueToFalse();
+                }
+                if (getShlParamBase() != nullptr) {
+                    if (getObjCollisionPtr() != nullptr) {
+                        s32 index = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(getShlParamBase()) + 412);
+                        if (index > -1) {
+                            if (getObjCollisionPtr()->mpResource[0] != nullptr) {
+                                if (getObjCollisionPtr()->mpResource[0]->cResource::isUsage()) {
+                                    getObjCollisionPtr()->createNodeFromIndex(0u, index, false, 0xFFFFFFFFu);
+                                }
+                            }
+                        }
+                    }
+                }
+            } else {
+                if (getShlParamBase() != nullptr) {
+                    if (getObjCollisionPtr() != nullptr) {
+                        s32 index = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(getShlParamBase()) + 412);
+                        if (index > -1) {
+                            if (getObjCollisionPtr()->mpResource[0] != nullptr) {
+                                if (getObjCollisionPtr()->mpResource[0]->cResource::isUsage()) {
+                                    getObjCollisionPtr()->createNodeFromIndex(0u, index, false, 0xFFFFFFFFu);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        } else {
+            unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t1 & 0xFFFFF7FFu;
+            if ((t1 & 18439u) == 18434) {
+                callbackChangeVisibleTrueToFalse();
+            }
+            if (getShlParamBase() != nullptr) {
+                if (getObjCollisionPtr() != nullptr) {
+                    s32 index = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(getShlParamBase()) + 412);
+                    if (index > -1) {
+                        if (getObjCollisionPtr()->mpResource[0] != nullptr) {
+                            if (getObjCollisionPtr()->mpResource[0]->cResource::isUsage()) {
+                                getObjCollisionPtr()->createNodeFromIndex(0u, index, false, 0xFFFFFFFFu);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    } else {
+        if (getShlParamBase() != nullptr) {
+            if (getObjCollisionPtr() != nullptr) {
+                s32 index = *reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(getShlParamBase()) + 412);
+                if (index > -1) {
+                    if (getObjCollisionPtr()->mpResource[0] != nullptr) {
+                        if (getObjCollisionPtr()->mpResource[0]->cResource::isUsage()) {
+                            getObjCollisionPtr()->createNodeFromIndex(0u, index, false, 0xFFFFFFFFu);
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void uShlAlchemy::updateSub() {
@@ -170,9 +238,33 @@ __attribute__((weak)) void uShlAlchemy::updateSub() {
     /* stub */
 }
 
-__attribute__((weak)) void uShlAlchemy::initSub() {
-    DDON_STUB("uShlAlchemy::initSub")
-    /* stub */
+void uShlAlchemy::initSub() {
+    // Approximate from the ELF
+    this->uShlStick::initSub();
+    if (!mMaxLvGrow) {
+        return;
+    }
+    if (((mBeFlag & 7u) == 2) && ((mUnitAttr & 18u) == 18)) {
+        if (!mFlgMaxGrowLoopSeRequest) {
+            const cShlParamBase* t0 = getShlParamBase();
+            if (t0 != nullptr) {
+                if (mprSE != nullptr) {
+                    if (!mFlgDefaultMaxValue) {
+                        uDDOModel* t1 = mpOwner;
+                        if (t1->isMaster()) {
+                            if ((t1->mUnitId & 8u) != 0) {
+                                requestSE(static_cast<s32>(*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(t0) + 396)), static_cast<uCoord*>(this));
+                            }
+                        }
+                        requestSE(static_cast<s32>(*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(t0) + 400)), static_cast<uCoord*>(this));
+                    } else {
+                        requestSE(static_cast<s32>(*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(t0) + 400)), static_cast<uCoord*>(this));
+                    }
+                    mFlgMaxGrowLoopSeRequest = true;
+                }
+            }
+        }
+    }
 }
 
 void uShlAlchemy::updateEfcHandle() {

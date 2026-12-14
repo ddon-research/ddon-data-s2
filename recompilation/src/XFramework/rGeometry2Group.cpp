@@ -21,8 +21,32 @@ const MtDTI& rGeometry2Group::getDTI() const {
 }
 
 rGeometry2Group::~rGeometry2Group() {
-    DDON_STUB("rGeometry2Group::~rGeometry2Group")
-    /* stub */
+    // Approximate from the ELF
+    if (mGeometryResourceArray.mLength != 0) {
+        u32 v0_0 = mGeometryResourceArray.mLength;
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (mGeometryResourceArray.mpArray[i0_3] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                delete mGeometryResourceArray.mpArray[i0_3];
+                v1_0 = mGeometryResourceArray.mLength;
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mGeometryResourceArray.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mGeometryResourceArray.mpArray));
+    }
+    mGeometryResourceArray.mpArray = nullptr;
+    mGeometryResourceArray.mBufsiz = 0;
+    mGeometryResourceArray.mLength = 0;
 }
 
 MtUI* rGeometry2Group::createUI(MtProperty& prop) {

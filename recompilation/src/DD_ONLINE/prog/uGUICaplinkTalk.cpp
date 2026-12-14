@@ -70,9 +70,48 @@ __attribute__((weak)) void uGUICaplinkTalk::setup() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUICaplinkTalk::kill() {
-    DDON_STUB("uGUICaplinkTalk::kill")
-    /* stub */
+void uGUICaplinkTalk::kill() {
+    // Approximate from the ELF
+    if (mpGUICaplinkFriendList != nullptr) {
+        mpGUICaplinkFriendList->mEndType = 0;
+        mpGUICaplinkFriendList->mpCheckExitGUIFunc = &::uGUIBase::forceExitFunc;
+        unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUICaplinkFriendList) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUICaplinkFriendList) + 16) = t0 & 0xFFFFF7FFu;
+        if ((t0 & 18439u) == 18434) {
+            mpGUICaplinkFriendList->callbackChangeVisibleTrueToFalse();
+        }
+        mpGUICaplinkFriendList = nullptr;
+        if (mpGUICaplinkProfileEdit != nullptr) {
+            mpGUICaplinkProfileEdit->mEndType = 0;
+            mpGUICaplinkProfileEdit->mpCheckExitGUIFunc = &::uGUIBase::forceExitFunc;
+            unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUICaplinkProfileEdit) + 16);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUICaplinkProfileEdit) + 16) = t1 & 0xFFFFF7FFu;
+            if ((t1 & 18439u) == 18434) {
+                mpGUICaplinkProfileEdit->callbackChangeVisibleTrueToFalse();
+            }
+            mpGUICaplinkProfileEdit = nullptr;
+            this->uGUICaplinkMenuBase::kill();
+        } else {
+            mpGUICaplinkProfileEdit = nullptr;
+            this->uGUICaplinkMenuBase::kill();
+        }
+    } else {
+        mpGUICaplinkFriendList = nullptr;
+        if (mpGUICaplinkProfileEdit != nullptr) {
+            mpGUICaplinkProfileEdit->mEndType = 0;
+            mpGUICaplinkProfileEdit->mpCheckExitGUIFunc = &::uGUIBase::forceExitFunc;
+            unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUICaplinkProfileEdit) + 16);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUICaplinkProfileEdit) + 16) = t1 & 0xFFFFF7FFu;
+            if ((t1 & 18439u) == 18434) {
+                mpGUICaplinkProfileEdit->callbackChangeVisibleTrueToFalse();
+            }
+            mpGUICaplinkProfileEdit = nullptr;
+            this->uGUICaplinkMenuBase::kill();
+        } else {
+            mpGUICaplinkProfileEdit = nullptr;
+            this->uGUICaplinkMenuBase::kill();
+        }
+    }
 }
 
 void uGUICaplinkTalk::move() {

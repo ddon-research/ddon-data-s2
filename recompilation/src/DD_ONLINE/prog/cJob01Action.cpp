@@ -1,9 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include "cJob01Action.h"
-#include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "cAction.h"
 #include "cHumanAction.h"
@@ -37,8 +35,7 @@ void cJob01Custom05::final() {
     resetCstmResource();
 }
 
-__attribute__((weak)) MtObject* cJob01Custom05::MyDTI::newInstance() const {
-    DDON_STUB("cJob01Custom05::MyDTI::newInstance")
-    return nullptr;
+MtObject* cJob01Custom05::MyDTI::newInstance() const {
+    return new (16u) cJob01Custom05;
 }
 

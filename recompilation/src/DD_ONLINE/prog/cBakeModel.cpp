@@ -123,10 +123,7 @@ __attribute__((weak)) void cBakeModel::finalize() {
         mpPrimitiveInfo = nullptr;
     }
     mQuantPosScale = 1.0f;
-    mQuantPosOffset.x = MtVector4::Zero.x;
-    mQuantPosOffset.y = MtVector4::Zero.y;
-    mQuantPosOffset.z = MtVector4::Zero.z;
-    mQuantPosOffset.w = MtVector4::Zero.w;
+    mQuantPosOffset = MtVector4::Zero;
 }
 
 __attribute__((weak)) bool cBakeModel::setModel(rModel* pmod, bool material_flag) {

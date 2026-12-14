@@ -47,9 +47,23 @@ void uGUIPopBase::kill() {
     updatePtr();
 }
 
-__attribute__((weak)) void uGUIPopBase::end() {
-    DDON_STUB("uGUIPopBase::end")
-    /* stub */
+void uGUIPopBase::end() {
+    // Approximate from the ELF
+    this->uGUIBase::end();
+    if (mpSleepUnit != nullptr) {
+        mpSleepUnit->setStopAllContol(false);
+        unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFBFFFu;
+        if ((t0 & 18439u) == 18434) {
+            callbackChangeVisibleTrueToFalse();
+        }
+    } else {
+        unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFBFFFu;
+        if ((t0 & 18439u) == 18434) {
+            callbackChangeVisibleTrueToFalse();
+        }
+    }
 }
 
 void uGUIPopBase::setSleepUnit(uGUIBase* p) {

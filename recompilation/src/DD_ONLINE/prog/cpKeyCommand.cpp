@@ -134,31 +134,19 @@ void cpKeyCommand::callbackUpdate() {
     const cActParam* pActParam = pCpActMgr->getActParam(ActNo);
     if (pActParam != nullptr) {
         if (pActParam->getTurnType() == 0) {
-            mKeyCommandFinalQuat.x = mpModel->mQuat.x;
-            mKeyCommandFinalQuat.y = mpModel->mQuat.y;
-            mKeyCommandFinalQuat.z = mpModel->mQuat.z;
-            mKeyCommandFinalQuat.w = mpModel->mQuat.w;
+            mKeyCommandFinalQuat = mpModel->mQuat;
         } else {
             if (pActParam->getTurnType() == 1) {
                 if (mpModel->getInputPtr()->mMoveInfo.speed > 0.2f) {
                     MtQuaternion frame56(nDDOMath::calcQuaternionFromRotationY(mpModel->getInputPtr()->mMoveInfo.angle));
-                    mKeyCommandFinalQuat.x = frame56.x;
-                    mKeyCommandFinalQuat.y = frame56.y;
-                    mKeyCommandFinalQuat.z = frame56.z;
-                    mKeyCommandFinalQuat.w = frame56.w;
+                    mKeyCommandFinalQuat = frame56;
                 } else {
-                    mKeyCommandFinalQuat.x = mpModel->mQuat.x;
-                    mKeyCommandFinalQuat.y = mpModel->mQuat.y;
-                    mKeyCommandFinalQuat.z = mpModel->mQuat.z;
-                    mKeyCommandFinalQuat.w = mpModel->mQuat.w;
+                    mKeyCommandFinalQuat = mpModel->mQuat;
                 }
             }
         }
     } else {
-        mKeyCommandFinalQuat.x = mpModel->mQuat.x;
-        mKeyCommandFinalQuat.y = mpModel->mQuat.y;
-        mKeyCommandFinalQuat.z = mpModel->mQuat.z;
-        mKeyCommandFinalQuat.w = mpModel->mQuat.w;
+        mKeyCommandFinalQuat = mpModel->mQuat;
     }
 }
 

@@ -204,6 +204,7 @@ class cMenuTreasuresLotAnnounce;
 class cMenuUILargeSetting;
 class cMenuUpdateCommunityList;
 class cNetGameServer;
+class cPcTouchAction;
 class cPlDeadFlow;
 class cpOmKeep;
 class cpOmRim;
@@ -215,6 +216,7 @@ class uGUICharacter;
 class uGUICharacterEditPopCard;
 class uGUIClanEditInputName;
 class uGUIClanEditInputNickname;
+class uGUIClanScout;
 class uGUIClanScoutEntry;
 class uGUIClanSearch;
 class uGUIClanStatus;
@@ -253,10 +255,12 @@ using u32 = unsigned int;
 class sMenu : public cSystem
 {
     friend class cMenuClanInfoDisp;
+    friend class cMenuKeyConfig;
     friend class cMenuMyPawnList;
     friend class cMenuReadyCheck;
     friend class cMenuRentalPawnList;
     friend class cNetGameServer;
+    friend class cPcTouchAction;
     friend class cPlDeadFlow;
     friend class cpOmKeep;
     friend class cpOmRim;
@@ -267,6 +271,7 @@ class sMenu : public cSystem
     friend class uGUICharacterEditPopCard;
     friend class uGUIClanEditInputName;
     friend class uGUIClanEditInputNickname;
+    friend class uGUIClanScout;
     friend class uGUIClanScoutEntry;
     friend class uGUIClanSearch;
     friend class uGUIClanStatus;

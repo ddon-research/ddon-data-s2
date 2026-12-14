@@ -46,23 +46,27 @@ __attribute__((weak)) void cPcTouchAction::init(uDDOModel* pOwner, uDDOModel* pT
     /* stub */
 }
 
-__attribute__((weak)) void cPcTouchAction::move() {
-    if (mRno != RNO_MOVE) {
+void cPcTouchAction::move() {
+    if (mRno != 1) {
         return;
     }
-    if (mpOwner != nullptr && mpTarget != nullptr) {
-        // workaround
-        switch (reinterpret_cast<cMenuSubMenu*>(sMenu::getInstance()->getMenuCraftItemSelect() + 1)->moveSubMenu()) {
-        case 0:
-        case 4:
-            return;
-        default:
-            break;
+    if (mpOwner != nullptr) {
+        if (mpTarget != nullptr) {
+            if ((sMenu::getInstance()->mMenuSubMenu.moveSubMenu() | 4) != 4) {
+                mRno = 0;
+                mpTarget = nullptr;
+                mpOwner = nullptr;
+            }
+        } else {
+            mRno = 0;
+            mpTarget = nullptr;
+            mpOwner = nullptr;
         }
+    } else {
+        mRno = 0;
+        mpTarget = nullptr;
+        mpOwner = nullptr;
     }
-    mpTarget = nullptr;
-    mRno = RNO_NONE;
-    mpOwner = nullptr;
 }
 
 inline cPcTouchAction::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

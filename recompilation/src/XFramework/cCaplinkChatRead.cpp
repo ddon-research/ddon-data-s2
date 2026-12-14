@@ -29,9 +29,31 @@ void* nCaplink::ChatReadReqCtx::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nCaplink::ChatReadReqCtx::DTI)->memAlloc(sz, align, ::nCaplink::ChatReadReqCtx::DTI.mID);
 }
 
-nCaplink::ChatReadReqCtx::ChatReadReqCtx(s32 chat_type, MT_CTSTR id, s32 chat_id) {
-    DDON_STUB("nCaplink::ChatReadReqCtx::ChatReadReqCtx")
-    /* stub */
+nCaplink::ChatReadReqCtx::ChatReadReqCtx(s32 chat_type, MT_CTSTR id, s32 chat_id) : nCaplink::HttpRequestContext(42) {
+    // Approximate from the ELF
+    mUniqueId.value = nullptr;
+    mChatType = chat_type;
+    if (id != "") {
+        if (id != nullptr) {
+            size_t t0 = ::strlen(id);
+            if (static_cast<unsigned int>(t0) != 0) {
+                void* t1 = (::MtString::mpAllocator)->memAlloc(static_cast<size_t>(static_cast<unsigned int>(t0)) + 12, 16u);
+                mUniqueId.value = static_cast<MtString::STRING*>(t1);
+                mUniqueId.value->ref = 1;
+                mUniqueId.value->length = static_cast<unsigned int>(t0);
+                ::strcpy(reinterpret_cast<char*>(mUniqueId.value->str), id);
+                mChatId = chat_id;
+            } else {
+                mUniqueId.value = nullptr;
+                mChatId = chat_id;
+            }
+        } else {
+            mUniqueId.value = nullptr;
+            mChatId = chat_id;
+        }
+    } else {
+        mChatId = chat_id;
+    }
 }
 
 __attribute__((weak)) void nCaplink::ChatReadReqCtx::update() {

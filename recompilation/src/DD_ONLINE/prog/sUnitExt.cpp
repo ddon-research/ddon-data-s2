@@ -224,9 +224,9 @@ u32 sUnitExt::getMoveLineId(u32 index) {
     return sUnitExt::mMoveLineOrderTbl[index];
 }
 
-__attribute__((weak)) u32 sUnitExt::getNextMoveLineId(u32 lineId) {
-    DDON_STUB("sUnitExt::getNextMoveLineId")
-    return {};
+u32 sUnitExt::getNextMoveLineId(u32 lineId) {
+    u32 order = getMoveLineOrder(lineId);
+    return sUnitExt::mMoveLineOrderTbl[(order + (((order + 1u) <= 28u) ? 0u : 0xFFFFFFFFu)) + 1u];
 }
 
 u32 sUnitExt::getPrevMoveLineId(u32 lineId) {

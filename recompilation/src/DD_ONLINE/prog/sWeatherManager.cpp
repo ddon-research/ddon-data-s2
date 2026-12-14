@@ -417,9 +417,8 @@ bool sWeatherManager::isEnableSky() const {
     }
 }
 
-__attribute__((weak)) sWeatherManager::WEATHER_PHASE sWeatherManager::getWeatherPhase() const {
-    DDON_STUB("sWeatherManager::getWeatherPhase")
-    return {};
+sWeatherManager::WEATHER_PHASE sWeatherManager::getWeatherPhase() const {
+    return static_cast<WEATHER_PHASE>(!(0.5f > mDayNightBlendRate));
 }
 
 void sWeatherManager::reqWeatherIDFix(u32 id) {

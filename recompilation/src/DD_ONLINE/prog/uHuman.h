@@ -61,6 +61,7 @@ class cHitGeom;
 class cHitInfo;
 class cHitInfoAfter;
 class cHumanActBase;
+class cHumanActEmotionBase;
 class cHumanActEmotionLoop;
 class cHumanActEmotionLoopEndNoIK;
 class cHumanActEmotionRabbitJump;
@@ -145,6 +146,7 @@ class uHuman : public uCharacter
 {
     friend class cFSMUnit;
     friend class cHumanActBase;
+    friend class cHumanActEmotionBase;
     friend class cHumanActEmotionLoop;
     friend class cHumanActEmotionLoopEndNoIK;
     friend class cHumanActEmotionRabbitJump;
@@ -163,6 +165,7 @@ class uHuman : public uCharacter
     friend class cpJob05;
     friend class cpJob07;
     friend class cpJob09;
+    friend class cpJobBase;
     friend class cpTransparencyCtrl;
     friend class sGame;
     friend class uGUIGaugeNpc;
@@ -1721,9 +1724,12 @@ inline uHuman::cBlendMotionCtrl::cBlendMotionCtrl() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../XFramework/cResource.h"
 #include "cpActionRequest.h"
 #include "cpItemThrow.h"
 #include "cpTransparencyCtrl.h"
+#include "rAdjustParam.h"
+#include "rMotionParam.h"
 
 inline MtAllocator* uHuman::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::uHuman::DTI);
@@ -1737,11 +1743,32 @@ inline void uHuman::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uHuman::DTI)->memFree(p_addr);
 }
 
+inline void uHuman::setComParam(rAdjustParam* pParam) {
+    if (pParam == this->mprComParam) {
+        return;
+    }
+    if (this->mprComParam != nullptr) {
+        this->mprComParam->::cResource::release();
+        this->mprComParam = nullptr;
+    }
+    this->mprComParam = pParam;
+    pParam->::cResource::addRef();
+}
+
 inline void uHuman::setClimbJointOffset(const MtVector3& offset) {
     this->mClimbJointOffset.x = offset.x;
     this->mClimbJointOffset.y = offset.y;
     this->mClimbJointOffset.z = offset.z;
     this->mClimbJointOffset.pad_ = 0.0f;
+}
+
+inline void uHuman::setBaseAtMotionParam(rMotionParam* pMotParam) {
+    if (this->mpBaseAtMotionParam != nullptr) {
+        this->mpBaseAtMotionParam->::cResource::release();
+        this->mpBaseAtMotionParam = nullptr;
+    }
+    this->mpBaseAtMotionParam = pMotParam;
+    pMotParam->::cResource::addRef();
 }
 
 inline void uHuman::setSafePosFootWork() {

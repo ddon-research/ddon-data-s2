@@ -61,9 +61,46 @@ void* nCaplink::ContentAchievementListGetReqCtx::operator new(size_t sz, u32 ali
     return ::MtMemoryAllocator::getAllocator(::nCaplink::ContentAchievementListGetReqCtx::DTI)->memAlloc(sz, align, ::nCaplink::ContentAchievementListGetReqCtx::DTI.mID);
 }
 
-nCaplink::ContentAchievementListGetReqCtx::ContentAchievementListGetReqCtx(MT_CTSTR content_id, s32 category, s32 alive, s32 orderby, s32 offset, s32 count) {
-    DDON_STUB("nCaplink::ContentAchievementListGetReqCtx::ContentAchievementListGetReqCtx")
-    /* stub */
+nCaplink::ContentAchievementListGetReqCtx::ContentAchievementListGetReqCtx(MT_CTSTR content_id, s32 category, s32 alive, s32 orderby, s32 offset, s32 count) : nCaplink::HttpRequestContext(39) {
+    // Approximate from the ELF
+    mContentId.value = nullptr;
+    if (content_id != "") {
+        if (content_id != nullptr) {
+            size_t t0 = ::strlen(content_id);
+            if (static_cast<unsigned int>(t0) != 0) {
+                void* t1 = (::MtString::mpAllocator)->memAlloc(static_cast<size_t>(static_cast<unsigned int>(t0)) + 12, 16u);
+                mContentId.value = static_cast<MtString::STRING*>(t1);
+                mContentId.value->ref = 1;
+                mContentId.value->length = static_cast<unsigned int>(t0);
+                ::strcpy(reinterpret_cast<char*>(mContentId.value->str), content_id);
+                mCategory = category;
+                mAlive = alive;
+                mOrderby = orderby;
+                mOffset = offset;
+                mCount = count;
+            } else {
+                mContentId.value = nullptr;
+                mCategory = category;
+                mAlive = alive;
+                mOrderby = orderby;
+                mOffset = offset;
+                mCount = count;
+            }
+        } else {
+            mContentId.value = nullptr;
+            mCategory = category;
+            mAlive = alive;
+            mOrderby = orderby;
+            mOffset = offset;
+            mCount = count;
+        }
+    } else {
+        mCategory = category;
+        mAlive = alive;
+        mOrderby = orderby;
+        mOffset = offset;
+        mCount = count;
+    }
 }
 
 __attribute__((weak)) void nCaplink::ContentAchievementListGetReqCtx::update() {

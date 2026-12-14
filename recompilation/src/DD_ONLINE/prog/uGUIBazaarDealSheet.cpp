@@ -110,9 +110,40 @@ void uGUIBazaarDealSheet::begin() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBazaarDealSheet::updateInit);
 }
 
-__attribute__((weak)) void uGUIBazaarDealSheet::hide() {
-    DDON_STUB("uGUIBazaarDealSheet::hide")
-    /* stub */
+void uGUIBazaarDealSheet::hide() {
+    // Approximate from the ELF
+    if (mpMenuCtrl != nullptr) {
+        mpMenuCtrl->setFocus(false);
+        setWindowActive(false);
+        mPageOld = 0;
+        mpPageCtrl->setCurrentPos(0, false);
+        mpMenuCtrl->setCurrentPos(0, false);
+        mNumPageBtn.mNum = 0;
+        mNumPageBtn.changeString();
+        *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5980) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5980)) | 1;
+        unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
+        if ((t0 & 18439u) == 18434) {
+            callbackChangeVisibleTrueToFalse();
+        }
+        mIsBegin = false;
+        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBazaarDealSheet::updateWait);
+    } else {
+        setWindowActive(false);
+        mPageOld = 0;
+        mpPageCtrl->setCurrentPos(0, false);
+        mpMenuCtrl->setCurrentPos(0, false);
+        mNumPageBtn.mNum = 0;
+        mNumPageBtn.changeString();
+        *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5980) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 5980)) | 1;
+        unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
+        if ((t0 & 18439u) == 18434) {
+            callbackChangeVisibleTrueToFalse();
+        }
+        mIsBegin = false;
+        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBazaarDealSheet::updateWait);
+    }
 }
 
 void uGUIBazaarDealSheet::stay() {

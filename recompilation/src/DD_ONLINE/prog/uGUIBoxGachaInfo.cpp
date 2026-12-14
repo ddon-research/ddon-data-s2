@@ -145,9 +145,18 @@ __attribute__((weak)) void uGUIBoxGachaInfo::setupListItem(uGUIBoxGachaInfo::cLi
     /* stub */
 }
 
-__attribute__((weak)) void uGUIBoxGachaInfo::hideListItem(uGUIBase::cScrollListItemBase* pItemBase) {
-    DDON_STUB("uGUIBoxGachaInfo::hideListItem")
-    /* stub */
+void uGUIBoxGachaInfo::hideListItem(uGUIBase::cScrollListItemBase* pItemBase) {
+    // Approximate from the ELF
+    if (pItemBase == nullptr) {
+        return;
+    }
+    cListItem* pItem = static_cast<cListItem*>(pItemBase);
+    if (pItem->mpInstItemlistNull != nullptr) {
+        pItem->mpInstItemlistNull->setVisible(false);
+        pItem->mpInstItemlistNull->setExecute(false);
+    } else {
+        static_cast<cGUIInstance*>(nullptr)->cGUIInstance::setExecute(false);
+    }
 }
 
 __attribute__((weak)) void uGUIBoxGachaInfo::refreshInfo() {
@@ -298,9 +307,191 @@ void uGUIBoxGachaInfo::updateExit() {
     end();
 }
 
-__attribute__((weak)) void uGUIBoxGachaInfo::moveInput() {
-    DDON_STUB("uGUIBoxGachaInfo::moveInput")
-    /* stub */
+void uGUIBoxGachaInfo::moveInput() {
+    // Approximate from the ELF
+    if (mIsOpenDialog) {
+        return;
+    }
+    uGUIGPShop* v1_1 = mpGPShop;
+    if (v1_1 != nullptr) {
+        if (v1_1->mResult != RESULT_EXIT) {
+            return;
+        } else {
+            v1_1->kill();
+            mpGPShop = nullptr;
+            unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 | 16384u;
+            if ((t0 & 18439u) == 18434) {
+                if (((t0 | 16384u) & 18439u) != 18434) {
+                    callbackChangeVisibleTrueToFalse();
+                }
+            }
+            setWindowActive(true);
+            mIsGPShop = false;
+        }
+    }
+    if (!isWindowActive()) {
+        return;
+    }
+    mCommon.mClose.execute();
+    if (mIsValidCtrl) {
+        if (mpTabCtrl != nullptr) {
+            mpTabCtrl->mCtrlF = mpTabCtrl->mCtrlF & 0xFFFFFFF7u;
+        }
+        if (mCtrlType != 0) {
+            u32 v6_0;
+            if (mLotList.mListCtrl.mpOwner == nullptr) {
+                v6_0 = 10;
+            } else {
+                v6_0 = mLotList.mListCtrl.mpOwner->getBasePointerPriority();
+            }
+            mLotList.mListCtrl.mIsAutoDispPointer = false;
+            mLotList.mListCtrl.mPointerPrio = v6_0;
+            u32 v15_0;
+            if (mBtnCtrl) {
+                if (mpHCtrl != nullptr) {
+                    mpHCtrl->mCtrlF = mpHCtrl->mCtrlF & 0xFFFFFFF7u;
+                }
+                if (mpButtonCtrl != nullptr) {
+                    mpButtonCtrl->mCtrlF = mpButtonCtrl->mCtrlF & 0xFFFFFFF7u;
+                }
+                mList.mListCtrl.setEnableKey(false);
+                mResult.mListCtrl.setEnableKey(false);
+                mList.mListCtrl.clearCursorFocus();
+                mResult.mListCtrl.clearCursorFocus();
+                u32 v9_0;
+                if (mList.mListCtrl.mpOwner == nullptr) {
+                    v9_0 = 10;
+                } else {
+                    v9_0 = mList.mListCtrl.mpOwner->getBasePointerPriority();
+                }
+                mList.mListCtrl.mIsAutoDispPointer = false;
+                mList.mListCtrl.mPointerPrio = v9_0;
+                u32 v10_0;
+                if (mResult.mListCtrl.mpOwner == nullptr) {
+                    v10_0 = 10;
+                } else {
+                    v10_0 = mResult.mListCtrl.mpOwner->getBasePointerPriority();
+                }
+                mResult.mListCtrl.mIsAutoDispPointer = false;
+                v15_0 = v10_0;
+            } else {
+                if (mpHCtrl != nullptr) {
+                    mpHCtrl->mCtrlF = mpHCtrl->mCtrlF | 8u;
+                }
+                if (mpButtonCtrl != nullptr) {
+                    mpButtonCtrl->mCtrlF = mpButtonCtrl->mCtrlF | 8u;
+                }
+                mList.mListCtrl.setEnableKey(true);
+                mResult.mListCtrl.setEnableKey(true);
+                u32 v13_0;
+                if (mList.mListCtrl.mpOwner == nullptr) {
+                    v13_0 = 10;
+                } else {
+                    v13_0 = mList.mListCtrl.mpOwner->getBasePointerPriority();
+                }
+                mList.mListCtrl.mIsAutoDispPointer = true;
+                mList.mListCtrl.mPointerPrio = v13_0;
+                u32 v14_0;
+                if (mResult.mListCtrl.mpOwner == nullptr) {
+                    v14_0 = 10;
+                } else {
+                    v14_0 = mResult.mListCtrl.mpOwner->getBasePointerPriority();
+                }
+                mResult.mListCtrl.mIsAutoDispPointer = true;
+                v15_0 = v14_0;
+            }
+            mResult.mListCtrl.mPointerPrio = v15_0;
+        } else {
+            if (mpHCtrl != nullptr) {
+                mpHCtrl->mCtrlF = mpHCtrl->mCtrlF & 0xFFFFFFF7u;
+            }
+            if (mpButtonCtrl != nullptr) {
+                mpButtonCtrl->mCtrlF = mpButtonCtrl->mCtrlF & 0xFFFFFFF7u;
+            }
+            mList.mListCtrl.setEnableKey(false);
+            mResult.mListCtrl.setEnableKey(false);
+            u32 v18_0;
+            if (mLotList.mListCtrl.mpOwner == nullptr) {
+                v18_0 = 10;
+            } else {
+                v18_0 = mLotList.mListCtrl.mpOwner->getBasePointerPriority();
+            }
+            mLotList.mListCtrl.mIsAutoDispPointer = true;
+            mLotList.mListCtrl.mPointerPrio = v18_0;
+        }
+    } else {
+        if (mIsRefresh) {
+            if (mFlowId == 6) {
+                if (mIsValidGrdageList[0]) {
+                    mGradeList[0].mpInstGradeNull->setVisible(true);
+                }
+                if (mIsValidGrdageList[1]) {
+                    mGradeList[1].mpInstGradeNull->setVisible(true);
+                }
+                if (mIsValidGrdageList[2]) {
+                    mGradeList[2].mpInstGradeNull->setVisible(true);
+                }
+                if (mIsValidGrdageList[3]) {
+                    mGradeList[3].mpInstGradeNull->setVisible(true);
+                }
+                if (mIsValidGrdageList[4]) {
+                    mGradeList[4].mpInstGradeNull->setVisible(true);
+                }
+                if (mCommon.mpInstScrNull != nullptr) {
+                    mCommon.mpInstScrNull->setPositionY(0.0f);
+                }
+                if (mCommon.mScrollBar.mpInstance != nullptr) {
+                    mCommon.mScrollBar.mpInstance->setVisible(true);
+                }
+            }
+        }
+        if (mpTabCtrl != nullptr) {
+            mpTabCtrl->mCtrlF = mpTabCtrl->mCtrlF | 8u;
+        }
+        if (mpHCtrl != nullptr) {
+            mpHCtrl->mCtrlF = mpHCtrl->mCtrlF | 8u;
+        }
+        if (mpButtonCtrl != nullptr) {
+            mpButtonCtrl->mCtrlF = mpButtonCtrl->mCtrlF | 8u;
+        }
+        mList.mListCtrl.setEnableKey(false);
+        mResult.mListCtrl.setEnableKey(false);
+    }
+    if (mCtrlType != 0) {
+        mLotList.mListCtrl.setEnableKey(false);
+    } else {
+        mLotList.mListCtrl.setEnableKey(true);
+        if ((mFlowId - 1u) > 1u) {
+            mList.mListCtrl.setEnableKey(false);
+            mResult.mListCtrl.setEnableKey(false);
+            mList.mListCtrl.clearCursorFocus();
+            mResult.mListCtrl.clearCursorFocus();
+        }
+    }
+    mLotList.mListCtrl.executeCtrl();
+    (&mGPBtn)->update();
+    (&mResetBtn)->update();
+    if (mpButtonCtrl != nullptr) {
+        mpButtonCtrl->execute();
+    }
+    if (mpHCtrl != nullptr) {
+        mpHCtrl->execute();
+    }
+    if (mpTabCtrl != nullptr) {
+        mpTabCtrl->execute();
+    }
+    cScrollList* v35_3;
+    if (mFlowId != 9) {
+        if (mFlowId != 6) {
+            return;
+        } else {
+            v35_3 = &mList.mListCtrl;
+        }
+    } else {
+        v35_3 = &mResult.mListCtrl;
+    }
+    v35_3->executeCtrl();
 }
 
 __attribute__((weak)) void uGUIBoxGachaInfo::moveEvent() {

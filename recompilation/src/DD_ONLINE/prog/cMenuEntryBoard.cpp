@@ -104,10 +104,6 @@ const MtDTI& cMenuEditCommentEntryBoardItem::getDTI() const {
     return cMenuEditCommentEntryBoardItem::DTI;
 }
 
-cMenuEditCommentEntryBoardItem::~cMenuEditCommentEntryBoardItem() {
-    // Approximate from the ELF
-}
-
 void cMenuEditCommentEntryBoardItem::initEditCommentEntryBoardItem() {
     initMenu();
     mMenuRno[0] = 0;
@@ -148,10 +144,6 @@ const MtDTI& cMenuEntryBoardInvite::getDTI() const {
     return cMenuEntryBoardInvite::DTI;
 }
 
-cMenuEntryBoardInvite::~cMenuEntryBoardInvite() {
-    // Approximate from the ELF
-}
-
 __attribute__((weak)) void cMenuEntryBoardInvite::initEntryBoardInvite(s32 type, u32 characterId, MtString& firstName, MtString& lastName) {
     DDON_STUB("cMenuEntryBoardInvite::initEntryBoardInvite")
     /* stub */
@@ -177,10 +169,6 @@ MtObject* cMenuEntryBoardInvite::MyDTI::newInstance() const {
 
 const MtDTI& cMenuEntryBoardItem::getDTI() const {
     return cMenuEntryBoardItem::DTI;
-}
-
-cMenuEntryBoardItem::~cMenuEntryBoardItem() {
-    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cMenuEntryBoardItem::initEntryBoardItem(u64 boardId, s32 type, nNet::stEntryBoardItemInfo& info, bool solo) {
@@ -607,10 +595,6 @@ const MtDTI& cMenuJoinEntryBoardItem::getDTI() const {
     return cMenuJoinEntryBoardItem::DTI;
 }
 
-cMenuJoinEntryBoardItem::~cMenuJoinEntryBoardItem() {
-    // Approximate from the ELF
-}
-
 __attribute__((weak)) nMenu::MENU_RET cMenuJoinEntryBoardItem::moveJoinEntryBoardItem() {
     DDON_STUB("cMenuJoinEntryBoardItem::moveJoinEntryBoardItem")
     return {};
@@ -642,10 +626,6 @@ MtObject* cMenuJoinEntryBoardItem::MyDTI::newInstance() const {
 
 const MtDTI& cMenuLeaveEntryBoardItem::getDTI() const {
     return cMenuLeaveEntryBoardItem::DTI;
-}
-
-cMenuLeaveEntryBoardItem::~cMenuLeaveEntryBoardItem() {
-    // Approximate from the ELF
 }
 
 void cMenuLeaveEntryBoardItem::initLeaveEntryBoardItem() {

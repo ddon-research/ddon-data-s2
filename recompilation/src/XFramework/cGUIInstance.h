@@ -59,6 +59,7 @@ class uGUIPhotoAlbum;
 class uGUIPointer;
 class uGUIPopRmcQuestInfo;
 class uGUIServerSelectBase;
+class uGUIShakeStick;
 
 // Declarations
 class cGUIInstAnimControl;
@@ -94,6 +95,7 @@ class cGUIInstance : public MtObject
     friend class uGUIPawnReview;
     friend class uGUIPopRmcQuestInfo;
     friend class uGUIServerSelectBase;
+    friend class uGUIShakeStick;
 public:
     class MyDTI;
 public:

@@ -44,7 +44,6 @@
 void elf_v_ZdlPv(void*) __asm__("_ZdlPv");
 
 cBrowserRequest::~cBrowserRequest() {
-    // Approximate from the ELF
 }
 
 const MtDTI& sBrowser::getDTI() const {

@@ -331,9 +331,17 @@ __attribute__((weak)) bool rSoundSubMixer::calcOutput() {
     return {};
 }
 
-__attribute__((weak)) void rSoundSubMixer::setResourceSimpleCurve(u8 index, rSoundSimpleCurve* res) {
-    DDON_STUB("rSoundSubMixer::setResourceSimpleCurve")
-    /* stub */
+void rSoundSubMixer::setResourceSimpleCurve(u8 index, rSoundSimpleCurve* res) {
+    if (index <= 3) {
+        if (res != mpSimpleCurve[index]) {
+            if (mpSimpleCurve[index] != nullptr) {
+                mpSimpleCurve[index]->cResource::release();
+                mpSimpleCurve[index] = nullptr;
+            }
+            mpSimpleCurve[index] = res;
+            res->addRef();
+        }
+    }
 }
 
 __attribute__((weak)) bool rSoundSubMixer::checkSendLoop(u32 step) {

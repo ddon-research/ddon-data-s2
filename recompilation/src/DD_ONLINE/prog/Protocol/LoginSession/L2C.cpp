@@ -207,7 +207,6 @@ inline nLoginSession::CPacket_L2C_GET_CHARACTER_LIST_RES::MyDTI::MyDTI(MT_CTSTR 
 nLoginSession::CPacket_L2C_GET_CHARACTER_LIST_RES::MyDTI nLoginSession::CPacket_L2C_GET_CHARACTER_LIST_RES::DTI("CPacket_L2C_GET_CHARACTER_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nLoginSession::CPacket_L2C_GET_CHARACTER_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nLoginSession::CPacket_L2C_GET_CHARACTER_LIST_RES;
 }
 
@@ -233,7 +232,6 @@ inline nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_NTC::MyDTI::MyDTI(MT_CT
 nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_NTC::MyDTI nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_NTC::DTI("CPacket_L2C_GET_ERROR_MESSAGE_LIST_NTC", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_NTC::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nLoginSession::CPacket_L2C_GET_ERROR_MESSAGE_LIST_NTC;
 }
 
@@ -280,7 +278,6 @@ inline nLoginSession::CPacket_L2C_GET_GAME_SERVER_LIST_RES::MyDTI::MyDTI(MT_CTST
 nLoginSession::CPacket_L2C_GET_GAME_SERVER_LIST_RES::MyDTI nLoginSession::CPacket_L2C_GET_GAME_SERVER_LIST_RES::DTI("CPacket_L2C_GET_GAME_SERVER_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nLoginSession::CPacket_L2C_GET_GAME_SERVER_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nLoginSession::CPacket_L2C_GET_GAME_SERVER_LIST_RES;
 }
 
@@ -328,7 +325,6 @@ inline nLoginSession::CPacket_L2C_GET_LOGIN_SETTING_RES::MyDTI::MyDTI(MT_CTSTR c
 nLoginSession::CPacket_L2C_GET_LOGIN_SETTING_RES::MyDTI nLoginSession::CPacket_L2C_GET_LOGIN_SETTING_RES::DTI("CPacket_L2C_GET_LOGIN_SETTING_RES", &::CPacketDataBase::DTI, 88ul, 0u, 0u);
 
 MtObject* nLoginSession::CPacket_L2C_GET_LOGIN_SETTING_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nLoginSession::CPacket_L2C_GET_LOGIN_SETTING_RES;
 }
 
@@ -359,7 +355,6 @@ inline nLoginSession::CPacket_L2C_GP_COURSE_GET_INFO_RES::MyDTI::MyDTI(MT_CTSTR 
 nLoginSession::CPacket_L2C_GP_COURSE_GET_INFO_RES::MyDTI nLoginSession::CPacket_L2C_GP_COURSE_GET_INFO_RES::DTI("CPacket_L2C_GP_COURSE_GET_INFO_RES", &::CPacketDataBase::DTI, 88ul, 0u, 0u);
 
 MtObject* nLoginSession::CPacket_L2C_GP_COURSE_GET_INFO_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nLoginSession::CPacket_L2C_GP_COURSE_GET_INFO_RES;
 }
 

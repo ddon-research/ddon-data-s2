@@ -32,8 +32,11 @@ void* uMultiBloomFilter::operator new(size_t sz, u32 align) {
 }
 
 uMultiBloomFilter::uMultiBloomFilter() {
-    DDON_STUB("uMultiBloomFilter::uMultiBloomFilter")
-    /* stub */
+    mDrawNum = 0;
+    mDrawMax = 1;
+    mEntry = 0;
+    mpFilterParam = nullptr;
+    mClearFlag = false;
 }
 
 uMultiBloomFilter::~uMultiBloomFilter() {
@@ -91,9 +94,8 @@ inline uMultiBloomFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 
 uMultiBloomFilter::MyDTI uMultiBloomFilter::DTI("uMultiBloomFilter", &::uMultiFilter::DTI, 112ul, 0u, 2u);
 
-__attribute__((weak)) MtObject* uMultiBloomFilter::MyDTI::newInstance() const {
-    DDON_STUB("uMultiBloomFilter::MyDTI::newInstance")
-    return nullptr;
+MtObject* uMultiBloomFilter::MyDTI::newInstance() const {
+    return new (16u) uMultiBloomFilter;
 }
 
 const MtDTI& uMultiBlurFilter::getDTI() const {
@@ -105,8 +107,11 @@ void* uMultiBlurFilter::operator new(size_t sz, u32 align) {
 }
 
 uMultiBlurFilter::uMultiBlurFilter() {
-    DDON_STUB("uMultiBlurFilter::uMultiBlurFilter")
-    /* stub */
+    mDrawNum = 0;
+    mDrawMax = 1;
+    mEntry = 0;
+    mpFilterParam = nullptr;
+    mClearFlag = false;
 }
 
 uMultiBlurFilter::~uMultiBlurFilter() {
@@ -159,9 +164,8 @@ inline uMultiBlurFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 
 uMultiBlurFilter::MyDTI uMultiBlurFilter::DTI("uMultiBlurFilter", &::uMultiFilter::DTI, 112ul, 0u, 2u);
 
-__attribute__((weak)) MtObject* uMultiBlurFilter::MyDTI::newInstance() const {
-    DDON_STUB("uMultiBlurFilter::MyDTI::newInstance")
-    return nullptr;
+MtObject* uMultiBlurFilter::MyDTI::newInstance() const {
+    return new (16u) uMultiBlurFilter;
 }
 
 const MtDTI& uMultiColorCorrectFilter::getDTI() const {
@@ -173,8 +177,11 @@ void* uMultiColorCorrectFilter::operator new(size_t sz, u32 align) {
 }
 
 uMultiColorCorrectFilter::uMultiColorCorrectFilter() {
-    DDON_STUB("uMultiColorCorrectFilter::uMultiColorCorrectFilter")
-    /* stub */
+    mDrawNum = 0;
+    mDrawMax = 1;
+    mEntry = 0;
+    mpFilterParam = nullptr;
+    mClearFlag = false;
 }
 
 uMultiColorCorrectFilter::~uMultiColorCorrectFilter() {
@@ -243,9 +250,8 @@ inline uMultiColorCorrectFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, si
 
 uMultiColorCorrectFilter::MyDTI uMultiColorCorrectFilter::DTI("uMultiColorCorrectFilter", &::uMultiFilter::DTI, 112ul, 0u, 2u);
 
-__attribute__((weak)) MtObject* uMultiColorCorrectFilter::MyDTI::newInstance() const {
-    DDON_STUB("uMultiColorCorrectFilter::MyDTI::newInstance")
-    return nullptr;
+MtObject* uMultiColorCorrectFilter::MyDTI::newInstance() const {
+    return new (16u) uMultiColorCorrectFilter;
 }
 
 void uMultiFilter::move() {
@@ -310,8 +316,11 @@ void* uMultiGodRaysFilter::operator new(size_t sz, u32 align) {
 }
 
 uMultiGodRaysFilter::uMultiGodRaysFilter() {
-    DDON_STUB("uMultiGodRaysFilter::uMultiGodRaysFilter")
-    /* stub */
+    mDrawNum = 0;
+    mDrawMax = 1;
+    mEntry = 0;
+    mpFilterParam = nullptr;
+    mClearFlag = false;
 }
 
 uMultiGodRaysFilter::~uMultiGodRaysFilter() {
@@ -362,8 +371,7 @@ inline uMultiGodRaysFilter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 
 uMultiGodRaysFilter::MyDTI uMultiGodRaysFilter::DTI("uMultiGodRaysFilter", &::uMultiFilter::DTI, 112ul, 0u, 2u);
 
-__attribute__((weak)) MtObject* uMultiGodRaysFilter::MyDTI::newInstance() const {
-    DDON_STUB("uMultiGodRaysFilter::MyDTI::newInstance")
-    return nullptr;
+MtObject* uMultiGodRaysFilter::MyDTI::newInstance() const {
+    return new (16u) uMultiGodRaysFilter;
 }
 

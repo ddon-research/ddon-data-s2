@@ -22,10 +22,6 @@ const MtDTI& cCharacterEditCameraParam::getDTI() const {
     return cCharacterEditCameraParam::DTI;
 }
 
-cCharacterEditCameraParam::~cCharacterEditCameraParam() {
-    // Approximate from the ELF
-}
-
 inline cCharacterEditCameraParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cCharacterEditCameraParam::MyDTI cCharacterEditCameraParam::DTI("cCharacterEditCameraParam", &::MtObject::DTI, 208ul, 0u, 0u);

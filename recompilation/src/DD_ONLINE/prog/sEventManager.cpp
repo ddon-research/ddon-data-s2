@@ -329,12 +329,12 @@ __attribute__((weak)) bool sEventManager::isSyncEventAll(sEventManager::SYNC_FLA
 void sEventManager::setSyncReadyEvent() {
     // Approximate from the ELF
     s32 t0 = sGame::getInstance()->getSelfMemberIndex();
-    if (static_cast<sNetworkExt*>(sNetwork::mpInstance)->getGameServer()->isLogin()) {
+    if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLogin()) {
         static_cast<sNetworkExt*>(sNetwork::getInstance())->clrNotifySync(mFinishBit, t0);
         if (t0 == sGame::getInstance()->getSelfMemberIndex()) {
             mIsSendBit = true;
             s32 t1 = sGame::getInstance()->getSelfMemberIndex();
-            if (static_cast<sNetworkExt*>(sNetwork::mpInstance)->getGameServer()->isLogin()) {
+            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLogin()) {
                 static_cast<sNetworkExt*>(sNetwork::getInstance())->setNotifySync(mReadyBit, t1);
                 if (mpParam != nullptr) {
                     if ((mpParam->mFlag & 8) == 0) {
@@ -350,7 +350,7 @@ void sEventManager::setSyncReadyEvent() {
             }
         } else {
             s32 t1 = sGame::getInstance()->getSelfMemberIndex();
-            if (static_cast<sNetworkExt*>(sNetwork::mpInstance)->getGameServer()->isLogin()) {
+            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLogin()) {
                 static_cast<sNetworkExt*>(sNetwork::getInstance())->setNotifySync(mReadyBit, t1);
                 if (mpParam != nullptr) {
                     if ((mpParam->mFlag & 8) == 0) {
@@ -367,7 +367,7 @@ void sEventManager::setSyncReadyEvent() {
         }
     } else {
         s32 t1 = sGame::getInstance()->getSelfMemberIndex();
-        if (static_cast<sNetworkExt*>(sNetwork::mpInstance)->getGameServer()->isLogin()) {
+        if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->isLogin()) {
             static_cast<sNetworkExt*>(sNetwork::getInstance())->setNotifySync(mReadyBit, t1);
             if (mpParam != nullptr) {
                 if ((mpParam->mFlag & 8) == 0) {

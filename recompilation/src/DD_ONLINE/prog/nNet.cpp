@@ -43,7 +43,6 @@ inline CDataClientPartyListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, si
 CDataClientPartyListInfo::MyDTI CDataClientPartyListInfo::DTI("CDataClientPartyListInfo", &::CDataPartyListInfo::DTI, 112ul, 0u, 0u);
 
 MtObject* CDataClientPartyListInfo::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) CDataClientPartyListInfo;
 }
 
@@ -183,7 +182,7 @@ __attribute__((weak)) void nNet::clearRollBit(u32& itemRankCheckRoleType, nJob::
 
 bool nNet::checkRollBit(u32 itemRankCheckRoleType, nJob::E_ROLE_TYPE rollType) {
     // Approximate from the ELF
-    return ((static_cast<unsigned long>(itemRankCheckRoleType) >> (static_cast<unsigned long>(rollType) & 31)) & 1ul) != 0;
+    return ((static_cast<unsigned long>(itemRankCheckRoleType) >> static_cast<unsigned long>(rollType & 31)) & 1ul) != 0;
 }
 
 __attribute__((weak)) void nNet::resetPawnFeedback(nNet::stPawnFeedback& feedback) {

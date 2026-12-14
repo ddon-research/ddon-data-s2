@@ -925,6 +925,9 @@ inline cGroupParam::cUnitData::cUnitData() {
     this->pDti = nullptr;
 }
 
+inline cGroupParam::cUnitData::~cUnitData() {
+}
+
 inline void* rLayoutGroupParamList::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }

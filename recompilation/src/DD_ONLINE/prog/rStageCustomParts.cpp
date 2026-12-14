@@ -239,12 +239,26 @@ const MtDTI& rStageCustomParts::Info::getDTI() const {
     return rStageCustomParts::Info::DTI;
 }
 
-__attribute__((noinline)) rStageCustomParts::Info::Info() {
-    clear();
-}
-
-rStageCustomParts::Info::~Info() {
-    // Approximate from the ELF
+rStageCustomParts::Info::Info() {
+    mModel[0] = 0;
+    mScrSbc[0][0] = 0;
+    mEffSbc[0][0] = 0;
+    mScrSbc[1][0] = 0;
+    mEffSbc[1][0] = 0;
+    mScrSbc[2][0] = 0;
+    mEffSbc[2][0] = 0;
+    mLight[0] = 0;
+    mNaviMesh[0] = 0;
+    mEpv[0] = 0;
+    mOccluder[0] = 0;
+    mAreaNo = 0;
+    mSize = 1;
+    mType = 0;
+    mOffsetZ = 0.0f;
+    mEpvIndexAlways = 0;
+    mEpvIndexDay = 1;
+    mEpvIndexNight = 2;
+    mColor.rgba = MtColor::White.rgba;
 }
 
 void rStageCustomParts::Info::createProperty(MtPropertyList& s) {
@@ -427,9 +441,8 @@ inline rStageCustomParts::Info::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 
 rStageCustomParts::Info::MyDTI rStageCustomParts::Info::DTI("rStageCustomParts::Info", &::MtObject::DTI, 832ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* rStageCustomParts::Info::MyDTI::newInstance() const {
-    DDON_STUB("rStageCustomParts::Info::MyDTI::newInstance")
-    return nullptr;
+MtObject* rStageCustomParts::Info::MyDTI::newInstance() const {
+    return new (16u) rStageCustomParts::Info;
 }
 
 const MtDTI& rStageCustomParts::Filter::getDTI() const {

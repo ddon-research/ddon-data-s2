@@ -235,9 +235,38 @@ __attribute__((weak)) void uGUIInfo::createList() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIInfo::initSingle() {
-    DDON_STUB("uGUIInfo::initSingle")
-    /* stub */
+void uGUIInfo::initSingle() {
+    // Approximate from the ELF
+    setPlayingFlow(getFlow(3u), true);
+    play(0.0f);
+    if (mMain.mpInstNull != nullptr) {
+        mMain.mpInstNull->setPositionX(0.0f);
+    }
+    if (mList.mListCtrl.mInfoArray.mLength != 0) {
+        setInstanceVisible(static_cast<cGUIInstance*>(mMain.mpInstAnimBtn), true);
+        setInstanceVisible(static_cast<cGUIInstance*>(mList.mpInstAnimSmallIcon), false);
+        if (mList.mListCtrl.mInfoArray.mLength != 0) {
+            if ((*mList.mListCtrl.mInfoArray.mpArray) != nullptr) {
+                setupListMessage(mMain.mAnnounce.mpObjMsg, *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*mList.mListCtrl.mInfoArray.mpArray) + 40), *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*mList.mListCtrl.mInfoArray.mpArray) + 44));
+            } else {
+                setupListMessage(mMain.mAnnounce.mpObjMsg, 0xFFFFFFFFu, 0u);
+            }
+        } else {
+            setupListMessage(mMain.mAnnounce.mpObjMsg, 0xFFFFFFFFu, 0u);
+        }
+        if (mMain.mAnnounce.mpObjMsg != nullptr) {
+            mMain.mAnnounce.mpObjMsg->setPositionX(0.0f);
+        }
+    } else {
+        unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
+        if ((t0 & 18439u) == 18434) {
+            callbackChangeVisibleTrueToFalse();
+        }
+        if (mpMouseCtrl != nullptr) {
+            mpMouseCtrl->setFocus(false);
+        }
+    }
 }
 
 __attribute__((weak)) void uGUIInfo::setupListMessage(cGUIObjMessage* pObj, u32 flag, u32 id) {

@@ -22,30 +22,6 @@ inline void nDDOUtility::cKeyFrameValue<MtVector4, MtObject>::operator delete(vo
     ::MtMemoryAllocator::getAllocator(nDDOUtility::cKeyFrameValue<MtVector4, MtObject>::DTI)->memFree(p_addr);
 }
 
-const ::MtDTI& nDDOUtility::cKeyFrameValue<MtVector4, MtObject>::getDTI() const {
-    return nDDOUtility::cKeyFrameValue<MtVector4, MtObject>::DTI;
-}
-
-void nDDOUtility::cKeyFrameValue<MtVector4, MtObject>::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "keyNum", &keyNum, MtProperty::ATTR_UI_SEPARATE, 0);
-    s << MtProperty(static_cast<MtObject*>(this), "value[0].key", &value[0].key, 0, 0);
-    s << MtProperty(static_cast<MtObject*>(this), "value[0].value", &value[0].value, 0, 0);
-    s << MtProperty(static_cast<MtObject*>(this), "value[1].key", &value[1].key, 0, 0);
-    s << MtProperty(static_cast<MtObject*>(this), "value[1].value", &value[1].value, 0, 0);
-    s << MtProperty(static_cast<MtObject*>(this), "value[2].key", &value[2].key, 0, 0);
-    s << MtProperty(static_cast<MtObject*>(this), "value[2].value", &value[2].value, 0, 0);
-    s << MtProperty(static_cast<MtObject*>(this), "value[3].key", &value[3].key, 0, 0);
-    s << MtProperty(static_cast<MtObject*>(this), "value[3].value", &value[3].value, 0, 0);
-    s << MtProperty(static_cast<MtObject*>(this), "value[4].key", &value[4].key, 0, 0);
-    s << MtProperty(static_cast<MtObject*>(this), "value[4].value", &value[4].value, 0, 0);
-    s << MtProperty(static_cast<MtObject*>(this), "value[5].key", &value[5].key, 0, 0);
-    s << MtProperty(static_cast<MtObject*>(this), "value[5].value", &value[5].value, 0, 0);
-    s << MtProperty(static_cast<MtObject*>(this), "value[6].key", &value[6].key, 0, 0);
-    s << MtProperty(static_cast<MtObject*>(this), "value[6].value", &value[6].value, 0, 0);
-    s << MtProperty(static_cast<MtObject*>(this), "value[7].key", &value[7].key, 0, 0);
-    s << MtProperty(static_cast<MtObject*>(this), "value[7].value", &value[7].value, 0, 0);
-}
-
 inline nDDOUtility::cKeyFrameValue<MtVector4, MtObject>::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 nDDOUtility::cKeyFrameValue<MtVector4, MtObject>::MyDTI nDDOUtility::cKeyFrameValue<MtVector4, MtObject>::DTI("cKeyFrameValueColor", &::MtObject::DTI, 272ul, 0u, 0u);
@@ -60,30 +36,6 @@ inline void* nDDOUtility::cKeyFrameValue<float, MtObject>::operator new(size_t s
 
 void nDDOUtility::cKeyFrameValue<float, MtObject>::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(nDDOUtility::cKeyFrameValue<float, MtObject>::DTI)->memFree(p_addr);
-}
-
-const ::MtDTI& nDDOUtility::cKeyFrameValue<float, MtObject>::getDTI() const {
-    return nDDOUtility::cKeyFrameValue<float, MtObject>::DTI;
-}
-
-void nDDOUtility::cKeyFrameValue<float, MtObject>::createProperty(MtPropertyList& s) {
-    s << MtProperty(static_cast<MtObject*>(this), "keyNum", &keyNum, MtProperty::ATTR_UI_SEPARATE, 0);
-    s << MtProperty(static_cast<MtObject*>(this), "value[0].key", &value[0].key, 0, 0);
-    s << MtProperty(static_cast<MtObject*>(this), "value[0].value", &value[0].value, 0, 0);
-    s << MtProperty(static_cast<MtObject*>(this), "value[1].key", &value[1].key, 0, 0);
-    s << MtProperty(static_cast<MtObject*>(this), "value[1].value", &value[1].value, 0, 0);
-    s << MtProperty(static_cast<MtObject*>(this), "value[2].key", &value[2].key, 0, 0);
-    s << MtProperty(static_cast<MtObject*>(this), "value[2].value", &value[2].value, 0, 0);
-    s << MtProperty(static_cast<MtObject*>(this), "value[3].key", &value[3].key, 0, 0);
-    s << MtProperty(static_cast<MtObject*>(this), "value[3].value", &value[3].value, 0, 0);
-    s << MtProperty(static_cast<MtObject*>(this), "value[4].key", &value[4].key, 0, 0);
-    s << MtProperty(static_cast<MtObject*>(this), "value[4].value", &value[4].value, 0, 0);
-    s << MtProperty(static_cast<MtObject*>(this), "value[5].key", &value[5].key, 0, 0);
-    s << MtProperty(static_cast<MtObject*>(this), "value[5].value", &value[5].value, 0, 0);
-    s << MtProperty(static_cast<MtObject*>(this), "value[6].key", &value[6].key, 0, 0);
-    s << MtProperty(static_cast<MtObject*>(this), "value[6].value", &value[6].value, 0, 0);
-    s << MtProperty(static_cast<MtObject*>(this), "value[7].key", &value[7].key, 0, 0);
-    s << MtProperty(static_cast<MtObject*>(this), "value[7].value", &value[7].value, 0, 0);
 }
 
 inline nDDOUtility::cKeyFrameValue<float, MtObject>::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -138,5 +90,53 @@ __attribute__((weak)) void nDDOUtility::cRNSplineBase::buildSpline() {
 __attribute__((weak)) MtVector3 nDDOUtility::cRNSplineBase::getPosition(f32 time) {
     DDON_STUB("nDDOUtility::cRNSplineBase::getPosition")
     __builtin_unreachable();
+}
+
+const MtDTI& nDDOUtility::cKeyFrameValue<MtVector4, MtObject>::getDTI() const {
+    return nDDOUtility::cKeyFrameValue<MtVector4, MtObject>::DTI;
+}
+
+void nDDOUtility::cKeyFrameValue<MtVector4, MtObject>::createProperty(MtPropertyList& s) {
+    s << ::MtProperty(static_cast<MtObject*>(this), "keyNum", &this->keyNum, 2048u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "value[0].key", &this->value[0].key, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "value[0].value", &this->value[0].value, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "value[1].key", &this->value[1].key, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "value[1].value", &this->value[1].value, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "value[2].key", &this->value[2].key, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "value[2].value", &this->value[2].value, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "value[3].key", &this->value[3].key, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "value[3].value", &this->value[3].value, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "value[4].key", &this->value[4].key, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "value[4].value", &this->value[4].value, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "value[5].key", &this->value[5].key, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "value[5].value", &this->value[5].value, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "value[6].key", &this->value[6].key, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "value[6].value", &this->value[6].value, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "value[7].key", &this->value[7].key, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "value[7].value", &this->value[7].value, 0u, 0u);
+}
+
+const MtDTI& nDDOUtility::cKeyFrameValue<float, MtObject>::getDTI() const {
+    return nDDOUtility::cKeyFrameValue<float, MtObject>::DTI;
+}
+
+void nDDOUtility::cKeyFrameValue<float, MtObject>::createProperty(MtPropertyList& s) {
+    s << ::MtProperty(static_cast<MtObject*>(this), "keyNum", &this->keyNum, 2048u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "value[0].key", &this->value[0].key, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "value[0].value", &this->value[0].value, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "value[1].key", &this->value[1].key, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "value[1].value", &this->value[1].value, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "value[2].key", &this->value[2].key, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "value[2].value", &this->value[2].value, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "value[3].key", &this->value[3].key, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "value[3].value", &this->value[3].value, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "value[4].key", &this->value[4].key, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "value[4].value", &this->value[4].value, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "value[5].key", &this->value[5].key, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "value[5].value", &this->value[5].value, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "value[6].key", &this->value[6].key, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "value[6].value", &this->value[6].value, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "value[7].key", &this->value[7].key, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "value[7].value", &this->value[7].value, 0u, 0u);
 }
 

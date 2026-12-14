@@ -89,14 +89,67 @@ void uArmor::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mpSimSoftBody", reinterpret_cast<MtObject* *>(&mpSimSoftBody), 0u, 0u);
 }
 
-__attribute__((weak)) void uArmor::move() {
-    DDON_STUB("uArmor::move")
-    /* stub */
+void uArmor::move() {
+    // Approximate from the ELF
+    if (mpOwner == nullptr) {
+        unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
+        if ((t0 & 18439u) == 18434) {
+            callbackChangeVisibleTrueToFalse();
+            return;
+        }
+    } else {
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpOwner) + 16)) & 0x3FF0000u) | ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16)) & 0xFC00FFFFu);
+        this->uDDOModel::move();
+        if (static_cast<unsigned char>(this->cUnit::mRno) == 1) {
+            this->cUnit::mRno = static_cast<u32>(static_cast<unsigned long>(this->cUnit::mRno & 0xFFFFFF00u) | static_cast<unsigned long>(static_cast<unsigned char>(this->cUnit::mRno + 1u)));
+            if (mpSoftBody != nullptr) {
+                mpSoftBody->setActive(true);
+            }
+        } else {
+            if (static_cast<unsigned char>(this->cUnit::mRno) == 0) {
+                this->cUnit::mRno = static_cast<u32>(static_cast<unsigned long>(this->cUnit::mRno & 0xFFFFFF00u) | static_cast<unsigned long>(static_cast<unsigned char>(this->cUnit::mRno + 1u)));
+            }
+        }
+        if (mChangeColor) {
+            u32 MatNum = mMaterialNum;
+            if (MatNum != 0) {
+                for (unsigned int i0_3 = 0;;) {
+                    nDraw::Material* t1 = getMaterial(i0_3);
+                    if (t1 != nullptr) {
+                        if (t1->mID == 5) {
+                            t1->setVectorF(0x5B801801u, &mColor.x);
+                        }
+                    }
+                    if (MatNum != (i0_3 + 1u)) {
+                        i0_3 += 1u;
+                    } else {
+                        break;
+                    }
+                }
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void uArmor::moveAfter() {
-    DDON_STUB("uArmor::moveAfter")
-    /* stub */
+void uArmor::moveAfter() {
+    // Approximate from the ELF
+    this->uDDOModel::moveAfter();
+    if (isEnable()) {
+        callbackUpdateMatrix();
+        if (mpOwner != nullptr) {
+            mTransparency = mpOwner->getTransparency();
+            mDrawMode = mpOwner->mDrawMode;
+            unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpOwner) + 16);
+            unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = ((t0 & 18439u) == 18434) ? (t1 | 2048u) : (t1 & 0xFFFFF7FFu);
+            if ((t1 & 18439u) == 18434) {
+                if (((((t0 & 18439u) == 18434) ? (t1 | 2048u) : (t1 & 0xFFFFF7FFu)) & 18439u) != 18434) {
+                    callbackChangeVisibleTrueToFalse();
+                }
+            }
+        }
+    }
 }
 
 void uArmor::draw(cDraw* pDraw) {
@@ -138,7 +191,7 @@ __attribute__((weak)) void uArmor::createComponent() {
     }
 }
 
-void uArmor::callbackUpdateMatrix() {
+__attribute__((weak)) void uArmor::callbackUpdateMatrix() {
     // Approximate from the ELF
     updateLocalMatrix();
     updateWorldMatrix();
@@ -161,36 +214,18 @@ void uArmor::callbackUpdateMatrix() {
                                         p0_4->mWmat.m[0].y = t1[t0].mWmat.m[0].y;
                                         p0_4->mWmat.m[0].z = t1[t0].mWmat.m[0].z;
                                         p0_4->mWmat.m[0].w = t1[t0].mWmat.m[0].w;
-                                        p0_4->mWmat.m[1].x = t1[t0].mWmat.m[1].x;
-                                        p0_4->mWmat.m[1].y = t1[t0].mWmat.m[1].y;
-                                        p0_4->mWmat.m[1].z = t1[t0].mWmat.m[1].z;
-                                        p0_4->mWmat.m[1].w = t1[t0].mWmat.m[1].w;
-                                        p0_4->mWmat.m[2].x = t1[t0].mWmat.m[2].x;
-                                        p0_4->mWmat.m[2].y = t1[t0].mWmat.m[2].y;
-                                        p0_4->mWmat.m[2].z = t1[t0].mWmat.m[2].z;
-                                        p0_4->mWmat.m[2].w = t1[t0].mWmat.m[2].w;
-                                        p0_4->mWmat.m[3].x = t1[t0].mWmat.m[3].x;
-                                        p0_4->mWmat.m[3].y = t1[t0].mWmat.m[3].y;
-                                        p0_4->mWmat.m[3].z = t1[t0].mWmat.m[3].z;
-                                        p0_4->mWmat.m[3].w = t1[t0].mWmat.m[3].w;
+                                        p0_4->mWmat.m[1] = t1[t0].mWmat.m[1];
+                                        p0_4->mWmat.m[2] = t1[t0].mWmat.m[2];
+                                        p0_4->mWmat.m[3] = t1[t0].mWmat.m[3];
                                     }
                                 } else {
                                     p0_4->mWmat.m[0].x = t1[t0].mWmat.m[0].x;
                                     p0_4->mWmat.m[0].y = t1[t0].mWmat.m[0].y;
                                     p0_4->mWmat.m[0].z = t1[t0].mWmat.m[0].z;
                                     p0_4->mWmat.m[0].w = t1[t0].mWmat.m[0].w;
-                                    p0_4->mWmat.m[1].x = t1[t0].mWmat.m[1].x;
-                                    p0_4->mWmat.m[1].y = t1[t0].mWmat.m[1].y;
-                                    p0_4->mWmat.m[1].z = t1[t0].mWmat.m[1].z;
-                                    p0_4->mWmat.m[1].w = t1[t0].mWmat.m[1].w;
-                                    p0_4->mWmat.m[2].x = t1[t0].mWmat.m[2].x;
-                                    p0_4->mWmat.m[2].y = t1[t0].mWmat.m[2].y;
-                                    p0_4->mWmat.m[2].z = t1[t0].mWmat.m[2].z;
-                                    p0_4->mWmat.m[2].w = t1[t0].mWmat.m[2].w;
-                                    p0_4->mWmat.m[3].x = t1[t0].mWmat.m[3].x;
-                                    p0_4->mWmat.m[3].y = t1[t0].mWmat.m[3].y;
-                                    p0_4->mWmat.m[3].z = t1[t0].mWmat.m[3].z;
-                                    p0_4->mWmat.m[3].w = t1[t0].mWmat.m[3].w;
+                                    p0_4->mWmat.m[1] = t1[t0].mWmat.m[1];
+                                    p0_4->mWmat.m[2] = t1[t0].mWmat.m[2];
+                                    p0_4->mWmat.m[3] = t1[t0].mWmat.m[3];
                                 }
                             }
                         }

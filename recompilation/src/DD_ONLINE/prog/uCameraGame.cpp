@@ -176,10 +176,6 @@ __attribute__((weak)) void cCamExParam::createPropertyEx(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mSysFlag", &mSysFlag, 0u, 0u);
 }
 
-cCamExParam::~cCamExParam() {
-    // Approximate from the ELF
-}
-
 __attribute__((weak)) cCamExParam* cCamExParam::createParamInstanceFromType() {
     DDON_STUB("cCamExParam::createParamInstanceFromType")
     return nullptr;

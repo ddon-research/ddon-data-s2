@@ -59,9 +59,45 @@ void cpEffectProvider::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mprResource", "resource", static_cast<void*>(&mprResource[0]), 32u, 16u);
 }
 
-__attribute__((weak)) void cpEffectProvider::setResource(rEffectProvider* pRes, cpEffectProvider::EPV_TYPE Type) {
-    DDON_STUB("cpEffectProvider::setResource")
-    /* stub */
+void cpEffectProvider::setResource(rEffectProvider* pRes, cpEffectProvider::EPV_TYPE Type) {
+    // Approximate from the ELF
+    u32 i;
+    if (pRes != mprResource[Type]) {
+        if (mprResource[Type] != nullptr) {
+            mprResource[Type]->cResource::release();
+            mprResource[Type] = nullptr;
+        }
+        mprResource[Type] = pRes;
+        if (pRes == nullptr) {
+            return;
+        } else {
+            pRes->addRef();
+            i = 0;
+        }
+    } else {
+        return;
+    }
+    for (;;) {
+        if (static_cast<unsigned int>(Type) != i) {
+            if (mprResource[i] != nullptr) {
+                if (strcmp(&pRes->mPath[0], &mprResource[i]->::cResource::mPath[0]) == 0) {
+                    return;
+                }
+            }
+        }
+        if ((i + 1u) <= 15u) {
+            i = i + 1u;
+        } else {
+            break;
+        }
+    }
+    if (mpMotSync[Type] == nullptr) {
+        if ((mpMotSync[Type] = new (16u) cEfcMotSync) != nullptr) {
+            mpMotSync[Type]->cEfcMotSync::setupFromProv(mprResource[Type]);
+        }
+    } else {
+        mpMotSync[Type]->cEfcMotSync::setupFromProv(mprResource[Type]);
+    }
 }
 
 void cpEffectProvider::releaseResource(cpEffectProvider::EPV_TYPE Type) {

@@ -240,8 +240,56 @@ void uGUIQuestInfo::adjustScale() {
 }
 
 __attribute__((weak)) void uGUIQuestInfo::setFlowId(u32 flow_id) {
-    DDON_STUB("uGUIQuestInfo::setFlowId")
-    /* stub */
+    // Approximate from the ELF
+    mFlowId = flow_id;
+    if (mpDecideCtrl != nullptr) {
+        mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF | 8u;
+    }
+    if (mpCancelCtrl != nullptr) {
+        mpCancelCtrl->mCtrlF = mpCancelCtrl->mCtrlF | 8u;
+    }
+    if (mpUDCtrl != nullptr) {
+        mpUDCtrl->mCtrlF = mpUDCtrl->mCtrlF | 8u;
+    }
+    if (mpLRCtrl != nullptr) {
+        mpLRCtrl->mCtrlF = mpLRCtrl->mCtrlF | 8u;
+    }
+    if (mpBtnCtrl != nullptr) {
+        mpBtnCtrl->mCtrlF = mpBtnCtrl->mCtrlF | 8u;
+    }
+    clearFocus();
+    u32 v8_0 = mFlowId;
+    if (v8_0 != 4) {
+        if (v8_0 != 2) {
+            if (v8_0 == 1) {
+                if (mpCancelCtrl != nullptr) {
+                    mpCancelCtrl->mCtrlF = mpCancelCtrl->mCtrlF & 0xFFFFFFF7u;
+                }
+            }
+            return;
+        } else {
+            if (mpDecideCtrl != nullptr) {
+                mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF & 0xFFFFFFF7u;
+            }
+            if (mpCancelCtrl != nullptr) {
+                mpCancelCtrl->mCtrlF = mpCancelCtrl->mCtrlF & 0xFFFFFFF7u;
+            }
+            if (mpUDCtrl != nullptr) {
+                mpUDCtrl->mCtrlF = mpUDCtrl->mCtrlF & 0xFFFFFFF7u;
+            }
+            static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 34u);
+            adjustCursor();
+            return;
+        }
+    } else {
+        unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
+        if ((t0 & 18439u) == 18434) {
+            callbackChangeVisibleTrueToFalse();
+        }
+        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIQuestInfo::updateExit);
+        return;
+    }
 }
 
 __attribute__((weak)) void uGUIQuestInfo::moveInput() {
@@ -286,9 +334,21 @@ __attribute__((weak)) void uGUIQuestInfo::updateMove() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIQuestInfo::updateExit() {
-    DDON_STUB("uGUIQuestInfo::updateExit")
-    /* stub */
+void uGUIQuestInfo::updateExit() {
+    // Approximate from the ELF
+    end();
+    if (mpPopDetail != nullptr) {
+        mpPopDetail->mIsDraw = false;
+    }
+    if (mpPopBonus == nullptr) {
+        return;
+    }
+    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpPopBonus) + 16);
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpPopBonus) + 16) = t0 & 0xFFFFF7FFu;
+    if ((t0 & 18439u) != 18434) {
+        return;
+    }
+    mpPopBonus->callbackChangeVisibleTrueToFalse();
 }
 
 __attribute__((weak)) void uGUIQuestInfo::setupDetail() {
@@ -356,9 +416,33 @@ __attribute__((weak)) void uGUIQuestInfo::clearFocus() {
     }
 }
 
-__attribute__((weak)) void uGUIQuestInfo::setupItemDetail(u32 item_id) {
-    DDON_STUB("uGUIQuestInfo::setupItemDetail")
-    /* stub */
+void uGUIQuestInfo::setupItemDetail(u32 item_id) {
+    // Approximate from the ELF
+    if (mpPopDetail == nullptr) {
+        return;
+    }
+    mpPopDetail->mIsDraw = false;
+    rItemList::rItemParam* pParam = sItemManager::getInstance()->getItemParam(item_id);
+    if (pParam == nullptr) {
+        return;
+    }
+    mpPopDetail->setItemParam(static_cast<cItemParam*>(nullptr), pParam, nCharacterData::EQUIP_SLOT_TYPE_START);
+    mpPopDetail->mIsDraw = true;
+    if (static_cast<int>(mpPopDetail->mRefPageDot.mDispPageNum) > 1) {
+        if (mpPopDetail->isVisible()) {
+            mMain.mGuide.setDispBit(1u);
+        }
+    }
+    mDrawItemId = item_id;
+    if (mpPopBonus == nullptr) {
+        return;
+    }
+    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpPopBonus) + 16);
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpPopBonus) + 16) = t0 & 0xFFFFF7FFu;
+    if ((t0 & 18439u) != 18434) {
+        return;
+    }
+    mpPopBonus->callbackChangeVisibleTrueToFalse();
 }
 
 __attribute__((weak)) void uGUIQuestInfo::updateItemDetail() {

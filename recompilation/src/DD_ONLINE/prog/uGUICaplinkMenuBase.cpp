@@ -42,8 +42,7 @@ const MtDTI& uGUICaplinkMenuBase::getDTI() const {
     return uGUICaplinkMenuBase::DTI;
 }
 
-__attribute__((noinline)) uGUICaplinkMenuBase::~uGUICaplinkMenuBase() {
-    // Approximate from the ELF
+uGUICaplinkMenuBase::~uGUICaplinkMenuBase() {
 }
 
 void uGUICaplinkMenuBase::createProperty(MtPropertyList& s) {

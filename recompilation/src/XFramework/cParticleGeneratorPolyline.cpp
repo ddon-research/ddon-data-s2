@@ -32,8 +32,6 @@ void* cParticleGeneratorLitePolyline::operator new(size_t sz, u32 align) {
 }
 
 cParticleGeneratorLitePolyline::cParticleGeneratorLitePolyline() {
-    DDON_STUB("cParticleGeneratorLitePolyline::cParticleGeneratorLitePolyline")
-    /* stub */
 }
 
 bool cParticleGeneratorLitePolyline::constructParam(uEffect* pOwner, u32 ListNo, u32 ManagerNo) {
@@ -88,9 +86,8 @@ inline cParticleGeneratorLitePolyline::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* 
 
 cParticleGeneratorLitePolyline::MyDTI cParticleGeneratorLitePolyline::DTI("cParticleGeneratorLitePolyline", &::cParticleGeneratorPolyline::DTI, 560ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cParticleGeneratorLitePolyline::MyDTI::newInstance() const {
-    DDON_STUB("cParticleGeneratorLitePolyline::MyDTI::newInstance")
-    return nullptr;
+MtObject* cParticleGeneratorLitePolyline::MyDTI::newInstance() const {
+    return new (16u) cParticleGeneratorLitePolyline;
 }
 
 const MtDTI& cParticleGeneratorPolyline::getDTI() const {

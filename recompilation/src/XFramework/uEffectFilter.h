@@ -315,6 +315,9 @@ inline void* uMultiFilter::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uMultiFilter::uMultiFilter() {
+}
+
 inline void* uMultiGodRaysFilter::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }

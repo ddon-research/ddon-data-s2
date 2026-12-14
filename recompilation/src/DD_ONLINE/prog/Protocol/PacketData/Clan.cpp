@@ -43,7 +43,6 @@ inline CDataClanConciergeInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 CDataClanConciergeInfo::MyDTI CDataClanConciergeInfo::DTI("CDataClanConciergeInfo", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
 
 MtObject* CDataClanConciergeInfo::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) CDataClanConciergeInfo;
 }
 
@@ -356,7 +355,6 @@ inline CDataClanShopBuffItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 CDataClanShopBuffItem::MyDTI CDataClanShopBuffItem::DTI("CDataClanShopBuffItem", &::CPacketDataBase::DTI, 96ul, 0u, 0u);
 
 MtObject* CDataClanShopBuffItem::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) CDataClanShopBuffItem;
 }
 
@@ -417,7 +415,6 @@ inline CDataClanShopFunctionItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, s
 CDataClanShopFunctionItem::MyDTI CDataClanShopFunctionItem::DTI("CDataClanShopFunctionItem", &::CPacketDataBase::DTI, 96ul, 0u, 0u);
 
 MtObject* CDataClanShopFunctionItem::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) CDataClanShopFunctionItem;
 }
 

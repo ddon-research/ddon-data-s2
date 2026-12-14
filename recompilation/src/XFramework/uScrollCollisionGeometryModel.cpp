@@ -120,9 +120,21 @@ void uScrollCollisionGeometryModel::sync() {
 __attribute__((weak)) void uScrollCollisionGeometryModel::moveAfter() {
 }
 
-__attribute__((weak)) bool uScrollCollisionGeometryModel::registResource(rGeometry2* pRGeometry2) {
-    DDON_STUB("uScrollCollisionGeometryModel::registResource")
-    return {};
+bool uScrollCollisionGeometryModel::registResource(rGeometry2* pRGeometry2) {
+    if (!mFlgGroupMode) {
+        if (mpRGeometry != nullptr) {
+            mpRGeometry->release();
+            mpRGeometry = nullptr;
+        }
+    } else {
+        mpRGeometry = nullptr;
+    }
+    mpRGeometry = pRGeometry2;
+    if (pRGeometry2 != nullptr) {
+        pRGeometry2->addRef();
+    }
+    registMemberToUnit();
+    return true;
 }
 
 rGeometry2* uScrollCollisionGeometryModel::getRegistResource() {
@@ -162,14 +174,29 @@ void uScrollCollisionGeometryModel::setActiveScrGeometryUnit(bool FlgSetActive) 
     mpGeometryUnit_Inside->setGeometryActive(FlgSetActive);
 }
 
-__attribute__((weak)) bool uScrollCollisionGeometryModel::isDrawScrGeometryUnit() const {
-    DDON_STUB("uScrollCollisionGeometryModel::isDrawScrGeometryUnit")
-    return {};
+bool uScrollCollisionGeometryModel::isDrawScrGeometryUnit() const {
+    // Approximate from the ELF
+    if (mpScrGeometryUnit_Outside != nullptr) {
+        return ((mpScrGeometryUnit_Outside->mBeFlag & 7u) == 2) && ((mpScrGeometryUnit_Outside->mUnitAttr & 18u) == 18);
+    } else {
+        return false;
+    }
 }
 
-__attribute__((weak)) void uScrollCollisionGeometryModel::setDrawScrGeometryUnit(bool FlgSetDraw) {
-    DDON_STUB("uScrollCollisionGeometryModel::setDrawScrGeometryUnit")
-    /* stub */
+void uScrollCollisionGeometryModel::setDrawScrGeometryUnit(bool FlgSetDraw) {
+    // Approximate from the ELF
+    if (mpScrGeometryUnit_Outside == nullptr) {
+        return;
+    }
+    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpScrGeometryUnit_Outside) + 16);
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpScrGeometryUnit_Outside) + 16) = !FlgSetDraw ? (t0 & 0xFFFFF7FFu) : (t0 | 2048u);
+    if ((t0 & 18439u) != 18434) {
+        return;
+    }
+    if (((!FlgSetDraw ? (t0 & 0xFFFFF7FFu) : (t0 | 2048u)) & 18439u) == 18434) {
+        return;
+    }
+    mpScrGeometryUnit_Outside->callbackChangeVisibleTrueToFalse();
 }
 
 u32 uScrollCollisionGeometryModel::getScrGeometryNum() const {

@@ -121,7 +121,7 @@ void cGameHttpClient::MyListener::onReceiveHeader(const cHttpClient::ResponseHea
     (&getOwner()->mStream)->seek(0, MtStream::ORG_BEGIN);
     if (pHeader->mStatusCode > 399) {
         if (getOwner()->mHandle <= 8u) {
-            (sHttpClient::mpInstance)->mClientList[getOwner()->mHandle].mErrorCode = pHeader->mStatusCode | 268435456;
+            sHttpClient::getInstance()->mClientList[getOwner()->mHandle].mErrorCode = pHeader->mStatusCode | 268435456;
         }
     }
 }
@@ -148,10 +148,6 @@ void cGameHttpClient::MyListener::onErrorEncounterd(s32 error) {
 
 const MtDTI& cGameHttpClient::cServerEnvironmentInfo::getDTI() const {
     return cGameHttpClient::cServerEnvironmentInfo::DTI;
-}
-
-cGameHttpClient::cServerEnvironmentInfo::~cServerEnvironmentInfo() {
-    // Approximate from the ELF
 }
 
 inline cGameHttpClient::cServerEnvironmentInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

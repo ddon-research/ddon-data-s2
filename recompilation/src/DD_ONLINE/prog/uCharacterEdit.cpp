@@ -1245,7 +1245,6 @@ uCharacterEditBase::uCharacterEditBase() {
 }
 
 uCharacterEditBase::~uCharacterEditBase() {
-    // Approximate from the ELF
     this->uCharacterEditBase::release();
 }
 

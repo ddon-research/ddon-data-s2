@@ -167,8 +167,8 @@ __attribute__((weak)) bool cBrowserPS4::checkInputMouse() {
     sMouse::TYPE mouse_type = static_cast<sMouseExt*>(sMouse::getInstance())->getCurrentType();
     if (sMouse::getInstance()->isActive()) {
         u64 t0 = sMouse::getInstance()->mState[mouse_type].pos.xy;
-        u64 t1 = (sBrowser::mpInstance)->mPos.xy;
-        s32 t2 = (sBrowser::mpInstance)->mSize.w;
+        u64 t1 = sBrowser::getInstance()->mPos.xy;
+        s32 t2 = sBrowser::getInstance()->mSize.w;
         f32 t3 = cGUIUtility::getScaleForDefaultResolution(1.0f);
         if (static_cast<int>(t0) >= static_cast<int>(t1)) {
             if (static_cast<int>(static_cast<unsigned long>(t1) + static_cast<unsigned long>(static_cast<int>(t3 * static_cast<float>(t2)))) >= static_cast<int>(t0)) {

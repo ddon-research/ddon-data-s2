@@ -63,9 +63,16 @@ void cpEmLvUpCtrl::updatePtr() {
     mpModel = nullptr;
 }
 
-__attribute__((weak)) void cpEmLvUpCtrl::setResource(rEmLvUpParam* pRes) {
-    DDON_STUB("cpEmLvUpCtrl::setResource")
-    /* stub */
+void cpEmLvUpCtrl::setResource(rEmLvUpParam* pRes) {
+    if (pRes == nullptr) {
+        return;
+    }
+    if (mpResource != nullptr) {
+        mpResource->release();
+        mpResource = nullptr;
+    }
+    mpResource = pRes;
+    pRes->addRef();
 }
 
 __attribute__((weak)) void cpEmLvUpCtrl::changeLv(u32 Lv, nEnemy::PARAM_RESET_TYPE resetType) {

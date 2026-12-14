@@ -49,7 +49,6 @@ inline CDataGachaDrawInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 CDataGachaDrawInfo::MyDTI CDataGachaDrawInfo::DTI("CDataGachaDrawInfo", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
 
 MtObject* CDataGachaDrawInfo::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) CDataGachaDrawInfo;
 }
 

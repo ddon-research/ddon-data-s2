@@ -776,9 +776,8 @@ __attribute__((weak)) uCharacter* cpPawnThink::getMasterUnitChr() {
     return nullptr;
 }
 
-__attribute__((weak)) bool cpPawnThink::isPawnJob10EnableSupCoolDown() {
-    DDON_STUB("cpPawnThink::isPawnJob10EnableSupCoolDown")
-    return {};
+bool cpPawnThink::isPawnJob10EnableSupCoolDown() {
+    return !(mSpiritStoneSupIntervalTimer > 0.0f);
 }
 
 __attribute__((weak)) void cpPawnThink::moveEscapeThink() {

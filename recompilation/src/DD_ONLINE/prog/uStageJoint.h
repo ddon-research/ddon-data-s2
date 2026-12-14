@@ -333,6 +333,9 @@ inline void* uStageJointMdl::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uStageJointMdl::~uStageJointMdl() {
+}
+
 inline bool uStageJointMdl::isSetResource() {
     return this->mIsSetResource;
 }

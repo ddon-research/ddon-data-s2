@@ -39,7 +39,6 @@ uGUIArisenCardPopPawn::uGUIArisenCardPopPawn() : uGUIBase(1u, false), mSelectBut
 }
 
 uGUIArisenCardPopPawn::~uGUIArisenCardPopPawn() {
-    // Approximate from the ELF
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;

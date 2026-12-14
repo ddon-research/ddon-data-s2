@@ -157,6 +157,12 @@ inline void* rCycleQuestInfo::cCycleQuestInfo::operator new(size_t sz, void* p_a
     return p_addr;
 }
 
+inline rCycleQuestInfo::cCycleQuestInfo::cCycleQuestInfo() : mGatherInfoIdx(0u), mContentNameIdx(0u), mContentInfoIdx(0u), mCycleNo(0u), mCycleSubNo(0u) {
+    this->mGatherNpcId = 0;
+    this->mGatherStageNo = 0;
+    this->mGatherStartPos = 0;
+}
+
 inline void* rCycleQuestInfo::cCycleQuestSituationInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -173,17 +179,6 @@ inline rCycleQuestInfo::cCycleQuestSituationInfo::cCycleQuestSituationInfo() {
 #include "../../MT/MtDataReader.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../generated/shared/nDDOIO.h"
-
-inline rCycleQuestInfo::cCycleQuestInfo::cCycleQuestInfo() {
-    mCycleNo = 0u;
-    mCycleSubNo = 0u;
-    mContentNameIdx = 0u;
-    mContentInfoIdx = 0u;
-    mGatherInfoIdx = 0u;
-    mGatherNpcId = 0u;
-    mGatherStageNo = 0u;
-    mGatherStartPos = 0u;
-}
 
 inline bool rCycleQuestInfo::cCycleQuestInfo::load(MtDataReader& r) {
     mCycleNo = r.readU32();

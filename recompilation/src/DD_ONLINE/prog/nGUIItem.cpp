@@ -37,10 +37,6 @@ const MtDTI& nGUIItem::cItem::getDTI() const {
     return nGUIItem::cItem::DTI;
 }
 
-nGUIItem::cItem::~cItem() {
-    // Approximate from the ELF
-}
-
 void nGUIItem::cItem::init() {
     mSelect = false;
     mpParent = nullptr;
@@ -129,16 +125,16 @@ u32 nGUIItem::cItem::getNum() const {
         u16 t0 = mpParam->mItemParam.mItemNum_Guard;
         if (mprItemParam != nullptr) {
             if (static_cast<unsigned int>(mBagType) <= 31) {
-                if (((0xE0038000ul >> (static_cast<unsigned long>(mBagType) & 31)) & 1ul) == 0) {
+                if (((0xE0038000ul >> static_cast<unsigned long>(mBagType & 31)) & 1ul) == 0) {
                     if (mprItemParam->getStackMax(::nCharacterData::ITEM_BAG_TYPE_PL) < t0) {
-                        if ((static_cast<unsigned int>(mBagType) <= 31) && (((0xE0038000ul >> (static_cast<unsigned long>(mBagType) & 31)) & 1ul) != 0)) {
+                        if ((static_cast<unsigned int>(mBagType) <= 31) && (((0xE0038000ul >> static_cast<unsigned long>(mBagType & 31)) & 1ul) != 0)) {
                             return mprItemParam->getStackMax(::nCharacterData::ITEM_BAG_TYPE_STORAGE);
                         }
                         return mprItemParam->getStackMax(::nCharacterData::ITEM_BAG_TYPE_PL);
                     }
                 } else {
                     if (mprItemParam->getStackMax(::nCharacterData::ITEM_BAG_TYPE_STORAGE) < t0) {
-                        if ((static_cast<unsigned int>(mBagType) <= 31) && (((0xE0038000ul >> (static_cast<unsigned long>(mBagType) & 31)) & 1ul) != 0)) {
+                        if ((static_cast<unsigned int>(mBagType) <= 31) && (((0xE0038000ul >> static_cast<unsigned long>(mBagType & 31)) & 1ul) != 0)) {
                             return mprItemParam->getStackMax(::nCharacterData::ITEM_BAG_TYPE_STORAGE);
                         }
                         return mprItemParam->getStackMax(::nCharacterData::ITEM_BAG_TYPE_PL);
@@ -146,7 +142,7 @@ u32 nGUIItem::cItem::getNum() const {
                 }
             } else {
                 if (mprItemParam->getStackMax(::nCharacterData::ITEM_BAG_TYPE_PL) < t0) {
-                    if ((static_cast<unsigned int>(mBagType) <= 31) && (((0xE0038000ul >> (static_cast<unsigned long>(mBagType) & 31)) & 1ul) != 0)) {
+                    if ((static_cast<unsigned int>(mBagType) <= 31) && (((0xE0038000ul >> static_cast<unsigned long>(mBagType & 31)) & 1ul) != 0)) {
                         return mprItemParam->getStackMax(::nCharacterData::ITEM_BAG_TYPE_STORAGE);
                     }
                     return mprItemParam->getStackMax(::nCharacterData::ITEM_BAG_TYPE_PL);
@@ -319,7 +315,7 @@ bool nGUIItem::cItem::isCheckMode() {
 nCharacterData::ITEM_BAG_TYPE nGUIItem::cItem::getItemBagType() const {
     // Approximate from the ELF
     if (static_cast<unsigned int>(mBagType) <= 31) {
-        if (((0xE0038000ul >> (static_cast<unsigned long>(mBagType) & 31)) & 1ul) == 0) {
+        if (((0xE0038000ul >> static_cast<unsigned long>(mBagType & 31)) & 1ul) == 0) {
             return ::nCharacterData::ITEM_BAG_TYPE_PL;
         } else {
             return ::nCharacterData::ITEM_BAG_TYPE_STORAGE;

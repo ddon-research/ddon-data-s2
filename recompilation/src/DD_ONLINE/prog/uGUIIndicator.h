@@ -18,6 +18,7 @@ class cDraw;
 class cGUIObjColorAdjust;
 class cGUIObjMessage;
 class rGUI;
+class sGUIExt;
 
 // Declarations
 class uGUIIndicator;
@@ -31,6 +32,7 @@ using u32 = unsigned int;
 
 class uGUIIndicator : public uGUIBase
 {
+    friend class sGUIExt;
 public:
     enum
     {

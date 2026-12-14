@@ -98,18 +98,9 @@ bool uPointShadow::getLimitRangeOBB(MtOBB* obb) const {
             obb->coord.m[0].y = mRangeOBB.coord.m[0].y;
             obb->coord.m[0].z = mRangeOBB.coord.m[0].z;
             obb->coord.m[0].w = mRangeOBB.coord.m[0].w;
-            obb->coord.m[1].x = mRangeOBB.coord.m[1].x;
-            obb->coord.m[1].y = mRangeOBB.coord.m[1].y;
-            obb->coord.m[1].z = mRangeOBB.coord.m[1].z;
-            obb->coord.m[1].w = mRangeOBB.coord.m[1].w;
-            obb->coord.m[2].x = mRangeOBB.coord.m[2].x;
-            obb->coord.m[2].y = mRangeOBB.coord.m[2].y;
-            obb->coord.m[2].z = mRangeOBB.coord.m[2].z;
-            obb->coord.m[2].w = mRangeOBB.coord.m[2].w;
-            obb->coord.m[3].x = mRangeOBB.coord.m[3].x;
-            obb->coord.m[3].y = mRangeOBB.coord.m[3].y;
-            obb->coord.m[3].z = mRangeOBB.coord.m[3].z;
-            obb->coord.m[3].w = mRangeOBB.coord.m[3].w;
+            obb->coord.m[1] = mRangeOBB.coord.m[1];
+            obb->coord.m[2] = mRangeOBB.coord.m[2];
+            obb->coord.m[3] = mRangeOBB.coord.m[3];
             return true;
         }
     }
@@ -126,18 +117,9 @@ void uPointShadow::setLimitRangeOBB(const MtOBB& obb) {
     mRangeOBB.coord.m[0].y = obb.coord.m[0].y;
     mRangeOBB.coord.m[0].z = obb.coord.m[0].z;
     mRangeOBB.coord.m[0].w = obb.coord.m[0].w;
-    mRangeOBB.coord.m[1].x = obb.coord.m[1].x;
-    mRangeOBB.coord.m[1].y = obb.coord.m[1].y;
-    mRangeOBB.coord.m[1].z = obb.coord.m[1].z;
-    mRangeOBB.coord.m[1].w = obb.coord.m[1].w;
-    mRangeOBB.coord.m[2].x = obb.coord.m[2].x;
-    mRangeOBB.coord.m[2].y = obb.coord.m[2].y;
-    mRangeOBB.coord.m[2].z = obb.coord.m[2].z;
-    mRangeOBB.coord.m[2].w = obb.coord.m[2].w;
-    mRangeOBB.coord.m[3].x = obb.coord.m[3].x;
-    mRangeOBB.coord.m[3].y = obb.coord.m[3].y;
-    mRangeOBB.coord.m[3].z = obb.coord.m[3].z;
-    mRangeOBB.coord.m[3].w = obb.coord.m[3].w;
+    mRangeOBB.coord.m[1] = obb.coord.m[1];
+    mRangeOBB.coord.m[2] = obb.coord.m[2];
+    mRangeOBB.coord.m[3] = obb.coord.m[3];
 }
 
 __attribute__((weak)) MtSphere uPointShadow::getBoundingSphere() const {
@@ -1082,18 +1064,9 @@ bool uSpotShadow::getLimitRangeOBB(MtOBB* obb) const {
             obb->coord.m[0].y = mRangeOBB.coord.m[0].y;
             obb->coord.m[0].z = mRangeOBB.coord.m[0].z;
             obb->coord.m[0].w = mRangeOBB.coord.m[0].w;
-            obb->coord.m[1].x = mRangeOBB.coord.m[1].x;
-            obb->coord.m[1].y = mRangeOBB.coord.m[1].y;
-            obb->coord.m[1].z = mRangeOBB.coord.m[1].z;
-            obb->coord.m[1].w = mRangeOBB.coord.m[1].w;
-            obb->coord.m[2].x = mRangeOBB.coord.m[2].x;
-            obb->coord.m[2].y = mRangeOBB.coord.m[2].y;
-            obb->coord.m[2].z = mRangeOBB.coord.m[2].z;
-            obb->coord.m[2].w = mRangeOBB.coord.m[2].w;
-            obb->coord.m[3].x = mRangeOBB.coord.m[3].x;
-            obb->coord.m[3].y = mRangeOBB.coord.m[3].y;
-            obb->coord.m[3].z = mRangeOBB.coord.m[3].z;
-            obb->coord.m[3].w = mRangeOBB.coord.m[3].w;
+            obb->coord.m[1] = mRangeOBB.coord.m[1];
+            obb->coord.m[2] = mRangeOBB.coord.m[2];
+            obb->coord.m[3] = mRangeOBB.coord.m[3];
             return true;
         }
     }
@@ -1110,18 +1083,9 @@ void uSpotShadow::setLimitRangeOBB(const MtOBB& obb) {
     mRangeOBB.coord.m[0].y = obb.coord.m[0].y;
     mRangeOBB.coord.m[0].z = obb.coord.m[0].z;
     mRangeOBB.coord.m[0].w = obb.coord.m[0].w;
-    mRangeOBB.coord.m[1].x = obb.coord.m[1].x;
-    mRangeOBB.coord.m[1].y = obb.coord.m[1].y;
-    mRangeOBB.coord.m[1].z = obb.coord.m[1].z;
-    mRangeOBB.coord.m[1].w = obb.coord.m[1].w;
-    mRangeOBB.coord.m[2].x = obb.coord.m[2].x;
-    mRangeOBB.coord.m[2].y = obb.coord.m[2].y;
-    mRangeOBB.coord.m[2].z = obb.coord.m[2].z;
-    mRangeOBB.coord.m[2].w = obb.coord.m[2].w;
-    mRangeOBB.coord.m[3].x = obb.coord.m[3].x;
-    mRangeOBB.coord.m[3].y = obb.coord.m[3].y;
-    mRangeOBB.coord.m[3].z = obb.coord.m[3].z;
-    mRangeOBB.coord.m[3].w = obb.coord.m[3].w;
+    mRangeOBB.coord.m[1] = obb.coord.m[1];
+    mRangeOBB.coord.m[2] = obb.coord.m[2];
+    mRangeOBB.coord.m[3] = obb.coord.m[3];
 }
 
 __attribute__((weak)) MtSphere uSpotShadow::getBoundingSphere() const {

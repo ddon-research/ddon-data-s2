@@ -320,7 +320,6 @@ cpOmBase::cpOmBase() {
 }
 
 cpOmBase::~cpOmBase() {
-    // Approximate from the ELF
     if (mpModel != nullptr) {
         mpModel->uDDOModel::requestReleaseTouch(mpTouchUnit, nDDOModel::TOUCH_RELEASE_NONE);
     }
@@ -394,9 +393,13 @@ __attribute__((weak)) void cpOmBase::finishTouch(nDDOModel::TOUCH_RELEASE_TYPE t
 __attribute__((weak)) void cpOmBase::cancelTouch() {
 }
 
-__attribute__((weak)) bool cpOmBase::isCanTouch(uDDOModel* pu) {
-    DDON_STUB("cpOmBase::isCanTouch")
-    return {};
+bool cpOmBase::isCanTouch(uDDOModel* pu) {
+    // Approximate from the ELF
+    if (pu != nullptr) {
+        return static_cast<bool>(static_cast<unsigned long>(static_cast<unsigned char>(pu->mUnitId) & 8) >> 3);
+    } else {
+        return false;
+    }
 }
 
 __attribute__((weak)) bool cpOmBase::isUIOpen() {
@@ -3498,6 +3501,7 @@ void cpOmPlPowerUp::updatePtr() {
 }
 
 void cpOmPlPowerUp::setTouch(uDDOModel* pUnit) {
+    // Approximate from the ELF
     if (pUnit == nullptr) {
         return;
     }
@@ -4195,7 +4199,7 @@ void cpOmWarehouse::setTouch(uDDOModel* pUnit) {
                                                 if (sGame::getInstance()->isChargeEffect(nGpCourse::GP_COURSE_EFFECT_EXTRA_STRAGE_BOX)) {
                                                     sGame::getInstance()->mDisableActionPlayer = true;
                                                 }
-                                                uGUIBase* t1 = static_cast<sGUIExt*>(sGUI::mpInstance)->newSingletonMenu(static_cast<const MtDTI*>(&uGUIWarehouseSelect::DTI));
+                                                uGUIBase* t1 = static_cast<sGUIExt*>(sGUI::getInstance())->newSingletonMenu(static_cast<const MtDTI*>(&uGUIWarehouseSelect::DTI));
                                                 mpGUISingleton = t1;
                                                 mpGUIWarehouse = mpGUISingleton;
                                                 mpModel->setMotion(2u, 10.0f, 0.0f, 1.0f, 0u);
@@ -4221,7 +4225,7 @@ void cpOmWarehouse::setTouch(uDDOModel* pUnit) {
                                             if (sGame::getInstance()->isChargeEffect(nGpCourse::GP_COURSE_EFFECT_EXTRA_STRAGE_BOX)) {
                                                 sGame::getInstance()->mDisableActionPlayer = true;
                                             }
-                                            uGUIBase* t1 = static_cast<sGUIExt*>(sGUI::mpInstance)->newSingletonMenu(static_cast<const MtDTI*>(&uGUIWarehouseSelect::DTI));
+                                            uGUIBase* t1 = static_cast<sGUIExt*>(sGUI::getInstance())->newSingletonMenu(static_cast<const MtDTI*>(&uGUIWarehouseSelect::DTI));
                                             mpGUISingleton = t1;
                                             mpGUIWarehouse = mpGUISingleton;
                                             mpModel->setMotion(2u, 10.0f, 0.0f, 1.0f, 0u);
@@ -4250,7 +4254,7 @@ void cpOmWarehouse::setTouch(uDDOModel* pUnit) {
                                             if (sGame::getInstance()->isChargeEffect(nGpCourse::GP_COURSE_EFFECT_EXTRA_STRAGE_BOX)) {
                                                 sGame::getInstance()->mDisableActionPlayer = true;
                                             }
-                                            uGUIBase* t1 = static_cast<sGUIExt*>(sGUI::mpInstance)->newSingletonMenu(static_cast<const MtDTI*>(&uGUIWarehouseSelect::DTI));
+                                            uGUIBase* t1 = static_cast<sGUIExt*>(sGUI::getInstance())->newSingletonMenu(static_cast<const MtDTI*>(&uGUIWarehouseSelect::DTI));
                                             mpGUISingleton = t1;
                                             mpGUIWarehouse = mpGUISingleton;
                                             mpModel->setMotion(2u, 10.0f, 0.0f, 1.0f, 0u);
@@ -4276,7 +4280,7 @@ void cpOmWarehouse::setTouch(uDDOModel* pUnit) {
                                         if (sGame::getInstance()->isChargeEffect(nGpCourse::GP_COURSE_EFFECT_EXTRA_STRAGE_BOX)) {
                                             sGame::getInstance()->mDisableActionPlayer = true;
                                         }
-                                        uGUIBase* t1 = static_cast<sGUIExt*>(sGUI::mpInstance)->newSingletonMenu(static_cast<const MtDTI*>(&uGUIWarehouseSelect::DTI));
+                                        uGUIBase* t1 = static_cast<sGUIExt*>(sGUI::getInstance())->newSingletonMenu(static_cast<const MtDTI*>(&uGUIWarehouseSelect::DTI));
                                         mpGUISingleton = t1;
                                         mpGUIWarehouse = mpGUISingleton;
                                         mpModel->setMotion(2u, 10.0f, 0.0f, 1.0f, 0u);

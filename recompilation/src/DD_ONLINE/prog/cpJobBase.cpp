@@ -28,6 +28,8 @@
 #include "rEffectProvider.h"
 #include "rJumpParamTbl.h"
 #include "rMagicChantParam.h"
+#include "../../XFramework/rMotionList.h"
+#include "rMotionParam.h"
 #include "rObjCollision.h"
 #include "rShlParamList.h"
 #include "../../XFramework/rSoundRequest.h"
@@ -114,14 +116,55 @@ void cpJobBase::setOwner(MtObject* pOwner) {
     mpHuman = static_cast<uHuman*>(pOwner);
 }
 
-__attribute__((weak)) void cpJobBase::setJobMotion(MT_CTSTR tag, MT_CTSTR id, u32 bank) {
-    DDON_STUB("cpJobBase::setJobMotion")
-    /* stub */
+void cpJobBase::setJobMotion(MT_CTSTR tag, MT_CTSTR id, u32 bank) {
+    cResource* pRes = sArchiveManager::getInstance()->createRes(tag, id, 1u, false);
+    if (pRes == nullptr) {
+        return;
+    }
+    mpHuman->setMotionList(static_cast<rMotionList*>(pRes), (bank >> 8) & 15u);
+    if (bank == 3584) {
+        uHuman* t0 = mpHuman;
+        if (t0->mpBaseAtMotionList2 != nullptr) {
+            t0->mpBaseAtMotionList2->release();
+            t0->mpBaseAtMotionList2 = nullptr;
+        }
+        t0->mpBaseAtMotionList2 = static_cast<rMotionList*>(pRes);
+        pRes->addRef();
+        pRes->release();
+    } else {
+        if (bank == 1024) {
+            uHuman* t1 = mpHuman;
+            if (t1->mpBaseAtMotionList != nullptr) {
+                t1->mpBaseAtMotionList->release();
+                t1->mpBaseAtMotionList = nullptr;
+            }
+            t1->mpBaseAtMotionList = static_cast<rMotionList*>(pRes);
+            pRes->addRef();
+            pRes->release();
+        } else {
+            pRes->release();
+        }
+    }
 }
 
-__attribute__((weak)) void cpJobBase::setJobMotionParam(MT_CTSTR tag, MT_CTSTR id, u32 bank) {
-    DDON_STUB("cpJobBase::setJobMotionParam")
-    /* stub */
+void cpJobBase::setJobMotionParam(MT_CTSTR tag, MT_CTSTR id, u32 bank) {
+    cResource* pRes = sArchiveManager::getInstance()->createRes(tag, id, 1u, false);
+    if (pRes == nullptr) {
+        return;
+    }
+    mpHuman->setMotionParam(static_cast<rMotionParam*>(pRes), (bank >> 8) & 15u);
+    if (bank == 1024) {
+        uHuman* t0 = mpHuman;
+        if (t0->mpBaseAtMotionParam != nullptr) {
+            t0->mpBaseAtMotionParam->release();
+            t0->mpBaseAtMotionParam = nullptr;
+        }
+        t0->mpBaseAtMotionParam = static_cast<rMotionParam*>(pRes);
+        pRes->addRef();
+        pRes->release();
+    } else {
+        pRes->release();
+    }
 }
 
 void cpJobBase::setJobParam(MT_CTSTR tag, MT_CTSTR id) {

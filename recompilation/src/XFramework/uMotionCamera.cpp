@@ -78,9 +78,16 @@ void uMotionCamera::applyWorldOffset(const MtVector3& offset, const MtVector3& a
     mTargetPos.z = offset.z + mTargetPos.z;
 }
 
-__attribute__((weak)) void uMotionCamera::setCameraList(rCameraList* pcam) {
-    DDON_STUB("uMotionCamera::setCameraList")
-    /* stub */
+void uMotionCamera::setCameraList(rCameraList* pcam) {
+    if (mpCameraList != nullptr) {
+        mpCameraList->release();
+        mpCameraList = nullptr;
+    }
+    mpCameraList = pcam;
+    if (pcam != nullptr) {
+        pcam->addRef();
+    }
+    mPrevCut = 0xFFFFFFFF;
 }
 
 static auto ddon_emit_0x01b63880 __attribute__((used)) = &uMotionCamera::getCameraList;

@@ -33,8 +33,6 @@ const MtDTI& uGeometry2Collider::getDTI() const {
 }
 
 uGeometry2Collider::~uGeometry2Collider() {
-    DDON_STUB("uGeometry2Collider::~uGeometry2Collider")
-    /* stub */
 }
 
 __attribute__((weak)) void uGeometry2Collider::createProperty(MtPropertyList& s) {

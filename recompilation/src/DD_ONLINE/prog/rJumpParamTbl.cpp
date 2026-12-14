@@ -30,10 +30,6 @@ cJumpParam::cJumpParam() {
     mAwakeJumpAdd = 3.95f;
 }
 
-cJumpParam::~cJumpParam() {
-    // Approximate from the ELF
-}
-
 void cJumpParam::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mSpeedY", &mSpeedY, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mSpeedZ", &mSpeedZ, 0u, 0u);

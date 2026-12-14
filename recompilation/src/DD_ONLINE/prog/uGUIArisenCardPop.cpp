@@ -710,9 +710,38 @@ __attribute__((weak)) void uGUIArisenCardPop::sleepSlider() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIArisenCardPop::updateEmotion() {
-    DDON_STUB("uGUIArisenCardPop::updateEmotion")
-    /* stub */
+void uGUIArisenCardPop::updateEmotion() {
+    // Approximate from the ELF
+    if (mpCard == nullptr) {
+        return;
+    }
+    if (mScrollList.mpVCtrl != nullptr) {
+        u32 t0 = static_cast<sGUIExt*>(sGUI::getInstance())->getEmotionNo(mCategoryNo, static_cast<u32>(mScrollList.mpVCtrl->getCurrentPos()), mIsMan);
+        mMotionNo = t0;
+        if (mpCard != nullptr) {
+            s32 t1 = mSlider.getSliderPos();
+            f32 t2 = rCharacterEdit::fromSlider(static_cast<u32>(t1), 0.0f, static_cast<float>(mpCard->getMotionMaxFrame(t0)), 20u);
+            u16 t3 = rCharacterEdit::toU16(t2, 0.01f);
+            mFrameNo = t3;
+            mpCard->setMotion(mMotionNo, t3, -1.0f);
+        } else {
+            mFrameNo = 0;
+            static_cast<uGUIArisenCard*>(nullptr)->uGUIArisenCard::setMotion(t0, 0u, -1.0f);
+        }
+    } else {
+        u32 t0 = static_cast<sGUIExt*>(sGUI::getInstance())->getEmotionNo(mCategoryNo, 0u, mIsMan);
+        mMotionNo = t0;
+        if (mpCard != nullptr) {
+            s32 t1 = mSlider.getSliderPos();
+            f32 t2 = rCharacterEdit::fromSlider(static_cast<u32>(t1), 0.0f, static_cast<float>(mpCard->getMotionMaxFrame(t0)), 20u);
+            u16 t3 = rCharacterEdit::toU16(t2, 0.01f);
+            mFrameNo = t3;
+            mpCard->setMotion(mMotionNo, t3, -1.0f);
+        } else {
+            mFrameNo = 0;
+            static_cast<uGUIArisenCard*>(nullptr)->uGUIArisenCard::setMotion(t0, 0u, -1.0f);
+        }
+    }
 }
 
 bool uGUIArisenCardPop::requestBGServer() {

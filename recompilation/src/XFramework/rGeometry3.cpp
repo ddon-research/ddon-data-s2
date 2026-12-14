@@ -21,8 +21,12 @@ const MtDTI& rGeometry3::getDTI() const {
 }
 
 rGeometry3::~rGeometry3() {
-    DDON_STUB("rGeometry3::~rGeometry3")
-    /* stub */
+    u32* t0 = mpUniqueIDTable;
+    if (t0 == nullptr) {
+        return;
+    }
+    MtMemoryAllocator::getAllocator(rGeometry3::DTI)->memFree(static_cast<void*>(t0));
+    mpUniqueIDTable = nullptr;
 }
 
 void rGeometry3::createProperty(MtPropertyList& s) {

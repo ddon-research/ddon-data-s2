@@ -60,9 +60,14 @@ void sChat::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mSpeakerDispType", &mSpeakerDispType, 0u, 0u);
 }
 
-__attribute__((weak)) void sChat::move() {
-    DDON_STUB("sChat::move")
-    /* stub */
+void sChat::move() {
+    f32 t0 = sMain::getInstance()->mDeltaTime;
+    f32 t1 = sMain::getInstance()->mFps;
+    mNoSendSecond = mNoSendSecond + (t0 / t1);
+    f32 shout_wait_time = mShoutWaitTime;
+    if (shout_wait_time > 0.0f) {
+        mShoutWaitTime = !((shout_wait_time - (t0 / t1)) > 0.0f) ? 0.0f : (shout_wait_time - (t0 / t1));
+    }
 }
 
 __attribute__((weak)) void sChat::reset() {

@@ -475,6 +475,10 @@ inline void* uGUICaplinkChat::cMessageItem::operator new(size_t sz, void* p_addr
     return p_addr;
 }
 
+inline uGUICaplinkChat::cMessageItem::cMessageItem() : mpObjMsgText(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgTime(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgName(static_cast<cGUIObjMessage*>(nullptr)) {
+    this->::uGUIBase::cScrollListItemBase::mItemType = 2;
+}
+
 inline void* uGUICaplinkChat::cDateInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -509,6 +513,10 @@ inline void* uGUICaplinkChat::cSystemItem::operator new(size_t sz, u32 align) {
 
 inline void uGUICaplinkChat::cSystemItem::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUICaplinkChat::cSystemItem::DTI)->memFree(p_addr);
+}
+
+inline void* uGUICaplinkChat::cMessageItem::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUICaplinkChat::cMessageItem::DTI)->memAlloc(sz, align, ::uGUICaplinkChat::cMessageItem::DTI.::MtDTI::getID());
 }
 
 inline void uGUICaplinkChat::cMessageItem::operator delete(void* p_addr) {

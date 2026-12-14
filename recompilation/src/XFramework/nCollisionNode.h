@@ -253,6 +253,7 @@ namespace nCollision {
 namespace nCollision {
     class cCollisionNode : public nCollision::cObjectBase
     {
+        friend class nCollision::cCollisionNodeGroup;
         friend class ::rGeometry2;
         friend class ::uGeometry2;
         friend class ::uGeometry3;

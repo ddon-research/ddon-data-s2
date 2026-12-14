@@ -44,7 +44,7 @@ bool cQuestPhaseEvent::phaseEventDicideDividePlayer(cQuestPhaseState* pState, co
         for (unsigned int i0_2 = 0;;) {
             if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_1[i0_2]) + 8)) == 1) {
                 if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_1[i0_2]) + 12)) == 0) {
-                    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_1[i0_2]) + 16);
+                    u32 t0 = static_cast<cQuestPhaseEvent::cParam*>(v0_1[i0_2])->getValue();
                     cQuestPhaseState::setDivideSuccess(pState, t0, false);
                     if (t0 != 0) {
                         cQuestPhaseState::setWarpPlayerId(pState, t0);

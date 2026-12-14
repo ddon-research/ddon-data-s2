@@ -899,6 +899,9 @@ inline void* CDataPawnCraftData::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline CDataPawnCraftData::CDataPawnCraftData() : m_unCraftRankLimit(0u), m_unCraftPoint(0u), m_unCraftExp(0u), m_unCraftRank(0u) {
+}
+
 inline void* CDataPawnCraftSkill::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -1020,9 +1023,6 @@ inline CDataUnlockPawnTalk::CDataUnlockPawnTalk() {
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtMemoryAllocator.h"
 
-inline CDataPawnCraftData::CDataPawnCraftData() : m_unCraftExp(0), m_unCraftRank(0), m_unCraftRankLimit(0), m_unCraftPoint(0) {
-}
-
 inline CDataPawnInfo::CDataPawnInfo() : m_unVersion(0), m_ucState(0), m_unMaxHp(0), m_unMaxStamina(0), m_ucJob(0), m_ucJewelrySlotNum(0), m_bHideEquipHead(false), m_bHideEquipLantern(false), m_ucAdventureCount(0), m_ucCraftCount(0), m_ucMaxAdventureCount(0), m_ucMaxCraftCount(0), m_unAbilityCostMax(0), m_ucPawnType(0), m_ucShareRange(0), m_unLikability(0) {
 }
 
@@ -1067,6 +1067,10 @@ inline void* CDataPartnerPawnRewardParam::operator new(size_t sz, u32 align) {
 
 inline MtAllocator* CDataPawnCraftData::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataPawnCraftData::DTI);
+}
+
+inline void* CDataPawnCraftData::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataPawnCraftData::DTI)->memAlloc(sz, align, ::CDataPawnCraftData::DTI.::MtDTI::getID());
 }
 
 inline MtAllocator* CDataPawnCraftSkill::getAllocator() {

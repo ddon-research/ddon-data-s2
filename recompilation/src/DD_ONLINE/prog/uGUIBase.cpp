@@ -1584,9 +1584,16 @@ void uGUIBase::moveTextBox() {
     }
 }
 
-__attribute__((weak)) bool uGUIBase::onKeyEvent(const nInputTextKeyboardHook::Keycode& keycode) {
-    DDON_STUB("uGUIBase::onKeyEvent")
-    return {};
+bool uGUIBase::onKeyEvent(const nInputTextKeyboardHook::Keycode& keycode) {
+    u32 i = 0;
+    do {
+        if (cControl::IsSameKeycode(keycode, cControl::tblKey[i])) {
+            mInputTextKeyReq = keycode;
+            return true;
+        }
+        i += 1u;
+    } while (i <= 11u);
+    return false;
 }
 
 MtObject* uGUIBase::MyDTI::newInstance() const {
@@ -1674,9 +1681,13 @@ void uGUIBase::cSupportInstAnim::setExecute(bool b) {
     mpInstance->setExecute(b);
 }
 
-__attribute__((weak)) bool uGUIBase::cSupportInstAnim::isExecute() {
-    DDON_STUB("uGUIBase::cSupportInstAnim::isExecute")
-    return {};
+bool uGUIBase::cSupportInstAnim::isExecute() {
+    // Approximate from the ELF
+    if (mpInstance != nullptr) {
+        return static_cast<bool>(static_cast<unsigned long>(static_cast<unsigned char>(mpInstance->mAttr) & 8) >> 3);
+    } else {
+        return false;
+    }
 }
 
 __attribute__((weak)) void uGUIBase::cSupportInstAnim::setSequence(u32 id, bool reset) {
@@ -1746,7 +1757,6 @@ uGUIBase::cReferenceUITextBox::cReferenceUITextBox() {
 }
 
 uGUIBase::cReferenceUITextBox::~cReferenceUITextBox() {
-    // Approximate from the ELF
     if (mpUnit == nullptr) {
         return;
     }
@@ -2427,9 +2437,15 @@ void uGUIBase::cReferenceUIPullDown::close(bool isAnim) {
     }
 }
 
-__attribute__((weak)) void uGUIBase::cReferenceUIPullDown::setFocus(bool b) {
-    DDON_STUB("uGUIBase::cReferenceUIPullDown::setFocus")
-    /* stub */
+void uGUIBase::cReferenceUIPullDown::setFocus(bool b) {
+    if (mState == STATE_NONE) {
+        mFocus = b;
+        if (b) {
+            setSequenceIdEx(mData.mpINST_msg_pulldown, !mIsForbid ? 4u : 0xF4241u);
+        } else {
+            setSequenceIdEx(mData.mpINST_msg_pulldown, !mIsForbid ? 1u : 7u);
+        }
+    }
 }
 
 bool uGUIBase::cReferenceUIPullDown::isFocus() {
@@ -2588,10 +2604,6 @@ MtObject* uGUIBase::cReferenceUIPullDown::cScrollListItemBasePD::MyDTI::newInsta
 
 const MtDTI& uGUIBase::cReferenceUIPullDown::cMsg::getDTI() const {
     return uGUIBase::cReferenceUIPullDown::cMsg::DTI;
-}
-
-uGUIBase::cReferenceUIPullDown::cMsg::~cMsg() {
-    // Approximate from the ELF
 }
 
 inline uGUIBase::cReferenceUIPullDown::cMsg::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -3737,9 +3749,14 @@ void uGUIBase::cReferenceUIButton::setMessage(MT_CTSTR pMsg) {
     setBtnSize(mBtnSize, false);
 }
 
-__attribute__((weak)) void uGUIBase::cReferenceUIButton::setFocus(bool isFocus) {
-    DDON_STUB("uGUIBase::cReferenceUIButton::setFocus")
-    /* stub */
+void uGUIBase::cReferenceUIButton::setFocus(bool isFocus) {
+    mFocus = isFocus;
+    if (mIsEnable) {
+        setSequence(static_cast<u32>((isFocus * 3) + 1), true);
+    } else {
+        setSequence(!isFocus ? 7u : 0xF4240u, true);
+    }
+    setBtnSize(mBtnSize, false);
 }
 
 bool uGUIBase::cReferenceUIButton::isFocus() {
@@ -4029,9 +4046,24 @@ void uGUIBase::cReferenceUITab::setVisible(bool bVisible) {
     }
 }
 
-__attribute__((weak)) void uGUIBase::cReferenceUITab::setVisibleTabMax(u32 max) {
-    DDON_STUB("uGUIBase::cReferenceUITab::setVisibleTabMax")
-    /* stub */
+void uGUIBase::cReferenceUITab::setVisibleTabMax(u32 max) {
+    // Approximate from the ELF
+    if (mWork.mLength == 0) {
+        mVisibleNum = max;
+        setupLRGuide();
+        return;
+    }
+    u32 i = 0;
+    do {
+        if (mWork.mpArray[i] != nullptr) {
+            if (static_cast<cTabWork*>(mWork.mpArray[i])->mpInst != nullptr) {
+                static_cast<cTabWork*>(mWork.mpArray[i])->mpInst->setVisible(i < max);
+            }
+        }
+        i += 1u;
+    } while (i < mWork.mLength);
+    mVisibleNum = max;
+    setupLRGuide();
 }
 
 __attribute__((weak)) s32 uGUIBase::cReferenceUITab::getLRWidth() {
@@ -4498,14 +4530,12 @@ void uGUIBase::cMatrix::setTrgLoop(bool flag) {
     mEnableTrgLoopY = flag;
 }
 
-__attribute__((weak)) s32 uGUIBase::cMatrix::getInputDirection(nGUIExt::MSG_REASON Reason) const {
-    s32 dir = 0;
-    if (Reason == nGUIExt::TRG_UP || Reason == nGUIExt::TRG_LEFT) {
-        dir = -1;
-    } else if (Reason == nGUIExt::TRG_DOWN || Reason == nGUIExt::TRG_RIGHT) {
-        dir = 1;
+s32 uGUIBase::cMatrix::getInputDirection(nGUIExt::MSG_REASON Reason) const {
+    if ((Reason & -3) != 0) {
+        return (Reason & -3) == 1;
+    } else {
+        return -1;
     }
-    return dir;
 }
 
 inline uGUIBase::cMatrix::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -5064,10 +5094,6 @@ __attribute__((weak)) MtObject* uGUIBase::cReferenceUIChargesInfo::MyDTI::newIns
 
 const MtDTI& uGUIBase::cReferenceUIChargesInfo::cData::getDTI() const {
     return uGUIBase::cReferenceUIChargesInfo::cData::DTI;
-}
-
-uGUIBase::cReferenceUIChargesInfo::cData::~cData() {
-    // Approximate from the ELF
 }
 
 inline uGUIBase::cReferenceUIChargesInfo::cData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

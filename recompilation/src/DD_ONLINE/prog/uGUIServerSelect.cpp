@@ -83,9 +83,27 @@ void uGUIServerSelectBase::kill() {
     mpGUIRes = nullptr;
 }
 
-__attribute__((weak)) bool uGUIServerSelectBase::changeFlow(u32 sw, bool force) {
-    DDON_STUB("uGUIServerSelectBase::changeFlow")
-    return {};
+bool uGUIServerSelectBase::changeFlow(u32 sw, bool force) {
+    // Approximate from the ELF
+    bool t0 = this->uGUIsMenuBase::changeFlow(sw, force);
+    if (mSwitch == 2) {
+        unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t1 & 0xFFFFF7FFu;
+        if ((t1 & 18439u) == 18434) {
+            callbackChangeVisibleTrueToFalse();
+        }
+        mSleep = true;
+        mRefNumPager.mNum = 0;
+        mRefNumPager.changeString();
+        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIServerSelectBase::updateSleep);
+        mIsDecide = false;
+        mIsCancel = false;
+        return t0;
+    } else {
+        mIsDecide = false;
+        mIsCancel = false;
+        return t0;
+    }
 }
 
 __attribute__((weak)) uGUIServerSelectBase::cName* uGUIServerSelectBase::addListName(MT_CTSTR str, MT_CTSTR info, u32 index, u32 nowNum, u32 maxNum) {
@@ -429,10 +447,6 @@ MtObject* uGUIServerSelectBase::cName::MyDTI::newInstance() const {
 
 const MtDTI& uGUIServerSelectBase::cScrollInfoList::getDTI() const {
     return uGUIServerSelectBase::cScrollInfoList::DTI;
-}
-
-uGUIServerSelectBase::cScrollInfoList::~cScrollInfoList() {
-    // Approximate from the ELF
 }
 
 inline uGUIServerSelectBase::cScrollInfoList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

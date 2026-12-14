@@ -1421,10 +1421,6 @@ sItemManager::stRequest::stRequest() {
     mpBagParent = nullptr;
 }
 
-sItemManager::stRequest::~stRequest() {
-    // Approximate from the ELF
-}
-
 bool sItemManager::stRequest::isExit(void* ptr) {
     if (ptr == mpParent) {
         return mStatus != 1;
@@ -2081,10 +2077,6 @@ __attribute__((weak)) void sItemManager::cItemBag::cCraftStartData::operator del
     sItemManager::cItemBag::cCraftStartData::getAllocator()->memFree(p_addr);
 }
 
-sItemManager::cItemBag::cCraftStartData::~cCraftStartData() {
-    // Approximate from the ELF
-}
-
 inline sItemManager::cItemBag::cCraftStartData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 sItemManager::cItemBag::cCraftStartData::MyDTI sItemManager::cItemBag::cCraftStartData::DTI("sItemManager::cItemBag::cCraftStartData", &::MtObject::DTI, 32ul, 0u, 0u);
@@ -2102,10 +2094,6 @@ __attribute__((weak)) void sItemManager::cItemBag::cCraftUpGradeData::operator d
     sItemManager::cItemBag::cCraftUpGradeData::getAllocator()->memFree(p_addr);
 }
 
-sItemManager::cItemBag::cCraftUpGradeData::~cCraftUpGradeData() {
-    // Approximate from the ELF
-}
-
 inline sItemManager::cItemBag::cCraftUpGradeData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 sItemManager::cItemBag::cCraftUpGradeData::MyDTI sItemManager::cItemBag::cCraftUpGradeData::DTI("sItemManager::cItemBag::cCraftUpGradeData", &::MtObject::DTI, 24ul, 0u, 0u);
@@ -2121,10 +2109,6 @@ const MtDTI& sItemManager::cItemBag::cCraftColorChange::getDTI() const {
 
 __attribute__((weak)) void sItemManager::cItemBag::cCraftColorChange::operator delete(void* p_addr) {
     sItemManager::cItemBag::cCraftColorChange::getAllocator()->memFree(p_addr);
-}
-
-sItemManager::cItemBag::cCraftColorChange::~cCraftColorChange() {
-    // Approximate from the ELF
 }
 
 inline sItemManager::cItemBag::cCraftColorChange::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

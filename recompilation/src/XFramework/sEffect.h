@@ -26,7 +26,6 @@ class MtUI;
 class MtVector3;
 class cParticleGeneratorModel;
 class cParticleManager;
-class cStageEpvCtrl;
 class cWind;
 class cpErosionSuperEnemy;
 namespace nDraw { class Material; }
@@ -57,7 +56,6 @@ class sEffect : public cSystem
 {
     friend class cParticleGeneratorModel;
     friend class cParticleManager;
-    friend class cStageEpvCtrl;
     friend class cpErosionSuperEnemy;
     friend class uBaseEffect;
     friend class uEffect;

@@ -108,9 +108,19 @@ __attribute__((weak)) bool cpShlShotCtrl::selectShotInfo(u32 index, cShotReqInfo
     return {};
 }
 
-__attribute__((weak)) void cpShlShotCtrl::setShotReqInfo2(rShotReqInfo2* pParam) {
-    DDON_STUB("cpShlShotCtrl::setShotReqInfo2")
-    /* stub */
+void cpShlShotCtrl::setShotReqInfo2(rShotReqInfo2* pParam) {
+    if (pParam == nullptr) {
+        return;
+    }
+    if (pParam == mprShotReqInfo2) {
+        return;
+    }
+    if (mprShotReqInfo2 != nullptr) {
+        mprShotReqInfo2->release();
+        mprShotReqInfo2 = nullptr;
+    }
+    mprShotReqInfo2 = pParam;
+    pParam->addRef();
 }
 
 __attribute__((weak)) uShlBase* cpShlShotCtrl::requestShotShell(cpShlShotCtrl::cShlShotReqInfo& info, bool isNow) {
@@ -118,19 +128,49 @@ __attribute__((weak)) uShlBase* cpShlShotCtrl::requestShotShell(cpShlShotCtrl::c
     return nullptr;
 }
 
-__attribute__((weak)) void cpShlShotCtrl::setShlParamList(rShlParamList* pParam) {
-    DDON_STUB("cpShlShotCtrl::setShlParamList")
-    /* stub */
+void cpShlShotCtrl::setShlParamList(rShlParamList* pParam) {
+    if (pParam == nullptr) {
+        return;
+    }
+    if (pParam == mprShlParamList) {
+        return;
+    }
+    if (mprShlParamList != nullptr) {
+        mprShlParamList->release();
+        mprShlParamList = nullptr;
+    }
+    mprShlParamList = pParam;
+    pParam->addRef();
 }
 
-__attribute__((weak)) void cpShlShotCtrl::setCommonShlParamList(rShlParamList* pParam) {
-    DDON_STUB("cpShlShotCtrl::setCommonShlParamList")
-    /* stub */
+void cpShlShotCtrl::setCommonShlParamList(rShlParamList* pParam) {
+    if (pParam == nullptr) {
+        return;
+    }
+    if (pParam == mpCommonShlParamList) {
+        return;
+    }
+    if (mpCommonShlParamList != nullptr) {
+        mpCommonShlParamList->release();
+        mpCommonShlParamList = nullptr;
+    }
+    mpCommonShlParamList = pParam;
+    pParam->addRef();
 }
 
-__attribute__((weak)) void cpShlShotCtrl::setShotReqInfo(rShotReqInfo* pParam) {
-    DDON_STUB("cpShlShotCtrl::setShotReqInfo")
-    /* stub */
+void cpShlShotCtrl::setShotReqInfo(rShotReqInfo* pParam) {
+    if (pParam == nullptr) {
+        return;
+    }
+    if (pParam == mprShotReqInfo) {
+        return;
+    }
+    if (mprShotReqInfo != nullptr) {
+        mprShotReqInfo->release();
+        mprShotReqInfo = nullptr;
+    }
+    mprShotReqInfo = pParam;
+    pParam->addRef();
 }
 
 void cpShlShotCtrl::registShellRequestMsg(const nHuman::stShellRequestMsg& srcMsg) {
@@ -206,18 +246,9 @@ void cpShlShotCtrl::cShlShotReqInfo::copyParam(const cpShlShotCtrl::cShlShotReqI
         mShlMatrix.m[0].y = info.mShlMatrix.m[0].y;
         mShlMatrix.m[0].z = info.mShlMatrix.m[0].z;
         mShlMatrix.m[0].w = info.mShlMatrix.m[0].w;
-        mShlMatrix.m[1].x = info.mShlMatrix.m[1].x;
-        mShlMatrix.m[1].y = info.mShlMatrix.m[1].y;
-        mShlMatrix.m[1].z = info.mShlMatrix.m[1].z;
-        mShlMatrix.m[1].w = info.mShlMatrix.m[1].w;
-        mShlMatrix.m[2].x = info.mShlMatrix.m[2].x;
-        mShlMatrix.m[2].y = info.mShlMatrix.m[2].y;
-        mShlMatrix.m[2].z = info.mShlMatrix.m[2].z;
-        mShlMatrix.m[2].w = info.mShlMatrix.m[2].w;
-        mShlMatrix.m[3].x = info.mShlMatrix.m[3].x;
-        mShlMatrix.m[3].y = info.mShlMatrix.m[3].y;
-        mShlMatrix.m[3].z = info.mShlMatrix.m[3].z;
-        mShlMatrix.m[3].w = info.mShlMatrix.m[3].w;
+        mShlMatrix.m[1] = info.mShlMatrix.m[1];
+        mShlMatrix.m[2] = info.mShlMatrix.m[2];
+        mShlMatrix.m[3] = info.mShlMatrix.m[3];
     }
     mIsConst = info.mIsConst;
     mConstUId = info.mConstUId;

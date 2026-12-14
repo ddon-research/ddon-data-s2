@@ -508,16 +508,32 @@ inline void cHumanActEmotionBase::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cHumanActEmotionBase::DTI)->memFree(p_addr);
 }
 
+inline void* cHumanActEmotionLoop::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cHumanActEmotionLoop::DTI)->memAlloc(sz, align, ::cHumanActEmotionLoop::DTI.::MtDTI::getID());
+}
+
 inline void cHumanActEmotionLoop::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cHumanActEmotionLoop::DTI)->memFree(p_addr);
+}
+
+inline void* cHumanActEmotionLoopEnd::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cHumanActEmotionLoopEnd::DTI)->memAlloc(sz, align, ::cHumanActEmotionLoopEnd::DTI.::MtDTI::getID());
 }
 
 inline void cHumanActEmotionLoopEnd::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cHumanActEmotionLoopEnd::DTI)->memFree(p_addr);
 }
 
+inline void* cHumanActEmotionLoopEndNoIK::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cHumanActEmotionLoopEndNoIK::DTI)->memAlloc(sz, align, ::cHumanActEmotionLoopEndNoIK::DTI.::MtDTI::getID());
+}
+
 inline void cHumanActEmotionLoopEndNoIK::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cHumanActEmotionLoopEndNoIK::DTI)->memFree(p_addr);
+}
+
+inline void* cHumanActEmotionRabbitJump::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cHumanActEmotionRabbitJump::DTI)->memAlloc(sz, align, ::cHumanActEmotionRabbitJump::DTI.::MtDTI::getID());
 }
 
 inline void cHumanActEmotionRabbitJump::operator delete(void* p_addr) {

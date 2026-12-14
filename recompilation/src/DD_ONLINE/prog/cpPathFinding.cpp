@@ -119,9 +119,9 @@ void cpPathFinding::updatePtr() {
     mpModel = nullptr;
 }
 
-__attribute__((weak)) void cpPathFinding::setTraceRange(f32 range) {
-    DDON_STUB("cpPathFinding::setTraceRange")
-    /* stub */
+void cpPathFinding::setTraceRange(f32 range) {
+    mTraceRange = !(range > 50.0f) ? 50.0f : range;
+    mTraceEndRange = mTraceRange;
 }
 
 u32 cpPathFinding::trace(const MtVector3& TargetPos, MtVector3& NextPos, f32& NextDir) {

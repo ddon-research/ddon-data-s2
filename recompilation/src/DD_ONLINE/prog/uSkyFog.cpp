@@ -65,9 +65,15 @@ __attribute__((weak)) void cCommonSkyFogData::initFromData(cWeatherFogInfo* pDat
     mId = static_cast<u32>(reinterpret_cast<size_t>(pData));
 }
 
-__attribute__((weak)) void cCommonSkyFogData::updateDataFromLerp(cCommonSkyFogData* pStart, cCommonSkyFogData* pEnd, f32 rate) {
-    DDON_STUB("cCommonSkyFogData::updateDataFromLerp")
-    /* stub */
+void cCommonSkyFogData::updateDataFromLerp(cCommonSkyFogData* pStart, cCommonSkyFogData* pEnd, f32 rate) {
+    mColor.x = nDDOMath::lerp(pStart->mColor.x, pEnd->mColor.x, !((!(0.0f > rate) ? rate : 0.0f) > 1.0f) ? (!(0.0f > rate) ? rate : 0.0f) : 1.0f);
+    mColor.y = nDDOMath::lerp(pStart->mColor.y, pEnd->mColor.y, !((!(0.0f > rate) ? rate : 0.0f) > 1.0f) ? (!(0.0f > rate) ? rate : 0.0f) : 1.0f);
+    mColor.z = nDDOMath::lerp(pStart->mColor.z, pEnd->mColor.z, !((!(0.0f > rate) ? rate : 0.0f) > 1.0f) ? (!(0.0f > rate) ? rate : 0.0f) : 1.0f);
+    mIntensity = nDDOMath::lerp(pStart->mIntensity, pEnd->mIntensity, !((!(0.0f > rate) ? rate : 0.0f) > 1.0f) ? (!(0.0f > rate) ? rate : 0.0f) : 1.0f);
+    mDensity = nDDOMath::lerp(pStart->mDensity, pEnd->mDensity, !((!(0.0f > rate) ? rate : 0.0f) > 1.0f) ? (!(0.0f > rate) ? rate : 0.0f) : 1.0f);
+    mExponentDensity = nDDOMath::lerp(pStart->mExponentDensity, pEnd->mExponentDensity, !((!(0.0f > rate) ? rate : 0.0f) > 1.0f) ? (!(0.0f > rate) ? rate : 0.0f) : 1.0f);
+    mStart = nDDOMath::lerp(pStart->mStart, pEnd->mStart, !((!(0.0f > rate) ? rate : 0.0f) > 1.0f) ? (!(0.0f > rate) ? rate : 0.0f) : 1.0f);
+    mEnd = nDDOMath::lerp(pStart->mEnd, pEnd->mEnd, !((!(0.0f > rate) ? rate : 0.0f) > 1.0f) ? (!(0.0f > rate) ? rate : 0.0f) : 1.0f);
 }
 
 inline cCommonSkyFogData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -103,9 +109,30 @@ cDayNightColorFogParam::cDayNightColorFogParam() {
     mKind = 0;
 }
 
-__attribute__((weak)) void cDayNightColorFogParam::lerp(const cDayNightColorFogParam& a, const cDayNightColorFogParam& b, f32 rate) {
-    DDON_STUB("cDayNightColorFogParam::lerp")
-    /* stub */
+void cDayNightColorFogParam::lerp(const cDayNightColorFogParam& a, const cDayNightColorFogParam& b, f32 rate) {
+    mHeightStart = nDDOMath::lerp(a.mHeightStart, b.mHeightStart, !((!(0.0f > rate) ? rate : 0.0f) > 1.0f) ? (!(0.0f > rate) ? rate : 0.0f) : 1.0f);
+    mHeightEnd = nDDOMath::lerp(a.mHeightEnd, b.mHeightEnd, !((!(0.0f > rate) ? rate : 0.0f) > 1.0f) ? (!(0.0f > rate) ? rate : 0.0f) : 1.0f);
+    mHeightDensity = nDDOMath::lerp(a.mHeightDensity, b.mHeightDensity, !((!(0.0f > rate) ? rate : 0.0f) > 1.0f) ? (!(0.0f > rate) ? rate : 0.0f) : 1.0f);
+    const f32 t0 = a.mHeightColor.y;
+    const f32 t1 = b.mHeightColor.y;
+    const f32 t2 = a.mHeightColor.z;
+    const f32 t3 = b.mHeightColor.z;
+    mHeightColor.x = (a.mHeightColor.x * (1.0f - (!((!(0.0f > rate) ? rate : 0.0f) > 1.0f) ? (!(0.0f > rate) ? rate : 0.0f) : 1.0f))) + (b.mHeightColor.x * (!((!(0.0f > rate) ? rate : 0.0f) > 1.0f) ? (!(0.0f > rate) ? rate : 0.0f) : 1.0f));
+    mHeightColor.y = (t0 * (1.0f - (!((!(0.0f > rate) ? rate : 0.0f) > 1.0f) ? (!(0.0f > rate) ? rate : 0.0f) : 1.0f))) + (t1 * (!((!(0.0f > rate) ? rate : 0.0f) > 1.0f) ? (!(0.0f > rate) ? rate : 0.0f) : 1.0f));
+    mHeightColor.z = (t2 * (1.0f - (!((!(0.0f > rate) ? rate : 0.0f) > 1.0f) ? (!(0.0f > rate) ? rate : 0.0f) : 1.0f))) + (t3 * (!((!(0.0f > rate) ? rate : 0.0f) > 1.0f) ? (!(0.0f > rate) ? rate : 0.0f) : 1.0f));
+    mHeightColor.pad_ = 0.0f;
+    mDensity = nDDOMath::lerp(a.mDensity, b.mDensity, !((!(0.0f > rate) ? rate : 0.0f) > 1.0f) ? (!(0.0f > rate) ? rate : 0.0f) : 1.0f);
+    mStart = nDDOMath::lerp(a.mStart, b.mStart, !((!(0.0f > rate) ? rate : 0.0f) > 1.0f) ? (!(0.0f > rate) ? rate : 0.0f) : 1.0f);
+    mEnd = nDDOMath::lerp(a.mEnd, b.mEnd, !((!(0.0f > rate) ? rate : 0.0f) > 1.0f) ? (!(0.0f > rate) ? rate : 0.0f) : 1.0f);
+    const f32 t4 = a.mColor.y;
+    const f32 t5 = b.mColor.y;
+    const f32 t6 = a.mColor.z;
+    const f32 t7 = b.mColor.z;
+    mColor.x = (a.mColor.x * (1.0f - (!((!(0.0f > rate) ? rate : 0.0f) > 1.0f) ? (!(0.0f > rate) ? rate : 0.0f) : 1.0f))) + (b.mColor.x * (!((!(0.0f > rate) ? rate : 0.0f) > 1.0f) ? (!(0.0f > rate) ? rate : 0.0f) : 1.0f));
+    mColor.y = (t4 * (1.0f - (!((!(0.0f > rate) ? rate : 0.0f) > 1.0f) ? (!(0.0f > rate) ? rate : 0.0f) : 1.0f))) + (t5 * (!((!(0.0f > rate) ? rate : 0.0f) > 1.0f) ? (!(0.0f > rate) ? rate : 0.0f) : 1.0f));
+    mColor.z = (t6 * (1.0f - (!((!(0.0f > rate) ? rate : 0.0f) > 1.0f) ? (!(0.0f > rate) ? rate : 0.0f) : 1.0f))) + (t7 * (!((!(0.0f > rate) ? rate : 0.0f) > 1.0f) ? (!(0.0f > rate) ? rate : 0.0f) : 1.0f));
+    mColor.pad_ = 0.0f;
+    mDiffuseBlendFactor = nDDOMath::lerp(a.mDiffuseBlendFactor, b.mDiffuseBlendFactor, !((!(0.0f > rate) ? rate : 0.0f) > 1.0f) ? (!(0.0f > rate) ? rate : 0.0f) : 1.0f);
 }
 
 void cDayNightColorFogParam::createProperty(MtPropertyList& s) {

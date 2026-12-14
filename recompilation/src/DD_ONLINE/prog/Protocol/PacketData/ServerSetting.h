@@ -190,12 +190,7 @@ inline void* CDataLoginSetting::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline CDataLoginSetting::CDataLoginSetting() {
-    this->m_unFriendListMax = 0;
-    this->m_ucCharacterNumMax = 0;
-    this->m_bEnableVisualEquip = false;
-    this->m_unJobLevelMax = 0;
-    this->m_unClanMemberMax = 0;
+inline CDataLoginSetting::CDataLoginSetting() : m_unFriendListMax(0u), m_ucCharacterNumMax(static_cast<u8>(0)), m_bEnableVisualEquip(false), m_unJobLevelMax(0u), m_unClanMemberMax(0u) {
     this->m_unNoOperationTimeOutTime = 0;
 }
 
@@ -213,6 +208,10 @@ inline void* CDataGameSetting::operator new(size_t sz, u32 align) {
 
 inline MtAllocator* CDataLoginSetting::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataLoginSetting::DTI);
+}
+
+inline void* CDataLoginSetting::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::CDataLoginSetting::DTI)->memAlloc(sz, align, ::CDataLoginSetting::DTI.::MtDTI::getID());
 }
 
 template <>

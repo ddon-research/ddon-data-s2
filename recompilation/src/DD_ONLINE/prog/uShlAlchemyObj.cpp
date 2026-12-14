@@ -164,11 +164,7 @@ __attribute__((weak)) void uShlAlchemyObj::callbackDamage(cHitInfo* pInfo) {
 }
 
 void uShlAlchemyObj::requestAngle(const MtQuaternion& quat) {
-    // Approximate from the ELF
-    mQuat.x = quat.x;
-    mQuat.y = quat.y;
-    mQuat.z = quat.z;
-    mQuat.w = quat.w;
+    mQuat = quat;
 }
 
 __attribute__((weak)) void uShlAlchemyObj::progKillRequest() {

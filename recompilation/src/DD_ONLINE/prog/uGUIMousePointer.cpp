@@ -87,9 +87,90 @@ __attribute__((weak)) void uGUIMousePointer::draw(cDraw* pDraw) {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIMousePointer::setAnmType(u32 uAnmType) {
-    DDON_STUB("uGUIMousePointer::setAnmType")
-    /* stub */
+void uGUIMousePointer::setAnmType(u32 uAnmType) {
+    // Approximate from the ELF
+    switch (uAnmType - 1u) {
+        case 0:
+        {
+            setSequenceId(mpInstAnim, 0xF4240u, false);
+            unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t1 | 16384u;
+            if ((t1 & 18439u) == 18434) {
+                if (((t1 | 16384u) & 18439u) != 18434) {
+                    callbackChangeVisibleTrueToFalse();
+                }
+            }
+            break;
+        }
+        case 1:
+        {
+            setSequenceId(mpInstAnim, 0xF4241u, false);
+            unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t1 | 16384u;
+            if ((t1 & 18439u) == 18434) {
+                if (((t1 | 16384u) & 18439u) != 18434) {
+                    callbackChangeVisibleTrueToFalse();
+                }
+            }
+            break;
+        }
+        case 2:
+        {
+            setSequenceId(mpInstAnim, 0xF4242u, false);
+            unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t1 | 16384u;
+            if ((t1 & 18439u) == 18434) {
+                if (((t1 | 16384u) & 18439u) != 18434) {
+                    callbackChangeVisibleTrueToFalse();
+                }
+            }
+            break;
+        }
+        case 3:
+        {
+            setSequenceId(mpInstAnim, 0xF4243u, false);
+            unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t1 | 16384u;
+            if ((t1 & 18439u) == 18434) {
+                if (((t1 | 16384u) & 18439u) != 18434) {
+                    callbackChangeVisibleTrueToFalse();
+                }
+            }
+            break;
+        }
+        case 4:
+        {
+            setSequenceId(mpInstAnim, 0xF4244u, false);
+            unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t1 | 16384u;
+            if ((t1 & 18439u) == 18434) {
+                if (((t1 | 16384u) & 18439u) != 18434) {
+                    callbackChangeVisibleTrueToFalse();
+                }
+            }
+            break;
+        }
+        default:
+        {
+            setSequenceId(mpInstAnim, 1u, false);
+            if (uAnmType == 6) {
+                unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+                *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFBFFFu;
+                if ((t0 & 18439u) == 18434) {
+                    callbackChangeVisibleTrueToFalse();
+                }
+            } else {
+                unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+                *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t1 | 16384u;
+                if ((t1 & 18439u) == 18434) {
+                    if (((t1 | 16384u) & 18439u) != 18434) {
+                        callbackChangeVisibleTrueToFalse();
+                    }
+                }
+            }
+            break;
+        }
+    }
 }
 
 void uGUIMousePointer::updateInit() {

@@ -54,9 +54,16 @@ void cpEnemyLocalShel::compMoveAfter() {
     mcSyncFlag.mSyncFlag = 0;
 }
 
-__attribute__((weak)) void cpEnemyLocalShel::setResource(rEnemyLocalShelTable* pRes) {
-    DDON_STUB("cpEnemyLocalShel::setResource")
-    /* stub */
+void cpEnemyLocalShel::setResource(rEnemyLocalShelTable* pRes) {
+    if (pRes == nullptr) {
+        return;
+    }
+    if (mpEnemyLocalShelTableRes != nullptr) {
+        mpEnemyLocalShelTableRes->release();
+        mpEnemyLocalShelTableRes = nullptr;
+    }
+    mpEnemyLocalShelTableRes = pRes;
+    pRes->addRef();
 }
 
 void cpEnemyLocalShel::playResTableIdx(u32 idx) {

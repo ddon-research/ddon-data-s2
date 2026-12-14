@@ -771,10 +771,6 @@ const MtDTI& uGUIPSStore::cHistoryListInfo::getDTI() const {
     return uGUIPSStore::cHistoryListInfo::DTI;
 }
 
-uGUIPSStore::cHistoryListInfo::~cHistoryListInfo() {
-    // Approximate from the ELF
-}
-
 inline uGUIPSStore::cHistoryListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uGUIPSStore::cHistoryListInfo::MyDTI uGUIPSStore::cHistoryListInfo::DTI("uGUIPSStore::cHistoryListInfo", &::uGUIBase::cScrollListInfoBase::DTI, 88ul, 0u, 0u);

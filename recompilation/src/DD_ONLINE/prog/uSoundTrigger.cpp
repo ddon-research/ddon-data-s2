@@ -394,14 +394,36 @@ void nSoundTrigger::cCurveSetContents::createProperty(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), "CurveSet:B", "resource", static_cast<void*>(&mpCurveSetB), 0u, 0u);
 }
 
-__attribute__((weak)) void nSoundTrigger::cCurveSetContents::copyAToB() {
-    DDON_STUB("nSoundTrigger::cCurveSetContents::copyAToB")
-    /* stub */
+void nSoundTrigger::cCurveSetContents::copyAToB() {
+    rSoundCurveSet* t0 = mpCurveSetA;
+    if (t0 == mpCurveSetB) {
+        return;
+    }
+    if (mpCurveSetB != nullptr) {
+        mpCurveSetB->release();
+        mpCurveSetB = nullptr;
+    }
+    mpCurveSetB = t0;
+    if (mpCurveSetB == nullptr) {
+        return;
+    }
+    t0->addRef();
 }
 
-__attribute__((weak)) void nSoundTrigger::cCurveSetContents::copyBToA() {
-    DDON_STUB("nSoundTrigger::cCurveSetContents::copyBToA")
-    /* stub */
+void nSoundTrigger::cCurveSetContents::copyBToA() {
+    rSoundCurveSet* t0 = mpCurveSetB;
+    if (mpCurveSetA == t0) {
+        return;
+    }
+    if (mpCurveSetA != nullptr) {
+        mpCurveSetA->release();
+        mpCurveSetA = nullptr;
+    }
+    mpCurveSetA = t0;
+    if (mpCurveSetA == nullptr) {
+        return;
+    }
+    t0->addRef();
 }
 
 inline nSoundTrigger::cCurveSetContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -429,14 +451,36 @@ void nSoundTrigger::cDirectionalSetContents::createProperty(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), "DirectionalSet:B", "resource", static_cast<void*>(&mpDirectionalSetB), 0u, 0u);
 }
 
-__attribute__((weak)) void nSoundTrigger::cDirectionalSetContents::copyAToB() {
-    DDON_STUB("nSoundTrigger::cDirectionalSetContents::copyAToB")
-    /* stub */
+void nSoundTrigger::cDirectionalSetContents::copyAToB() {
+    rSoundDirectionalSet* t0 = mpDirectionalSetA;
+    if (t0 == mpDirectionalSetB) {
+        return;
+    }
+    if (mpDirectionalSetB != nullptr) {
+        mpDirectionalSetB->release();
+        mpDirectionalSetB = nullptr;
+    }
+    mpDirectionalSetB = t0;
+    if (mpDirectionalSetB == nullptr) {
+        return;
+    }
+    t0->addRef();
 }
 
-__attribute__((weak)) void nSoundTrigger::cDirectionalSetContents::copyBToA() {
-    DDON_STUB("nSoundTrigger::cDirectionalSetContents::copyBToA")
-    /* stub */
+void nSoundTrigger::cDirectionalSetContents::copyBToA() {
+    rSoundDirectionalSet* t0 = mpDirectionalSetB;
+    if (mpDirectionalSetA == t0) {
+        return;
+    }
+    if (mpDirectionalSetA != nullptr) {
+        mpDirectionalSetA->release();
+        mpDirectionalSetA = nullptr;
+    }
+    mpDirectionalSetA = t0;
+    if (mpDirectionalSetA == nullptr) {
+        return;
+    }
+    t0->addRef();
 }
 
 inline nSoundTrigger::cDirectionalSetContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -468,14 +512,40 @@ void nSoundTrigger::cEQContents::createProperty(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), "FadeTime:B", &mFadeTimeB, 0u, 0u);
 }
 
-__attribute__((weak)) void nSoundTrigger::cEQContents::copyAToB() {
-    DDON_STUB("nSoundTrigger::cEQContents::copyAToB")
-    /* stub */
+void nSoundTrigger::cEQContents::copyAToB() {
+    mEQIdB = mEQIdA;
+    mFadeTimeB = mFadeTimeA;
+    rSoundEQ* t0 = mpEQA;
+    if (t0 == mpEQB) {
+        return;
+    }
+    if (mpEQB != nullptr) {
+        mpEQB->release();
+        mpEQB = nullptr;
+    }
+    mpEQB = t0;
+    if (mpEQB == nullptr) {
+        return;
+    }
+    t0->addRef();
 }
 
-__attribute__((weak)) void nSoundTrigger::cEQContents::copyBToA() {
-    DDON_STUB("nSoundTrigger::cEQContents::copyBToA")
-    /* stub */
+void nSoundTrigger::cEQContents::copyBToA() {
+    mEQIdA = mEQIdB;
+    mFadeTimeA = mFadeTimeB;
+    rSoundEQ* t0 = mpEQB;
+    if (mpEQA == t0) {
+        return;
+    }
+    if (mpEQA != nullptr) {
+        mpEQA->release();
+        mpEQA = nullptr;
+    }
+    mpEQA = t0;
+    if (mpEQA == nullptr) {
+        return;
+    }
+    t0->addRef();
 }
 
 inline nSoundTrigger::cEQContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -552,14 +622,36 @@ void nSoundTrigger::cPlaySeqSeContents::createProperty(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), "SequenceSe:B", "resource", static_cast<void*>(&mpSequenceSeB), 0u, 0u);
 }
 
-__attribute__((weak)) void nSoundTrigger::cPlaySeqSeContents::copyAToB() {
-    DDON_STUB("nSoundTrigger::cPlaySeqSeContents::copyAToB")
-    /* stub */
+void nSoundTrigger::cPlaySeqSeContents::copyAToB() {
+    rSoundSequenceSe* t0 = mpSequenceSeA;
+    if (t0 == mpSequenceSeB) {
+        return;
+    }
+    if (mpSequenceSeB != nullptr) {
+        mpSequenceSeB->release();
+        mpSequenceSeB = nullptr;
+    }
+    mpSequenceSeB = t0;
+    if (mpSequenceSeB == nullptr) {
+        return;
+    }
+    t0->addRef();
 }
 
-__attribute__((weak)) void nSoundTrigger::cPlaySeqSeContents::copyBToA() {
-    DDON_STUB("nSoundTrigger::cPlaySeqSeContents::copyBToA")
-    /* stub */
+void nSoundTrigger::cPlaySeqSeContents::copyBToA() {
+    rSoundSequenceSe* t0 = mpSequenceSeB;
+    if (mpSequenceSeA == t0) {
+        return;
+    }
+    if (mpSequenceSeA != nullptr) {
+        mpSequenceSeA->release();
+        mpSequenceSeA = nullptr;
+    }
+    mpSequenceSeA = t0;
+    if (mpSequenceSeA == nullptr) {
+        return;
+    }
+    t0->addRef();
 }
 
 inline nSoundTrigger::cPlaySeqSeContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -593,14 +685,42 @@ void nSoundTrigger::cReverbContents::createProperty(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), "FadeTime:B", &mFadeTimeB, 0u, 0u);
 }
 
-__attribute__((weak)) void nSoundTrigger::cReverbContents::copyAToB() {
-    DDON_STUB("nSoundTrigger::cReverbContents::copyAToB")
-    /* stub */
+void nSoundTrigger::cReverbContents::copyAToB() {
+    mReverbIdB = mReverbIdA;
+    mEffectNoB = mEffectNoA;
+    mFadeTimeB = mFadeTimeA;
+    rSoundReverb* t0 = mpReverbA;
+    if (t0 == mpReverbB) {
+        return;
+    }
+    if (mpReverbB != nullptr) {
+        mpReverbB->release();
+        mpReverbB = nullptr;
+    }
+    mpReverbB = t0;
+    if (mpReverbB == nullptr) {
+        return;
+    }
+    t0->addRef();
 }
 
-__attribute__((weak)) void nSoundTrigger::cReverbContents::copyBToA() {
-    DDON_STUB("nSoundTrigger::cReverbContents::copyBToA")
-    /* stub */
+void nSoundTrigger::cReverbContents::copyBToA() {
+    mReverbIdA = mReverbIdB;
+    mEffectNoA = mEffectNoB;
+    mFadeTimeA = mFadeTimeB;
+    rSoundReverb* t0 = mpReverbB;
+    if (mpReverbA == t0) {
+        return;
+    }
+    if (mpReverbA != nullptr) {
+        mpReverbA->release();
+        mpReverbA = nullptr;
+    }
+    mpReverbA = t0;
+    if (mpReverbA == nullptr) {
+        return;
+    }
+    t0->addRef();
 }
 
 inline nSoundTrigger::cReverbContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -629,14 +749,38 @@ void nSoundTrigger::cSeContents::createProperty(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), "SeRequestNo:B", &mRequestNoB, 0u, 0u);
 }
 
-__attribute__((weak)) void nSoundTrigger::cSeContents::copyAToB() {
-    DDON_STUB("nSoundTrigger::cSeContents::copyAToB")
-    /* stub */
+void nSoundTrigger::cSeContents::copyAToB() {
+    mRequestNoB = mRequestNoA;
+    rSoundRequest* t0 = mpRequestA;
+    if (t0 == mpRequestB) {
+        return;
+    }
+    if (mpRequestB != nullptr) {
+        mpRequestB->release();
+        mpRequestB = nullptr;
+    }
+    mpRequestB = t0;
+    if (mpRequestB == nullptr) {
+        return;
+    }
+    t0->addRef();
 }
 
-__attribute__((weak)) void nSoundTrigger::cSeContents::copyBToA() {
-    DDON_STUB("nSoundTrigger::cSeContents::copyBToA")
-    /* stub */
+void nSoundTrigger::cSeContents::copyBToA() {
+    mRequestNoA = mRequestNoB;
+    rSoundRequest* t0 = mpRequestB;
+    if (mpRequestA == t0) {
+        return;
+    }
+    if (mpRequestA != nullptr) {
+        mpRequestA->release();
+        mpRequestA = nullptr;
+    }
+    mpRequestA = t0;
+    if (mpRequestA == nullptr) {
+        return;
+    }
+    t0->addRef();
 }
 
 inline nSoundTrigger::cSeContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -708,14 +852,38 @@ void nSoundTrigger::cStreamContents::createProperty(MtPropertyList& s) {
     s << ::MtProperty(static_cast<MtObject*>(this), "StreamRequestNo:B", &mStreamRequestNoB, 0u, 0u);
 }
 
-__attribute__((weak)) void nSoundTrigger::cStreamContents::copyAToB() {
-    DDON_STUB("nSoundTrigger::cStreamContents::copyAToB")
-    /* stub */
+void nSoundTrigger::cStreamContents::copyAToB() {
+    mStreamRequestNoB = mStreamRequestNoA;
+    rSoundStreamRequest* t0 = mpStreamRequestA;
+    if (t0 == mpStreamRequestB) {
+        return;
+    }
+    if (mpStreamRequestB != nullptr) {
+        mpStreamRequestB->release();
+        mpStreamRequestB = nullptr;
+    }
+    mpStreamRequestB = t0;
+    if (mpStreamRequestB == nullptr) {
+        return;
+    }
+    t0->addRef();
 }
 
-__attribute__((weak)) void nSoundTrigger::cStreamContents::copyBToA() {
-    DDON_STUB("nSoundTrigger::cStreamContents::copyBToA")
-    /* stub */
+void nSoundTrigger::cStreamContents::copyBToA() {
+    mStreamRequestNoA = mStreamRequestNoB;
+    rSoundStreamRequest* t0 = mpStreamRequestB;
+    if (mpStreamRequestA == t0) {
+        return;
+    }
+    if (mpStreamRequestA != nullptr) {
+        mpStreamRequestA->release();
+        mpStreamRequestA = nullptr;
+    }
+    mpStreamRequestA = t0;
+    if (mpStreamRequestA == nullptr) {
+        return;
+    }
+    t0->addRef();
 }
 
 inline nSoundTrigger::cStreamContents::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

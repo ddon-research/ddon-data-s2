@@ -41,9 +41,36 @@ cDayNightLightParam::cDayNightLightParam() {
     mLightShadowAtten.y = 0.0f;
 }
 
-__attribute__((weak)) void cDayNightLightParam::lerp(const cDayNightLightParam& a, const cDayNightLightParam& b, f32 rate) {
-    DDON_STUB("cDayNightLightParam::lerp")
-    /* stub */
+void cDayNightLightParam::lerp(const cDayNightLightParam& a, const cDayNightLightParam& b, f32 rate) {
+    const f32 t0 = a.mLightColor.y;
+    const f32 t1 = b.mLightColor.y;
+    const f32 t2 = a.mLightColor.z;
+    const f32 t3 = b.mLightColor.z;
+    mLightColor.x = (a.mLightColor.x * (1.0f - rate)) + (b.mLightColor.x * rate);
+    mLightColor.y = (t0 * (1.0f - rate)) + (t1 * rate);
+    mLightColor.z = (t2 * (1.0f - rate)) + (t3 * rate);
+    mLightColor.pad_ = 0.0f;
+    const f32 t4 = a.mRevColor.y;
+    const f32 t5 = b.mRevColor.y;
+    const f32 t6 = a.mRevColor.z;
+    const f32 t7 = b.mRevColor.z;
+    mRevColor.x = (a.mRevColor.x * (1.0f - rate)) + (b.mRevColor.x * rate);
+    mRevColor.y = (t4 * (1.0f - rate)) + (t5 * rate);
+    mRevColor.z = (t6 * (1.0f - rate)) + (t7 * rate);
+    mRevColor.pad_ = 0.0f;
+    const f32 t8 = a.mLightDir.y;
+    const f32 t9 = b.mLightDir.y;
+    const f32 t10 = a.mLightDir.z;
+    const f32 t11 = b.mLightDir.z;
+    mLightDir.x = (a.mLightDir.x * (1.0f - rate)) + (b.mLightDir.x * rate);
+    mLightDir.y = (t8 * (1.0f - rate)) + (t9 * rate);
+    mLightDir.z = (t10 * (1.0f - rate)) + (t11 * rate);
+    mLightDir.pad_ = 0.0f;
+    if (0.5f > rate) {
+        mLightShadowAtten = a.mLightShadowAtten;
+    } else {
+        mLightShadowAtten = b.mLightShadowAtten;
+    }
 }
 
 void cDayNightLightParam::createProperty(MtPropertyList& s) {

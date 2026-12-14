@@ -117,10 +117,7 @@ void nShlStick::cStickObjectCtrl::copy(const nShlStick::cStickObjectCtrl& ctrl) 
     mOffset0 = ctrl.mOffset0;
     mOffset1 = ctrl.mOffset1;
     mStickPos = ctrl.mStickPos;
-    mTgtQuat.x = ctrl.mTgtQuat.x;
-    mTgtQuat.y = ctrl.mTgtQuat.y;
-    mTgtQuat.z = ctrl.mTgtQuat.z;
-    mTgtQuat.w = ctrl.mTgtQuat.w;
+    mTgtQuat = ctrl.mTgtQuat;
     mpStickModel = ctrl.mpStickModel;
     mCapsule.p0.x = ctrl.mCapsule.p0.x;
     mCapsule.p0.y = ctrl.mCapsule.p0.y;

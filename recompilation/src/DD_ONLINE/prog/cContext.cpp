@@ -27,8 +27,82 @@
 #endif
 
 __attribute__((noinline)) cContextCharacter::~cContextCharacter() {
-    DDON_STUB("cContextCharacter::~cContextCharacter")
-    /* stub */
+    // Approximate from the ELF
+    if (mDamageMsgArray.mLength != 0) {
+        u32 v0_0 = mDamageMsgArray.mLength;
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (mDamageMsgArray.mpArray[i0_3] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                delete mDamageMsgArray.mpArray[i0_3];
+                v1_0 = mDamageMsgArray.mLength;
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mDamageMsgArray.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mDamageMsgArray.mpArray));
+    }
+    mDamageMsgArray.mpArray = nullptr;
+    mDamageMsgArray.mBufsiz = 0;
+    mDamageMsgArray.mLength = 0;
+    if (mServerDamageMsgArray.mLength != 0) {
+        u32 v3_0 = mServerDamageMsgArray.mLength;
+        unsigned int i3_3 = 0;
+        u32 v4_0;
+        for (;;) {
+            if (mServerDamageMsgArray.mpArray[i3_3] == nullptr) {
+                v4_0 = v3_0;
+            } else {
+                delete mServerDamageMsgArray.mpArray[i3_3];
+                v4_0 = mServerDamageMsgArray.mLength;
+            }
+            if ((i3_3 + 1u) < v4_0) {
+                v3_0 = v4_0;
+                i3_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mServerDamageMsgArray.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mServerDamageMsgArray.mpArray));
+    }
+    mServerDamageMsgArray.mpArray = nullptr;
+    mServerDamageMsgArray.mBufsiz = 0;
+    mServerDamageMsgArray.mLength = 0;
+    if (mShlStickInfoArray.mLength != 0) {
+        u32 v6_0 = mShlStickInfoArray.mLength;
+        unsigned int i6_3 = 0;
+        u32 v7_0;
+        for (;;) {
+            if (mShlStickInfoArray.mpArray[i6_3] == nullptr) {
+                v7_0 = v6_0;
+            } else {
+                delete mShlStickInfoArray.mpArray[i6_3];
+                v7_0 = mShlStickInfoArray.mLength;
+            }
+            if ((i6_3 + 1u) < v7_0) {
+                v6_0 = v7_0;
+                i6_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mShlStickInfoArray.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mShlStickInfoArray.mpArray));
+    }
+    mShlStickInfoArray.mpArray = nullptr;
+    mShlStickInfoArray.mBufsiz = 0;
+    mShlStickInfoArray.mLength = 0;
 }
 
 const MtDTI& cContext::getDTI() const {

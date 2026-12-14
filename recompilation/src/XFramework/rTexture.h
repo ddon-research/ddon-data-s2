@@ -18,6 +18,7 @@ class MtUI;
 namespace nDraw { class Texture; }
 class rEffectList;
 class rGUIFont;
+class uFog;
 
 // Declarations
 class rTexture;
@@ -41,6 +42,7 @@ class rTexture : public cResource
     friend class rRenderTargetTexture;
 
     friend class rMaterial;
+    friend class uFog;
 public:
     class MyDTI;
     struct SHFACTOR;

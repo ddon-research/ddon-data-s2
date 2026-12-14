@@ -71,14 +71,27 @@ void cpWorkRate::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mRate", &mRate, 0u, 0u);
 }
 
-__attribute__((weak)) void cpWorkRate::update() {
-    DDON_STUB("cpWorkRate::update")
-    /* stub */
+void cpWorkRate::update() {
+    f32 t0 = mpModel->getDeltaTime();
+    f32 t1 = sWorkRate::getInstance()->calcRaw(mTypeBit);
+    if (static_cast<sCameraExt*>(sCamera::getInstance())->isPhotoMode()) {
+        mRate = !((mSpeed[10] * (mSpeed[9] * (mSpeed[8] * (mSpeed[7] * (mSpeed[6] * (mSpeed[5] * (mSpeed[4] * (mSpeed[3] * (mSpeed[2] * (mSpeed[1] * (mSpeed[0] * (t0 * t1)))))))))))) > 2.0f) ? (mSpeed[10] * (mSpeed[9] * (mSpeed[8] * (mSpeed[7] * (mSpeed[6] * (mSpeed[5] * (mSpeed[4] * (mSpeed[3] * (mSpeed[2] * (mSpeed[1] * (mSpeed[0] * (t0 * t1)))))))))))) : 2.0f;
+    } else {
+        mRate = mSpeed[10] * (mSpeed[9] * (mSpeed[8] * (mSpeed[7] * (mSpeed[6] * (mSpeed[5] * (mSpeed[4] * (mSpeed[3] * (mSpeed[2] * (mSpeed[1] * (mSpeed[0] * (t0 * t1)))))))))));
+    }
+    mpModel->mDeltaTime = mRate;
 }
 
-__attribute__((weak)) void cpWorkRate::reUpdateRate() {
-    DDON_STUB("cpWorkRate::reUpdateRate")
-    /* stub */
+void cpWorkRate::reUpdateRate() {
+    f32 t0 = sMain::getInstance()->mDeltaTime;
+    f32 t1 = sUnit::getInstance()->mMoveLine[mpModel->mMoveLine].mDeltaTime;
+    f32 t2 = sWorkRate::getInstance()->calcRaw(mTypeBit);
+    if (static_cast<sCameraExt*>(sCamera::getInstance())->isPhotoMode()) {
+        mRate = !((mSpeed[10] * (mSpeed[9] * (mSpeed[8] * (mSpeed[7] * (mSpeed[6] * (mSpeed[5] * (mSpeed[4] * (mSpeed[3] * (mSpeed[2] * (mSpeed[1] * (mSpeed[0] * (t2 * (t0 * t1))))))))))))) > 2.0f) ? (mSpeed[10] * (mSpeed[9] * (mSpeed[8] * (mSpeed[7] * (mSpeed[6] * (mSpeed[5] * (mSpeed[4] * (mSpeed[3] * (mSpeed[2] * (mSpeed[1] * (mSpeed[0] * (t2 * (t0 * t1))))))))))))) : 2.0f;
+    } else {
+        mRate = mSpeed[10] * (mSpeed[9] * (mSpeed[8] * (mSpeed[7] * (mSpeed[6] * (mSpeed[5] * (mSpeed[4] * (mSpeed[3] * (mSpeed[2] * (mSpeed[1] * (mSpeed[0] * (t2 * (t0 * t1))))))))))));
+    }
+    mpModel->mDeltaTime = mRate;
 }
 
 void cpWorkRate::setSpeed(f32 spd, cpWorkRate::RATE_INDEX Idx) {

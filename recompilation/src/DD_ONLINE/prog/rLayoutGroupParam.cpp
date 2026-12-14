@@ -88,7 +88,7 @@ __attribute__((noinline)) cGroupParam::cGroupParam() : mGroup(0), mPriority(0), 
     mGroupQuestId = nQuest::INVALID_QUEST_ID.toU32();
 }
 
-__attribute__((noinline)) cGroupParam::~cGroupParam() {
+cGroupParam::~cGroupParam() {
     final();
 }
 
@@ -1050,10 +1050,6 @@ MtObject* cGroupParam::DropItemInfo::MyDTI::newInstance() const {
 
 const MtDTI& cGroupParam::cUnitData::getDTI() const {
     return cGroupParam::cUnitData::DTI;
-}
-
-cGroupParam::cUnitData::~cUnitData() {
-    // Approximate from the ELF
 }
 
 void cGroupParam::cUnitData::createProperty(MtPropertyList& s) {

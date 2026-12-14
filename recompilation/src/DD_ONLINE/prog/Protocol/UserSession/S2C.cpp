@@ -122,7 +122,6 @@ inline nUserSession::CPacket_S2C_ACHIEVEMENT_GET_FURNITURE_REWARD_LIST_RES::MyDT
 nUserSession::CPacket_S2C_ACHIEVEMENT_GET_FURNITURE_REWARD_LIST_RES::MyDTI nUserSession::CPacket_S2C_ACHIEVEMENT_GET_FURNITURE_REWARD_LIST_RES::DTI("CPacket_S2C_ACHIEVEMENT_GET_FURNITURE_REWARD_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_ACHIEVEMENT_GET_FURNITURE_REWARD_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_ACHIEVEMENT_GET_FURNITURE_REWARD_LIST_RES;
 }
 
@@ -148,7 +147,6 @@ inline nUserSession::CPacket_S2C_ACHIEVEMENT_GET_PROGRESS_LIST_RES::MyDTI::MyDTI
 nUserSession::CPacket_S2C_ACHIEVEMENT_GET_PROGRESS_LIST_RES::MyDTI nUserSession::CPacket_S2C_ACHIEVEMENT_GET_PROGRESS_LIST_RES::DTI("CPacket_S2C_ACHIEVEMENT_GET_PROGRESS_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_ACHIEVEMENT_GET_PROGRESS_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_ACHIEVEMENT_GET_PROGRESS_LIST_RES;
 }
 
@@ -174,7 +172,6 @@ inline nUserSession::CPacket_S2C_ACHIEVEMENT_GET_RECEIVABLE_REWARD_LIST_RES::MyD
 nUserSession::CPacket_S2C_ACHIEVEMENT_GET_RECEIVABLE_REWARD_LIST_RES::MyDTI nUserSession::CPacket_S2C_ACHIEVEMENT_GET_RECEIVABLE_REWARD_LIST_RES::DTI("CPacket_S2C_ACHIEVEMENT_GET_RECEIVABLE_REWARD_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_ACHIEVEMENT_GET_RECEIVABLE_REWARD_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_ACHIEVEMENT_GET_RECEIVABLE_REWARD_LIST_RES;
 }
 
@@ -200,7 +197,6 @@ inline nUserSession::CPacket_S2C_ACHIEVEMENT_GET_REWARD_LIST_RES::MyDTI::MyDTI(M
 nUserSession::CPacket_S2C_ACHIEVEMENT_GET_REWARD_LIST_RES::MyDTI nUserSession::CPacket_S2C_ACHIEVEMENT_GET_REWARD_LIST_RES::DTI("CPacket_S2C_ACHIEVEMENT_GET_REWARD_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_ACHIEVEMENT_GET_REWARD_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_ACHIEVEMENT_GET_REWARD_LIST_RES;
 }
 
@@ -222,7 +218,6 @@ inline nUserSession::CPacket_S2C_ACHIEVEMENT_RECEIVABLE_REWARD_NTC::MyDTI::MyDTI
 nUserSession::CPacket_S2C_ACHIEVEMENT_RECEIVABLE_REWARD_NTC::MyDTI nUserSession::CPacket_S2C_ACHIEVEMENT_RECEIVABLE_REWARD_NTC::DTI("CPacket_S2C_ACHIEVEMENT_RECEIVABLE_REWARD_NTC", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_ACHIEVEMENT_RECEIVABLE_REWARD_NTC::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_ACHIEVEMENT_RECEIVABLE_REWARD_NTC;
 }
 
@@ -248,7 +243,6 @@ inline nUserSession::CPacket_S2C_ACHIEVEMENT_REWARD_RECEIVE_RES::MyDTI::MyDTI(MT
 nUserSession::CPacket_S2C_ACHIEVEMENT_REWARD_RECEIVE_RES::MyDTI nUserSession::CPacket_S2C_ACHIEVEMENT_REWARD_RECEIVE_RES::DTI("CPacket_S2C_ACHIEVEMENT_REWARD_RECEIVE_RES", &::CPacketDataBase::DTI, 88ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_ACHIEVEMENT_REWARD_RECEIVE_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_ACHIEVEMENT_REWARD_RECEIVE_RES;
 }
 
@@ -270,7 +264,6 @@ inline nUserSession::CPacket_S2C_ACQUIREMENT_LEARN_NTC::MyDTI::MyDTI(MT_CTSTR cl
 nUserSession::CPacket_S2C_ACQUIREMENT_LEARN_NTC::MyDTI nUserSession::CPacket_S2C_ACQUIREMENT_LEARN_NTC::DTI("CPacket_S2C_ACQUIREMENT_LEARN_NTC", &::CPacketDataBase::DTI, 88ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_ACQUIREMENT_LEARN_NTC::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_ACQUIREMENT_LEARN_NTC;
 }
 
@@ -510,7 +503,6 @@ inline nUserSession::CPacket_S2C_AREA_RANK_UP_READY_NTC::MyDTI::MyDTI(MT_CTSTR c
 nUserSession::CPacket_S2C_AREA_RANK_UP_READY_NTC::MyDTI nUserSession::CPacket_S2C_AREA_RANK_UP_READY_NTC::DTI("CPacket_S2C_AREA_RANK_UP_READY_NTC", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_AREA_RANK_UP_READY_NTC::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_AREA_RANK_UP_READY_NTC;
 }
 
@@ -639,7 +631,6 @@ inline nUserSession::CPacket_S2C_BAZAAR_GET_CHARACTER_LIST_RES::MyDTI::MyDTI(MT_
 nUserSession::CPacket_S2C_BAZAAR_GET_CHARACTER_LIST_RES::MyDTI nUserSession::CPacket_S2C_BAZAAR_GET_CHARACTER_LIST_RES::DTI("CPacket_S2C_BAZAAR_GET_CHARACTER_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_BAZAAR_GET_CHARACTER_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_BAZAAR_GET_CHARACTER_LIST_RES;
 }
 
@@ -682,7 +673,6 @@ inline nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_HISTORY_INFO_RES::MyDTI::MyDTI(
 nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_HISTORY_INFO_RES::MyDTI nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_HISTORY_INFO_RES::DTI("CPacket_S2C_BAZAAR_GET_ITEM_HISTORY_INFO_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_HISTORY_INFO_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_HISTORY_INFO_RES;
 }
 
@@ -704,7 +694,6 @@ inline nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_INFO_RES::MyDTI::MyDTI(MT_CTSTR
 nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_INFO_RES::MyDTI nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_INFO_RES::DTI("CPacket_S2C_BAZAAR_GET_ITEM_INFO_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_INFO_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_INFO_RES;
 }
 
@@ -726,7 +715,6 @@ inline nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_LIST_RES::MyDTI::MyDTI(MT_CTSTR
 nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_LIST_RES::MyDTI nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_LIST_RES::DTI("CPacket_S2C_BAZAAR_GET_ITEM_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_BAZAAR_GET_ITEM_LIST_RES;
 }
 
@@ -889,7 +877,6 @@ inline nUserSession::CPacket_S2C_BOX_GACHA_BUY_RES::MyDTI::MyDTI(MT_CTSTR class_
 nUserSession::CPacket_S2C_BOX_GACHA_BUY_RES::MyDTI nUserSession::CPacket_S2C_BOX_GACHA_BUY_RES::DTI("CPacket_S2C_BOX_GACHA_BUY_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_BOX_GACHA_BUY_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_BOX_GACHA_BUY_RES;
 }
 
@@ -915,7 +902,6 @@ inline nUserSession::CPacket_S2C_BOX_GACHA_DRAW_INFO_RES::MyDTI::MyDTI(MT_CTSTR 
 nUserSession::CPacket_S2C_BOX_GACHA_DRAW_INFO_RES::MyDTI nUserSession::CPacket_S2C_BOX_GACHA_DRAW_INFO_RES::DTI("CPacket_S2C_BOX_GACHA_DRAW_INFO_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_BOX_GACHA_DRAW_INFO_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_BOX_GACHA_DRAW_INFO_RES;
 }
 
@@ -941,7 +927,6 @@ inline nUserSession::CPacket_S2C_BOX_GACHA_LIST_RES::MyDTI::MyDTI(MT_CTSTR class
 nUserSession::CPacket_S2C_BOX_GACHA_LIST_RES::MyDTI nUserSession::CPacket_S2C_BOX_GACHA_LIST_RES::DTI("CPacket_S2C_BOX_GACHA_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_BOX_GACHA_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_BOX_GACHA_LIST_RES;
 }
 
@@ -1152,7 +1137,6 @@ inline nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_ITEM_NOTICE::MyDTI::
 nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_ITEM_NOTICE::MyDTI nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_ITEM_NOTICE::DTI("CPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_ITEM_NOTICE", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_ITEM_NOTICE::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_ITEM_NOTICE;
 }
 
@@ -1174,7 +1158,6 @@ inline nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_ITEM_RES::MyDTI::MyD
 nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_ITEM_RES::MyDTI nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_ITEM_RES::DTI("CPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_ITEM_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_ITEM_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_JOB_ITEM_RES;
 }
 
@@ -1256,7 +1239,6 @@ inline nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_RES::MyDTI::MyDTI(MT_CTS
 nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_RES::MyDTI nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_RES::DTI("CPacket_S2C_CHANGE_CHARACTER_EQUIP_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_CHANGE_CHARACTER_EQUIP_RES;
 }
 
@@ -1278,7 +1260,6 @@ inline nUserSession::CPacket_S2C_CHANGE_CHARACTER_STORAGE_EQUIP_RES::MyDTI::MyDT
 nUserSession::CPacket_S2C_CHANGE_CHARACTER_STORAGE_EQUIP_RES::MyDTI nUserSession::CPacket_S2C_CHANGE_CHARACTER_STORAGE_EQUIP_RES::DTI("CPacket_S2C_CHANGE_CHARACTER_STORAGE_EQUIP_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_CHANGE_CHARACTER_STORAGE_EQUIP_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_CHANGE_CHARACTER_STORAGE_EQUIP_RES;
 }
 
@@ -1387,9 +1368,9 @@ inline nUserSession::CPacket_S2C_CHANGE_JOB_RES::MyDTI::MyDTI(MT_CTSTR class_nam
 
 nUserSession::CPacket_S2C_CHANGE_JOB_RES::MyDTI nUserSession::CPacket_S2C_CHANGE_JOB_RES::DTI("CPacket_S2C_CHANGE_JOB_RES", &::CPacketDataBase::DTI, 408ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nUserSession::CPacket_S2C_CHANGE_JOB_RES::MyDTI::newInstance() const {
-    DDON_STUB("nUserSession::CPacket_S2C_CHANGE_JOB_RES::MyDTI::newInstance")
-    return nullptr;
+MtObject* nUserSession::CPacket_S2C_CHANGE_JOB_RES::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) ::nUserSession::CPacket_S2C_CHANGE_JOB_RES;
 }
 
 const MtDTI& nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_JOB_ITEM_NOTICE::getDTI() const {
@@ -1410,7 +1391,6 @@ inline nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_JOB_ITEM_NOTICE::MyDTI::MyDTI
 nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_JOB_ITEM_NOTICE::MyDTI nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_JOB_ITEM_NOTICE::DTI("CPacket_S2C_CHANGE_PAWN_EQUIP_JOB_ITEM_NOTICE", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_JOB_ITEM_NOTICE::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_JOB_ITEM_NOTICE;
 }
 
@@ -1432,7 +1412,6 @@ inline nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_JOB_ITEM_RES::MyDTI::MyDTI(MT
 nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_JOB_ITEM_RES::MyDTI nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_JOB_ITEM_RES::DTI("CPacket_S2C_CHANGE_PAWN_EQUIP_JOB_ITEM_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_JOB_ITEM_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_JOB_ITEM_RES;
 }
 
@@ -1493,7 +1472,6 @@ inline nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_RES::MyDTI::MyDTI(MT_CTSTR cl
 nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_RES::MyDTI nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_RES::DTI("CPacket_S2C_CHANGE_PAWN_EQUIP_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_CHANGE_PAWN_EQUIP_RES;
 }
 
@@ -1602,9 +1580,9 @@ inline nUserSession::CPacket_S2C_CHANGE_PAWN_JOB_RES::MyDTI::MyDTI(MT_CTSTR clas
 
 nUserSession::CPacket_S2C_CHANGE_PAWN_JOB_RES::MyDTI nUserSession::CPacket_S2C_CHANGE_PAWN_JOB_RES::DTI("CPacket_S2C_CHANGE_PAWN_JOB_RES", &::CPacketDataBase::DTI, 400ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nUserSession::CPacket_S2C_CHANGE_PAWN_JOB_RES::MyDTI::newInstance() const {
-    DDON_STUB("nUserSession::CPacket_S2C_CHANGE_PAWN_JOB_RES::MyDTI::newInstance")
-    return nullptr;
+MtObject* nUserSession::CPacket_S2C_CHANGE_PAWN_JOB_RES::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) ::nUserSession::CPacket_S2C_CHANGE_PAWN_JOB_RES;
 }
 
 const MtDTI& nUserSession::CPacket_S2C_CHANGE_PAWN_STORAGE_EQUIP_RES::getDTI() const {
@@ -1625,7 +1603,6 @@ inline nUserSession::CPacket_S2C_CHANGE_PAWN_STORAGE_EQUIP_RES::MyDTI::MyDTI(MT_
 nUserSession::CPacket_S2C_CHANGE_PAWN_STORAGE_EQUIP_RES::MyDTI nUserSession::CPacket_S2C_CHANGE_PAWN_STORAGE_EQUIP_RES::DTI("CPacket_S2C_CHANGE_PAWN_STORAGE_EQUIP_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_CHANGE_PAWN_STORAGE_EQUIP_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_CHANGE_PAWN_STORAGE_EQUIP_RES;
 }
 
@@ -1669,7 +1646,6 @@ inline nUserSession::CPacket_S2C_CHARACTER_CONTENTS_RELEASE_ELEMENT_NOTICE::MyDT
 nUserSession::CPacket_S2C_CHARACTER_CONTENTS_RELEASE_ELEMENT_NOTICE::MyDTI nUserSession::CPacket_S2C_CHARACTER_CONTENTS_RELEASE_ELEMENT_NOTICE::DTI("CPacket_S2C_CHARACTER_CONTENTS_RELEASE_ELEMENT_NOTICE", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_CHARACTER_CONTENTS_RELEASE_ELEMENT_NOTICE::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_CHARACTER_CONTENTS_RELEASE_ELEMENT_NOTICE;
 }
 
@@ -2172,7 +2148,6 @@ inline nUserSession::CPacket_S2C_CLAN_CONCIERGE_GET_LIST_RES::MyDTI::MyDTI(MT_CT
 nUserSession::CPacket_S2C_CLAN_CONCIERGE_GET_LIST_RES::MyDTI nUserSession::CPacket_S2C_CLAN_CONCIERGE_GET_LIST_RES::DTI("CPacket_S2C_CLAN_CONCIERGE_GET_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_CLAN_CONCIERGE_GET_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_CLAN_CONCIERGE_GET_LIST_RES;
 }
 
@@ -2280,7 +2255,6 @@ inline nUserSession::CPacket_S2C_CLAN_GET_HISTORY_RES::MyDTI::MyDTI(MT_CTSTR cla
 nUserSession::CPacket_S2C_CLAN_GET_HISTORY_RES::MyDTI nUserSession::CPacket_S2C_CLAN_GET_HISTORY_RES::DTI("CPacket_S2C_CLAN_GET_HISTORY_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_CLAN_GET_HISTORY_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_CLAN_GET_HISTORY_RES;
 }
 
@@ -2328,7 +2302,6 @@ inline nUserSession::CPacket_S2C_CLAN_GET_JOIN_REQUESTED_LIST_RES::MyDTI::MyDTI(
 nUserSession::CPacket_S2C_CLAN_GET_JOIN_REQUESTED_LIST_RES::MyDTI nUserSession::CPacket_S2C_CLAN_GET_JOIN_REQUESTED_LIST_RES::DTI("CPacket_S2C_CLAN_GET_JOIN_REQUESTED_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_CLAN_GET_JOIN_REQUESTED_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_CLAN_GET_JOIN_REQUESTED_LIST_RES;
 }
 
@@ -2354,7 +2327,6 @@ inline nUserSession::CPacket_S2C_CLAN_GET_MEMBER_LIST_RES::MyDTI::MyDTI(MT_CTSTR
 nUserSession::CPacket_S2C_CLAN_GET_MEMBER_LIST_RES::MyDTI nUserSession::CPacket_S2C_CLAN_GET_MEMBER_LIST_RES::DTI("CPacket_S2C_CLAN_GET_MEMBER_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_CLAN_GET_MEMBER_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_CLAN_GET_MEMBER_LIST_RES;
 }
 
@@ -2441,7 +2413,6 @@ inline nUserSession::CPacket_S2C_CLAN_GET_MY_JOIN_REQUEST_LIST_RES::MyDTI::MyDTI
 nUserSession::CPacket_S2C_CLAN_GET_MY_JOIN_REQUEST_LIST_RES::MyDTI nUserSession::CPacket_S2C_CLAN_GET_MY_JOIN_REQUEST_LIST_RES::DTI("CPacket_S2C_CLAN_GET_MY_JOIN_REQUEST_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_CLAN_GET_MY_JOIN_REQUEST_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_CLAN_GET_MY_JOIN_REQUEST_LIST_RES;
 }
 
@@ -2463,7 +2434,6 @@ inline nUserSession::CPacket_S2C_CLAN_GET_MY_MEMBER_LIST_RES::MyDTI::MyDTI(MT_CT
 nUserSession::CPacket_S2C_CLAN_GET_MY_MEMBER_LIST_RES::MyDTI nUserSession::CPacket_S2C_CLAN_GET_MY_MEMBER_LIST_RES::DTI("CPacket_S2C_CLAN_GET_MY_MEMBER_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_CLAN_GET_MY_MEMBER_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_CLAN_GET_MY_MEMBER_LIST_RES;
 }
 
@@ -2771,7 +2741,6 @@ inline nUserSession::CPacket_S2C_CLAN_PARTNER_PAWN_DATA_GET_RES::MyDTI::MyDTI(MT
 nUserSession::CPacket_S2C_CLAN_PARTNER_PAWN_DATA_GET_RES::MyDTI nUserSession::CPacket_S2C_CLAN_PARTNER_PAWN_DATA_GET_RES::DTI("CPacket_S2C_CLAN_PARTNER_PAWN_DATA_GET_RES", &::CPacketDataBase::DTI, 232ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_CLAN_PARTNER_PAWN_DATA_GET_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_CLAN_PARTNER_PAWN_DATA_GET_RES;
 }
 
@@ -3008,7 +2977,6 @@ inline nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_GET_INVITED_LIST_RES::MyDTI::M
 nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_GET_INVITED_LIST_RES::MyDTI nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_GET_INVITED_LIST_RES::DTI("CPacket_S2C_CLAN_SCOUT_ENTRY_GET_INVITED_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_GET_INVITED_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_GET_INVITED_LIST_RES;
 }
 
@@ -3034,7 +3002,6 @@ inline nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_GET_INVITE_LIST_RES::MyDTI::My
 nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_GET_INVITE_LIST_RES::MyDTI nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_GET_INVITE_LIST_RES::DTI("CPacket_S2C_CLAN_SCOUT_ENTRY_GET_INVITE_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_GET_INVITE_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_GET_INVITE_LIST_RES;
 }
 
@@ -3056,7 +3023,6 @@ inline nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_GET_MY_RES::MyDTI::MyDTI(MT_CT
 nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_GET_MY_RES::MyDTI nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_GET_MY_RES::DTI("CPacket_S2C_CLAN_SCOUT_ENTRY_GET_MY_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_GET_MY_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_GET_MY_RES;
 }
 
@@ -3146,7 +3112,6 @@ inline nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_SEARCH_RES::MyDTI::MyDTI(MT_CT
 nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_SEARCH_RES::MyDTI nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_SEARCH_RES::DTI("CPacket_S2C_CLAN_SCOUT_ENTRY_SEARCH_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_SEARCH_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_SEARCH_RES;
 }
 
@@ -3172,7 +3137,6 @@ inline nUserSession::CPacket_S2C_CLAN_SEARCH_RES::MyDTI::MyDTI(MT_CTSTR class_na
 nUserSession::CPacket_S2C_CLAN_SEARCH_RES::MyDTI nUserSession::CPacket_S2C_CLAN_SEARCH_RES::DTI("CPacket_S2C_CLAN_SEARCH_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_CLAN_SEARCH_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_CLAN_SEARCH_RES;
 }
 
@@ -3643,7 +3607,6 @@ inline nUserSession::CPacket_S2C_COMMUNITY_CHARACTER_STATUS_UPDATE_NTC::MyDTI::M
 nUserSession::CPacket_S2C_COMMUNITY_CHARACTER_STATUS_UPDATE_NTC::MyDTI nUserSession::CPacket_S2C_COMMUNITY_CHARACTER_STATUS_UPDATE_NTC::DTI("CPacket_S2C_COMMUNITY_CHARACTER_STATUS_UPDATE_NTC", &::CPacketDataBase::DTI, 88ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_COMMUNITY_CHARACTER_STATUS_UPDATE_NTC::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_COMMUNITY_CHARACTER_STATUS_UPDATE_NTC;
 }
 
@@ -3760,7 +3723,6 @@ inline nUserSession::CPacket_S2C_CRAFT_SKILL_ANALYZE_RES::MyDTI::MyDTI(MT_CTSTR 
 nUserSession::CPacket_S2C_CRAFT_SKILL_ANALYZE_RES::MyDTI nUserSession::CPacket_S2C_CRAFT_SKILL_ANALYZE_RES::DTI("CPacket_S2C_CRAFT_SKILL_ANALYZE_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_CRAFT_SKILL_ANALYZE_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_CRAFT_SKILL_ANALYZE_RES;
 }
 
@@ -4102,7 +4064,6 @@ inline nUserSession::CPacket_S2C_DEBUG_GET_QUEST_FLAG_RES::MyDTI::MyDTI(MT_CTSTR
 nUserSession::CPacket_S2C_DEBUG_GET_QUEST_FLAG_RES::MyDTI nUserSession::CPacket_S2C_DEBUG_GET_QUEST_FLAG_RES::DTI("CPacket_S2C_DEBUG_GET_QUEST_FLAG_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_DEBUG_GET_QUEST_FLAG_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_DEBUG_GET_QUEST_FLAG_RES;
 }
 
@@ -4128,7 +4089,6 @@ inline nUserSession::CPacket_S2C_DEBUG_GET_QUEST_LAYOUT_FLAG_RES::MyDTI::MyDTI(M
 nUserSession::CPacket_S2C_DEBUG_GET_QUEST_LAYOUT_FLAG_RES::MyDTI nUserSession::CPacket_S2C_DEBUG_GET_QUEST_LAYOUT_FLAG_RES::DTI("CPacket_S2C_DEBUG_GET_QUEST_LAYOUT_FLAG_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_DEBUG_GET_QUEST_LAYOUT_FLAG_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_DEBUG_GET_QUEST_LAYOUT_FLAG_RES;
 }
 
@@ -4146,7 +4106,6 @@ inline nUserSession::CPacket_S2C_DEBUG_MAIN_QUEST_JUMP_NOTICE::MyDTI::MyDTI(MT_C
 nUserSession::CPacket_S2C_DEBUG_MAIN_QUEST_JUMP_NOTICE::MyDTI nUserSession::CPacket_S2C_DEBUG_MAIN_QUEST_JUMP_NOTICE::DTI("CPacket_S2C_DEBUG_MAIN_QUEST_JUMP_NOTICE", &::CPacketDataBase::DTI, 88ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_DEBUG_MAIN_QUEST_JUMP_NOTICE::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_DEBUG_MAIN_QUEST_JUMP_NOTICE;
 }
 
@@ -4405,7 +4364,6 @@ inline nUserSession::CPacket_S2C_DELIVER_ITEM_NOTICE::MyDTI::MyDTI(MT_CTSTR clas
 nUserSession::CPacket_S2C_DELIVER_ITEM_NOTICE::MyDTI nUserSession::CPacket_S2C_DELIVER_ITEM_NOTICE::DTI("CPacket_S2C_DELIVER_ITEM_NOTICE", &::CPacketDataBase::DTI, 80ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_DELIVER_ITEM_NOTICE::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_DELIVER_ITEM_NOTICE;
 }
 
@@ -4448,7 +4406,6 @@ inline nUserSession::CPacket_S2C_DLC_GET_BOUGHT_RES::MyDTI::MyDTI(MT_CTSTR class
 nUserSession::CPacket_S2C_DLC_GET_BOUGHT_RES::MyDTI nUserSession::CPacket_S2C_DLC_GET_BOUGHT_RES::DTI("CPacket_S2C_DLC_GET_BOUGHT_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_DLC_GET_BOUGHT_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_DLC_GET_BOUGHT_RES;
 }
 
@@ -4470,7 +4427,6 @@ inline nUserSession::CPacket_S2C_DLC_GET_HISTORY_RES::MyDTI::MyDTI(MT_CTSTR clas
 nUserSession::CPacket_S2C_DLC_GET_HISTORY_RES::MyDTI nUserSession::CPacket_S2C_DLC_GET_HISTORY_RES::DTI("CPacket_S2C_DLC_GET_HISTORY_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_DLC_GET_HISTORY_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_DLC_GET_HISTORY_RES;
 }
 
@@ -4492,7 +4448,6 @@ inline nUserSession::CPacket_S2C_DLC_USE_RES::MyDTI::MyDTI(MT_CTSTR class_name, 
 nUserSession::CPacket_S2C_DLC_USE_RES::MyDTI nUserSession::CPacket_S2C_DLC_USE_RES::DTI("CPacket_S2C_DLC_USE_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_DLC_USE_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_DLC_USE_RES;
 }
 
@@ -4577,7 +4532,6 @@ inline nUserSession::CPacket_S2C_END_DISTRIBUTION_QUEST_CANCEL_RES::MyDTI::MyDTI
 nUserSession::CPacket_S2C_END_DISTRIBUTION_QUEST_CANCEL_RES::MyDTI nUserSession::CPacket_S2C_END_DISTRIBUTION_QUEST_CANCEL_RES::DTI("CPacket_S2C_END_DISTRIBUTION_QUEST_CANCEL_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_END_DISTRIBUTION_QUEST_CANCEL_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_END_DISTRIBUTION_QUEST_CANCEL_RES;
 }
 
@@ -5114,7 +5068,6 @@ inline nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_LIST_RES::MyDTI::MyDTI(MT_CTST
 nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_LIST_RES::MyDTI nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_LIST_RES::DTI("CPacket_S2C_ENTRY_BOARD_ITEM_LIST_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_ENTRY_BOARD_ITEM_LIST_RES;
 }
 
@@ -5310,7 +5263,6 @@ inline nUserSession::CPacket_S2C_EQUIP_BIND_NOTICE::MyDTI::MyDTI(MT_CTSTR class_
 nUserSession::CPacket_S2C_EQUIP_BIND_NOTICE::MyDTI nUserSession::CPacket_S2C_EQUIP_BIND_NOTICE::DTI("CPacket_S2C_EQUIP_BIND_NOTICE", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_EQUIP_BIND_NOTICE::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_EQUIP_BIND_NOTICE;
 }
 
@@ -5328,7 +5280,6 @@ inline nUserSession::CPacket_S2C_EVENT_ACHIEVEMENT_CATEGORY_LIST_RES::MyDTI::MyD
 nUserSession::CPacket_S2C_EVENT_ACHIEVEMENT_CATEGORY_LIST_RES::MyDTI nUserSession::CPacket_S2C_EVENT_ACHIEVEMENT_CATEGORY_LIST_RES::DTI("CPacket_S2C_EVENT_ACHIEVEMENT_CATEGORY_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_EVENT_ACHIEVEMENT_CATEGORY_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_EVENT_ACHIEVEMENT_CATEGORY_LIST_RES;
 }
 
@@ -5346,7 +5297,6 @@ inline nUserSession::CPacket_S2C_EVENT_ACHIEVEMENT_LIST_RES::MyDTI::MyDTI(MT_CTS
 nUserSession::CPacket_S2C_EVENT_ACHIEVEMENT_LIST_RES::MyDTI nUserSession::CPacket_S2C_EVENT_ACHIEVEMENT_LIST_RES::DTI("CPacket_S2C_EVENT_ACHIEVEMENT_LIST_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_EVENT_ACHIEVEMENT_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_EVENT_ACHIEVEMENT_LIST_RES;
 }
 
@@ -5393,7 +5343,6 @@ inline nUserSession::CPacket_S2C_EXCHANGE_DISPEL_ITEM_RES::MyDTI::MyDTI(MT_CTSTR
 nUserSession::CPacket_S2C_EXCHANGE_DISPEL_ITEM_RES::MyDTI nUserSession::CPacket_S2C_EXCHANGE_DISPEL_ITEM_RES::DTI("CPacket_S2C_EXCHANGE_DISPEL_ITEM_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_EXCHANGE_DISPEL_ITEM_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_EXCHANGE_DISPEL_ITEM_RES;
 }
 
@@ -5666,7 +5615,6 @@ inline nUserSession::CPacket_S2C_FORT_DEFENSE_NOTICE::MyDTI::MyDTI(MT_CTSTR clas
 nUserSession::CPacket_S2C_FORT_DEFENSE_NOTICE::MyDTI nUserSession::CPacket_S2C_FORT_DEFENSE_NOTICE::DTI("CPacket_S2C_FORT_DEFENSE_NOTICE", &::CPacketDataBase::DTI, 88ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_FORT_DEFENSE_NOTICE::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_FORT_DEFENSE_NOTICE;
 }
 
@@ -5688,7 +5636,6 @@ inline nUserSession::CPacket_S2C_FORT_DEFENSE_PLAY_START_NOTICE::MyDTI::MyDTI(MT
 nUserSession::CPacket_S2C_FORT_DEFENSE_PLAY_START_NOTICE::MyDTI nUserSession::CPacket_S2C_FORT_DEFENSE_PLAY_START_NOTICE::DTI("CPacket_S2C_FORT_DEFENSE_PLAY_START_NOTICE", &::CPacketDataBase::DTI, 168ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_FORT_DEFENSE_PLAY_START_NOTICE::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_FORT_DEFENSE_PLAY_START_NOTICE;
 }
 
@@ -5714,7 +5661,6 @@ inline nUserSession::CPacket_S2C_FORT_DEFENSE_WAR_SITUATION_LEVEL_NOTICE::MyDTI:
 nUserSession::CPacket_S2C_FORT_DEFENSE_WAR_SITUATION_LEVEL_NOTICE::MyDTI nUserSession::CPacket_S2C_FORT_DEFENSE_WAR_SITUATION_LEVEL_NOTICE::DTI("CPacket_S2C_FORT_DEFENSE_WAR_SITUATION_LEVEL_NOTICE", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_FORT_DEFENSE_WAR_SITUATION_LEVEL_NOTICE::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_FORT_DEFENSE_WAR_SITUATION_LEVEL_NOTICE;
 }
 
@@ -5770,7 +5716,6 @@ inline nUserSession::CPacket_S2C_FURNITURE_LIST_GET_RES::MyDTI::MyDTI(MT_CTSTR c
 nUserSession::CPacket_S2C_FURNITURE_LIST_GET_RES::MyDTI nUserSession::CPacket_S2C_FURNITURE_LIST_GET_RES::DTI("CPacket_S2C_FURNITURE_LIST_GET_RES", &::CPacketDataBase::DTI, 104ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_FURNITURE_LIST_GET_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_FURNITURE_LIST_GET_RES;
 }
 
@@ -5796,7 +5741,6 @@ inline nUserSession::CPacket_S2C_GACHA_BUY_RES::MyDTI::MyDTI(MT_CTSTR class_name
 nUserSession::CPacket_S2C_GACHA_BUY_RES::MyDTI nUserSession::CPacket_S2C_GACHA_BUY_RES::DTI("CPacket_S2C_GACHA_BUY_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GACHA_BUY_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GACHA_BUY_RES;
 }
 
@@ -5822,7 +5766,6 @@ inline nUserSession::CPacket_S2C_GACHA_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_nam
 nUserSession::CPacket_S2C_GACHA_LIST_RES::MyDTI nUserSession::CPacket_S2C_GACHA_LIST_RES::DTI("CPacket_S2C_GACHA_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GACHA_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GACHA_LIST_RES;
 }
 
@@ -6013,7 +5956,6 @@ inline nUserSession::CPacket_S2C_GAME_TIME_GET_BASEINFO_RES::MyDTI::MyDTI(MT_CTS
 nUserSession::CPacket_S2C_GAME_TIME_GET_BASEINFO_RES::MyDTI nUserSession::CPacket_S2C_GAME_TIME_GET_BASEINFO_RES::DTI("CPacket_S2C_GAME_TIME_GET_BASEINFO_RES", &::CPacketDataBase::DTI, 184ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GAME_TIME_GET_BASEINFO_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GAME_TIME_GET_BASEINFO_RES;
 }
 
@@ -6106,7 +6048,6 @@ inline nUserSession::CPacket_S2C_GET_ACQUIRABLE_ABILITY_LIST_RES::MyDTI::MyDTI(M
 nUserSession::CPacket_S2C_GET_ACQUIRABLE_ABILITY_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_ACQUIRABLE_ABILITY_LIST_RES::DTI("CPacket_S2C_GET_ACQUIRABLE_ABILITY_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_ACQUIRABLE_ABILITY_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_ACQUIRABLE_ABILITY_LIST_RES;
 }
 
@@ -6132,7 +6073,6 @@ inline nUserSession::CPacket_S2C_GET_ACQUIRABLE_NORMAL_SKILL_LIST_RES::MyDTI::My
 nUserSession::CPacket_S2C_GET_ACQUIRABLE_NORMAL_SKILL_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_ACQUIRABLE_NORMAL_SKILL_LIST_RES::DTI("CPacket_S2C_GET_ACQUIRABLE_NORMAL_SKILL_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_ACQUIRABLE_NORMAL_SKILL_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_ACQUIRABLE_NORMAL_SKILL_LIST_RES;
 }
 
@@ -6158,7 +6098,6 @@ inline nUserSession::CPacket_S2C_GET_ACQUIRABLE_SKILL_LIST_RES::MyDTI::MyDTI(MT_
 nUserSession::CPacket_S2C_GET_ACQUIRABLE_SKILL_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_ACQUIRABLE_SKILL_LIST_RES::DTI("CPacket_S2C_GET_ACQUIRABLE_SKILL_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_ACQUIRABLE_SKILL_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_ACQUIRABLE_SKILL_LIST_RES;
 }
 
@@ -6184,7 +6123,6 @@ inline nUserSession::CPacket_S2C_GET_ALL_JOB_ORB_ELEMENT_LIST_RES::MyDTI::MyDTI(
 nUserSession::CPacket_S2C_GET_ALL_JOB_ORB_ELEMENT_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_ALL_JOB_ORB_ELEMENT_LIST_RES::DTI("CPacket_S2C_GET_ALL_JOB_ORB_ELEMENT_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_ALL_JOB_ORB_ELEMENT_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_ALL_JOB_ORB_ELEMENT_LIST_RES;
 }
 
@@ -6234,7 +6172,6 @@ inline nUserSession::CPacket_S2C_GET_ALL_ORB_ELEMENT_LIST_RES::MyDTI::MyDTI(MT_C
 nUserSession::CPacket_S2C_GET_ALL_ORB_ELEMENT_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_ALL_ORB_ELEMENT_LIST_RES::DTI("CPacket_S2C_GET_ALL_ORB_ELEMENT_LIST_RES", &::CPacketDataBase::DTI, 120ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_ALL_ORB_ELEMENT_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_ALL_ORB_ELEMENT_LIST_RES;
 }
 
@@ -6320,7 +6257,6 @@ inline nUserSession::CPacket_S2C_GET_AREA_BASE_INFO_LIST_RES::MyDTI::MyDTI(MT_CT
 nUserSession::CPacket_S2C_GET_AREA_BASE_INFO_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_AREA_BASE_INFO_LIST_RES::DTI("CPacket_S2C_GET_AREA_BASE_INFO_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_AREA_BASE_INFO_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_AREA_BASE_INFO_LIST_RES;
 }
 
@@ -6346,7 +6282,6 @@ inline nUserSession::CPacket_S2C_GET_AREA_BONUS_LIST_RES::MyDTI::MyDTI(MT_CTSTR 
 nUserSession::CPacket_S2C_GET_AREA_BONUS_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_AREA_BONUS_LIST_RES::DTI("CPacket_S2C_GET_AREA_BONUS_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_AREA_BONUS_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_AREA_BONUS_LIST_RES;
 }
 
@@ -6372,7 +6307,6 @@ inline nUserSession::CPacket_S2C_GET_AREA_INFO_LIST_RES::MyDTI::MyDTI(MT_CTSTR c
 nUserSession::CPacket_S2C_GET_AREA_INFO_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_AREA_INFO_LIST_RES::DTI("CPacket_S2C_GET_AREA_INFO_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_AREA_INFO_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_AREA_INFO_LIST_RES;
 }
 
@@ -6432,7 +6366,6 @@ inline nUserSession::CPacket_S2C_GET_AREA_MASTER_INFO_RES::MyDTI::MyDTI(MT_CTSTR
 nUserSession::CPacket_S2C_GET_AREA_MASTER_INFO_RES::MyDTI nUserSession::CPacket_S2C_GET_AREA_MASTER_INFO_RES::DTI("CPacket_S2C_GET_AREA_MASTER_INFO_RES", &::CPacketDataBase::DTI, 152ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_AREA_MASTER_INFO_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_AREA_MASTER_INFO_RES;
 }
 
@@ -6479,7 +6412,6 @@ inline nUserSession::CPacket_S2C_GET_AREA_QUEST_HINT_LIST_RES::MyDTI::MyDTI(MT_C
 nUserSession::CPacket_S2C_GET_AREA_QUEST_HINT_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_AREA_QUEST_HINT_LIST_RES::DTI("CPacket_S2C_GET_AREA_QUEST_HINT_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_AREA_QUEST_HINT_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_AREA_QUEST_HINT_LIST_RES;
 }
 
@@ -6501,7 +6433,6 @@ inline nUserSession::CPacket_S2C_GET_AREA_RELEASE_LIST_RES::MyDTI::MyDTI(MT_CTST
 nUserSession::CPacket_S2C_GET_AREA_RELEASE_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_AREA_RELEASE_LIST_RES::DTI("CPacket_S2C_GET_AREA_RELEASE_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_AREA_RELEASE_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_AREA_RELEASE_LIST_RES;
 }
 
@@ -6519,7 +6450,6 @@ inline nUserSession::CPacket_S2C_GET_AREA_REWARD_INFO_RES::MyDTI::MyDTI(MT_CTSTR
 nUserSession::CPacket_S2C_GET_AREA_REWARD_INFO_RES::MyDTI nUserSession::CPacket_S2C_GET_AREA_REWARD_INFO_RES::DTI("CPacket_S2C_GET_AREA_REWARD_INFO_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_AREA_REWARD_INFO_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_AREA_REWARD_INFO_RES;
 }
 
@@ -6545,7 +6475,6 @@ inline nUserSession::CPacket_S2C_GET_AREA_SUPPLY_INFO_RES::MyDTI::MyDTI(MT_CTSTR
 nUserSession::CPacket_S2C_GET_AREA_SUPPLY_INFO_RES::MyDTI nUserSession::CPacket_S2C_GET_AREA_SUPPLY_INFO_RES::DTI("CPacket_S2C_GET_AREA_SUPPLY_INFO_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_AREA_SUPPLY_INFO_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_AREA_SUPPLY_INFO_RES;
 }
 
@@ -6592,7 +6521,6 @@ inline nUserSession::CPacket_S2C_GET_AREA_WARP_POINT_LIST_RES::MyDTI::MyDTI(MT_C
 nUserSession::CPacket_S2C_GET_AREA_WARP_POINT_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_AREA_WARP_POINT_LIST_RES::DTI("CPacket_S2C_GET_AREA_WARP_POINT_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_AREA_WARP_POINT_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_AREA_WARP_POINT_LIST_RES;
 }
 
@@ -6723,7 +6651,6 @@ inline nUserSession::CPacket_S2C_GET_CAP_TO_GP_CHANGE_LIST_RES::MyDTI::MyDTI(MT_
 nUserSession::CPacket_S2C_GET_CAP_TO_GP_CHANGE_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_CAP_TO_GP_CHANGE_LIST_RES::DTI("CPacket_S2C_GET_CAP_TO_GP_CHANGE_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_CAP_TO_GP_CHANGE_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_CAP_TO_GP_CHANGE_LIST_RES;
 }
 
@@ -6745,7 +6672,6 @@ inline nUserSession::CPacket_S2C_GET_CHARACTER_ACHIEVEMENT_INFO_NTC::MyDTI::MyDT
 nUserSession::CPacket_S2C_GET_CHARACTER_ACHIEVEMENT_INFO_NTC::MyDTI nUserSession::CPacket_S2C_GET_CHARACTER_ACHIEVEMENT_INFO_NTC::DTI("CPacket_S2C_GET_CHARACTER_ACHIEVEMENT_INFO_NTC", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_CHARACTER_ACHIEVEMENT_INFO_NTC::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_CHARACTER_ACHIEVEMENT_INFO_NTC;
 }
 
@@ -6829,7 +6755,6 @@ inline nUserSession::CPacket_S2C_GET_CHARACTER_EQUIP_LIST_RES::MyDTI::MyDTI(MT_C
 nUserSession::CPacket_S2C_GET_CHARACTER_EQUIP_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_CHARACTER_EQUIP_LIST_RES::DTI("CPacket_S2C_GET_CHARACTER_EQUIP_LIST_RES", &::CPacketDataBase::DTI, 120ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_CHARACTER_EQUIP_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_CHARACTER_EQUIP_LIST_RES;
 }
 
@@ -6851,7 +6776,6 @@ inline nUserSession::CPacket_S2C_GET_CHARACTER_HISTORY_INFO_NTC::MyDTI::MyDTI(MT
 nUserSession::CPacket_S2C_GET_CHARACTER_HISTORY_INFO_NTC::MyDTI nUserSession::CPacket_S2C_GET_CHARACTER_HISTORY_INFO_NTC::DTI("CPacket_S2C_GET_CHARACTER_HISTORY_INFO_NTC", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_CHARACTER_HISTORY_INFO_NTC::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_CHARACTER_HISTORY_INFO_NTC;
 }
 
@@ -6873,7 +6797,6 @@ inline nUserSession::CPacket_S2C_GET_CHARACTER_ORB_DEVOTE_INFO_NTC::MyDTI::MyDTI
 nUserSession::CPacket_S2C_GET_CHARACTER_ORB_DEVOTE_INFO_NTC::MyDTI nUserSession::CPacket_S2C_GET_CHARACTER_ORB_DEVOTE_INFO_NTC::DTI("CPacket_S2C_GET_CHARACTER_ORB_DEVOTE_INFO_NTC", &::CPacketDataBase::DTI, 88ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_CHARACTER_ORB_DEVOTE_INFO_NTC::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_CHARACTER_ORB_DEVOTE_INFO_NTC;
 }
 
@@ -6978,7 +6901,6 @@ inline nUserSession::CPacket_S2C_GET_CHARACTER_SKILL_INFO_NTC::MyDTI::MyDTI(MT_C
 nUserSession::CPacket_S2C_GET_CHARACTER_SKILL_INFO_NTC::MyDTI nUserSession::CPacket_S2C_GET_CHARACTER_SKILL_INFO_NTC::DTI("CPacket_S2C_GET_CHARACTER_SKILL_INFO_NTC", &::CPacketDataBase::DTI, 128ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_CHARACTER_SKILL_INFO_NTC::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_CHARACTER_SKILL_INFO_NTC;
 }
 
@@ -7032,7 +6954,6 @@ inline nUserSession::CPacket_S2C_GET_CHARACTER_STATUS_NTC::MyDTI::MyDTI(MT_CTSTR
 nUserSession::CPacket_S2C_GET_CHARACTER_STATUS_NTC::MyDTI nUserSession::CPacket_S2C_GET_CHARACTER_STATUS_NTC::DTI("CPacket_S2C_GET_CHARACTER_STATUS_NTC", &::CPacketDataBase::DTI, 448ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_CHARACTER_STATUS_NTC::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_CHARACTER_STATUS_NTC;
 }
 
@@ -7075,7 +6996,6 @@ inline nUserSession::CPacket_S2C_GET_COMMUNICATION_SHORTCUT_LIST_RES::MyDTI::MyD
 nUserSession::CPacket_S2C_GET_COMMUNICATION_SHORTCUT_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_COMMUNICATION_SHORTCUT_LIST_RES::DTI("CPacket_S2C_GET_COMMUNICATION_SHORTCUT_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_COMMUNICATION_SHORTCUT_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_COMMUNICATION_SHORTCUT_LIST_RES;
 }
 
@@ -7117,7 +7037,6 @@ inline nUserSession::CPacket_S2C_GET_CRAFT_GRADEUP_RECIPE_RES::MyDTI::MyDTI(MT_C
 nUserSession::CPacket_S2C_GET_CRAFT_GRADEUP_RECIPE_RES::MyDTI nUserSession::CPacket_S2C_GET_CRAFT_GRADEUP_RECIPE_RES::DTI("CPacket_S2C_GET_CRAFT_GRADEUP_RECIPE_RES", &::CPacketDataBase::DTI, 96ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_CRAFT_GRADEUP_RECIPE_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_CRAFT_GRADEUP_RECIPE_RES;
 }
 
@@ -7139,7 +7058,6 @@ inline nUserSession::CPacket_S2C_GET_CRAFT_IR_COLLECTION_VALUE_LIST_RES::MyDTI::
 nUserSession::CPacket_S2C_GET_CRAFT_IR_COLLECTION_VALUE_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_CRAFT_IR_COLLECTION_VALUE_LIST_RES::DTI("CPacket_S2C_GET_CRAFT_IR_COLLECTION_VALUE_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_CRAFT_IR_COLLECTION_VALUE_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_CRAFT_IR_COLLECTION_VALUE_LIST_RES;
 }
 
@@ -7165,7 +7083,6 @@ inline nUserSession::CPacket_S2C_GET_CRAFT_LOCKED_ELEMENT_LIST_RES::MyDTI::MyDTI
 nUserSession::CPacket_S2C_GET_CRAFT_LOCKED_ELEMENT_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_CRAFT_LOCKED_ELEMENT_LIST_RES::DTI("CPacket_S2C_GET_CRAFT_LOCKED_ELEMENT_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_CRAFT_LOCKED_ELEMENT_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_CRAFT_LOCKED_ELEMENT_LIST_RES;
 }
 
@@ -7236,7 +7153,6 @@ inline nUserSession::CPacket_S2C_GET_CRAFT_PRODUCT_RES::MyDTI::MyDTI(MT_CTSTR cl
 nUserSession::CPacket_S2C_GET_CRAFT_PRODUCT_RES::MyDTI nUserSession::CPacket_S2C_GET_CRAFT_PRODUCT_RES::DTI("CPacket_S2C_GET_CRAFT_PRODUCT_RES", &::CPacketDataBase::DTI, 80ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_CRAFT_PRODUCT_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_CRAFT_PRODUCT_RES;
 }
 
@@ -7275,7 +7191,6 @@ inline nUserSession::CPacket_S2C_GET_CRAFT_PROGRESS_LIST_RES::MyDTI::MyDTI(MT_CT
 nUserSession::CPacket_S2C_GET_CRAFT_PROGRESS_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_CRAFT_PROGRESS_LIST_RES::DTI("CPacket_S2C_GET_CRAFT_PROGRESS_LIST_RES", &::CPacketDataBase::DTI, 120ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_CRAFT_PROGRESS_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_CRAFT_PROGRESS_LIST_RES;
 }
 
@@ -7315,7 +7230,6 @@ inline nUserSession::CPacket_S2C_GET_CRAFT_RECIPE_DESIGNATE_RES::MyDTI::MyDTI(MT
 nUserSession::CPacket_S2C_GET_CRAFT_RECIPE_DESIGNATE_RES::MyDTI nUserSession::CPacket_S2C_GET_CRAFT_RECIPE_DESIGNATE_RES::DTI("CPacket_S2C_GET_CRAFT_RECIPE_DESIGNATE_RES", &::CPacketDataBase::DTI, 96ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_CRAFT_RECIPE_DESIGNATE_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_CRAFT_RECIPE_DESIGNATE_RES;
 }
 
@@ -7355,7 +7269,6 @@ inline nUserSession::CPacket_S2C_GET_CRAFT_RECIPE_RES::MyDTI::MyDTI(MT_CTSTR cla
 nUserSession::CPacket_S2C_GET_CRAFT_RECIPE_RES::MyDTI nUserSession::CPacket_S2C_GET_CRAFT_RECIPE_RES::DTI("CPacket_S2C_GET_CRAFT_RECIPE_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_CRAFT_RECIPE_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_CRAFT_RECIPE_RES;
 }
 
@@ -7398,7 +7311,6 @@ inline nUserSession::CPacket_S2C_GET_CRAFT_SETTING_RES::MyDTI::MyDTI(MT_CTSTR cl
 nUserSession::CPacket_S2C_GET_CRAFT_SETTING_RES::MyDTI nUserSession::CPacket_S2C_GET_CRAFT_SETTING_RES::DTI("CPacket_S2C_GET_CRAFT_SETTING_RES", &::CPacketDataBase::DTI, 96ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_CRAFT_SETTING_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_CRAFT_SETTING_RES;
 }
 
@@ -7420,7 +7332,6 @@ inline nUserSession::CPacket_S2C_GET_CURRENT_SET_ABILITY_LIST_RES::MyDTI::MyDTI(
 nUserSession::CPacket_S2C_GET_CURRENT_SET_ABILITY_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_CURRENT_SET_ABILITY_LIST_RES::DTI("CPacket_S2C_GET_CURRENT_SET_ABILITY_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_CURRENT_SET_ABILITY_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_CURRENT_SET_ABILITY_LIST_RES;
 }
 
@@ -7455,7 +7366,6 @@ inline nUserSession::CPacket_S2C_GET_CURRENT_SET_SKILL_LIST_RES::MyDTI::MyDTI(MT
 nUserSession::CPacket_S2C_GET_CURRENT_SET_SKILL_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_CURRENT_SET_SKILL_LIST_RES::DTI("CPacket_S2C_GET_CURRENT_SET_SKILL_LIST_RES", &::CPacketDataBase::DTI, 120ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_CURRENT_SET_SKILL_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_CURRENT_SET_SKILL_LIST_RES;
 }
 
@@ -7481,7 +7391,6 @@ inline nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_BORDER_REWARD_LIST_RES::MyDT
 nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_BORDER_REWARD_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_BORDER_REWARD_LIST_RES::DTI("CPacket_S2C_GET_CYCLE_CONTENTS_BORDER_REWARD_LIST_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_BORDER_REWARD_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_BORDER_REWARD_LIST_RES;
 }
 
@@ -7507,7 +7416,6 @@ inline nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_NEWS_LIST_RES::MyDTI::MyDTI(
 nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_NEWS_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_NEWS_LIST_RES::DTI("CPacket_S2C_GET_CYCLE_CONTENTS_NEWS_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_NEWS_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_NEWS_LIST_RES;
 }
 
@@ -7619,7 +7527,6 @@ inline nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_RANKING_REWARD_LIST_RES::MyD
 nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_RANKING_REWARD_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_RANKING_REWARD_LIST_RES::DTI("CPacket_S2C_GET_CYCLE_CONTENTS_RANKING_REWARD_LIST_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_RANKING_REWARD_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_RANKING_REWARD_LIST_RES;
 }
 
@@ -7663,7 +7570,6 @@ inline nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_REWARD_RES::MyDTI::MyDTI(MT_
 nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_REWARD_RES::MyDTI nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_REWARD_RES::DTI("CPacket_S2C_GET_CYCLE_CONTENTS_REWARD_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_REWARD_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_REWARD_RES;
 }
 
@@ -7685,7 +7591,6 @@ inline nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_SITUATION_INFO_LIST_RES::MyD
 nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_SITUATION_INFO_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_SITUATION_INFO_LIST_RES::DTI("CPacket_S2C_GET_CYCLE_CONTENTS_SITUATION_INFO_LIST_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_SITUATION_INFO_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_SITUATION_INFO_LIST_RES;
 }
 
@@ -7707,7 +7612,6 @@ inline nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_STATE_LIST_RES::MyDTI::MyDTI
 nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_STATE_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_STATE_LIST_RES::DTI("CPacket_S2C_GET_CYCLE_CONTENTS_STATE_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_STATE_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_CYCLE_CONTENTS_STATE_LIST_RES;
 }
 
@@ -7733,7 +7637,6 @@ inline nUserSession::CPacket_S2C_GET_DISPEL_ITEM_LIST_RES::MyDTI::MyDTI(MT_CTSTR
 nUserSession::CPacket_S2C_GET_DISPEL_ITEM_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_DISPEL_ITEM_LIST_RES::DTI("CPacket_S2C_GET_DISPEL_ITEM_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_DISPEL_ITEM_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_DISPEL_ITEM_LIST_RES;
 }
 
@@ -7759,7 +7662,6 @@ inline nUserSession::CPacket_S2C_GET_DISPEL_ITEM_SETTING_RES::MyDTI::MyDTI(MT_CT
 nUserSession::CPacket_S2C_GET_DISPEL_ITEM_SETTING_RES::MyDTI nUserSession::CPacket_S2C_GET_DISPEL_ITEM_SETTING_RES::DTI("CPacket_S2C_GET_DISPEL_ITEM_SETTING_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_DISPEL_ITEM_SETTING_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_DISPEL_ITEM_SETTING_RES;
 }
 
@@ -7802,7 +7704,6 @@ inline nUserSession::CPacket_S2C_GET_DROP_ITEM_LIST_RES::MyDTI::MyDTI(MT_CTSTR c
 nUserSession::CPacket_S2C_GET_DROP_ITEM_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_DROP_ITEM_LIST_RES::DTI("CPacket_S2C_GET_DROP_ITEM_LIST_RES", &::CPacketDataBase::DTI, 88ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_DROP_ITEM_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_DROP_ITEM_LIST_RES;
 }
 
@@ -7841,7 +7742,6 @@ inline nUserSession::CPacket_S2C_GET_DROP_ITEM_RES::MyDTI::MyDTI(MT_CTSTR class_
 nUserSession::CPacket_S2C_GET_DROP_ITEM_RES::MyDTI nUserSession::CPacket_S2C_GET_DROP_ITEM_RES::DTI("CPacket_S2C_GET_DROP_ITEM_RES", &::CPacketDataBase::DTI, 88ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_DROP_ITEM_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_DROP_ITEM_RES;
 }
 
@@ -7878,7 +7778,6 @@ inline nUserSession::CPacket_S2C_GET_DROP_ITEM_SET_LIST_RES::MyDTI::MyDTI(MT_CTS
 nUserSession::CPacket_S2C_GET_DROP_ITEM_SET_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_DROP_ITEM_SET_LIST_RES::DTI("CPacket_S2C_GET_DROP_ITEM_SET_LIST_RES", &::CPacketDataBase::DTI, 80ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_DROP_ITEM_SET_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_DROP_ITEM_SET_LIST_RES;
 }
 
@@ -7973,7 +7872,6 @@ inline nUserSession::CPacket_S2C_GET_ENEMY_SET_LIST_RES::MyDTI::MyDTI(MT_CTSTR c
 nUserSession::CPacket_S2C_GET_ENEMY_SET_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_ENEMY_SET_LIST_RES::DTI("CPacket_S2C_GET_ENEMY_SET_LIST_RES", &::CPacketDataBase::DTI, 160ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_ENEMY_SET_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_ENEMY_SET_LIST_RES;
 }
 
@@ -7995,7 +7893,6 @@ inline nUserSession::CPacket_S2C_GET_EQUIP_PRESET_LIST_RES::MyDTI::MyDTI(MT_CTST
 nUserSession::CPacket_S2C_GET_EQUIP_PRESET_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_EQUIP_PRESET_LIST_RES::DTI("CPacket_S2C_GET_EQUIP_PRESET_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_EQUIP_PRESET_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_EQUIP_PRESET_LIST_RES;
 }
 
@@ -8038,7 +7935,6 @@ inline nUserSession::CPacket_S2C_GET_FAVORITE_PAWN_LIST_RES::MyDTI::MyDTI(MT_CTS
 nUserSession::CPacket_S2C_GET_FAVORITE_PAWN_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_FAVORITE_PAWN_LIST_RES::DTI("CPacket_S2C_GET_FAVORITE_PAWN_LIST_RES", &::CPacketDataBase::DTI, 88ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_FAVORITE_PAWN_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_FAVORITE_PAWN_LIST_RES;
 }
 
@@ -8064,7 +7960,6 @@ inline nUserSession::CPacket_S2C_GET_FAVORITE_WARP_POINT_LIST_RES::MyDTI::MyDTI(
 nUserSession::CPacket_S2C_GET_FAVORITE_WARP_POINT_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_FAVORITE_WARP_POINT_LIST_RES::DTI("CPacket_S2C_GET_FAVORITE_WARP_POINT_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_FAVORITE_WARP_POINT_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_FAVORITE_WARP_POINT_LIST_RES;
 }
 
@@ -8090,7 +7985,6 @@ inline nUserSession::CPacket_S2C_GET_FREE_RENTAL_PAWN_LIST_RES::MyDTI::MyDTI(MT_
 nUserSession::CPacket_S2C_GET_FREE_RENTAL_PAWN_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_FREE_RENTAL_PAWN_LIST_RES::DTI("CPacket_S2C_GET_FREE_RENTAL_PAWN_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_FREE_RENTAL_PAWN_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_FREE_RENTAL_PAWN_LIST_RES;
 }
 
@@ -8199,7 +8093,6 @@ inline nUserSession::CPacket_S2C_GET_GATHERING_ITEM_LIST_RES::MyDTI::MyDTI(MT_CT
 nUserSession::CPacket_S2C_GET_GATHERING_ITEM_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_GATHERING_ITEM_LIST_RES::DTI("CPacket_S2C_GET_GATHERING_ITEM_LIST_RES", &::CPacketDataBase::DTI, 104ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_GATHERING_ITEM_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_GATHERING_ITEM_LIST_RES;
 }
 
@@ -8238,7 +8131,6 @@ inline nUserSession::CPacket_S2C_GET_GATHERING_ITEM_RES::MyDTI::MyDTI(MT_CTSTR c
 nUserSession::CPacket_S2C_GET_GATHERING_ITEM_RES::MyDTI nUserSession::CPacket_S2C_GET_GATHERING_ITEM_RES::DTI("CPacket_S2C_GET_GATHERING_ITEM_RES", &::CPacketDataBase::DTI, 88ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_GATHERING_ITEM_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_GATHERING_ITEM_RES;
 }
 
@@ -8264,7 +8156,6 @@ inline nUserSession::CPacket_S2C_GET_GP_DETAIL_RES::MyDTI::MyDTI(MT_CTSTR class_
 nUserSession::CPacket_S2C_GET_GP_DETAIL_RES::MyDTI nUserSession::CPacket_S2C_GET_GP_DETAIL_RES::DTI("CPacket_S2C_GET_GP_DETAIL_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_GP_DETAIL_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_GP_DETAIL_RES;
 }
 
@@ -8290,7 +8181,6 @@ inline nUserSession::CPacket_S2C_GET_GP_PERIOD_RES::MyDTI::MyDTI(MT_CTSTR class_
 nUserSession::CPacket_S2C_GET_GP_PERIOD_RES::MyDTI nUserSession::CPacket_S2C_GET_GP_PERIOD_RES::DTI("CPacket_S2C_GET_GP_PERIOD_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_GP_PERIOD_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_GP_PERIOD_RES;
 }
 
@@ -8405,7 +8295,6 @@ inline nUserSession::CPacket_S2C_GET_ITEM_SET_LIST_RES::MyDTI::MyDTI(MT_CTSTR cl
 nUserSession::CPacket_S2C_GET_ITEM_SET_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_ITEM_SET_LIST_RES::DTI("CPacket_S2C_GET_ITEM_SET_LIST_RES", &::CPacketDataBase::DTI, 80ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_ITEM_SET_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_ITEM_SET_LIST_RES;
 }
 
@@ -8427,7 +8316,6 @@ inline nUserSession::CPacket_S2C_GET_ITEM_SORTDATA_BIN_RES::MyDTI::MyDTI(MT_CTST
 nUserSession::CPacket_S2C_GET_ITEM_SORTDATA_BIN_RES::MyDTI nUserSession::CPacket_S2C_GET_ITEM_SORTDATA_BIN_RES::DTI("CPacket_S2C_GET_ITEM_SORTDATA_BIN_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_ITEM_SORTDATA_BIN_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_ITEM_SORTDATA_BIN_RES;
 }
 
@@ -8453,7 +8341,6 @@ inline nUserSession::CPacket_S2C_GET_ITEM_STORAGE_INFO_RES::MyDTI::MyDTI(MT_CTST
 nUserSession::CPacket_S2C_GET_ITEM_STORAGE_INFO_RES::MyDTI nUserSession::CPacket_S2C_GET_ITEM_STORAGE_INFO_RES::DTI("CPacket_S2C_GET_ITEM_STORAGE_INFO_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_ITEM_STORAGE_INFO_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_ITEM_STORAGE_INFO_RES;
 }
 
@@ -8521,7 +8408,6 @@ inline nUserSession::CPacket_S2C_GET_JOB_MASTER_ORDER_PROGRESS_RES::MyDTI::MyDTI
 nUserSession::CPacket_S2C_GET_JOB_MASTER_ORDER_PROGRESS_RES::MyDTI nUserSession::CPacket_S2C_GET_JOB_MASTER_ORDER_PROGRESS_RES::DTI("CPacket_S2C_GET_JOB_MASTER_ORDER_PROGRESS_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_JOB_MASTER_ORDER_PROGRESS_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_JOB_MASTER_ORDER_PROGRESS_RES;
 }
 
@@ -8543,7 +8429,6 @@ inline nUserSession::CPacket_S2C_GET_JOB_ORB_TREE_STATUS_LIST_RES::MyDTI::MyDTI(
 nUserSession::CPacket_S2C_GET_JOB_ORB_TREE_STATUS_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_JOB_ORB_TREE_STATUS_LIST_RES::DTI("CPacket_S2C_GET_JOB_ORB_TREE_STATUS_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_JOB_ORB_TREE_STATUS_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_JOB_ORB_TREE_STATUS_LIST_RES;
 }
 
@@ -8569,7 +8454,6 @@ inline nUserSession::CPacket_S2C_GET_LEADER_AREA_RELEASE_LIST_RES::MyDTI::MyDTI(
 nUserSession::CPacket_S2C_GET_LEADER_AREA_RELEASE_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_LEADER_AREA_RELEASE_LIST_RES::DTI("CPacket_S2C_GET_LEADER_AREA_RELEASE_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_LEADER_AREA_RELEASE_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_LEADER_AREA_RELEASE_LIST_RES;
 }
 
@@ -8595,7 +8479,6 @@ inline nUserSession::CPacket_S2C_GET_LEARNED_ABILITY_LIST_RES::MyDTI::MyDTI(MT_C
 nUserSession::CPacket_S2C_GET_LEARNED_ABILITY_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_LEARNED_ABILITY_LIST_RES::DTI("CPacket_S2C_GET_LEARNED_ABILITY_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_LEARNED_ABILITY_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_LEARNED_ABILITY_LIST_RES;
 }
 
@@ -8621,7 +8504,6 @@ inline nUserSession::CPacket_S2C_GET_LEARNED_NORMAL_SKILL_LIST_RES::MyDTI::MyDTI
 nUserSession::CPacket_S2C_GET_LEARNED_NORMAL_SKILL_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_LEARNED_NORMAL_SKILL_LIST_RES::DTI("CPacket_S2C_GET_LEARNED_NORMAL_SKILL_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_LEARNED_NORMAL_SKILL_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_LEARNED_NORMAL_SKILL_LIST_RES;
 }
 
@@ -8647,7 +8529,6 @@ inline nUserSession::CPacket_S2C_GET_LEARNED_SKILL_LIST_RES::MyDTI::MyDTI(MT_CTS
 nUserSession::CPacket_S2C_GET_LEARNED_SKILL_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_LEARNED_SKILL_LIST_RES::DTI("CPacket_S2C_GET_LEARNED_SKILL_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_LEARNED_SKILL_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_LEARNED_SKILL_LIST_RES;
 }
 
@@ -8669,7 +8550,6 @@ inline nUserSession::CPacket_S2C_GET_LEGEND_PAWN_LIST_RES::MyDTI::MyDTI(MT_CTSTR
 nUserSession::CPacket_S2C_GET_LEGEND_PAWN_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_LEGEND_PAWN_LIST_RES::DTI("CPacket_S2C_GET_LEGEND_PAWN_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_LEGEND_PAWN_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_LEGEND_PAWN_LIST_RES;
 }
 
@@ -8717,7 +8597,6 @@ inline nUserSession::CPacket_S2C_GET_LIGHT_QUEST_LIST_RES::MyDTI::MyDTI(MT_CTSTR
 nUserSession::CPacket_S2C_GET_LIGHT_QUEST_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_LIGHT_QUEST_LIST_RES::DTI("CPacket_S2C_GET_LIGHT_QUEST_LIST_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_LIGHT_QUEST_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_LIGHT_QUEST_LIST_RES;
 }
 
@@ -8735,7 +8614,6 @@ inline nUserSession::CPacket_S2C_GET_LIMIT_BREAK_RECIPE_RES::MyDTI::MyDTI(MT_CTS
 nUserSession::CPacket_S2C_GET_LIMIT_BREAK_RECIPE_RES::MyDTI nUserSession::CPacket_S2C_GET_LIMIT_BREAK_RECIPE_RES::DTI("CPacket_S2C_GET_LIMIT_BREAK_RECIPE_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_LIMIT_BREAK_RECIPE_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_LIMIT_BREAK_RECIPE_RES;
 }
 
@@ -8842,7 +8720,6 @@ inline nUserSession::CPacket_S2C_GET_LOST_PAWN_LIST_RES::MyDTI::MyDTI(MT_CTSTR c
 nUserSession::CPacket_S2C_GET_LOST_PAWN_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_LOST_PAWN_LIST_RES::DTI("CPacket_S2C_GET_LOST_PAWN_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_LOST_PAWN_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_LOST_PAWN_LIST_RES;
 }
 
@@ -8868,7 +8745,6 @@ inline nUserSession::CPacket_S2C_GET_LOT_QUEST_LIST_RES::MyDTI::MyDTI(MT_CTSTR c
 nUserSession::CPacket_S2C_GET_LOT_QUEST_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_LOT_QUEST_LIST_RES::DTI("CPacket_S2C_GET_LOT_QUEST_LIST_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_LOT_QUEST_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_LOT_QUEST_LIST_RES;
 }
 
@@ -8936,7 +8812,6 @@ inline nUserSession::CPacket_S2C_GET_MAIN_QUEST_LIST_NOTICE::MyDTI::MyDTI(MT_CTS
 nUserSession::CPacket_S2C_GET_MAIN_QUEST_LIST_NOTICE::MyDTI nUserSession::CPacket_S2C_GET_MAIN_QUEST_LIST_NOTICE::DTI("CPacket_S2C_GET_MAIN_QUEST_LIST_NOTICE", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_MAIN_QUEST_LIST_NOTICE::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_MAIN_QUEST_LIST_NOTICE;
 }
 
@@ -8962,7 +8837,6 @@ inline nUserSession::CPacket_S2C_GET_MAIN_QUEST_LIST_RES::MyDTI::MyDTI(MT_CTSTR 
 nUserSession::CPacket_S2C_GET_MAIN_QUEST_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_MAIN_QUEST_LIST_RES::DTI("CPacket_S2C_GET_MAIN_QUEST_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_MAIN_QUEST_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_MAIN_QUEST_LIST_RES;
 }
 
@@ -9027,7 +8901,6 @@ inline nUserSession::CPacket_S2C_GET_MESSAGE_SET_RES::MyDTI::MyDTI(MT_CTSTR clas
 nUserSession::CPacket_S2C_GET_MESSAGE_SET_RES::MyDTI nUserSession::CPacket_S2C_GET_MESSAGE_SET_RES::DTI("CPacket_S2C_GET_MESSAGE_SET_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_MESSAGE_SET_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_MESSAGE_SET_RES;
 }
 
@@ -9090,7 +8963,6 @@ inline nUserSession::CPacket_S2C_GET_MYPAWN_LIST_RES::MyDTI::MyDTI(MT_CTSTR clas
 nUserSession::CPacket_S2C_GET_MYPAWN_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_MYPAWN_LIST_RES::DTI("CPacket_S2C_GET_MYPAWN_LIST_RES", &::CPacketDataBase::DTI, 80ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_MYPAWN_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_MYPAWN_LIST_RES;
 }
 
@@ -9136,7 +9008,6 @@ inline nUserSession::CPacket_S2C_GET_MY_CHARACTER_PROFILE_RES::MyDTI::MyDTI(MT_C
 nUserSession::CPacket_S2C_GET_MY_CHARACTER_PROFILE_RES::MyDTI nUserSession::CPacket_S2C_GET_MY_CHARACTER_PROFILE_RES::DTI("CPacket_S2C_GET_MY_CHARACTER_PROFILE_RES", &::CPacketDataBase::DTI, 168ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_MY_CHARACTER_PROFILE_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_MY_CHARACTER_PROFILE_RES;
 }
 
@@ -9158,7 +9029,6 @@ inline nUserSession::CPacket_S2C_GET_NORA_PAWN_DATA_RES::MyDTI::MyDTI(MT_CTSTR c
 nUserSession::CPacket_S2C_GET_NORA_PAWN_DATA_RES::MyDTI nUserSession::CPacket_S2C_GET_NORA_PAWN_DATA_RES::DTI("CPacket_S2C_GET_NORA_PAWN_DATA_RES", &::CPacketDataBase::DTI, 232ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_NORA_PAWN_DATA_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_NORA_PAWN_DATA_RES;
 }
 
@@ -9180,7 +9050,6 @@ inline nUserSession::CPacket_S2C_GET_NORA_PAWN_LIST_RES::MyDTI::MyDTI(MT_CTSTR c
 nUserSession::CPacket_S2C_GET_NORA_PAWN_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_NORA_PAWN_LIST_RES::DTI("CPacket_S2C_GET_NORA_PAWN_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_NORA_PAWN_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_NORA_PAWN_LIST_RES;
 }
 
@@ -9206,7 +9075,6 @@ inline nUserSession::CPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_ITEM_RES::My
 nUserSession::CPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_ITEM_RES::MyDTI nUserSession::CPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_ITEM_RES::DTI("CPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_ITEM_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_ITEM_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_ITEM_RES;
 }
 
@@ -9253,7 +9121,6 @@ inline nUserSession::CPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_LIST_RES::My
 nUserSession::CPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_LIST_RES::DTI("CPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_LIST_RES", &::CPacketDataBase::DTI, 88ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_LIST_RES;
 }
 
@@ -9275,7 +9142,6 @@ inline nUserSession::CPacket_S2C_GET_OFFICIAL_PAWN_LIST_RES::MyDTI::MyDTI(MT_CTS
 nUserSession::CPacket_S2C_GET_OFFICIAL_PAWN_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_OFFICIAL_PAWN_LIST_RES::DTI("CPacket_S2C_GET_OFFICIAL_PAWN_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_OFFICIAL_PAWN_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_OFFICIAL_PAWN_LIST_RES;
 }
 
@@ -9586,7 +9452,6 @@ inline nUserSession::CPacket_S2C_GET_PAWN_CURRENT_SET_ABILITY_LIST_RES::MyDTI::M
 nUserSession::CPacket_S2C_GET_PAWN_CURRENT_SET_ABILITY_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_PAWN_CURRENT_SET_ABILITY_LIST_RES::DTI("CPacket_S2C_GET_PAWN_CURRENT_SET_ABILITY_LIST_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_PAWN_CURRENT_SET_ABILITY_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_PAWN_CURRENT_SET_ABILITY_LIST_RES;
 }
 
@@ -9604,7 +9469,6 @@ inline nUserSession::CPacket_S2C_GET_PAWN_CURRENT_SET_SKILL_LIST_RES::MyDTI::MyD
 nUserSession::CPacket_S2C_GET_PAWN_CURRENT_SET_SKILL_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_PAWN_CURRENT_SET_SKILL_LIST_RES::DTI("CPacket_S2C_GET_PAWN_CURRENT_SET_SKILL_LIST_RES", &::CPacketDataBase::DTI, 128ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_PAWN_CURRENT_SET_SKILL_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_PAWN_CURRENT_SET_SKILL_LIST_RES;
 }
 
@@ -9639,7 +9503,6 @@ inline nUserSession::CPacket_S2C_GET_PAWN_EQUIP_LIST_RES::MyDTI::MyDTI(MT_CTSTR 
 nUserSession::CPacket_S2C_GET_PAWN_EQUIP_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_PAWN_EQUIP_LIST_RES::DTI("CPacket_S2C_GET_PAWN_EQUIP_LIST_RES", &::CPacketDataBase::DTI, 96ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_PAWN_EQUIP_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_PAWN_EQUIP_LIST_RES;
 }
 
@@ -9661,7 +9524,6 @@ inline nUserSession::CPacket_S2C_GET_PAWN_HISTORY_INFO_NTC::MyDTI::MyDTI(MT_CTST
 nUserSession::CPacket_S2C_GET_PAWN_HISTORY_INFO_NTC::MyDTI nUserSession::CPacket_S2C_GET_PAWN_HISTORY_INFO_NTC::DTI("CPacket_S2C_GET_PAWN_HISTORY_INFO_NTC", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_PAWN_HISTORY_INFO_NTC::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_PAWN_HISTORY_INFO_NTC;
 }
 
@@ -9683,7 +9545,6 @@ inline nUserSession::CPacket_S2C_GET_PAWN_HISTORY_LIST_RES::MyDTI::MyDTI(MT_CTST
 nUserSession::CPacket_S2C_GET_PAWN_HISTORY_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_PAWN_HISTORY_LIST_RES::DTI("CPacket_S2C_GET_PAWN_HISTORY_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_PAWN_HISTORY_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_PAWN_HISTORY_LIST_RES;
 }
 
@@ -9709,7 +9570,6 @@ inline nUserSession::CPacket_S2C_GET_PAWN_LEARNED_ABILITY_LIST_RES::MyDTI::MyDTI
 nUserSession::CPacket_S2C_GET_PAWN_LEARNED_ABILITY_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_PAWN_LEARNED_ABILITY_LIST_RES::DTI("CPacket_S2C_GET_PAWN_LEARNED_ABILITY_LIST_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_PAWN_LEARNED_ABILITY_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_PAWN_LEARNED_ABILITY_LIST_RES;
 }
 
@@ -9735,7 +9595,6 @@ inline nUserSession::CPacket_S2C_GET_PAWN_LEARNED_NORMAL_SKILL_LIST_RES::MyDTI::
 nUserSession::CPacket_S2C_GET_PAWN_LEARNED_NORMAL_SKILL_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_PAWN_LEARNED_NORMAL_SKILL_LIST_RES::DTI("CPacket_S2C_GET_PAWN_LEARNED_NORMAL_SKILL_LIST_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_PAWN_LEARNED_NORMAL_SKILL_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_PAWN_LEARNED_NORMAL_SKILL_LIST_RES;
 }
 
@@ -9761,7 +9620,6 @@ inline nUserSession::CPacket_S2C_GET_PAWN_LEARNED_SKILL_LIST_RES::MyDTI::MyDTI(M
 nUserSession::CPacket_S2C_GET_PAWN_LEARNED_SKILL_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_PAWN_LEARNED_SKILL_LIST_RES::DTI("CPacket_S2C_GET_PAWN_LEARNED_SKILL_LIST_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_PAWN_LEARNED_SKILL_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_PAWN_LEARNED_SKILL_LIST_RES;
 }
 
@@ -9801,7 +9659,6 @@ inline nUserSession::CPacket_S2C_GET_PAWN_ORB_DEVOTE_INFO_NTC::MyDTI::MyDTI(MT_C
 nUserSession::CPacket_S2C_GET_PAWN_ORB_DEVOTE_INFO_NTC::MyDTI nUserSession::CPacket_S2C_GET_PAWN_ORB_DEVOTE_INFO_NTC::DTI("CPacket_S2C_GET_PAWN_ORB_DEVOTE_INFO_NTC", &::CPacketDataBase::DTI, 96ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_PAWN_ORB_DEVOTE_INFO_NTC::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_PAWN_ORB_DEVOTE_INFO_NTC;
 }
 
@@ -9849,7 +9706,6 @@ inline nUserSession::CPacket_S2C_GET_PAWN_RELEASE_ORB_ELEMENT_LIST_RES::MyDTI::M
 nUserSession::CPacket_S2C_GET_PAWN_RELEASE_ORB_ELEMENT_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_PAWN_RELEASE_ORB_ELEMENT_LIST_RES::DTI("CPacket_S2C_GET_PAWN_RELEASE_ORB_ELEMENT_LIST_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_PAWN_RELEASE_ORB_ELEMENT_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_PAWN_RELEASE_ORB_ELEMENT_LIST_RES;
 }
 
@@ -9875,7 +9731,6 @@ inline nUserSession::CPacket_S2C_GET_PAWN_SET_ABILITY_LIST_RES::MyDTI::MyDTI(MT_
 nUserSession::CPacket_S2C_GET_PAWN_SET_ABILITY_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_PAWN_SET_ABILITY_LIST_RES::DTI("CPacket_S2C_GET_PAWN_SET_ABILITY_LIST_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_PAWN_SET_ABILITY_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_PAWN_SET_ABILITY_LIST_RES;
 }
 
@@ -9901,7 +9756,6 @@ inline nUserSession::CPacket_S2C_GET_PAWN_SET_SKILL_LIST_RES::MyDTI::MyDTI(MT_CT
 nUserSession::CPacket_S2C_GET_PAWN_SET_SKILL_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_PAWN_SET_SKILL_LIST_RES::DTI("CPacket_S2C_GET_PAWN_SET_SKILL_LIST_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_PAWN_SET_SKILL_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_PAWN_SET_SKILL_LIST_RES;
 }
 
@@ -9940,7 +9794,6 @@ inline nUserSession::CPacket_S2C_GET_PAWN_TOTAL_SCORE_INFO_NTC::MyDTI::MyDTI(MT_
 nUserSession::CPacket_S2C_GET_PAWN_TOTAL_SCORE_INFO_NTC::MyDTI nUserSession::CPacket_S2C_GET_PAWN_TOTAL_SCORE_INFO_NTC::DTI("CPacket_S2C_GET_PAWN_TOTAL_SCORE_INFO_NTC", &::CPacketDataBase::DTI, 88ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_PAWN_TOTAL_SCORE_INFO_NTC::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_PAWN_TOTAL_SCORE_INFO_NTC;
 }
 
@@ -9983,7 +9836,6 @@ inline nUserSession::CPacket_S2C_GET_PAWN_TOTAL_SCORE_RES::MyDTI::MyDTI(MT_CTSTR
 nUserSession::CPacket_S2C_GET_PAWN_TOTAL_SCORE_RES::MyDTI nUserSession::CPacket_S2C_GET_PAWN_TOTAL_SCORE_RES::DTI("CPacket_S2C_GET_PAWN_TOTAL_SCORE_RES", &::CPacketDataBase::DTI, 88ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_PAWN_TOTAL_SCORE_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_PAWN_TOTAL_SCORE_RES;
 }
 
@@ -10030,7 +9882,6 @@ inline nUserSession::CPacket_S2C_GET_PLAY_POINT_LIST_RES::MyDTI::MyDTI(MT_CTSTR 
 nUserSession::CPacket_S2C_GET_PLAY_POINT_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_PLAY_POINT_LIST_RES::DTI("CPacket_S2C_GET_PLAY_POINT_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_PLAY_POINT_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_PLAY_POINT_LIST_RES;
 }
 
@@ -10052,7 +9903,6 @@ inline nUserSession::CPacket_S2C_GET_POST_ITEM_LIST_RES::MyDTI::MyDTI(MT_CTSTR c
 nUserSession::CPacket_S2C_GET_POST_ITEM_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_POST_ITEM_LIST_RES::DTI("CPacket_S2C_GET_POST_ITEM_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_POST_ITEM_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_POST_ITEM_LIST_RES;
 }
 
@@ -10078,7 +9928,6 @@ inline nUserSession::CPacket_S2C_GET_PRESET_ABILITY_LIST_RES::MyDTI::MyDTI(MT_CT
 nUserSession::CPacket_S2C_GET_PRESET_ABILITY_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_PRESET_ABILITY_LIST_RES::DTI("CPacket_S2C_GET_PRESET_ABILITY_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_PRESET_ABILITY_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_PRESET_ABILITY_LIST_RES;
 }
 
@@ -10104,7 +9953,6 @@ inline nUserSession::CPacket_S2C_GET_PRIORITY_QUEST_RES::MyDTI::MyDTI(MT_CTSTR c
 nUserSession::CPacket_S2C_GET_PRIORITY_QUEST_RES::MyDTI nUserSession::CPacket_S2C_GET_PRIORITY_QUEST_RES::DTI("CPacket_S2C_GET_PRIORITY_QUEST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_PRIORITY_QUEST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_PRIORITY_QUEST_RES;
 }
 
@@ -10151,7 +9999,6 @@ inline nUserSession::CPacket_S2C_GET_QUEST_DETAIL_LIST_RES::MyDTI::MyDTI(MT_CTST
 nUserSession::CPacket_S2C_GET_QUEST_DETAIL_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_QUEST_DETAIL_LIST_RES::DTI("CPacket_S2C_GET_QUEST_DETAIL_LIST_RES", &::CPacketDataBase::DTI, 136ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_QUEST_DETAIL_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_QUEST_DETAIL_LIST_RES;
 }
 
@@ -10198,7 +10045,6 @@ inline nUserSession::CPacket_S2C_GET_QUEST_PARTY_BONUS_LIST_RES::MyDTI::MyDTI(MT
 nUserSession::CPacket_S2C_GET_QUEST_PARTY_BONUS_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_QUEST_PARTY_BONUS_LIST_RES::DTI("CPacket_S2C_GET_QUEST_PARTY_BONUS_LIST_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_QUEST_PARTY_BONUS_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_QUEST_PARTY_BONUS_LIST_RES;
 }
 
@@ -10291,7 +10137,6 @@ inline nUserSession::CPacket_S2C_GET_RECOMMENDED_QUEST_INFO_LIST_RES::MyDTI::MyD
 nUserSession::CPacket_S2C_GET_RECOMMENDED_QUEST_INFO_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_RECOMMENDED_QUEST_INFO_LIST_RES::DTI("CPacket_S2C_GET_RECOMMENDED_QUEST_INFO_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_RECOMMENDED_QUEST_INFO_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_RECOMMENDED_QUEST_INFO_LIST_RES;
 }
 
@@ -10339,7 +10184,6 @@ inline nUserSession::CPacket_S2C_GET_REGISTERED_PAWN_LIST_BY_CHARACTER_RES::MyDT
 nUserSession::CPacket_S2C_GET_REGISTERED_PAWN_LIST_BY_CHARACTER_RES::MyDTI nUserSession::CPacket_S2C_GET_REGISTERED_PAWN_LIST_BY_CHARACTER_RES::DTI("CPacket_S2C_GET_REGISTERED_PAWN_LIST_BY_CHARACTER_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_REGISTERED_PAWN_LIST_BY_CHARACTER_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_REGISTERED_PAWN_LIST_BY_CHARACTER_RES;
 }
 
@@ -10361,7 +10205,6 @@ inline nUserSession::CPacket_S2C_GET_REGISTERED_PAWN_LIST_RES::MyDTI::MyDTI(MT_C
 nUserSession::CPacket_S2C_GET_REGISTERED_PAWN_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_REGISTERED_PAWN_LIST_RES::DTI("CPacket_S2C_GET_REGISTERED_PAWN_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_REGISTERED_PAWN_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_REGISTERED_PAWN_LIST_RES;
 }
 
@@ -10387,7 +10230,6 @@ inline nUserSession::CPacket_S2C_GET_RELEASE_ABILITY_LIST_RES::MyDTI::MyDTI(MT_C
 nUserSession::CPacket_S2C_GET_RELEASE_ABILITY_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_RELEASE_ABILITY_LIST_RES::DTI("CPacket_S2C_GET_RELEASE_ABILITY_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_RELEASE_ABILITY_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_RELEASE_ABILITY_LIST_RES;
 }
 
@@ -10413,7 +10255,6 @@ inline nUserSession::CPacket_S2C_GET_RELEASE_ORB_ELEMENT_LIST_RES::MyDTI::MyDTI(
 nUserSession::CPacket_S2C_GET_RELEASE_ORB_ELEMENT_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_RELEASE_ORB_ELEMENT_LIST_RES::DTI("CPacket_S2C_GET_RELEASE_ORB_ELEMENT_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_RELEASE_ORB_ELEMENT_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_RELEASE_ORB_ELEMENT_LIST_RES;
 }
 
@@ -10439,7 +10280,6 @@ inline nUserSession::CPacket_S2C_GET_RELEASE_SKILL_LIST_RES::MyDTI::MyDTI(MT_CTS
 nUserSession::CPacket_S2C_GET_RELEASE_SKILL_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_RELEASE_SKILL_LIST_RES::DTI("CPacket_S2C_GET_RELEASE_SKILL_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_RELEASE_SKILL_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_RELEASE_SKILL_LIST_RES;
 }
 
@@ -10508,7 +10348,6 @@ inline nUserSession::CPacket_S2C_GET_RENTED_PAWN_LIST_RES::MyDTI::MyDTI(MT_CTSTR
 nUserSession::CPacket_S2C_GET_RENTED_PAWN_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_RENTED_PAWN_LIST_RES::DTI("CPacket_S2C_GET_RENTED_PAWN_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_RENTED_PAWN_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_RENTED_PAWN_LIST_RES;
 }
 
@@ -10643,7 +10482,6 @@ inline nUserSession::CPacket_S2C_GET_REWARD_BOX_LIST_RES::MyDTI::MyDTI(MT_CTSTR 
 nUserSession::CPacket_S2C_GET_REWARD_BOX_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_REWARD_BOX_LIST_RES::DTI("CPacket_S2C_GET_REWARD_BOX_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_REWARD_BOX_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_REWARD_BOX_LIST_RES;
 }
 
@@ -10669,7 +10507,6 @@ inline nUserSession::CPacket_S2C_GET_SCREEN_SHOT_CATEGORY_RES::MyDTI::MyDTI(MT_C
 nUserSession::CPacket_S2C_GET_SCREEN_SHOT_CATEGORY_RES::MyDTI nUserSession::CPacket_S2C_GET_SCREEN_SHOT_CATEGORY_RES::DTI("CPacket_S2C_GET_SCREEN_SHOT_CATEGORY_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_SCREEN_SHOT_CATEGORY_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_SCREEN_SHOT_CATEGORY_RES;
 }
 
@@ -10695,7 +10532,6 @@ inline nUserSession::CPacket_S2C_GET_SERVER_LIST_RES::MyDTI::MyDTI(MT_CTSTR clas
 nUserSession::CPacket_S2C_GET_SERVER_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_SERVER_LIST_RES::DTI("CPacket_S2C_GET_SERVER_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_SERVER_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_SERVER_LIST_RES;
 }
 
@@ -10721,7 +10557,6 @@ inline nUserSession::CPacket_S2C_GET_SET_ABILITY_LIST_RES::MyDTI::MyDTI(MT_CTSTR
 nUserSession::CPacket_S2C_GET_SET_ABILITY_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_SET_ABILITY_LIST_RES::DTI("CPacket_S2C_GET_SET_ABILITY_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_SET_ABILITY_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_SET_ABILITY_LIST_RES;
 }
 
@@ -10788,7 +10623,6 @@ inline nUserSession::CPacket_S2C_GET_SET_QUEST_INFO_LIST_RES::MyDTI::MyDTI(MT_CT
 nUserSession::CPacket_S2C_GET_SET_QUEST_INFO_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_SET_QUEST_INFO_LIST_RES::DTI("CPacket_S2C_GET_SET_QUEST_INFO_LIST_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_SET_QUEST_INFO_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_SET_QUEST_INFO_LIST_RES;
 }
 
@@ -10814,7 +10648,6 @@ inline nUserSession::CPacket_S2C_GET_SET_QUEST_LIST_NOTICE::MyDTI::MyDTI(MT_CTST
 nUserSession::CPacket_S2C_GET_SET_QUEST_LIST_NOTICE::MyDTI nUserSession::CPacket_S2C_GET_SET_QUEST_LIST_NOTICE::DTI("CPacket_S2C_GET_SET_QUEST_LIST_NOTICE", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_SET_QUEST_LIST_NOTICE::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_SET_QUEST_LIST_NOTICE;
 }
 
@@ -10840,7 +10673,6 @@ inline nUserSession::CPacket_S2C_GET_SET_QUEST_LIST_RES::MyDTI::MyDTI(MT_CTSTR c
 nUserSession::CPacket_S2C_GET_SET_QUEST_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_SET_QUEST_LIST_RES::DTI("CPacket_S2C_GET_SET_QUEST_LIST_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_SET_QUEST_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_SET_QUEST_LIST_RES;
 }
 
@@ -10866,7 +10698,6 @@ inline nUserSession::CPacket_S2C_GET_SET_QUEST_OPEN_DATE_LIST_RES::MyDTI::MyDTI(
 nUserSession::CPacket_S2C_GET_SET_QUEST_OPEN_DATE_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_SET_QUEST_OPEN_DATE_LIST_RES::DTI("CPacket_S2C_GET_SET_QUEST_OPEN_DATE_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_SET_QUEST_OPEN_DATE_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_SET_QUEST_OPEN_DATE_LIST_RES;
 }
 
@@ -10892,7 +10723,6 @@ inline nUserSession::CPacket_S2C_GET_SET_SKILL_LIST_RES::MyDTI::MyDTI(MT_CTSTR c
 nUserSession::CPacket_S2C_GET_SET_SKILL_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_SET_SKILL_LIST_RES::DTI("CPacket_S2C_GET_SET_SKILL_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_SET_SKILL_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_SET_SKILL_LIST_RES;
 }
 
@@ -10918,7 +10748,6 @@ inline nUserSession::CPacket_S2C_GET_SHOP_GOODS_LIST_RES::MyDTI::MyDTI(MT_CTSTR 
 nUserSession::CPacket_S2C_GET_SHOP_GOODS_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_SHOP_GOODS_LIST_RES::DTI("CPacket_S2C_GET_SHOP_GOODS_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_SHOP_GOODS_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_SHOP_GOODS_LIST_RES;
 }
 
@@ -10940,7 +10769,6 @@ inline nUserSession::CPacket_S2C_GET_SHORTCUT_LIST_RES::MyDTI::MyDTI(MT_CTSTR cl
 nUserSession::CPacket_S2C_GET_SHORTCUT_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_SHORTCUT_LIST_RES::DTI("CPacket_S2C_GET_SHORTCUT_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_SHORTCUT_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_SHORTCUT_LIST_RES;
 }
 
@@ -10966,7 +10794,6 @@ inline nUserSession::CPacket_S2C_GET_SPOT_INFO_LIST_RES::MyDTI::MyDTI(MT_CTSTR c
 nUserSession::CPacket_S2C_GET_SPOT_INFO_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_SPOT_INFO_LIST_RES::DTI("CPacket_S2C_GET_SPOT_INFO_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_SPOT_INFO_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_SPOT_INFO_LIST_RES;
 }
 
@@ -10988,7 +10815,6 @@ inline nUserSession::CPacket_S2C_GET_STAGE_LIST_RES::MyDTI::MyDTI(MT_CTSTR class
 nUserSession::CPacket_S2C_GET_STAGE_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_STAGE_LIST_RES::DTI("CPacket_S2C_GET_STAGE_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_STAGE_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_STAGE_LIST_RES;
 }
 
@@ -11035,7 +10861,6 @@ inline nUserSession::CPacket_S2C_GET_STORAGE_ITEM_LIST_RES::MyDTI::MyDTI(MT_CTST
 nUserSession::CPacket_S2C_GET_STORAGE_ITEM_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_STORAGE_ITEM_LIST_RES::DTI("CPacket_S2C_GET_STORAGE_ITEM_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_STORAGE_ITEM_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_STORAGE_ITEM_LIST_RES;
 }
 
@@ -11061,7 +10886,6 @@ inline nUserSession::CPacket_S2C_GET_TIME_LIMITED_QUEST_LIST_RES::MyDTI::MyDTI(M
 nUserSession::CPacket_S2C_GET_TIME_LIMITED_QUEST_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_TIME_LIMITED_QUEST_LIST_RES::DTI("CPacket_S2C_GET_TIME_LIMITED_QUEST_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_TIME_LIMITED_QUEST_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_TIME_LIMITED_QUEST_LIST_RES;
 }
 
@@ -11087,7 +10911,6 @@ inline nUserSession::CPacket_S2C_GET_TUTORIAL_QUEST_LIST_RES::MyDTI::MyDTI(MT_CT
 nUserSession::CPacket_S2C_GET_TUTORIAL_QUEST_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_TUTORIAL_QUEST_LIST_RES::DTI("CPacket_S2C_GET_TUTORIAL_QUEST_LIST_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_TUTORIAL_QUEST_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_TUTORIAL_QUEST_LIST_RES;
 }
 
@@ -11153,7 +10976,6 @@ inline nUserSession::CPacket_S2C_GET_USER_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_
 nUserSession::CPacket_S2C_GET_USER_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_USER_LIST_RES::DTI("CPacket_S2C_GET_USER_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_USER_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_USER_LIST_RES;
 }
 
@@ -11179,7 +11001,6 @@ inline nUserSession::CPacket_S2C_GET_WARP_POINT_LIST_RES::MyDTI::MyDTI(MT_CTSTR 
 nUserSession::CPacket_S2C_GET_WARP_POINT_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_WARP_POINT_LIST_RES::DTI("CPacket_S2C_GET_WARP_POINT_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_WARP_POINT_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_WARP_POINT_LIST_RES;
 }
 
@@ -11227,7 +11048,6 @@ inline nUserSession::CPacket_S2C_GET_WORLD_MANAGE_QUEST_LIST_NOTICE::MyDTI::MyDT
 nUserSession::CPacket_S2C_GET_WORLD_MANAGE_QUEST_LIST_NOTICE::MyDTI nUserSession::CPacket_S2C_GET_WORLD_MANAGE_QUEST_LIST_NOTICE::DTI("CPacket_S2C_GET_WORLD_MANAGE_QUEST_LIST_NOTICE", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_WORLD_MANAGE_QUEST_LIST_NOTICE::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_WORLD_MANAGE_QUEST_LIST_NOTICE;
 }
 
@@ -11253,7 +11073,6 @@ inline nUserSession::CPacket_S2C_GET_WORLD_MANAGE_QUEST_LIST_RES::MyDTI::MyDTI(M
 nUserSession::CPacket_S2C_GET_WORLD_MANAGE_QUEST_LIST_RES::MyDTI nUserSession::CPacket_S2C_GET_WORLD_MANAGE_QUEST_LIST_RES::DTI("CPacket_S2C_GET_WORLD_MANAGE_QUEST_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GET_WORLD_MANAGE_QUEST_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GET_WORLD_MANAGE_QUEST_LIST_RES;
 }
 
@@ -11342,7 +11161,6 @@ inline nUserSession::CPacket_S2C_GP_COURSE_GET_AVAILABLE_LIST_RES::MyDTI::MyDTI(
 nUserSession::CPacket_S2C_GP_COURSE_GET_AVAILABLE_LIST_RES::MyDTI nUserSession::CPacket_S2C_GP_COURSE_GET_AVAILABLE_LIST_RES::DTI("CPacket_S2C_GP_COURSE_GET_AVAILABLE_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GP_COURSE_GET_AVAILABLE_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GP_COURSE_GET_AVAILABLE_LIST_RES;
 }
 
@@ -11368,7 +11186,6 @@ inline nUserSession::CPacket_S2C_GP_COURSE_GET_VALID_LIST_RES::MyDTI::MyDTI(MT_C
 nUserSession::CPacket_S2C_GP_COURSE_GET_VALID_LIST_RES::MyDTI nUserSession::CPacket_S2C_GP_COURSE_GET_VALID_LIST_RES::DTI("CPacket_S2C_GP_COURSE_GET_VALID_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GP_COURSE_GET_VALID_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GP_COURSE_GET_VALID_LIST_RES;
 }
 
@@ -11508,7 +11325,6 @@ inline nUserSession::CPacket_S2C_GP_EDIT_GET_VOICE_LIST_RES::MyDTI::MyDTI(MT_CTS
 nUserSession::CPacket_S2C_GP_EDIT_GET_VOICE_LIST_RES::MyDTI nUserSession::CPacket_S2C_GP_EDIT_GET_VOICE_LIST_RES::DTI("CPacket_S2C_GP_EDIT_GET_VOICE_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GP_EDIT_GET_VOICE_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GP_EDIT_GET_VOICE_LIST_RES;
 }
 
@@ -11530,7 +11346,6 @@ inline nUserSession::CPacket_S2C_GP_EDIT_VOICE_GET_BUY_HISTORY_RES::MyDTI::MyDTI
 nUserSession::CPacket_S2C_GP_EDIT_VOICE_GET_BUY_HISTORY_RES::MyDTI nUserSession::CPacket_S2C_GP_EDIT_VOICE_GET_BUY_HISTORY_RES::DTI("CPacket_S2C_GP_EDIT_VOICE_GET_BUY_HISTORY_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GP_EDIT_VOICE_GET_BUY_HISTORY_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GP_EDIT_VOICE_GET_BUY_HISTORY_RES;
 }
 
@@ -11638,7 +11453,6 @@ inline nUserSession::CPacket_S2C_GP_SHOP_DISPLAY_GET_LINEUP_RES::MyDTI::MyDTI(MT
 nUserSession::CPacket_S2C_GP_SHOP_DISPLAY_GET_LINEUP_RES::MyDTI nUserSession::CPacket_S2C_GP_SHOP_DISPLAY_GET_LINEUP_RES::DTI("CPacket_S2C_GP_SHOP_DISPLAY_GET_LINEUP_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GP_SHOP_DISPLAY_GET_LINEUP_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GP_SHOP_DISPLAY_GET_LINEUP_RES;
 }
 
@@ -11664,7 +11478,6 @@ inline nUserSession::CPacket_S2C_GP_SHOP_DISPLAY_GET_TYPE_RES::MyDTI::MyDTI(MT_C
 nUserSession::CPacket_S2C_GP_SHOP_DISPLAY_GET_TYPE_RES::MyDTI nUserSession::CPacket_S2C_GP_SHOP_DISPLAY_GET_TYPE_RES::DTI("CPacket_S2C_GP_SHOP_DISPLAY_GET_TYPE_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GP_SHOP_DISPLAY_GET_TYPE_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GP_SHOP_DISPLAY_GET_TYPE_RES;
 }
 
@@ -11690,7 +11503,6 @@ inline nUserSession::CPacket_S2C_GP_SHOP_GET_BUY_HISTORY_RES::MyDTI::MyDTI(MT_CT
 nUserSession::CPacket_S2C_GP_SHOP_GET_BUY_HISTORY_RES::MyDTI nUserSession::CPacket_S2C_GP_SHOP_GET_BUY_HISTORY_RES::DTI("CPacket_S2C_GP_SHOP_GET_BUY_HISTORY_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GP_SHOP_GET_BUY_HISTORY_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GP_SHOP_GET_BUY_HISTORY_RES;
 }
 
@@ -11737,7 +11549,6 @@ inline nUserSession::CPacket_S2C_GP_SHOP_GET_COURSE_LINEUP_RES::MyDTI::MyDTI(MT_
 nUserSession::CPacket_S2C_GP_SHOP_GET_COURSE_LINEUP_RES::MyDTI nUserSession::CPacket_S2C_GP_SHOP_GET_COURSE_LINEUP_RES::DTI("CPacket_S2C_GP_SHOP_GET_COURSE_LINEUP_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GP_SHOP_GET_COURSE_LINEUP_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GP_SHOP_GET_COURSE_LINEUP_RES;
 }
 
@@ -11759,7 +11570,6 @@ inline nUserSession::CPacket_S2C_GP_SHOP_GET_ITEM_LINEUP_RES::MyDTI::MyDTI(MT_CT
 nUserSession::CPacket_S2C_GP_SHOP_GET_ITEM_LINEUP_RES::MyDTI nUserSession::CPacket_S2C_GP_SHOP_GET_ITEM_LINEUP_RES::DTI("CPacket_S2C_GP_SHOP_GET_ITEM_LINEUP_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GP_SHOP_GET_ITEM_LINEUP_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GP_SHOP_GET_ITEM_LINEUP_RES;
 }
 
@@ -11781,7 +11591,6 @@ inline nUserSession::CPacket_S2C_GP_SHOP_GET_PAWN_LINEUP_RES::MyDTI::MyDTI(MT_CT
 nUserSession::CPacket_S2C_GP_SHOP_GET_PAWN_LINEUP_RES::MyDTI nUserSession::CPacket_S2C_GP_SHOP_GET_PAWN_LINEUP_RES::DTI("CPacket_S2C_GP_SHOP_GET_PAWN_LINEUP_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GP_SHOP_GET_PAWN_LINEUP_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GP_SHOP_GET_PAWN_LINEUP_RES;
 }
 
@@ -11799,7 +11608,6 @@ inline nUserSession::CPacket_S2C_GP_SHOP_GET_PAWN_VOICE_LINEUP_RES::MyDTI::MyDTI
 nUserSession::CPacket_S2C_GP_SHOP_GET_PAWN_VOICE_LINEUP_RES::MyDTI nUserSession::CPacket_S2C_GP_SHOP_GET_PAWN_VOICE_LINEUP_RES::DTI("CPacket_S2C_GP_SHOP_GET_PAWN_VOICE_LINEUP_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GP_SHOP_GET_PAWN_VOICE_LINEUP_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GP_SHOP_GET_PAWN_VOICE_LINEUP_RES;
 }
 
@@ -11817,7 +11625,6 @@ inline nUserSession::CPacket_S2C_GP_SHOP_GET_PICKUP_RES::MyDTI::MyDTI(MT_CTSTR c
 nUserSession::CPacket_S2C_GP_SHOP_GET_PICKUP_RES::MyDTI nUserSession::CPacket_S2C_GP_SHOP_GET_PICKUP_RES::DTI("CPacket_S2C_GP_SHOP_GET_PICKUP_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_GP_SHOP_GET_PICKUP_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_GP_SHOP_GET_PICKUP_RES;
 }
 
@@ -12060,7 +11867,6 @@ inline nUserSession::CPacket_S2C_Get_OM_INSTANT_KEY_VALUE_ALL_RES::MyDTI::MyDTI(
 nUserSession::CPacket_S2C_Get_OM_INSTANT_KEY_VALUE_ALL_RES::MyDTI nUserSession::CPacket_S2C_Get_OM_INSTANT_KEY_VALUE_ALL_RES::DTI("CPacket_S2C_Get_OM_INSTANT_KEY_VALUE_ALL_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_Get_OM_INSTANT_KEY_VALUE_ALL_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_Get_OM_INSTANT_KEY_VALUE_ALL_RES;
 }
 
@@ -12192,7 +11998,6 @@ inline nUserSession::CPacket_S2C_JOB_VALUE_SHOP_GET_LINEUP_RES::MyDTI::MyDTI(MT_
 nUserSession::CPacket_S2C_JOB_VALUE_SHOP_GET_LINEUP_RES::MyDTI nUserSession::CPacket_S2C_JOB_VALUE_SHOP_GET_LINEUP_RES::DTI("CPacket_S2C_JOB_VALUE_SHOP_GET_LINEUP_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_JOB_VALUE_SHOP_GET_LINEUP_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_JOB_VALUE_SHOP_GET_LINEUP_RES;
 }
 
@@ -12815,7 +12620,6 @@ inline nUserSession::CPacket_S2C_LOBBY_JOIN_RES::MyDTI::MyDTI(MT_CTSTR class_nam
 nUserSession::CPacket_S2C_LOBBY_JOIN_RES::MyDTI nUserSession::CPacket_S2C_LOBBY_JOIN_RES::DTI("CPacket_S2C_LOBBY_JOIN_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_LOBBY_JOIN_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_LOBBY_JOIN_RES;
 }
 
@@ -13018,7 +12822,6 @@ inline nUserSession::CPacket_S2C_MAIL_GET_LIST_DATA_RES::MyDTI::MyDTI(MT_CTSTR c
 nUserSession::CPacket_S2C_MAIL_GET_LIST_DATA_RES::MyDTI nUserSession::CPacket_S2C_MAIL_GET_LIST_DATA_RES::DTI("CPacket_S2C_MAIL_GET_LIST_DATA_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_MAIL_GET_LIST_DATA_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_MAIL_GET_LIST_DATA_RES;
 }
 
@@ -13151,7 +12954,6 @@ inline nUserSession::CPacket_S2C_MASTER_CHANGE_NOTICE::MyDTI::MyDTI(MT_CTSTR cla
 nUserSession::CPacket_S2C_MASTER_CHANGE_NOTICE::MyDTI nUserSession::CPacket_S2C_MASTER_CHANGE_NOTICE::DTI("CPacket_S2C_MASTER_CHANGE_NOTICE", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_MASTER_CHANGE_NOTICE::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_MASTER_CHANGE_NOTICE;
 }
 
@@ -13173,7 +12975,6 @@ inline nUserSession::CPacket_S2C_MASTER_INFO_NOTICE::MyDTI::MyDTI(MT_CTSTR class
 nUserSession::CPacket_S2C_MASTER_INFO_NOTICE::MyDTI nUserSession::CPacket_S2C_MASTER_INFO_NOTICE::DTI("CPacket_S2C_MASTER_INFO_NOTICE", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_MASTER_INFO_NOTICE::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_MASTER_INFO_NOTICE;
 }
 
@@ -13195,7 +12996,6 @@ inline nUserSession::CPacket_S2C_MASTER_THROW_NOTICE::MyDTI::MyDTI(MT_CTSTR clas
 nUserSession::CPacket_S2C_MASTER_THROW_NOTICE::MyDTI nUserSession::CPacket_S2C_MASTER_THROW_NOTICE::DTI("CPacket_S2C_MASTER_THROW_NOTICE", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_MASTER_THROW_NOTICE::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_MASTER_THROW_NOTICE;
 }
 
@@ -13238,7 +13038,6 @@ inline nUserSession::CPacket_S2C_MOON_LOOP_SCHEDULE_NTC::MyDTI::MyDTI(MT_CTSTR c
 nUserSession::CPacket_S2C_MOON_LOOP_SCHEDULE_NTC::MyDTI nUserSession::CPacket_S2C_MOON_LOOP_SCHEDULE_NTC::DTI("CPacket_S2C_MOON_LOOP_SCHEDULE_NTC", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_MOON_LOOP_SCHEDULE_NTC::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_MOON_LOOP_SCHEDULE_NTC;
 }
 
@@ -13399,7 +13198,6 @@ inline nUserSession::CPacket_S2C_NG_WORD_GET_LIST_RES::MyDTI::MyDTI(MT_CTSTR cla
 nUserSession::CPacket_S2C_NG_WORD_GET_LIST_RES::MyDTI nUserSession::CPacket_S2C_NG_WORD_GET_LIST_RES::DTI("CPacket_S2C_NG_WORD_GET_LIST_RES", &::CPacketDataBase::DTI, 96ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_NG_WORD_GET_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_NG_WORD_GET_LIST_RES;
 }
 
@@ -13517,7 +13315,6 @@ inline nUserSession::CPacket_S2C_OTHER_ROOM_LAYOUT_GET_RES::MyDTI::MyDTI(MT_CTST
 nUserSession::CPacket_S2C_OTHER_ROOM_LAYOUT_GET_RES::MyDTI nUserSession::CPacket_S2C_OTHER_ROOM_LAYOUT_GET_RES::DTI("CPacket_S2C_OTHER_ROOM_LAYOUT_GET_RES", &::CPacketDataBase::DTI, 272ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_OTHER_ROOM_LAYOUT_GET_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_OTHER_ROOM_LAYOUT_GET_RES;
 }
 
@@ -13810,7 +13607,6 @@ inline nUserSession::CPacket_S2C_PARTY_INVITE_CHARACTER_RES::MyDTI::MyDTI(MT_CTS
 nUserSession::CPacket_S2C_PARTY_INVITE_CHARACTER_RES::MyDTI nUserSession::CPacket_S2C_PARTY_INVITE_CHARACTER_RES::DTI("CPacket_S2C_PARTY_INVITE_CHARACTER_RES", &::CPacketDataBase::DTI, 96ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_PARTY_INVITE_CHARACTER_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_PARTY_INVITE_CHARACTER_RES;
 }
 
@@ -13941,7 +13737,6 @@ inline nUserSession::CPacket_S2C_PARTY_INVITE_JOIN_MEMBER_NTC::MyDTI::MyDTI(MT_C
 nUserSession::CPacket_S2C_PARTY_INVITE_JOIN_MEMBER_NTC::MyDTI nUserSession::CPacket_S2C_PARTY_INVITE_JOIN_MEMBER_NTC::DTI("CPacket_S2C_PARTY_INVITE_JOIN_MEMBER_NTC", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_PARTY_INVITE_JOIN_MEMBER_NTC::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_PARTY_INVITE_JOIN_MEMBER_NTC;
 }
 
@@ -13963,7 +13758,6 @@ inline nUserSession::CPacket_S2C_PARTY_INVITE_NTC::MyDTI::MyDTI(MT_CTSTR class_n
 nUserSession::CPacket_S2C_PARTY_INVITE_NTC::MyDTI nUserSession::CPacket_S2C_PARTY_INVITE_NTC::DTI("CPacket_S2C_PARTY_INVITE_NTC", &::CPacketDataBase::DTI, 88ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_PARTY_INVITE_NTC::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_PARTY_INVITE_NTC;
 }
 
@@ -14099,7 +13893,6 @@ inline nUserSession::CPacket_S2C_PARTY_JOIN_NTC::MyDTI::MyDTI(MT_CTSTR class_nam
 nUserSession::CPacket_S2C_PARTY_JOIN_NTC::MyDTI nUserSession::CPacket_S2C_PARTY_JOIN_NTC::DTI("CPacket_S2C_PARTY_JOIN_NTC", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_PARTY_JOIN_NTC::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_PARTY_JOIN_NTC;
 }
 
@@ -14394,7 +14187,6 @@ inline nUserSession::CPacket_S2C_PARTY_SEARCH_RES::MyDTI::MyDTI(MT_CTSTR class_n
 nUserSession::CPacket_S2C_PARTY_SEARCH_RES::MyDTI nUserSession::CPacket_S2C_PARTY_SEARCH_RES::DTI("CPacket_S2C_PARTY_SEARCH_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_PARTY_SEARCH_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_PARTY_SEARCH_RES;
 }
 
@@ -14509,7 +14301,6 @@ inline nUserSession::CPacket_S2C_PAWN_DUNGEON_NOTICE::MyDTI::MyDTI(MT_CTSTR clas
 nUserSession::CPacket_S2C_PAWN_DUNGEON_NOTICE::MyDTI nUserSession::CPacket_S2C_PAWN_DUNGEON_NOTICE::DTI("CPacket_S2C_PAWN_DUNGEON_NOTICE", &::CPacketDataBase::DTI, 88ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_PAWN_DUNGEON_NOTICE::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_PAWN_DUNGEON_NOTICE;
 }
 
@@ -14527,7 +14318,6 @@ inline nUserSession::CPacket_S2C_PAWN_DUNGEON_PLAY_START_NOTICE::MyDTI::MyDTI(MT
 nUserSession::CPacket_S2C_PAWN_DUNGEON_PLAY_START_NOTICE::MyDTI nUserSession::CPacket_S2C_PAWN_DUNGEON_PLAY_START_NOTICE::DTI("CPacket_S2C_PAWN_DUNGEON_PLAY_START_NOTICE", &::CPacketDataBase::DTI, 168ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_PAWN_DUNGEON_PLAY_START_NOTICE::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_PAWN_DUNGEON_PLAY_START_NOTICE;
 }
 
@@ -14552,9 +14342,9 @@ inline nUserSession::CPacket_S2C_PAWN_DUNGEON_REWARD_LIST_RES::MyDTI::MyDTI(MT_C
 
 nUserSession::CPacket_S2C_PAWN_DUNGEON_REWARD_LIST_RES::MyDTI nUserSession::CPacket_S2C_PAWN_DUNGEON_REWARD_LIST_RES::DTI("CPacket_S2C_PAWN_DUNGEON_REWARD_LIST_RES", &::CPacketDataBase::DTI, 136ul, 0u, 0u);
 
-MtObject* nUserSession::CPacket_S2C_PAWN_DUNGEON_REWARD_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
-    return new (16u) ::nUserSession::CPacket_S2C_PAWN_DUNGEON_REWARD_LIST_RES;
+__attribute__((weak)) MtObject* nUserSession::CPacket_S2C_PAWN_DUNGEON_REWARD_LIST_RES::MyDTI::newInstance() const {
+    DDON_STUB("nUserSession::CPacket_S2C_PAWN_DUNGEON_REWARD_LIST_RES::MyDTI::newInstance")
+    return nullptr;
 }
 
 const MtDTI& nUserSession::CPacket_S2C_PAWN_DUNGEON_REWARD_SELECT_RES::getDTI() const {
@@ -14698,7 +14488,6 @@ inline nUserSession::CPacket_S2C_PAWN_EXPEDITION_GET_REWARD_DROP_ITEM_LIST_RES::
 nUserSession::CPacket_S2C_PAWN_EXPEDITION_GET_REWARD_DROP_ITEM_LIST_RES::MyDTI nUserSession::CPacket_S2C_PAWN_EXPEDITION_GET_REWARD_DROP_ITEM_LIST_RES::DTI("CPacket_S2C_PAWN_EXPEDITION_GET_REWARD_DROP_ITEM_LIST_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_PAWN_EXPEDITION_GET_REWARD_DROP_ITEM_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_PAWN_EXPEDITION_GET_REWARD_DROP_ITEM_LIST_RES;
 }
 
@@ -14733,7 +14522,6 @@ inline nUserSession::CPacket_S2C_PAWN_EXPEDITION_GET_REWARD_DROP_ITEM_RES::MyDTI
 nUserSession::CPacket_S2C_PAWN_EXPEDITION_GET_REWARD_DROP_ITEM_RES::MyDTI nUserSession::CPacket_S2C_PAWN_EXPEDITION_GET_REWARD_DROP_ITEM_RES::DTI("CPacket_S2C_PAWN_EXPEDITION_GET_REWARD_DROP_ITEM_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_PAWN_EXPEDITION_GET_REWARD_DROP_ITEM_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_PAWN_EXPEDITION_GET_REWARD_DROP_ITEM_RES;
 }
 
@@ -14768,7 +14556,6 @@ inline nUserSession::CPacket_S2C_PAWN_EXPEDITION_GET_REWARD_DROP_RES::MyDTI::MyD
 nUserSession::CPacket_S2C_PAWN_EXPEDITION_GET_REWARD_DROP_RES::MyDTI nUserSession::CPacket_S2C_PAWN_EXPEDITION_GET_REWARD_DROP_RES::DTI("CPacket_S2C_PAWN_EXPEDITION_GET_REWARD_DROP_RES", &::CPacketDataBase::DTI, 96ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_PAWN_EXPEDITION_GET_REWARD_DROP_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_PAWN_EXPEDITION_GET_REWARD_DROP_RES;
 }
 
@@ -15033,7 +14820,6 @@ inline nUserSession::CPacket_S2C_PAWN_LIKABILITY_RELEASED_REWARD_LIST_GET_RES::M
 nUserSession::CPacket_S2C_PAWN_LIKABILITY_RELEASED_REWARD_LIST_GET_RES::MyDTI nUserSession::CPacket_S2C_PAWN_LIKABILITY_RELEASED_REWARD_LIST_GET_RES::DTI("CPacket_S2C_PAWN_LIKABILITY_RELEASED_REWARD_LIST_GET_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_PAWN_LIKABILITY_RELEASED_REWARD_LIST_GET_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_PAWN_LIKABILITY_RELEASED_REWARD_LIST_GET_RES;
 }
 
@@ -15055,7 +14841,6 @@ inline nUserSession::CPacket_S2C_PAWN_LIKABILITY_REWARD_GET_RES::MyDTI::MyDTI(MT
 nUserSession::CPacket_S2C_PAWN_LIKABILITY_REWARD_GET_RES::MyDTI nUserSession::CPacket_S2C_PAWN_LIKABILITY_REWARD_GET_RES::DTI("CPacket_S2C_PAWN_LIKABILITY_REWARD_GET_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_PAWN_LIKABILITY_REWARD_GET_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_PAWN_LIKABILITY_REWARD_GET_RES;
 }
 
@@ -15077,7 +14862,6 @@ inline nUserSession::CPacket_S2C_PAWN_LIKABILITY_REWARD_LIST_GET_RES::MyDTI::MyD
 nUserSession::CPacket_S2C_PAWN_LIKABILITY_REWARD_LIST_GET_RES::MyDTI nUserSession::CPacket_S2C_PAWN_LIKABILITY_REWARD_LIST_GET_RES::DTI("CPacket_S2C_PAWN_LIKABILITY_REWARD_LIST_GET_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_PAWN_LIKABILITY_REWARD_LIST_GET_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_PAWN_LIKABILITY_REWARD_LIST_GET_RES;
 }
 
@@ -15311,7 +15095,6 @@ inline nUserSession::CPacket_S2C_PLAY_END_NOTICE::MyDTI::MyDTI(MT_CTSTR class_na
 nUserSession::CPacket_S2C_PLAY_END_NOTICE::MyDTI nUserSession::CPacket_S2C_PLAY_END_NOTICE::DTI("CPacket_S2C_PLAY_END_NOTICE", &::CPacketDataBase::DTI, 80ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_PLAY_END_NOTICE::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_PLAY_END_NOTICE;
 }
 
@@ -15886,7 +15669,6 @@ inline nUserSession::CPacket_S2C_QUEST_LOG_INFO_RES::MyDTI::MyDTI(MT_CTSTR class
 nUserSession::CPacket_S2C_QUEST_LOG_INFO_RES::MyDTI nUserSession::CPacket_S2C_QUEST_LOG_INFO_RES::DTI("CPacket_S2C_QUEST_LOG_INFO_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_QUEST_LOG_INFO_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_QUEST_LOG_INFO_RES;
 }
 
@@ -15958,7 +15740,6 @@ inline nUserSession::CPacket_S2C_QUEST_ORDER_RES::MyDTI::MyDTI(MT_CTSTR class_na
 nUserSession::CPacket_S2C_QUEST_ORDER_RES::MyDTI nUserSession::CPacket_S2C_QUEST_ORDER_RES::DTI("CPacket_S2C_QUEST_ORDER_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_QUEST_ORDER_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_QUEST_ORDER_RES;
 }
 
@@ -15984,7 +15765,6 @@ inline nUserSession::CPacket_S2C_QUEST_PHASE_NOTICE::MyDTI::MyDTI(MT_CTSTR class
 nUserSession::CPacket_S2C_QUEST_PHASE_NOTICE::MyDTI nUserSession::CPacket_S2C_QUEST_PHASE_NOTICE::DTI("CPacket_S2C_QUEST_PHASE_NOTICE", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_QUEST_PHASE_NOTICE::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_QUEST_PHASE_NOTICE;
 }
 
@@ -16010,7 +15790,6 @@ inline nUserSession::CPacket_S2C_QUEST_PROGRESS_NOTICE::MyDTI::MyDTI(MT_CTSTR cl
 nUserSession::CPacket_S2C_QUEST_PROGRESS_NOTICE::MyDTI nUserSession::CPacket_S2C_QUEST_PROGRESS_NOTICE::DTI("CPacket_S2C_QUEST_PROGRESS_NOTICE", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_QUEST_PROGRESS_NOTICE::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_QUEST_PROGRESS_NOTICE;
 }
 
@@ -16054,7 +15833,6 @@ inline nUserSession::CPacket_S2C_QUEST_PROGRESS_RES::MyDTI::MyDTI(MT_CTSTR class
 nUserSession::CPacket_S2C_QUEST_PROGRESS_RES::MyDTI nUserSession::CPacket_S2C_QUEST_PROGRESS_RES::DTI("CPacket_S2C_QUEST_PROGRESS_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_QUEST_PROGRESS_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_QUEST_PROGRESS_RES;
 }
 
@@ -16099,9 +15877,8 @@ inline nUserSession::CPacket_S2C_QUEST_PROGRESS_WORK_SAVE_NOTICE::MyDTI::MyDTI(M
 
 nUserSession::CPacket_S2C_QUEST_PROGRESS_WORK_SAVE_NOTICE::MyDTI nUserSession::CPacket_S2C_QUEST_PROGRESS_WORK_SAVE_NOTICE::DTI("CPacket_S2C_QUEST_PROGRESS_WORK_SAVE_NOTICE", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nUserSession::CPacket_S2C_QUEST_PROGRESS_WORK_SAVE_NOTICE::MyDTI::newInstance() const {
-    DDON_STUB("nUserSession::CPacket_S2C_QUEST_PROGRESS_WORK_SAVE_NOTICE::MyDTI::newInstance")
-    return nullptr;
+MtObject* nUserSession::CPacket_S2C_QUEST_PROGRESS_WORK_SAVE_NOTICE::MyDTI::newInstance() const {
+    return new (16u) ::nUserSession::CPacket_S2C_QUEST_PROGRESS_WORK_SAVE_NOTICE;
 }
 
 const MtDTI& nUserSession::CPacket_S2C_QUEST_TIMER_NOTICE::getDTI() const {
@@ -16370,7 +16147,6 @@ inline nUserSession::CPacket_S2C_RAID_BOSS_INFO_NOTICE::MyDTI::MyDTI(MT_CTSTR cl
 nUserSession::CPacket_S2C_RAID_BOSS_INFO_NOTICE::MyDTI nUserSession::CPacket_S2C_RAID_BOSS_INFO_NOTICE::DTI("CPacket_S2C_RAID_BOSS_INFO_NOTICE", &::CPacketDataBase::DTI, 72ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_RAID_BOSS_INFO_NOTICE::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_RAID_BOSS_INFO_NOTICE;
 }
 
@@ -16396,7 +16172,6 @@ inline nUserSession::CPacket_S2C_RAID_BOSS_NOTICE::MyDTI::MyDTI(MT_CTSTR class_n
 nUserSession::CPacket_S2C_RAID_BOSS_NOTICE::MyDTI nUserSession::CPacket_S2C_RAID_BOSS_NOTICE::DTI("CPacket_S2C_RAID_BOSS_NOTICE", &::CPacketDataBase::DTI, 88ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_RAID_BOSS_NOTICE::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_RAID_BOSS_NOTICE;
 }
 
@@ -16418,7 +16193,6 @@ inline nUserSession::CPacket_S2C_RAID_BOSS_PLAY_START_NOTICE::MyDTI::MyDTI(MT_CT
 nUserSession::CPacket_S2C_RAID_BOSS_PLAY_START_NOTICE::MyDTI nUserSession::CPacket_S2C_RAID_BOSS_PLAY_START_NOTICE::DTI("CPacket_S2C_RAID_BOSS_PLAY_START_NOTICE", &::CPacketDataBase::DTI, 272ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_RAID_BOSS_PLAY_START_NOTICE::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_RAID_BOSS_PLAY_START_NOTICE;
 }
 
@@ -16487,7 +16261,6 @@ inline nUserSession::CPacket_S2C_RANDOM_STAGE_GET_INFO_RES::MyDTI::MyDTI(MT_CTST
 nUserSession::CPacket_S2C_RANDOM_STAGE_GET_INFO_RES::MyDTI nUserSession::CPacket_S2C_RANDOM_STAGE_GET_INFO_RES::DTI("CPacket_S2C_RANDOM_STAGE_GET_INFO_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_RANDOM_STAGE_GET_INFO_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_RANDOM_STAGE_GET_INFO_RES;
 }
 
@@ -16513,7 +16286,6 @@ inline nUserSession::CPacket_S2C_RANKING_BOARD_LIST_RES::MyDTI::MyDTI(MT_CTSTR c
 nUserSession::CPacket_S2C_RANKING_BOARD_LIST_RES::MyDTI nUserSession::CPacket_S2C_RANKING_BOARD_LIST_RES::DTI("CPacket_S2C_RANKING_BOARD_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_RANKING_BOARD_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_RANKING_BOARD_LIST_RES;
 }
 
@@ -16539,7 +16311,6 @@ inline nUserSession::CPacket_S2C_RANKING_DATA_CHARACTER_ID_RES::MyDTI::MyDTI(MT_
 nUserSession::CPacket_S2C_RANKING_DATA_CHARACTER_ID_RES::MyDTI nUserSession::CPacket_S2C_RANKING_DATA_CHARACTER_ID_RES::DTI("CPacket_S2C_RANKING_DATA_CHARACTER_ID_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_RANKING_DATA_CHARACTER_ID_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_RANKING_DATA_CHARACTER_ID_RES;
 }
 
@@ -16578,7 +16349,6 @@ inline nUserSession::CPacket_S2C_RANKING_DATA_RANK_BY_QUEST_SCHEDULE_ID_RES::MyD
 nUserSession::CPacket_S2C_RANKING_DATA_RANK_BY_QUEST_SCHEDULE_ID_RES::MyDTI nUserSession::CPacket_S2C_RANKING_DATA_RANK_BY_QUEST_SCHEDULE_ID_RES::DTI("CPacket_S2C_RANKING_DATA_RANK_BY_QUEST_SCHEDULE_ID_RES", &::CPacketDataBase::DTI, 72ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_RANKING_DATA_RANK_BY_QUEST_SCHEDULE_ID_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_RANKING_DATA_RANK_BY_QUEST_SCHEDULE_ID_RES;
 }
 
@@ -16617,7 +16387,6 @@ inline nUserSession::CPacket_S2C_RANKING_DATA_RANK_RES::MyDTI::MyDTI(MT_CTSTR cl
 nUserSession::CPacket_S2C_RANKING_DATA_RANK_RES::MyDTI nUserSession::CPacket_S2C_RANKING_DATA_RANK_RES::DTI("CPacket_S2C_RANKING_DATA_RANK_RES", &::CPacketDataBase::DTI, 72ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_RANKING_DATA_RANK_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_RANKING_DATA_RANK_RES;
 }
 
@@ -16807,7 +16576,6 @@ inline nUserSession::CPacket_S2C_RELEASED_EDIT_PARTS_LIST_GET_RES::MyDTI::MyDTI(
 nUserSession::CPacket_S2C_RELEASED_EDIT_PARTS_LIST_GET_RES::MyDTI nUserSession::CPacket_S2C_RELEASED_EDIT_PARTS_LIST_GET_RES::DTI("CPacket_S2C_RELEASED_EDIT_PARTS_LIST_GET_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_RELEASED_EDIT_PARTS_LIST_GET_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_RELEASED_EDIT_PARTS_LIST_GET_RES;
 }
 
@@ -16829,7 +16597,6 @@ inline nUserSession::CPacket_S2C_RELEASED_EMOTION_LIST_GET_RES::MyDTI::MyDTI(MT_
 nUserSession::CPacket_S2C_RELEASED_EMOTION_LIST_GET_RES::MyDTI nUserSession::CPacket_S2C_RELEASED_EMOTION_LIST_GET_RES::DTI("CPacket_S2C_RELEASED_EMOTION_LIST_GET_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_RELEASED_EMOTION_LIST_GET_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_RELEASED_EMOTION_LIST_GET_RES;
 }
 
@@ -16851,7 +16618,6 @@ inline nUserSession::CPacket_S2C_RELEASED_PAWN_TALK_LIST_GET_RES::MyDTI::MyDTI(M
 nUserSession::CPacket_S2C_RELEASED_PAWN_TALK_LIST_GET_RES::MyDTI nUserSession::CPacket_S2C_RELEASED_PAWN_TALK_LIST_GET_RES::DTI("CPacket_S2C_RELEASED_PAWN_TALK_LIST_GET_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_RELEASED_PAWN_TALK_LIST_GET_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_RELEASED_PAWN_TALK_LIST_GET_RES;
 }
 
@@ -17184,7 +16950,6 @@ inline nUserSession::CPacket_S2C_REPORT_JOB_ORDER_PROGRESS_RES::MyDTI::MyDTI(MT_
 nUserSession::CPacket_S2C_REPORT_JOB_ORDER_PROGRESS_RES::MyDTI nUserSession::CPacket_S2C_REPORT_JOB_ORDER_PROGRESS_RES::DTI("CPacket_S2C_REPORT_JOB_ORDER_PROGRESS_RES", &::CPacketDataBase::DTI, 96ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_REPORT_JOB_ORDER_PROGRESS_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_REPORT_JOB_ORDER_PROGRESS_RES;
 }
 
@@ -17261,7 +17026,6 @@ inline nUserSession::CPacket_S2C_RESET_CRAFTPOINT_RES::MyDTI::MyDTI(MT_CTSTR cla
 nUserSession::CPacket_S2C_RESET_CRAFTPOINT_RES::MyDTI nUserSession::CPacket_S2C_RESET_CRAFTPOINT_RES::DTI("CPacket_S2C_RESET_CRAFTPOINT_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_RESET_CRAFTPOINT_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_RESET_CRAFTPOINT_RES;
 }
 
@@ -17371,7 +17135,6 @@ inline nUserSession::CPacket_S2C_SEND_LEADER_QUEST_ORDER_CONDITION_INFO_NOTICE::
 nUserSession::CPacket_S2C_SEND_LEADER_QUEST_ORDER_CONDITION_INFO_NOTICE::MyDTI nUserSession::CPacket_S2C_SEND_LEADER_QUEST_ORDER_CONDITION_INFO_NOTICE::DTI("CPacket_S2C_SEND_LEADER_QUEST_ORDER_CONDITION_INFO_NOTICE", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_SEND_LEADER_QUEST_ORDER_CONDITION_INFO_NOTICE::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_SEND_LEADER_QUEST_ORDER_CONDITION_INFO_NOTICE;
 }
 
@@ -18059,7 +17822,6 @@ inline nUserSession::CPacket_S2C_SET_PAWN_PRESET_ABILITY_LIST_RES::MyDTI::MyDTI(
 nUserSession::CPacket_S2C_SET_PAWN_PRESET_ABILITY_LIST_RES::MyDTI nUserSession::CPacket_S2C_SET_PAWN_PRESET_ABILITY_LIST_RES::DTI("CPacket_S2C_SET_PAWN_PRESET_ABILITY_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_SET_PAWN_PRESET_ABILITY_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_SET_PAWN_PRESET_ABILITY_LIST_RES;
 }
 
@@ -18161,7 +17923,6 @@ inline nUserSession::CPacket_S2C_SET_PRESET_ABILITY_LIST_RES::MyDTI::MyDTI(MT_CT
 nUserSession::CPacket_S2C_SET_PRESET_ABILITY_LIST_RES::MyDTI nUserSession::CPacket_S2C_SET_PRESET_ABILITY_LIST_RES::DTI("CPacket_S2C_SET_PRESET_ABILITY_LIST_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_SET_PRESET_ABILITY_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_SET_PRESET_ABILITY_LIST_RES;
 }
 
@@ -18204,7 +17965,6 @@ inline nUserSession::CPacket_S2C_SET_PRESET_ABILITY_NTC::MyDTI::MyDTI(MT_CTSTR c
 nUserSession::CPacket_S2C_SET_PRESET_ABILITY_NTC::MyDTI nUserSession::CPacket_S2C_SET_PRESET_ABILITY_NTC::DTI("CPacket_S2C_SET_PRESET_ABILITY_NTC", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_SET_PRESET_ABILITY_NTC::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_SET_PRESET_ABILITY_NTC;
 }
 
@@ -18226,7 +17986,6 @@ inline nUserSession::CPacket_S2C_SET_PRESET_PAWN_ABILITY_NTC::MyDTI::MyDTI(MT_CT
 nUserSession::CPacket_S2C_SET_PRESET_PAWN_ABILITY_NTC::MyDTI nUserSession::CPacket_S2C_SET_PRESET_PAWN_ABILITY_NTC::DTI("CPacket_S2C_SET_PRESET_PAWN_ABILITY_NTC", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_SET_PRESET_PAWN_ABILITY_NTC::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_SET_PRESET_PAWN_ABILITY_NTC;
 }
 
@@ -18248,7 +18007,6 @@ inline nUserSession::CPacket_S2C_SET_PRIORITY_QUEST_NOTICE::MyDTI::MyDTI(MT_CTST
 nUserSession::CPacket_S2C_SET_PRIORITY_QUEST_NOTICE::MyDTI nUserSession::CPacket_S2C_SET_PRIORITY_QUEST_NOTICE::DTI("CPacket_S2C_SET_PRIORITY_QUEST_NOTICE", &::CPacketDataBase::DTI, 72ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_SET_PRIORITY_QUEST_NOTICE::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_SET_PRIORITY_QUEST_NOTICE;
 }
 
@@ -18474,7 +18232,6 @@ inline nUserSession::CPacket_S2C_STAMP_BONUS_GET_LIST_RES::MyDTI::MyDTI(MT_CTSTR
 nUserSession::CPacket_S2C_STAMP_BONUS_GET_LIST_RES::MyDTI nUserSession::CPacket_S2C_STAMP_BONUS_GET_LIST_RES::DTI("CPacket_S2C_STAMP_BONUS_GET_LIST_RES", &::CPacketDataBase::DTI, 96ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_STAMP_BONUS_GET_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_STAMP_BONUS_GET_LIST_RES;
 }
 
@@ -18835,7 +18592,6 @@ inline nUserSession::CPacket_S2C_SUPPORT_POINT_GET_RATE_RES::MyDTI::MyDTI(MT_CTS
 nUserSession::CPacket_S2C_SUPPORT_POINT_GET_RATE_RES::MyDTI nUserSession::CPacket_S2C_SUPPORT_POINT_GET_RATE_RES::DTI("CPacket_S2C_SUPPORT_POINT_GET_RATE_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_SUPPORT_POINT_GET_RATE_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_SUPPORT_POINT_GET_RATE_RES;
 }
 
@@ -18861,7 +18617,6 @@ inline nUserSession::CPacket_S2C_SUPPORT_POINT_USE_RES::MyDTI::MyDTI(MT_CTSTR cl
 nUserSession::CPacket_S2C_SUPPORT_POINT_USE_RES::MyDTI nUserSession::CPacket_S2C_SUPPORT_POINT_USE_RES::DTI("CPacket_S2C_SUPPORT_POINT_USE_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_SUPPORT_POINT_USE_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_SUPPORT_POINT_USE_RES;
 }
 
@@ -18883,7 +18638,6 @@ inline nUserSession::CPacket_S2C_SWITCH_STORAGE_NTC::MyDTI::MyDTI(MT_CTSTR class
 nUserSession::CPacket_S2C_SWITCH_STORAGE_NTC::MyDTI nUserSession::CPacket_S2C_SWITCH_STORAGE_NTC::DTI("CPacket_S2C_SWITCH_STORAGE_NTC", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_SWITCH_STORAGE_NTC::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_SWITCH_STORAGE_NTC;
 }
 
@@ -18964,7 +18718,6 @@ inline nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_ITEM_RES::MyDTI::MyDTI(MT_CTSTR
 nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_ITEM_RES::MyDTI nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_ITEM_RES::DTI("CPacket_S2C_SYSTEM_MAIL_GET_ITEM_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_ITEM_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_ITEM_RES;
 }
 
@@ -18986,7 +18739,6 @@ inline nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_LIST_DATA_RES::MyDTI::MyDTI(MT_
 nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_LIST_DATA_RES::MyDTI nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_LIST_DATA_RES::DTI("CPacket_S2C_SYSTEM_MAIL_GET_LIST_DATA_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_LIST_DATA_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_SYSTEM_MAIL_GET_LIST_DATA_RES;
 }
 
@@ -19097,7 +18849,6 @@ inline nUserSession::CPacket_S2C_TIME_GAIN_QUEST_PLAY_START_NOTICE::MyDTI::MyDTI
 nUserSession::CPacket_S2C_TIME_GAIN_QUEST_PLAY_START_NOTICE::MyDTI nUserSession::CPacket_S2C_TIME_GAIN_QUEST_PLAY_START_NOTICE::DTI("CPacket_S2C_TIME_GAIN_QUEST_PLAY_START_NOTICE", &::CPacketDataBase::DTI, 192ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_TIME_GAIN_QUEST_PLAY_START_NOTICE::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_TIME_GAIN_QUEST_PLAY_START_NOTICE;
 }
 
@@ -19144,7 +18895,6 @@ inline nUserSession::CPacket_S2C_TRANING_ROOM_GET_ENEMY_LIST_RES::MyDTI::MyDTI(M
 nUserSession::CPacket_S2C_TRANING_ROOM_GET_ENEMY_LIST_RES::MyDTI nUserSession::CPacket_S2C_TRANING_ROOM_GET_ENEMY_LIST_RES::DTI("CPacket_S2C_TRANING_ROOM_GET_ENEMY_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_TRANING_ROOM_GET_ENEMY_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_TRANING_ROOM_GET_ENEMY_LIST_RES;
 }
 
@@ -19229,7 +18979,6 @@ inline nUserSession::CPacket_S2C_UPDATE_CHARACTER_ITEM_NOTICE::MyDTI::MyDTI(MT_C
 nUserSession::CPacket_S2C_UPDATE_CHARACTER_ITEM_NOTICE::MyDTI nUserSession::CPacket_S2C_UPDATE_CHARACTER_ITEM_NOTICE::DTI("CPacket_S2C_UPDATE_CHARACTER_ITEM_NOTICE", &::CPacketDataBase::DTI, 96ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_UPDATE_CHARACTER_ITEM_NOTICE::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_UPDATE_CHARACTER_ITEM_NOTICE;
 }
 
@@ -19471,7 +19220,6 @@ inline nUserSession::CPacket_S2C_UPDATE_EQUIP_PRESET_RES::MyDTI::MyDTI(MT_CTSTR 
 nUserSession::CPacket_S2C_UPDATE_EQUIP_PRESET_RES::MyDTI nUserSession::CPacket_S2C_UPDATE_EQUIP_PRESET_RES::DTI("CPacket_S2C_UPDATE_EQUIP_PRESET_RES", &::CPacketDataBase::DTI, 120ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_UPDATE_EQUIP_PRESET_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_UPDATE_EQUIP_PRESET_RES;
 }
 
@@ -19493,7 +19241,6 @@ inline nUserSession::CPacket_S2C_UPDATE_EXP_MODE_RES::MyDTI::MyDTI(MT_CTSTR clas
 nUserSession::CPacket_S2C_UPDATE_EXP_MODE_RES::MyDTI nUserSession::CPacket_S2C_UPDATE_EXP_MODE_RES::DTI("CPacket_S2C_UPDATE_EXP_MODE_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_UPDATE_EXP_MODE_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_UPDATE_EXP_MODE_RES;
 }
 
@@ -19819,7 +19566,6 @@ inline nUserSession::CPacket_S2C_URL_GET_LIST_RES::MyDTI::MyDTI(MT_CTSTR class_n
 nUserSession::CPacket_S2C_URL_GET_LIST_RES::MyDTI nUserSession::CPacket_S2C_URL_GET_LIST_RES::DTI("CPacket_S2C_URL_GET_LIST_RES", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_URL_GET_LIST_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_URL_GET_LIST_RES;
 }
 
@@ -19841,7 +19587,6 @@ inline nUserSession::CPacket_S2C_USER_LIST_JOIN_NTC::MyDTI::MyDTI(MT_CTSTR class
 nUserSession::CPacket_S2C_USER_LIST_JOIN_NTC::MyDTI nUserSession::CPacket_S2C_USER_LIST_JOIN_NTC::DTI("CPacket_S2C_USER_LIST_JOIN_NTC", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_USER_LIST_JOIN_NTC::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_USER_LIST_JOIN_NTC;
 }
 
@@ -20006,7 +19751,6 @@ inline nUserSession::CPacket_S2C_WEATHER_FORECAST_GET_RES::MyDTI::MyDTI(MT_CTSTR
 nUserSession::CPacket_S2C_WEATHER_FORECAST_GET_RES::MyDTI nUserSession::CPacket_S2C_WEATHER_FORECAST_GET_RES::DTI("CPacket_S2C_WEATHER_FORECAST_GET_RES", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_WEATHER_FORECAST_GET_RES::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_WEATHER_FORECAST_GET_RES;
 }
 
@@ -20028,7 +19772,6 @@ inline nUserSession::CPacket_S2C_WEATHER_LOOP_SCHEDULE_NTC::MyDTI::MyDTI(MT_CTST
 nUserSession::CPacket_S2C_WEATHER_LOOP_SCHEDULE_NTC::MyDTI nUserSession::CPacket_S2C_WEATHER_LOOP_SCHEDULE_NTC::DTI("CPacket_S2C_WEATHER_LOOP_SCHEDULE_NTC", &::CPacketDataBase::DTI, 88ul, 0u, 0u);
 
 MtObject* nUserSession::CPacket_S2C_WEATHER_LOOP_SCHEDULE_NTC::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::nUserSession::CPacket_S2C_WEATHER_LOOP_SCHEDULE_NTC;
 }
 

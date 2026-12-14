@@ -314,9 +314,18 @@ void uGUIPick01::updateWaitOM() {
     }
 }
 
-__attribute__((weak)) void uGUIPick01::updateExit() {
-    DDON_STUB("uGUIPick01::updateExit")
-    /* stub */
+void uGUIPick01::updateExit() {
+    // Approximate from the ELF
+    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFBFFFu;
+    if ((t0 & 18439u) == 18434) {
+        callbackChangeVisibleTrueToFalse();
+    }
+    if (mRefCursor.mpInstance != nullptr) {
+        mRefCursor.mpInstance->setVisible(false);
+    }
+    mRefCursor.uGUIBase::cReferenceUIVlCursor::update();
+    end();
 }
 
 __attribute__((weak)) u32 uGUIPick01::evCtrlDecide(cControl::Message* msg) {
@@ -324,9 +333,29 @@ __attribute__((weak)) u32 uGUIPick01::evCtrlDecide(cControl::Message* msg) {
     return {};
 }
 
-__attribute__((weak)) u32 uGUIPick01::evCtrlCancel(cControl::Message* msg) {
-    DDON_STUB("uGUIPick01::evCtrlCancel")
-    return {};
+u32 uGUIPick01::evCtrlCancel(cControl::Message* msg) {
+    // Approximate from the ELF
+    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 5u);
+    if (mProc == PR_PICK) {
+        if (isCatchMode()) {
+            releaseGlobalItem(true);
+        } else {
+            setInputEvent(68u);
+            setFlowId(10u);
+        }
+    } else {
+        if (mProc == PR_ITEM) {
+            mBaseF = mBaseF | 4u;
+            unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFBFFFu;
+            if ((t0 & 18439u) == 18434) {
+                callbackChangeVisibleTrueToFalse();
+            }
+            setFlowId(10u);
+            return 0;
+        }
+    }
+    return 0;
 }
 
 u32 uGUIPick01::evCtrlMoveFocusCtrl(cControl::Message* msg) {

@@ -43,8 +43,6 @@ void* cParticleGeneratorAdhesion::operator new(size_t sz, u32 align) {
 }
 
 cParticleGeneratorAdhesion::cParticleGeneratorAdhesion() {
-    DDON_STUB("cParticleGeneratorAdhesion::cParticleGeneratorAdhesion")
-    /* stub */
 }
 
 __attribute__((weak)) void cParticleGeneratorAdhesion::initParam() {
@@ -79,9 +77,8 @@ inline cParticleGeneratorAdhesion::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, 
 
 cParticleGeneratorAdhesion::MyDTI cParticleGeneratorAdhesion::DTI("cParticleGeneratorAdhesion", &::cParticleGeneratorPolygon::DTI, 560ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cParticleGeneratorAdhesion::MyDTI::newInstance() const {
-    DDON_STUB("cParticleGeneratorAdhesion::MyDTI::newInstance")
-    return nullptr;
+MtObject* cParticleGeneratorAdhesion::MyDTI::newInstance() const {
+    return new (16u) cParticleGeneratorAdhesion;
 }
 
 const MtDTI& cParticleGeneratorAxisPolygon::getDTI() const {
@@ -93,8 +90,6 @@ void* cParticleGeneratorAxisPolygon::operator new(size_t sz, u32 align) {
 }
 
 cParticleGeneratorAxisPolygon::cParticleGeneratorAxisPolygon() {
-    DDON_STUB("cParticleGeneratorAxisPolygon::cParticleGeneratorAxisPolygon")
-    /* stub */
 }
 
 bool cParticleGeneratorAxisPolygon::constructParam(uEffect* pOwner, u32 ListNo, u32 ManagerNo) {
@@ -154,9 +149,8 @@ inline cParticleGeneratorAxisPolygon::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* p
 
 cParticleGeneratorAxisPolygon::MyDTI cParticleGeneratorAxisPolygon::DTI("cParticleGeneratorAxisPolygon", &::cParticleGeneratorPolygon::DTI, 560ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cParticleGeneratorAxisPolygon::MyDTI::newInstance() const {
-    DDON_STUB("cParticleGeneratorAxisPolygon::MyDTI::newInstance")
-    return nullptr;
+MtObject* cParticleGeneratorAxisPolygon::MyDTI::newInstance() const {
+    return new (16u) cParticleGeneratorAxisPolygon;
 }
 
 const MtDTI& cParticleGeneratorClothPolygon::getDTI() const {
@@ -168,8 +162,6 @@ void* cParticleGeneratorClothPolygon::operator new(size_t sz, u32 align) {
 }
 
 cParticleGeneratorClothPolygon::cParticleGeneratorClothPolygon() {
-    DDON_STUB("cParticleGeneratorClothPolygon::cParticleGeneratorClothPolygon")
-    /* stub */
 }
 
 bool cParticleGeneratorClothPolygon::constructParam(uEffect* pOwner, u32 ListNo, u32 ManagerNo) {
@@ -249,9 +241,8 @@ inline cParticleGeneratorClothPolygon::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* 
 
 cParticleGeneratorClothPolygon::MyDTI cParticleGeneratorClothPolygon::DTI("cParticleGeneratorClothPolygon", &::cParticleGeneratorPolygon::DTI, 560ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cParticleGeneratorClothPolygon::MyDTI::newInstance() const {
-    DDON_STUB("cParticleGeneratorClothPolygon::MyDTI::newInstance")
-    return nullptr;
+MtObject* cParticleGeneratorClothPolygon::MyDTI::newInstance() const {
+    return new (16u) cParticleGeneratorClothPolygon;
 }
 
 const MtDTI& cParticleGeneratorLitePolygon::getDTI() const {
@@ -263,8 +254,6 @@ void* cParticleGeneratorLitePolygon::operator new(size_t sz, u32 align) {
 }
 
 cParticleGeneratorLitePolygon::cParticleGeneratorLitePolygon() {
-    DDON_STUB("cParticleGeneratorLitePolygon::cParticleGeneratorLitePolygon")
-    /* stub */
 }
 
 bool cParticleGeneratorLitePolygon::constructParam(uEffect* pOwner, u32 ListNo, u32 ManagerNo) {
@@ -304,9 +293,8 @@ inline cParticleGeneratorLitePolygon::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* p
 
 cParticleGeneratorLitePolygon::MyDTI cParticleGeneratorLitePolygon::DTI("cParticleGeneratorLitePolygon", &::cParticleGeneratorPolygon::DTI, 560ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cParticleGeneratorLitePolygon::MyDTI::newInstance() const {
-    DDON_STUB("cParticleGeneratorLitePolygon::MyDTI::newInstance")
-    return nullptr;
+MtObject* cParticleGeneratorLitePolygon::MyDTI::newInstance() const {
+    return new (16u) cParticleGeneratorLitePolygon;
 }
 
 const MtDTI& cParticleGeneratorPolygon::getDTI() const {

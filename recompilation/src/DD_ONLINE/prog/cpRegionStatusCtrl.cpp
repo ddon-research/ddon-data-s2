@@ -66,9 +66,16 @@ __attribute__((weak)) void cpRegionStatusCtrl::changeRegionStatusNo(u32 statusNo
     /* stub */
 }
 
-__attribute__((weak)) void cpRegionStatusCtrl::setRegionStatusParamListRes(rChildRegionStatusParamList* pRes) {
-    DDON_STUB("cpRegionStatusCtrl::setRegionStatusParamListRes")
-    /* stub */
+void cpRegionStatusCtrl::setRegionStatusParamListRes(rChildRegionStatusParamList* pRes) {
+    if (pRes == nullptr) {
+        return;
+    }
+    if (mpRegionStatusParamListRes != nullptr) {
+        mpRegionStatusParamListRes->release();
+        mpRegionStatusParamListRes = nullptr;
+    }
+    mpRegionStatusParamListRes = pRes;
+    pRes->addRef();
 }
 
 __attribute__((weak)) void cpRegionStatusCtrl::updateRegionStatus() {

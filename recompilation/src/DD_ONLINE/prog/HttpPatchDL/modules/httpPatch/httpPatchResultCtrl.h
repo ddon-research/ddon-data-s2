@@ -10,6 +10,7 @@
 
 // Forward declarations
 class MtPerformanceTimer;
+class sHttpPatch;
 namespace via { namespace module { namespace http_patch { class CnvEnumToStr; } } }
 namespace via { namespace module { namespace http_patch { struct ExeFileInfo; } } }
 namespace via { namespace module { namespace http_patch { class HttpPatchManager; } } }
@@ -41,6 +42,7 @@ namespace via {
         namespace http_patch {
             class ResultBase
             {
+                friend class ::sHttpPatch;
                 friend class via::module::http_patch::HttpPatchManager;
             public:
                 typedef struct
@@ -142,6 +144,7 @@ namespace via {
         namespace http_patch {
             class VersionResult : public via::module::http_patch::ResultBase
             {
+                friend class ::sHttpPatch;
             public:
                 VersionResult();
                 virtual ~VersionResult();

@@ -30,7 +30,6 @@ inline CDataDispelBaseItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 CDataDispelBaseItem::MyDTI CDataDispelBaseItem::DTI("CDataDispelBaseItem", &::CPacketDataBase::DTI, 160ul, 0u, 0u);
 
 MtObject* CDataDispelBaseItem::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) CDataDispelBaseItem;
 }
 
@@ -131,7 +130,6 @@ inline CDataDispelLotData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 CDataDispelLotData::MyDTI CDataDispelLotData::DTI("CDataDispelLotData", &::CPacketDataBase::DTI, 136ul, 0u, 0u);
 
 MtObject* CDataDispelLotData::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) CDataDispelLotData;
 }
 

@@ -29,9 +29,26 @@ void* nCaplink::ChatGroupMemberLeaveReqCtx::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nCaplink::ChatGroupMemberLeaveReqCtx::DTI)->memAlloc(sz, align, ::nCaplink::ChatGroupMemberLeaveReqCtx::DTI.mID);
 }
 
-nCaplink::ChatGroupMemberLeaveReqCtx::ChatGroupMemberLeaveReqCtx(MT_CTSTR group_id) {
-    DDON_STUB("nCaplink::ChatGroupMemberLeaveReqCtx::ChatGroupMemberLeaveReqCtx")
-    /* stub */
+nCaplink::ChatGroupMemberLeaveReqCtx::ChatGroupMemberLeaveReqCtx(MT_CTSTR group_id) : nCaplink::HttpRequestContext(51) {
+    // Approximate from the ELF
+    mGroupId.value = nullptr;
+    if (group_id == "") {
+        return;
+    }
+    if (group_id != nullptr) {
+        size_t t0 = ::strlen(group_id);
+        if (static_cast<unsigned int>(t0) != 0) {
+            void* t1 = (::MtString::mpAllocator)->memAlloc(static_cast<size_t>(static_cast<unsigned int>(t0)) + 12, 16u);
+            mGroupId.value = static_cast<MtString::STRING*>(t1);
+            mGroupId.value->ref = 1;
+            mGroupId.value->length = static_cast<unsigned int>(t0);
+            ::strcpy(reinterpret_cast<char*>(mGroupId.value->str), group_id);
+        } else {
+            mGroupId.value = nullptr;
+        }
+    } else {
+        mGroupId.value = nullptr;
+    }
 }
 
 __attribute__((weak)) void nCaplink::ChatGroupMemberLeaveReqCtx::update() {

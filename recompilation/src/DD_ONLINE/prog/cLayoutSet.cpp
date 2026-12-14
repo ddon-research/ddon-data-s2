@@ -42,7 +42,6 @@ cLayoutSet::cLayoutSet() {
 }
 
 cLayoutSet::~cLayoutSet() {
-    // Approximate from the ELF
     kill();
 }
 

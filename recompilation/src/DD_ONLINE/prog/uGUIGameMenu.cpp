@@ -440,9 +440,28 @@ __attribute__((weak)) void uGUIGameMenu::evEntryBoard() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIGameMenu::wakeup(u32 uMenuId, bool changeFunc, s32 infoFlag, u32 infoId) {
-    DDON_STUB("uGUIGameMenu::wakeup")
-    /* stub */
+void uGUIGameMenu::wakeup(u32 uMenuId, bool changeFunc, s32 infoFlag, u32 infoId) {
+    // Approximate from the ELF
+    if (uMenuId == 0xFFFFFFFFu) {
+        if (infoFlag <= -1) {
+            wakeupPrivate(changeFunc);
+        } else {
+            mReqMenuInfoFlag = infoFlag;
+            mReqMenuInfoId = infoId;
+            unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
+            if ((t0 & 18439u) == 18434) {
+                callbackChangeVisibleTrueToFalse();
+            }
+        }
+    } else {
+        mReqMenuIdSCM = uMenuId;
+        unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
+        if ((t0 & 18439u) == 18434) {
+            callbackChangeVisibleTrueToFalse();
+        }
+    }
 }
 
 __attribute__((weak)) void uGUIGameMenu::sleep() {
@@ -534,8 +553,60 @@ bool uGUIGameMenu::isGameMenuCreate(uGUIBase* pGUI) {
 }
 
 __attribute__((weak)) void uGUIGameMenu::wakeupPrivate(bool changeFunc) {
-    DDON_STUB("uGUIGameMenu::wakeupPrivate")
-    /* stub */
+    // Approximate from the ELF
+    if (mIsAttachedResource) {
+        adjustCategoryPos(3);
+        setFocusCategory();
+    }
+    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 | 2048u;
+    if ((t0 & 18439u) == 18434) {
+        if (((t0 | 2048u) & 18439u) != 18434) {
+            callbackChangeVisibleTrueToFalse();
+        }
+    }
+    s32 v2_7;
+    if (mpHorizonCtrl == nullptr) {
+        v2_7 = 0;
+    } else {
+        v2_7 = mpHorizonCtrl->getCurrentPos();
+    }
+    if (mpVerticalCtrl[0] != nullptr) {
+        mpVerticalCtrl[0]->setFocus(true);
+    }
+    if (mpVerticalCtrl[1] != nullptr) {
+        mpVerticalCtrl[1]->setFocus(true);
+    }
+    if (mpVerticalCtrl[2] != nullptr) {
+        mpVerticalCtrl[2]->setFocus(true);
+    }
+    if (mpVerticalCtrl[3] != nullptr) {
+        mpVerticalCtrl[3]->setFocus(true);
+    }
+    if (mpVerticalCtrl[4] != nullptr) {
+        mpVerticalCtrl[4]->setFocus(true);
+    }
+    if (mpVerticalCtrl[5] != nullptr) {
+        mpVerticalCtrl[5]->setFocus(true);
+    }
+    if (mpVerticalCtrl[6] != nullptr) {
+        mpVerticalCtrl[6]->setFocus(true);
+    }
+    if (mpVerticalCtrl[(static_cast<unsigned int>(v2_7) <= 5) ? static_cast<unsigned int>(v2_7) : 6u] != nullptr) {
+        mpVerticalCtrl[(static_cast<unsigned int>(v2_7) <= 5) ? static_cast<unsigned int>(v2_7) : 6u]->::cControl::mCtrlF = mpVerticalCtrl[(static_cast<unsigned int>(v2_7) <= 5) ? static_cast<unsigned int>(v2_7) : 6u]->::cControl::mCtrlF & 0xFFFFFFF7u;
+    }
+    if (mpHorizonCtrl != nullptr) {
+        mpHorizonCtrl->setFocus(true);
+    }
+    if (mpLRCtrl != nullptr) {
+        mpLRCtrl->setFocus(true);
+    }
+    mResult = RESULT_NONE;
+    mForceEnd = false;
+    mEndSelect = SELECT_NONE;
+    if (changeFunc) {
+        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIGameMenu::updateWakeup);
+    }
 }
 
 __attribute__((weak)) void uGUIGameMenu::updateInit() {
@@ -574,43 +645,42 @@ __attribute__((weak)) bool uGUIGameMenu::startMenuFromInfo(u32 info_flag, u32 in
     return {};
 }
 
-__attribute__((weak)) void uGUIGameMenu::updateJoinPartyWait() {
-    switch (mSubMenuRno) {
-    case 0:
-        sMenu::getInstance()->mReadyCheck.initReadyCheck(cMenuReadyCheck::CHECK_TYPE_PARTY_INVITED);
-        mSubMenuRno = mSubMenuRno + 1u;
-        break;
-    case 1:
-        switch (sMenu::getInstance()->mReadyCheck.moveReadyCheck()) {
-        case 2:
-        case 3:
+void uGUIGameMenu::updateJoinPartyWait() {
+    if (mSubMenuRno == 1) {
+        if ((sMenu::getInstance()->mReadyCheck.moveReadyCheck() & -2) == 2) {
             mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIGameMenu::updateExit);
-            break;
-        default:
-            break;
         }
-        break;
+    } else {
+        if (mSubMenuRno == 0) {
+            sMenu::getInstance()->mReadyCheck.initReadyCheck(0u);
+            mSubMenuRno = mSubMenuRno + 1u;
+        }
     }
 }
 
-__attribute__((weak)) void uGUIGameMenu::updateQuickReadyWait() {
-    DDON_STUB("uGUIGameMenu::updateQuickReadyWait")
-    /* stub */
-}
-
-__attribute__((weak)) void uGUIGameMenu::updateEntryBoardReadyWait() {
-    switch (mSubMenuRno) {
-    case 0:
-        sMenu::getInstance()->mReadyCheck.initReadyCheck(2u);
-        mSubMenuRno++;
-        break;
-    case 1: {
-        nMenu::MENU_RET t0 = sMenu::getInstance()->mReadyCheck.moveReadyCheck();
-        if (t0 == nMenu::MENU_RET_CANCEL || t0 == nMenu::MENU_RET_EXIT) {
+void uGUIGameMenu::updateQuickReadyWait() {
+    if (mSubMenuRno == 1) {
+        if ((sMenu::getInstance()->mReadyCheck.moveReadyCheck() & -2) == 2) {
             mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIGameMenu::updateExit);
         }
-        break;
+    } else {
+        if (mSubMenuRno == 0) {
+            sMenu::getInstance()->mReadyCheck.initReadyCheck(1u);
+            mSubMenuRno = mSubMenuRno + 1u;
+        }
     }
+}
+
+void uGUIGameMenu::updateEntryBoardReadyWait() {
+    if (mSubMenuRno == 1) {
+        if ((sMenu::getInstance()->mReadyCheck.moveReadyCheck() & -2) == 2) {
+            mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIGameMenu::updateExit);
+        }
+    } else {
+        if (mSubMenuRno == 0) {
+            sMenu::getInstance()->mReadyCheck.initReadyCheck(2u);
+            mSubMenuRno = mSubMenuRno + 1u;
+        }
     }
 }
 

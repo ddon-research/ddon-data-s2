@@ -17,9 +17,8 @@ const MtDTI& cEquipPresetPalette::getDTI() const {
     return cEquipPresetPalette::DTI;
 }
 
-__attribute__((weak)) bool cEquipPresetPalette::isActive(nCharacterEdit::EQUIP_PRESET_OPOTION option) const {
-    DDON_STUB("cEquipPresetPalette::isActive")
-    return {};
+bool cEquipPresetPalette::isActive(nCharacterEdit::EQUIP_PRESET_OPOTION option) const {
+    return (option & mPresetOption) != 0;
 }
 
 inline cEquipPresetPalette::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

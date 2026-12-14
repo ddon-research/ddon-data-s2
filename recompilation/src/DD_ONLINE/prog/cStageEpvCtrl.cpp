@@ -48,7 +48,7 @@ void cStageEpvCtrl::deleteEffect() {
     unsigned int i1_9;
     u32 v2_0;
     for (;;) {
-        static_cast<sEffectExt*>(sEffect::mpInstance)->endEffect(&mStageEfcHandle[i], 2u);
+        static_cast<sEffectExt*>(sEffect::getInstance())->endEffect(&mStageEfcHandle[i], 2u);
         if (mStageEfcHandle[i].mLength != 0) {
             v1_0 = mStageEfcHandle[i].mLength;
             i1_9 = 0;

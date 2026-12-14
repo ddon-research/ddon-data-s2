@@ -37,6 +37,7 @@ namespace nDraw { class MaterialStdPN; }
 namespace nDraw { class RasterizerState; }
 namespace nDraw { struct SHADER_STATE; }
 namespace nDraw { class Texture; }
+class uArmor;
 
 // Declarations
 namespace nDraw { class Animation; }
@@ -391,6 +392,7 @@ namespace nDraw {
         friend class nDraw::MaterialStdDM;
         friend class nDraw::MaterialStdEst;
         friend class nDraw::MaterialStdPN;
+        friend class ::uArmor;
     public:
         enum SLOT_TYPE
         {

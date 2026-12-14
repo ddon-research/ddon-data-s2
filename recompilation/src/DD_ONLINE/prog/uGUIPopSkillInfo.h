@@ -17,6 +17,7 @@ class cGUIInstNull;
 class cGUIObjMessage;
 class rGUI;
 class rGUIMessage;
+class uGUIArisenCard;
 
 // Declarations
 class uGUIPopSkillInfo;
@@ -30,6 +31,7 @@ using u32 = unsigned int;
 
 class uGUIPopSkillInfo : public uGUIBase
 {
+    friend class uGUIArisenCard;
 public:
     enum
     {

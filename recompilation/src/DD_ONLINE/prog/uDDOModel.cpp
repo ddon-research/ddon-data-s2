@@ -797,24 +797,71 @@ void uDDOModel::callbackCreateNode(cHitNode* pHitNode) {
 __attribute__((weak)) void uDDOModel::callbackKillNode(cHitNode* pHitNode) {
 }
 
-__attribute__((weak)) void uDDOModel::callbackGuard(cHitInfo* pHitInfo) {
-    DDON_STUB("uDDOModel::callbackGuard")
-    /* stub */
+void uDDOModel::callbackGuard(cHitInfo* pHitInfo) {
+    // Approximate from the ELF
+    if (pHitInfo == nullptr) {
+        return;
+    }
+    if (pHitInfo->mpAtkModel == nullptr) {
+        return;
+    }
+    if (pHitInfo->mpDfdModel == nullptr) {
+        return;
+    }
+    if (pHitInfo->mpGuardInfo == nullptr) {
+        return;
+    }
+    if (pHitInfo->mpAttackParam == nullptr) {
+        return;
+    }
+    uDDOModel* pAttacker = pHitInfo->getAttackerUnitPtr();
+    if (pAttacker != nullptr) {
+        pAttacker->callbackGuardedBefore(pHitInfo);
+        callbackGuard_make(pHitInfo);
+        callbackGuard_calc(pHitInfo);
+        callbackGuard_apply(pHitInfo);
+        cpObjCollisionBase* pObjCollision = getObjCollisionPtr();
+        if (pObjCollision != nullptr) {
+            nObjCollision::HIT_GROUP_BIT t0 = pObjCollision->getHitGroupAtk(pHitInfo);
+            pObjCollision->mHitFlag.mGuardHit = pObjCollision->mHitFlag.mGuardHit | t0;
+        }
+    } else {
+        callbackGuard_make(pHitInfo);
+        callbackGuard_calc(pHitInfo);
+        callbackGuard_apply(pHitInfo);
+        cpObjCollisionBase* pObjCollision = getObjCollisionPtr();
+        if (pObjCollision != nullptr) {
+            nObjCollision::HIT_GROUP_BIT t0 = pObjCollision->getHitGroupAtk(pHitInfo);
+            pObjCollision->mHitFlag.mGuardHit = pObjCollision->mHitFlag.mGuardHit | t0;
+        }
+    }
 }
 
-__attribute__((weak)) void uDDOModel::callbackGuarded(cHitInfo* pHitInfo) {
-    DDON_STUB("uDDOModel::callbackGuarded")
-    /* stub */
+void uDDOModel::callbackGuarded(cHitInfo* pHitInfo) {
+    cpObjCollisionBase* pObjCollision = getObjCollisionPtr();
+    if (pObjCollision == nullptr) {
+        return;
+    }
+    nObjCollision::HIT_GROUP_BIT t0 = pObjCollision->getHitGroupDfd(pHitInfo);
+    pObjCollision->mHitTestFlag.mGuardedHit = pObjCollision->mHitTestFlag.mGuardedHit | t0;
 }
 
-__attribute__((weak)) void uDDOModel::callbackGuardTest(cHitInfo* pHitInfo) {
-    DDON_STUB("uDDOModel::callbackGuardTest")
-    /* stub */
+void uDDOModel::callbackGuardTest(cHitInfo* pHitInfo) {
+    cpObjCollisionBase* pObjCollision = getObjCollisionPtr();
+    if (pObjCollision == nullptr) {
+        return;
+    }
+    nObjCollision::HIT_GROUP_BIT t0 = pObjCollision->getHitGroupAtk(pHitInfo);
+    pObjCollision->mHitTestFlag.mGuardHit = pObjCollision->mHitTestFlag.mGuardHit | t0;
 }
 
-__attribute__((weak)) void uDDOModel::callbackGuardedTest(cHitInfo* pHitInfo) {
-    DDON_STUB("uDDOModel::callbackGuardedTest")
-    /* stub */
+void uDDOModel::callbackGuardedTest(cHitInfo* pHitInfo) {
+    cpObjCollisionBase* pObjCollision = getObjCollisionPtr();
+    if (pObjCollision == nullptr) {
+        return;
+    }
+    nObjCollision::HIT_GROUP_BIT t0 = pObjCollision->getHitGroupAtk(pHitInfo);
+    pObjCollision->mHitTestFlag.mGuardedHit = pObjCollision->mHitTestFlag.mGuardedHit | t0;
 }
 
 __attribute__((weak)) void uDDOModel::callbackAttack(cHitInfo* pHitInfo) {
@@ -824,14 +871,22 @@ MtVector3 uDDOModel::callbackReplaceHitNormal(const MtVector3& HitNormal) {
     return HitNormal;
 }
 
-__attribute__((weak)) void uDDOModel::callbackAttackTest(cHitInfo* pHitInfo) {
-    DDON_STUB("uDDOModel::callbackAttackTest")
-    /* stub */
+void uDDOModel::callbackAttackTest(cHitInfo* pHitInfo) {
+    cpObjCollisionBase* pObjCollision = getObjCollisionPtr();
+    if (pObjCollision == nullptr) {
+        return;
+    }
+    nObjCollision::HIT_GROUP_BIT t0 = pObjCollision->getHitGroupDfd(pHitInfo);
+    pObjCollision->mHitTestFlag.mAttackHit = pObjCollision->mHitTestFlag.mAttackHit | t0;
 }
 
-__attribute__((weak)) void uDDOModel::callbackDamageTest(cHitInfo* pHitInfo) {
-    DDON_STUB("uDDOModel::callbackDamageTest")
-    /* stub */
+void uDDOModel::callbackDamageTest(cHitInfo* pHitInfo) {
+    cpObjCollisionBase* pObjCollision = getObjCollisionPtr();
+    if (pObjCollision == nullptr) {
+        return;
+    }
+    nObjCollision::HIT_GROUP_BIT t0 = pObjCollision->getHitGroupAtk(pHitInfo);
+    pObjCollision->mHitTestFlag.mDamageHit = pObjCollision->mHitTestFlag.mDamageHit | t0;
 }
 
 void uDDOModel::callbackDamage_Register(const cHitInfo* pHitLocalInfo, cDamageMsg* pDmMsg) {
@@ -845,14 +900,30 @@ void uDDOModel::callbackDamage(cHitInfo* pHitLocalInfo) {
     sOmManager::getInstance()->setShell(pHitLocalInfo->mHitPos, this);
 }
 
-__attribute__((weak)) void uDDOModel::callbackDamageAfter(cHitInfoAfter* pHitInfo) {
-    DDON_STUB("uDDOModel::callbackDamageAfter")
-    /* stub */
+void uDDOModel::callbackDamageAfter(cHitInfoAfter* pHitInfo) {
+    if (pHitInfo == nullptr) {
+        return;
+    }
+    callDamageAfterFuncs(pHitInfo, true);
+    cpObjCollisionBase* pObjCollision = getObjCollisionPtr();
+    if (pObjCollision == nullptr) {
+        return;
+    }
+    nObjCollision::HIT_GROUP_BIT t0 = pObjCollision->getHitGroupAtk(pHitInfo);
+    pObjCollision->mHitFlag.mDamageHit = pObjCollision->mHitFlag.mDamageHit | t0;
 }
 
-__attribute__((weak)) void uDDOModel::callbackHealAfter(cHitInfoAfter* pHitInfo) {
-    DDON_STUB("uDDOModel::callbackHealAfter")
-    /* stub */
+void uDDOModel::callbackHealAfter(cHitInfoAfter* pHitInfo) {
+    // Approximate from the ELF
+    if (pHitInfo == nullptr) {
+        return;
+    }
+    cpObjCollisionBase* pObjCollision = getObjCollisionPtr();
+    if (pObjCollision == nullptr) {
+        return;
+    }
+    nObjCollision::HIT_GROUP_BIT t0 = pObjCollision->getHitGroupDfd(pHitInfo);
+    pObjCollision->mHitFlag.mHealHit = pObjCollision->mHitFlag.mHealHit | t0;
 }
 
 void uDDOModel::callbackDamageAfter_make(cHitInfoAfter* pHitInfo) {
@@ -1035,49 +1106,94 @@ void uDDOModel::callbackHitStopSlow(cHitInfoAfter* pHitInfo) {
 __attribute__((weak)) void uDDOModel::callbackHitStopSlowRecv(cHitInfoAfter* pHitInfo) {
 }
 
-__attribute__((weak)) void uDDOModel::callbackAttackEnd(cHitInfoAfter* pHitInfo) {
-    DDON_STUB("uDDOModel::callbackAttackEnd")
-    /* stub */
+void uDDOModel::callbackAttackEnd(cHitInfoAfter* pHitInfo) {
+    cpObjCollisionBase* pObjCollision = getObjCollisionPtr();
+    if (pObjCollision == nullptr) {
+        return;
+    }
+    nObjCollision::HIT_GROUP_BIT t0 = pObjCollision->getHitGroupDfd(pHitInfo);
+    pObjCollision->mHitFlag.mAttackHit = pObjCollision->mHitFlag.mAttackHit | t0;
 }
 
-__attribute__((weak)) void uDDOModel::callbackCatch(cHitInfo* pHitInfo) {
-    DDON_STUB("uDDOModel::callbackCatch")
-    /* stub */
+void uDDOModel::callbackCatch(cHitInfo* pHitInfo) {
+    cpObjCollisionBase* pObjCollision = getObjCollisionPtr();
+    if (pObjCollision == nullptr) {
+        return;
+    }
+    nObjCollision::HIT_GROUP_BIT t0 = pObjCollision->getHitGroupDfd(pHitInfo);
+    pObjCollision->mHitFlag.mCatchHit = pObjCollision->mHitFlag.mCatchHit | t0;
 }
 
-__attribute__((weak)) void uDDOModel::callbackCaught(cHitInfo* pHitInfo) {
-    DDON_STUB("uDDOModel::callbackCaught")
-    /* stub */
+void uDDOModel::callbackCaught(cHitInfo* pHitInfo) {
+    // Approximate from the ELF
+    if (getCatchCtrlPtr() != nullptr) {
+        getCatchCtrlPtr()->callbackCatchHit(pHitInfo);
+        cpObjCollisionBase* pObjCollision = getObjCollisionPtr();
+        if (pObjCollision != nullptr) {
+            nObjCollision::HIT_GROUP_BIT t0 = pObjCollision->getHitGroupAtk(pHitInfo);
+            pObjCollision->mHitFlag.mCaughtHit = pObjCollision->mHitFlag.mCaughtHit | t0;
+        }
+    } else {
+        cpObjCollisionBase* pObjCollision = getObjCollisionPtr();
+        if (pObjCollision != nullptr) {
+            nObjCollision::HIT_GROUP_BIT t0 = pObjCollision->getHitGroupAtk(pHitInfo);
+            pObjCollision->mHitFlag.mCaughtHit = pObjCollision->mHitFlag.mCaughtHit | t0;
+        }
+    }
 }
 
-__attribute__((weak)) void uDDOModel::callbackCatchTest(cHitInfo* pHitInfo) {
-    DDON_STUB("uDDOModel::callbackCatchTest")
-    /* stub */
+void uDDOModel::callbackCatchTest(cHitInfo* pHitInfo) {
+    cpObjCollisionBase* pObjCollision = getObjCollisionPtr();
+    if (pObjCollision == nullptr) {
+        return;
+    }
+    nObjCollision::HIT_GROUP_BIT t0 = pObjCollision->getHitGroupDfd(pHitInfo);
+    pObjCollision->mHitTestFlag.mCatchHit = pObjCollision->mHitTestFlag.mCatchHit | t0;
 }
 
-__attribute__((weak)) void uDDOModel::callbackCaughtTest(cHitInfo* pHitInfo) {
-    DDON_STUB("uDDOModel::callbackCaughtTest")
-    /* stub */
+void uDDOModel::callbackCaughtTest(cHitInfo* pHitInfo) {
+    cpObjCollisionBase* pObjCollision = getObjCollisionPtr();
+    if (pObjCollision == nullptr) {
+        return;
+    }
+    nObjCollision::HIT_GROUP_BIT t0 = pObjCollision->getHitGroupAtk(pHitInfo);
+    pObjCollision->mHitTestFlag.mCaughtHit = pObjCollision->mHitTestFlag.mCaughtHit | t0;
 }
 
-__attribute__((weak)) void uDDOModel::callbackCheck(cHitInfo* pHitInfo) {
-    DDON_STUB("uDDOModel::callbackCheck")
-    /* stub */
+void uDDOModel::callbackCheck(cHitInfo* pHitInfo) {
+    cpObjCollisionBase* pObjCollision = getObjCollisionPtr();
+    if (pObjCollision == nullptr) {
+        return;
+    }
+    nObjCollision::HIT_GROUP_BIT t0 = pObjCollision->getHitGroupDfd(pHitInfo);
+    pObjCollision->mHitFlag.mCheckHit = pObjCollision->mHitFlag.mCheckHit | t0;
 }
 
-__attribute__((weak)) void uDDOModel::callbackChecked(cHitInfo* pHitInfo) {
-    DDON_STUB("uDDOModel::callbackChecked")
-    /* stub */
+void uDDOModel::callbackChecked(cHitInfo* pHitInfo) {
+    cpObjCollisionBase* pObjCollision = getObjCollisionPtr();
+    if (pObjCollision == nullptr) {
+        return;
+    }
+    nObjCollision::HIT_GROUP_BIT t0 = pObjCollision->getHitGroupAtk(pHitInfo);
+    pObjCollision->mHitFlag.mCheckedHit = pObjCollision->mHitFlag.mCheckedHit | t0;
 }
 
-__attribute__((weak)) void uDDOModel::callbackCheckTest(cHitInfo* pHitInfo) {
-    DDON_STUB("uDDOModel::callbackCheckTest")
-    /* stub */
+void uDDOModel::callbackCheckTest(cHitInfo* pHitInfo) {
+    cpObjCollisionBase* pObjCollision = getObjCollisionPtr();
+    if (pObjCollision == nullptr) {
+        return;
+    }
+    nObjCollision::HIT_GROUP_BIT t0 = pObjCollision->getHitGroupDfd(pHitInfo);
+    pObjCollision->mHitTestFlag.mCheckHit = pObjCollision->mHitTestFlag.mCheckHit | t0;
 }
 
-__attribute__((weak)) void uDDOModel::callbackCheckedTest(cHitInfo* pHitInfo) {
-    DDON_STUB("uDDOModel::callbackCheckedTest")
-    /* stub */
+void uDDOModel::callbackCheckedTest(cHitInfo* pHitInfo) {
+    cpObjCollisionBase* pObjCollision = getObjCollisionPtr();
+    if (pObjCollision == nullptr) {
+        return;
+    }
+    nObjCollision::HIT_GROUP_BIT t0 = pObjCollision->getHitGroupAtk(pHitInfo);
+    pObjCollision->mHitTestFlag.mCheckedHit = pObjCollision->mHitTestFlag.mCheckedHit | t0;
 }
 
 __attribute__((weak)) void uDDOModel::callbackHeal(cHitInfo* pHitInfo) {
@@ -1086,19 +1202,35 @@ __attribute__((weak)) void uDDOModel::callbackHeal(cHitInfo* pHitInfo) {
 __attribute__((weak)) void uDDOModel::callbackHealed(cHitInfo* pHitInfo) {
 }
 
-__attribute__((weak)) void uDDOModel::callbackHealedAfter(cHitInfoAfter* pHitInfo) {
-    DDON_STUB("uDDOModel::callbackHealedAfter")
-    /* stub */
+void uDDOModel::callbackHealedAfter(cHitInfoAfter* pHitInfo) {
+    if (pHitInfo == nullptr) {
+        return;
+    }
+    callHealedAfterFuncs(pHitInfo, true);
+    cpObjCollisionBase* pObjCollision = getObjCollisionPtr();
+    if (pObjCollision == nullptr) {
+        return;
+    }
+    nObjCollision::HIT_GROUP_BIT t0 = pObjCollision->getHitGroupAtk(pHitInfo);
+    pObjCollision->mHitFlag.mHealedHit = pObjCollision->mHitFlag.mHealedHit | t0;
 }
 
-__attribute__((weak)) void uDDOModel::callbackHealTest(cHitInfo* pHitInfo) {
-    DDON_STUB("uDDOModel::callbackHealTest")
-    /* stub */
+void uDDOModel::callbackHealTest(cHitInfo* pHitInfo) {
+    cpObjCollisionBase* pObjCollision = getObjCollisionPtr();
+    if (pObjCollision == nullptr) {
+        return;
+    }
+    nObjCollision::HIT_GROUP_BIT t0 = pObjCollision->getHitGroupDfd(pHitInfo);
+    pObjCollision->mHitTestFlag.mHealHit = pObjCollision->mHitTestFlag.mHealHit | t0;
 }
 
-__attribute__((weak)) void uDDOModel::callbackHealedTest(cHitInfo* pHitInfo) {
-    DDON_STUB("uDDOModel::callbackHealedTest")
-    /* stub */
+void uDDOModel::callbackHealedTest(cHitInfo* pHitInfo) {
+    cpObjCollisionBase* pObjCollision = getObjCollisionPtr();
+    if (pObjCollision == nullptr) {
+        return;
+    }
+    nObjCollision::HIT_GROUP_BIT t0 = pObjCollision->getHitGroupAtk(pHitInfo);
+    pObjCollision->mHitTestFlag.mHealedHit = pObjCollision->mHitTestFlag.mHealedHit | t0;
 }
 
 void uDDOModel::callbackPush(uDDOModel* pModel, const MtVector3& push) {

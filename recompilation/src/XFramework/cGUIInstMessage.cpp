@@ -172,9 +172,8 @@ MtSize cGUIInstMessage::getFontSize() const {
     return result;
 }
 
-__attribute__((weak)) void cGUIInstMessage::setSize(const MtFloat2& size) {
-    DDON_STUB("cGUIInstMessage::setSize")
-    /* stub */
+void cGUIInstMessage::setSize(const MtFloat2& size) {
+    mSize = size;
 }
 
 static auto ddon_emit_0x01b72040 __attribute__((used)) = &cGUIInstMessage::getSize;

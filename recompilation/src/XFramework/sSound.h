@@ -2784,6 +2784,15 @@ inline f32 sSound::getSpeakerAngle51Surround() {
     return this->mSpeakerAngle51.surroundAngle;
 }
 
+inline void sSound::setSpeakerAngle71Default() {
+    this->mSpeakerAngle71.frontAngle = 45.0f;
+    this->::sSound::updateSpeakerAngle();
+    this->mSpeakerAngle71.surroundAngle = !(135.0f > this->mSpeakerAngle71.enhanceAngle) ? 135.0f : this->mSpeakerAngle71.enhanceAngle;
+    this->::sSound::updateSpeakerAngle();
+    this->mSpeakerAngle71.enhanceAngle = !(this->mSpeakerAngle71.surroundAngle > 150.0f) ? 150.0f : this->mSpeakerAngle71.surroundAngle;
+    this->::sSound::updateSpeakerAngle();
+}
+
 inline f32 sSound::getSpeakerAngle71Front() {
     return this->mSpeakerAngle71.frontAngle;
 }

@@ -24,9 +24,21 @@ uSkyGrassWind::~uSkyGrassWind() {
     // Approximate from the ELF
 }
 
-__attribute__((weak)) void uSkyGrassWind::move() {
-    DDON_STUB("uSkyGrassWind::move")
-    /* stub */
+void uSkyGrassWind::move() {
+    // Approximate from the ELF
+    this->uGrassWindDirection::move();
+    if (sWeatherManager::getInstance() != nullptr) {
+        mBaseAmp = sWeatherManager::getInstance()->getGrassWindAmp();
+        MtVector3 frame56(sWeatherManager::getInstance()->getGrassWindDirection());
+        mDirection.x = frame56.x;
+        mDirection.y = frame56.y;
+        mDirection.z = frame56.z;
+        mPhase = sWeatherManager::getInstance()->getGrassWindPhase();
+        mFrequency = sWeatherManager::getInstance()->getGrassWindFreq();
+        mAmplification = !((mBaseAmp * mPowerRate) > 1.0f) ? 1.0f : (mBaseAmp * mPowerRate);
+    } else {
+        mAmplification = !((mBaseAmp * mPowerRate) > 1.0f) ? 1.0f : (mBaseAmp * mPowerRate);
+    }
 }
 
 inline uSkyGrassWind::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

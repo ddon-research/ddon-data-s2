@@ -8,7 +8,6 @@
 #include "../../XFramework/cGUIObject.h"
 #include "cGUIUtility.h"
 #include "../../XFramework/cResource.h"
-#include "../../XFramework/cUnit.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/sGUI.h"
@@ -86,19 +85,121 @@ void uGUIShakeStick::updateInit() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIShakeStick::updateHide);
 }
 
-__attribute__((weak)) void uGUIShakeStick::updateHide() {
-    DDON_STUB("uGUIShakeStick::updateHide")
-    /* stub */
+void uGUIShakeStick::updateHide() {
+    // Approximate from the ELF
+    mpInstAnim_gauge->setVisible(false);
+    mpInstAnim_gauge->setExecute(false);
+    mpInstAnim_lever->setVisible(false);
+    mpInstAnim_lever->setExecute(false);
+    if (mpINST_Null_charges != nullptr) {
+        if ((mpINST_Null_charges->mAttr & 1u) != 0) {
+            mpINST_Null_charges->setVisible(false);
+            if (mpINST_Null_charges != nullptr) {
+                mpINST_Null_charges->setExecute(false);
+            }
+            mChargesInfo.deleteData();
+        }
+    }
+    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
+    if ((t0 & 18439u) == 18434) {
+        callbackChangeVisibleTrueToFalse();
+    }
 }
 
-__attribute__((weak)) void uGUIShakeStick::updateWait() {
-    DDON_STUB("uGUIShakeStick::updateWait")
-    /* stub */
+void uGUIShakeStick::updateWait() {
+    // Approximate from the ELF
+    mpInstAnim_gauge->setVisible(true);
+    mpInstAnim_gauge->setExecute(true);
+    mpInstAnim_lever->setVisible(true);
+    mpInstAnim_lever->setExecute(true);
+    setSequenceId(mpInstAnim_gauge, 1u, true);
+    mpOBJ_fix_gauge_f_gauge->setCurrentFrame(mCurrent, true);
+    if (mpINST_Null_charges != nullptr) {
+        if ((mpINST_Null_charges->mAttr & 1u) == 0) {
+            mpINST_Null_charges->setVisible(true);
+            if (mpINST_Null_charges != nullptr) {
+                mpINST_Null_charges->setExecute(true);
+            }
+            if (!sQuestManagerExt::getInstance()->isCycleContentsPlayNow()) {
+                if (!sQuestManagerExt::getInstance()->isEndContentsPlayNow()) {
+                    mChargesInfo.addData(47u, 280u, static_cast<MT_CTSTR>(nullptr));
+                }
+            }
+        }
+    } else {
+        if (!sQuestManagerExt::getInstance()->isCycleContentsPlayNow()) {
+            if (!sQuestManagerExt::getInstance()->isEndContentsPlayNow()) {
+                mChargesInfo.addData(47u, 280u, static_cast<MT_CTSTR>(nullptr));
+            }
+        }
+    }
+    mChargesInfo.uGUIBase::cReferenceUIChargesInfo::update();
+    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 | 2048u;
+    if ((t0 & 18439u) == 18434) {
+        if (((t0 | 2048u) & 18439u) != 18434) {
+            callbackChangeVisibleTrueToFalse();
+        }
+    }
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIShakeStick::updateHide);
 }
 
-__attribute__((weak)) void uGUIShakeStick::updateSuccess() {
-    DDON_STUB("uGUIShakeStick::updateSuccess")
-    /* stub */
+void uGUIShakeStick::updateSuccess() {
+    // Approximate from the ELF
+    if (mRoutine == 1) {
+        if (isEndAnimation(static_cast<cGUIInstance*>(mpInstAnim_gauge))) {
+            mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIShakeStick::updateHide);
+        }
+        mChargesInfo.uGUIBase::cReferenceUIChargesInfo::update();
+    } else {
+        if (mRoutine == 0) {
+            mpInstAnim_gauge->setVisible(true);
+            mpInstAnim_gauge->setExecute(true);
+            mpInstAnim_lever->setVisible(true);
+            mpInstAnim_lever->setExecute(true);
+            if (mpINST_Null_charges != nullptr) {
+                mpINST_Null_charges->setVisible(true);
+                if (mpINST_Null_charges != nullptr) {
+                    mpINST_Null_charges->setExecute(true);
+                    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+                    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 | 2048u;
+                    if ((t0 & 18439u) == 18434) {
+                        if (((t0 | 2048u) & 18439u) != 18434) {
+                            callbackChangeVisibleTrueToFalse();
+                        }
+                    }
+                    setSequenceId(mpInstAnim_gauge, 0xF4240u, true);
+                    mRoutine = 1;
+                    mChargesInfo.uGUIBase::cReferenceUIChargesInfo::update();
+                } else {
+                    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+                    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 | 2048u;
+                    if ((t0 & 18439u) == 18434) {
+                        if (((t0 | 2048u) & 18439u) != 18434) {
+                            callbackChangeVisibleTrueToFalse();
+                        }
+                    }
+                    setSequenceId(mpInstAnim_gauge, 0xF4240u, true);
+                    mRoutine = 1;
+                    mChargesInfo.uGUIBase::cReferenceUIChargesInfo::update();
+                }
+            } else {
+                unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+                *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 | 2048u;
+                if ((t0 & 18439u) == 18434) {
+                    if (((t0 | 2048u) & 18439u) != 18434) {
+                        callbackChangeVisibleTrueToFalse();
+                    }
+                }
+                setSequenceId(mpInstAnim_gauge, 0xF4240u, true);
+                mRoutine = 1;
+                mChargesInfo.uGUIBase::cReferenceUIChargesInfo::update();
+            }
+        } else {
+            mChargesInfo.uGUIBase::cReferenceUIChargesInfo::update();
+        }
+    }
 }
 
 inline uGUIShakeStick::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

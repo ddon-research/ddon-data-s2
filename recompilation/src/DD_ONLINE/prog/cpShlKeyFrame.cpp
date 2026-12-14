@@ -37,9 +37,22 @@ void cShlParamCompKeyFrame::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "keyFrame", &keyFrame, 0u, 0u);
 }
 
-__attribute__((weak)) void cShlParamCompKeyFrame::copy(const cShlParamComponent* pParamBase) {
-    DDON_STUB("cShlParamCompKeyFrame::copy")
-    /* stub */
+void cShlParamCompKeyFrame::copy(const cShlParamComponent* pParamBase) {
+    this->cShlParamComponent::copy(pParamBase);
+    const cShlParamCompKeyFrame* pParam = static_cast<const cShlParamCompKeyFrame*>(pParamBase);
+    type = pParam->type;
+    curve = pParam->curve;
+    valueScale = pParam->valueScale;
+    keyFrame.keyNum = pParam->keyFrame.keyNum;
+    keyFrame.value[0] = pParam->keyFrame.value[0];
+    keyFrame.value[1] = pParam->keyFrame.value[1];
+    keyFrame.value[2] = pParam->keyFrame.value[2];
+    keyFrame.value[3] = pParam->keyFrame.value[3];
+    keyFrame.value[4] = pParam->keyFrame.value[4];
+    keyFrame.value[5] = pParam->keyFrame.value[5];
+    keyFrame.value[6] = pParam->keyFrame.value[6];
+    keyFrame.value[7] = pParam->keyFrame.value[7];
+    effectTimer = pParam->effectTimer;
 }
 
 inline cShlParamCompKeyFrame::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

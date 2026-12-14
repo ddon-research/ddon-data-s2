@@ -133,6 +133,10 @@ inline void cShlParamCompCollision::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cShlParamCompCollision::DTI)->memFree(p_addr);
 }
 
+inline void* cpShlCollision::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cpShlCollision::DTI)->memAlloc(sz, align, ::cpShlCollision::DTI.::MtDTI::getID());
+}
+
 inline void cpShlCollision::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cpShlCollision::DTI)->memFree(p_addr);
 }

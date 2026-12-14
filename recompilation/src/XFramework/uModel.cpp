@@ -114,14 +114,35 @@ void uModel::updateLocalMatrix() {
     interpolateMotion();
 }
 
-__attribute__((weak)) void uModel::updateWorldMatrix() {
-    DDON_STUB("uModel::updateWorldMatrix")
-    /* stub */
+void uModel::updateWorldMatrix() {
+    // Approximate from the ELF
+    this->uBaseModel::updateWorldMatrix();
+    updateJointWorldMatrix(mJointDepthTable, mJointNum, 0u);
+    if (((mBeFlag & 7u) != 2) || ((mUnitAttr & 18u) != 18)) {
+        mMotionBlurSetup = 2;
+    }
+    if (mpModel != nullptr) {
+        mModelStatus = mModelStatus | 1u;
+    }
+    updateBoundary();
 }
 
-__attribute__((weak)) void uModel::updateWorldMatrixEx(u32 flag) {
-    DDON_STUB("uModel::updateWorldMatrixEx")
-    /* stub */
+void uModel::updateWorldMatrixEx(u32 flag) {
+    // Approximate from the ELF
+    this->uBaseModel::updateWorldMatrix();
+    if ((flag & 4u) != 0) {
+        return;
+    }
+    updateJointWorldMatrix(mJointDepthTable, mJointNum, flag);
+    if (((mBeFlag & 7u) != 2) || ((mUnitAttr & 18u) != 18)) {
+        mMotionBlurSetup = 2;
+    }
+    if (mpModel != nullptr) {
+        mModelStatus = mModelStatus | 1u;
+    }
+    if ((flag & 1u) == 0) {
+        updateBoundary();
+    }
 }
 
 __attribute__((weak)) void uModel::updateJointWorldMatrix(const u8* jointTable, const u32 jointNum, const u32 updateWorldMode) {
@@ -175,10 +196,7 @@ void uModel::initJointLocalMatrix() {
                 p0_1->mTrans.y = MtVector3::Zero.y;
                 p0_1->mTrans.z = MtVector3::Zero.z;
                 p0_1->mTrans.pad_ = 0.0f;
-                p0_1->mQuat.x = MtQuaternion::Identity.x;
-                p0_1->mQuat.y = MtQuaternion::Identity.y;
-                p0_1->mQuat.z = MtQuaternion::Identity.z;
-                p0_1->mQuat.w = MtQuaternion::Identity.w;
+                p0_1->mQuat = MtQuaternion::Identity;
                 p0_1->mScale.x = MtVector3::One.x;
                 p0_1->mScale.y = MtVector3::One.y;
                 p0_1->mScale.z = MtVector3::One.z;
@@ -521,11 +539,7 @@ MtUI* uModel::Joint::createUI(MtProperty& prop) {
 }
 
 void uModel::Joint::setQuat(const MtQuaternion& quat) {
-    // Approximate from the ELF
-    mQuat.x = quat.x;
-    mQuat.y = quat.y;
-    mQuat.z = quat.z;
-    mQuat.w = quat.w;
+    mQuat = quat;
 }
 
 __attribute__((weak)) void uModel::Joint::setWorldPos(const MtVector3& pos) {
@@ -745,8 +759,12 @@ const MtDTI& uModel::JointDAGNode::getDTI() const {
 }
 
 uModel::JointDAGNode::~JointDAGNode() {
-    DDON_STUB("uModel::JointDAGNode::~JointDAGNode")
-    /* stub */
+    if (mLink.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mLink.mpArray));
+    }
+    mLink.mpArray = nullptr;
+    mLink.mLength = 0;
+    mLink.mBufsiz = 0;
 }
 
 inline uModel::JointDAGNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

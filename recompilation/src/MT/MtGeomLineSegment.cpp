@@ -51,9 +51,24 @@ __attribute__((weak)) void MtGeomLineSegment::createProperty(MtPropertyList& s) 
     /* stub */
 }
 
-__attribute__((weak)) void MtGeomLineSegment::getBoundingAABB(MtAABB& aabb) const {
-    DDON_STUB("MtGeomLineSegment::getBoundingAABB")
-    /* stub */
+void MtGeomLineSegment::getBoundingAABB(MtAABB& aabb) const {
+    // Approximate from the ELF
+    const f32 t0 = mLineSegment.p0.y;
+    const f32 t1 = mLineSegment.p1.y;
+    const f32 t2 = mLineSegment.p0.z;
+    const f32 t3 = mLineSegment.p1.z;
+    aabb.minpos.x = !(mLineSegment.p1.x > mLineSegment.p0.x) ? mLineSegment.p1.x : mLineSegment.p0.x;
+    aabb.minpos.y = !(t1 > t0) ? t1 : t0;
+    aabb.minpos.z = !(t3 > t2) ? t3 : t2;
+    aabb.minpos.pad_ = 0.0f;
+    const f32 t4 = mLineSegment.p0.y;
+    const f32 t5 = mLineSegment.p1.y;
+    const f32 t6 = mLineSegment.p0.z;
+    const f32 t7 = mLineSegment.p1.z;
+    aabb.maxpos.x = !(mLineSegment.p0.x > mLineSegment.p1.x) ? mLineSegment.p1.x : mLineSegment.p0.x;
+    aabb.maxpos.y = !(t4 > t5) ? t5 : t4;
+    aabb.maxpos.z = !(t6 > t7) ? t7 : t6;
+    aabb.maxpos.pad_ = 0.0f;
 }
 
 __attribute__((weak)) void MtGeomLineSegment::getBoundingSphere(MtSphere& sphere) const {

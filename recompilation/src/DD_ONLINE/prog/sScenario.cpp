@@ -42,7 +42,6 @@ const MtDTI& SCE_AH_LIST::getDTI() const {
 }
 
 SCE_AH_LIST::~SCE_AH_LIST() {
-    // Approximate from the ELF
 }
 
 void SCE_AH_LIST::createProperty(MtPropertyList& s) {
@@ -80,7 +79,6 @@ void* sScenario::operator new(size_t sz, u32 align) {
 }
 
 sScenario::~sScenario() {
-    // Approximate from the ELF
     final();
     sScenario::mpInstance = nullptr;
 }

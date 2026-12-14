@@ -54,6 +54,7 @@ class cFurniture;
 class cGUIExtNetMgr;
 class cGUIFloorManager;
 class cGUIUtility;
+class cGameTimeWeatherMoonInfo;
 class cGroupParam;
 class cHitNode;
 class cKeyCustomManager;
@@ -217,6 +218,7 @@ namespace nQuest { class cEndContentsGroupQuestInfo; }
 namespace nQuest { class cGUIEventBoardData; }
 namespace nQuest { class cGUINewspaperSetQuestInfo; }
 namespace nQuest { class cQuestDeliverRequestInfo; }
+namespace nQuest { class cQuestDeliveredInfo; }
 namespace nQuest { class cQuestMarker; }
 namespace nSessionManager { class cNetSessionManager; }
 namespace nUserSession { class CPacket_C2S_BAZAAR_GET_ITEM_LIST_REQ; }
@@ -279,6 +281,7 @@ class rGUIMapSetting;
 class rGeometry2;
 class rGeometry2Group;
 class rGeometry3;
+class rGrassWind;
 class rItemList;
 class rJobTutorialQuestList;
 class rKeyConfigTextTable;
@@ -371,6 +374,7 @@ class uGUIBaseExt;
 class uGUIBazaarItemSearch;
 class uGUIBazaarPopItemList;
 class uGUIBoxGachaInfo;
+class uGUICaplinkFriendList;
 class uGUICaplinkImageSelect;
 class uGUICaplinkMenuBase;
 class uGUICaplinkProfileEdit;
@@ -396,6 +400,7 @@ class uGUIGPShop;
 class uGUIGiveAndTake;
 class uGUIInfo;
 class uGUIItem01;
+class uGUIItemBaggageEx;
 class uGUIItemBase01;
 class uGUIMap;
 class uGUIMapMini;
@@ -433,6 +438,8 @@ class uGeometry2;
 class uGeometry2Group;
 class uGeometry2GroupCollider;
 class uGeometry3;
+class uHuman;
+class uModel;
 class uScrollCollisionGeometry;
 class uScrollCollisionGeometryGroupModel;
 class uShlComponentCtrl;
@@ -518,6 +525,7 @@ class MtArray : public MtObject
     friend class cGUIExtNetMgr;
     friend class cGUIFloorManager;
     friend class cGUIUtility;
+    friend class cGameTimeWeatherMoonInfo;
     friend class cGroupParam;
     friend class cHitNode;
     friend class cKeyCustomManager;
@@ -680,6 +688,7 @@ class MtArray : public MtObject
     friend class nQuest::cEndContentsGroupQuestInfo;
     friend class nQuest::cGUINewspaperSetQuestInfo;
     friend class nQuest::cQuestDeliverRequestInfo;
+    friend class nQuest::cQuestDeliveredInfo;
     friend class nQuest::cQuestMarker;
     friend class nSessionManager::cNetSessionManager;
     friend class nUserSession::CPacket_C2S_BAZAAR_GET_ITEM_LIST_REQ;
@@ -742,6 +751,7 @@ class MtArray : public MtObject
     friend class rGeometry2;
     friend class rGeometry2Group;
     friend class rGeometry3;
+    friend class rGrassWind;
     friend class rItemList;
     friend class rJobTutorialQuestList;
     friend class rKeyConfigTextTable;
@@ -833,6 +843,7 @@ class MtArray : public MtObject
     friend class uGUIBazaarItemSearch;
     friend class uGUIBazaarPopItemList;
     friend class uGUIBoxGachaInfo;
+    friend class uGUICaplinkFriendList;
     friend class uGUICaplinkImageSelect;
     friend class uGUICaplinkMenuBase;
     friend class uGUICaplinkProfileEdit;
@@ -858,6 +869,7 @@ class MtArray : public MtObject
     friend class uGUIGiveAndTake;
     friend class uGUIInfo;
     friend class uGUIItem01;
+    friend class uGUIItemBaggageEx;
     friend class uGUIItemBase01;
     friend class uGUIMap;
     friend class uGUIMapMini;
@@ -895,6 +907,8 @@ class MtArray : public MtObject
     friend class uGeometry2Group;
     friend class uGeometry2GroupCollider;
     friend class uGeometry3;
+    friend class uHuman;
+    friend class uModel;
     friend class uScrollCollisionGeometry;
     friend class uScrollCollisionGeometryGroupModel;
     friend class uShlComponentCtrl;

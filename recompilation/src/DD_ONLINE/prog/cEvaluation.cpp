@@ -271,9 +271,16 @@ void cEvaluationName::cEvaluation::perNeverEvaValue(MtObject* pSrcObject, f32 pe
     ::abort();
 }
 
-__attribute__((weak)) void cEvaluationName::cEvaluation::setResource(rEvaluationTable* pRes) {
-    DDON_STUB("cEvaluationName::cEvaluation::setResource")
-    /* stub */
+void cEvaluationName::cEvaluation::setResource(rEvaluationTable* pRes) {
+    if (pRes == nullptr) {
+        return;
+    }
+    if (mpEvaluationTableRes != nullptr) {
+        mpEvaluationTableRes->release();
+        mpEvaluationTableRes = nullptr;
+    }
+    mpEvaluationTableRes = pRes;
+    pRes->addRef();
 }
 
 cEvaluationName::cEvaluation::EVALUATION_RESULT cEvaluationName::cEvaluation::getCategoryData(u32 categorys) {

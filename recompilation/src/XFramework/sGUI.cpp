@@ -251,9 +251,17 @@ __attribute__((weak)) void sGUI::setFontCount(s32 slot) {
 
 static auto ddon_emit_0x01b9fc80 __attribute__((used)) = &sGUI::getFontCount;
 
-__attribute__((weak)) void sGUI::setFont(rGUIFont* pFont, u32 slot) {
-    DDON_STUB("sGUI::setFont")
-    /* stub */
+void sGUI::setFont(rGUIFont* pFont, u32 slot) {
+    if (slot <= 7u) {
+        if (mpFontArray[slot] != nullptr) {
+            mpFontArray[slot]->cResource::release();
+            mpFontArray[slot] = nullptr;
+        }
+        mpFontArray[slot] = pFont;
+        if (pFont != nullptr) {
+            pFont->addRef();
+        }
+    }
 }
 
 rGUIFont* sGUI::getFont(u32 slot) {
@@ -272,9 +280,16 @@ static auto ddon_emit_0x01b9fd00 __attribute__((used)) = &sGUI::setRubyRatio;
 
 static auto ddon_emit_0x01b9fcf0 __attribute__((used)) = &sGUI::getRubyRatio;
 
-__attribute__((weak)) void sGUI::setRubyFont(rGUIFont* pResource) {
-    DDON_STUB("sGUI::setRubyFont")
-    /* stub */
+void sGUI::setRubyFont(rGUIFont* pResource) {
+    if (mpRubyFont != nullptr) {
+        mpRubyFont->release();
+        mpRubyFont = nullptr;
+    }
+    mpRubyFont = pResource;
+    if (pResource == nullptr) {
+        return;
+    }
+    pResource->addRef();
 }
 
 static auto ddon_emit_0x01b9fcc0 __attribute__((used)) = &sGUI::getRubyFont;
@@ -434,9 +449,16 @@ void sGUI::setIconInfo(rGUIIconInfo* pResource) {
     pResource->createIconInfo(&mpIconInfo, &mpIconNameBuffer, MtMemoryAllocator::getAllocator(sGUI::DTI));
 }
 
-__attribute__((weak)) void sGUI::setIconFont(rGUIFont* pResource) {
-    DDON_STUB("sGUI::setIconFont")
-    /* stub */
+void sGUI::setIconFont(rGUIFont* pResource) {
+    if (mpIconFont != nullptr) {
+        mpIconFont->release();
+        mpIconFont = nullptr;
+    }
+    mpIconFont = pResource;
+    if (pResource == nullptr) {
+        return;
+    }
+    pResource->addRef();
 }
 
 static auto ddon_emit_0x01b9fca0 __attribute__((used)) = &sGUI::getIconFont;

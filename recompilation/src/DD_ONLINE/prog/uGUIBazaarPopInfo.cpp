@@ -54,9 +54,22 @@ void uGUIBazaarPopInfo::move() {
     this->uGUIBase::move();
 }
 
-__attribute__((weak)) void uGUIBazaarPopInfo::setup() {
-    DDON_STUB("uGUIBazaarPopInfo::setup")
-    /* stub */
+void uGUIBazaarPopInfo::setup() {
+    // Approximate from the ELF
+    this->uGUIBase::setup();
+    if (!mIsEndLoadResource) {
+        return;
+    }
+    setPlay(true);
+    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
+    if ((t0 & 18439u) == 18434) {
+        callbackChangeVisibleTrueToFalse();
+    }
+    setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(11u), true);
+    setPlayingFlow(getFlow(6u), true);
+    play(0.0f);
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBazaarPopInfo::updateInit);
 }
 
 void uGUIBazaarPopInfo::kill() {

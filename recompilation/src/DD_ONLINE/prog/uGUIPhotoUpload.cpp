@@ -52,8 +52,7 @@ uGUIPhotoUpload::uGUIPhotoUpload() : uGUIBase(0u, false) {
     setArcTag(rArchiveListArray::convTagId("uGUIPhotoUpload"), 0u, false);
 }
 
-__attribute__((noinline)) uGUIPhotoUpload::~uGUIPhotoUpload() {
-    // Approximate from the ELF
+uGUIPhotoUpload::~uGUIPhotoUpload() {
     if (mpGUIRes != nullptr) {
         mpGUIRes->release();
         mpGUIRes = nullptr;
@@ -118,9 +117,9 @@ void uGUIPhotoUpload::updateExit() {
 void uGUIPhotoUpload::moveInput() {
     // Approximate from the ELF
     if (static_cast<unsigned int>(mProc) <= 10) {
-        if (((12ul >> (static_cast<unsigned long>(mProc) & 31)) & 1ul) == 0) {
-            if (((48ul >> (static_cast<unsigned long>(mProc) & 31)) & 1ul) == 0) {
-                if (((1536ul >> (static_cast<unsigned long>(mProc) & 31)) & 1ul) != 0) {
+        if (((12ul >> static_cast<unsigned long>(mProc & 31)) & 1ul) == 0) {
+            if (((48ul >> static_cast<unsigned long>(mProc & 31)) & 1ul) == 0) {
+                if (((1536ul >> static_cast<unsigned long>(mProc & 31)) & 1ul) != 0) {
                     if (mpButtonCtrl != nullptr) {
                         mpButtonCtrl->execute();
                     }

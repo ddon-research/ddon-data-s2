@@ -250,6 +250,10 @@ inline sNpcManager* sNpcManager::getInstance() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../XFramework/cResource.h"
+#include "rNPCMotionSet.h"
+#include "rNpcConstItem.h"
+#include "rNpcCustomSkill.h"
 
 inline MtAllocator* sNpcManager::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::sNpcManager::DTI);
@@ -257,4 +261,40 @@ inline MtAllocator* sNpcManager::getAllocator() {
 
 inline void sNpcManager::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sNpcManager::DTI)->memFree(p_addr);
+}
+
+inline void sNpcManager::setNPCMotionSetRes(rNPCMotionSet* pRes) {
+    if (pRes == this->mpNPCMotionSet) {
+        return;
+    }
+    if (this->mpNPCMotionSet != nullptr) {
+        this->mpNPCMotionSet->::cResource::release();
+        this->mpNPCMotionSet = nullptr;
+    }
+    this->mpNPCMotionSet = pRes;
+    pRes->::cResource::addRef();
+}
+
+inline void sNpcManager::setNpcCustomSkill(rNpcCustomSkill* pRes) {
+    if (pRes == this->mpNpcCustomSkill) {
+        return;
+    }
+    if (this->mpNpcCustomSkill != nullptr) {
+        this->mpNpcCustomSkill->::cResource::release();
+        this->mpNpcCustomSkill = nullptr;
+    }
+    this->mpNpcCustomSkill = pRes;
+    pRes->::cResource::addRef();
+}
+
+inline void sNpcManager::setNpcConstItem(rNpcConstItem* pRes) {
+    if (pRes == this->mpNpcConstItem) {
+        return;
+    }
+    if (this->mpNpcConstItem != nullptr) {
+        this->mpNpcConstItem->::cResource::release();
+        this->mpNpcConstItem = nullptr;
+    }
+    this->mpNpcConstItem = pRes;
+    pRes->::cResource::addRef();
 }

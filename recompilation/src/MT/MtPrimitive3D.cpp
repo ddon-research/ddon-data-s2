@@ -421,19 +421,22 @@ __attribute__((weak)) MtCapsule MtCapsule::transform(const MtMatrix& mat) const 
     __builtin_unreachable();
 }
 
-__attribute__((weak)) void MtCylinder::getBoundingAABB(MtAABB& aabb) const {
-    MtVector3 PosV0(
-        (p0.x < p1.x) ? p0.x : p1.x,
-        (p0.y < p1.y) ? p0.y : p1.y,
-        (p0.z < p1.z) ? p0.z : p1.z
-    );
-    MtVector3 PosV1(
-        (p0.x > p1.x) ? p0.x : p1.x,
-        (p0.y > p1.y) ? p0.y : p1.y,
-        (p0.z > p1.z) ? p0.z : p1.z
-    );
-    aabb.minpos = MtVector3(PosV0.x - r, PosV0.y - r, PosV0.z - r);
-    aabb.maxpos = MtVector3(PosV1.x + r, PosV1.y + r, PosV1.z + r);
+void MtCylinder::getBoundingAABB(MtAABB& aabb) const {
+    const f32 t0 = p0.x;
+    const f32 t1 = p0.y;
+    const f32 t2 = p0.z;
+    const f32 t3 = p1.x;
+    const f32 t4 = p1.y;
+    const f32 t5 = p1.z;
+    aabb.minpos.pad_ = 0.0f;
+    aabb.maxpos.pad_ = 0.0f;
+    const f32 t6 = r;
+    aabb.minpos.x = (!(t3 > t0) ? t3 : t0) - t6;
+    aabb.minpos.y = (!(t4 > t1) ? t4 : t1) - t6;
+    aabb.minpos.z = (!(t5 > t2) ? t5 : t2) - t6;
+    aabb.maxpos.x = t6 + (!(t0 > t3) ? t3 : t0);
+    aabb.maxpos.y = t6 + (!(t1 > t4) ? t4 : t1);
+    aabb.maxpos.z = t6 + (!(t2 > t5) ? t5 : t2);
 }
 
 MtFrustum::MtFrustum(f32 fov, f32 aspect_ratio, f32 nearz, f32 farz) {

@@ -40,9 +40,13 @@ class uGUIArisenCard;
 class uGUIBase;
 class uGUIBazaarItem;
 class uGUICharacter;
+class uGUICraft;
 class uGUIGiveAndTake;
 class uGUILoginBonus;
+class uGUIMissionInfo;
+class uGUINewspaper;
 class uGUIPopCraftDetail;
+class uGUIQuestInfo;
 class uGUIStorage;
 class uUIMockUp;
 
@@ -75,8 +79,12 @@ class uGUIPopDetail01 : public uGUIPopBase
     friend class uGUIArisenCard;
     friend class uGUIBazaarItem;
     friend class uGUICharacter;
+    friend class uGUICraft;
     friend class uGUIGiveAndTake;
     friend class uGUILoginBonus;
+    friend class uGUIMissionInfo;
+    friend class uGUINewspaper;
+    friend class uGUIQuestInfo;
     friend class uGUIStorage;
 public:
     enum REFRESH_MODE

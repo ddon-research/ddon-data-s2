@@ -1362,6 +1362,9 @@ inline void* sCraftManager::cCraftUpGrade::operator new(size_t sz, void* p_addr)
     return p_addr;
 }
 
+inline sCraftManager::cCraftUpGrade::~cCraftUpGrade() {
+}
+
 inline u32 sCraftManager::cCraftUpGrade::getUpGradeItem() {
     return this->mItemNo;
 }
@@ -1379,6 +1382,9 @@ inline sCraftManager::cCraftUpGradeItemList::cCraftUpGradeItemList() {
     this->mItemNum = 0;
     this->mItemId = 0;
     this->mBagType = 0;
+}
+
+inline sCraftManager::cCraftUpGradeItemList::~cCraftUpGradeItemList() {
 }
 
 inline u32 sCraftManager::cCraftUpGradeItemList::getItemNum() const {

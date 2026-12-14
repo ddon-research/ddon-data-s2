@@ -482,6 +482,9 @@ inline void* CDataAbilityParam::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline CDataAbilityParam::CDataAbilityParam() : m_unCost(0u), m_unAbilityNo(0u), m_ucJob(static_cast<u8>(0)), m_ucCategory(static_cast<u8>(0)), m_ucSortCategory(static_cast<u8>(0)), m_ucType(static_cast<u8>(0)) {
+}
+
 inline void* CDataLearnNormalSkillParam::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }

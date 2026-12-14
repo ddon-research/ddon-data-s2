@@ -1443,16 +1443,7 @@ inline MtAllocator* CDataClanSearchResult::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::CDataClanSearchResult::DTI);
 }
 
-inline CDataClanSearchResult::CDataClanSearchResult() {
-    this->m_unClanID = 0;
-    this->m_ucEmblemMarkType = 0;
-    this->m_ucEmblemBaseType = 0;
-    this->m_ucEmblemBaseMainColor = 0;
-    this->m_ucEmblemBaseSubColor = 0;
-    this->m_unMasterCharacterID = 0;
-    this->m_usLv = 0;
-    this->m_usMemberNum = 0;
-    this->m_unMotto = 0;
+inline CDataClanSearchResult::CDataClanSearchResult() : m_unClanID(0u), m_ucEmblemMarkType(static_cast<u8>(0)), m_ucEmblemBaseType(static_cast<u8>(0)), m_ucEmblemBaseMainColor(static_cast<u8>(0)), m_ucEmblemBaseSubColor(static_cast<u8>(0)), m_unMasterCharacterID(0u), m_usLv(static_cast<u16>(0)), m_usMemberNum(static_cast<u16>(0)), m_unMotto(0u) {
     this->m_llCreated = 0;
     this->m_MasterCharacterName.m_wstrLastName.value = nullptr;
     this->m_MasterCharacterName.m_wstrFirstName.value = nullptr;

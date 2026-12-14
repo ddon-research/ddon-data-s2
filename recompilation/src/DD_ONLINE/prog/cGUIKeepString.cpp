@@ -24,7 +24,6 @@ cGUIKeepString::cGUIKeepString() {
 }
 
 cGUIKeepString::~cGUIKeepString() {
-    // Approximate from the ELF
 }
 
 void cGUIKeepString::saveString(u32 Type, MT_CTSTR pString, u32 Arg) {

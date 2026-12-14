@@ -553,10 +553,6 @@ const MtDTI& uGUIClanStatus::cHistoryInfo::getDTI() const {
     return uGUIClanStatus::cHistoryInfo::DTI;
 }
 
-uGUIClanStatus::cHistoryInfo::~cHistoryInfo() {
-    // Approximate from the ELF
-}
-
 inline uGUIClanStatus::cHistoryInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uGUIClanStatus::cHistoryInfo::MyDTI uGUIClanStatus::cHistoryInfo::DTI("uGUIClanStatus::cHistoryInfo", &::uGUIBase::cScrollListInfoBase::DTI, 56ul, 0u, 0u);

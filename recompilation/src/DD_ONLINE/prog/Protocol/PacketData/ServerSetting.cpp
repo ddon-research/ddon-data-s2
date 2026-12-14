@@ -6,7 +6,6 @@
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtCollection.h"
 #include "../../../../MT/MtDTI.h"
-#include "../../../../MT/MtMemoryAllocator.h"
 #include "../../../../MT/MtObject.h"
 #include "../../../../MT/MtString.h"
 #include "Party.h"
@@ -45,8 +44,7 @@ inline CDataLoginSetting::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 
 CDataLoginSetting::MyDTI CDataLoginSetting::DTI("CDataLoginSetting", &::CPacketDataBase::DTI, 64ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* CDataLoginSetting::MyDTI::newInstance() const {
-    DDON_STUB("CDataLoginSetting::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataLoginSetting::MyDTI::newInstance() const {
+    return new (16u) CDataLoginSetting;
 }
 

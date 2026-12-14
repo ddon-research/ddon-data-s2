@@ -50,9 +50,67 @@ bool uGUIPointer::loadResource() {
     return true;
 }
 
-__attribute__((weak)) void uGUIPointer::setup() {
-    DDON_STUB("uGUIPointer::setup")
-    /* stub */
+void uGUIPointer::setup() {
+    // Approximate from the ELF
+    this->uGUIBase::setup();
+    if (!mIsEndLoadResource) {
+        return;
+    }
+    setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(mPrioGrp), true);
+    setPlay(true);
+    mpInstNullPointer = static_cast<cGUIInstNull*>(getInstance(18u, false));
+    mpInstNullGuide = static_cast<cGUIInstNull*>(getInstance(17u, false));
+    mpInstNullItemIcon = static_cast<cGUIInstNull*>(getInstance(16u, false));
+    mpInstNullSkillIcon = static_cast<cGUIInstNull*>(getInstance(14u, false));
+    mpInstNullPopCmd = static_cast<cGUIInstNull*>(getInstance(19u, false));
+    mpInstAnimFinger = static_cast<cGUIInstAnimation*>(getInstance(3u, false));
+    cGUIInstance* t0 = getInstance(10u, false);
+    mpInstAnimGuide = static_cast<cGUIInstAnimation*>(t0);
+    mpObjMsgGuide = static_cast<cGUIObjMessage*>(getObjectFromId(t0, 3u));
+    mpObjMsgGuideButton = static_cast<cGUIObjMessage*>(getObjectFromId(static_cast<cGUIInstance*>(mpInstAnimGuide), 4u));
+    mpObjTexGuideBaseLeft = static_cast<cGUIObjTexture*>(getObjectFromId(static_cast<cGUIInstance*>(mpInstAnimGuide), 13u));
+    mpObjTexGuideBaseCenter = static_cast<cGUIObjTexture*>(getObjectFromId(static_cast<cGUIInstance*>(mpInstAnimGuide), 14u));
+    mpObjTexGuideBaseRight = static_cast<cGUIObjTexture*>(getObjectFromId(static_cast<cGUIInstance*>(mpInstAnimGuide), 5u));
+    if (mpInstNullGuide != nullptr) {
+        mGuideMsgHeightDefault = mpInstNullGuide->mPosition.y;
+        mGuideMsgHeightHigh = static_cast<float>(getVariableInitParamS32FromId(1u));
+        cGUIInstance* t1 = getInstance(6u, false);
+        cGUIInstance* t2 = getInstance(7u, false);
+        mIcon.uGUIBase::cReferenceUIIconItem::setup(static_cast<uGUIBase*>(this), t1, t2, getInstance(9u, false));
+        mIcon.setAutoDispName(false, false);
+        cGUIInstance* t3 = getInstance(11u, false);
+        cGUIInstance* t4 = getInstance(12u, false);
+        mSkillIcon.setup(static_cast<uGUIBase*>(this), t3, t4, getInstance(13u, false));
+        mSkillIcon.setLevelVisible(false);
+        if (((mBeFlag & 7u) == 2) && ((mUnitAttr & 18u) == 18)) {
+            if (mHideTimer == 0.0f) {
+                mHideTimer = 1.0f;
+            }
+        }
+        setInstanceVisible(static_cast<cGUIInstance*>(mpInstAnimGuide), false);
+        setInstanceVisible(static_cast<cGUIInstance*>(mpInstNullItemIcon), false);
+        setInstanceVisible(static_cast<cGUIInstance*>(mpInstNullSkillIcon), false);
+    } else {
+        mGuideMsgHeightDefault = 0.0f;
+        mGuideMsgHeightHigh = static_cast<float>(getVariableInitParamS32FromId(1u));
+        cGUIInstance* t1 = getInstance(6u, false);
+        cGUIInstance* t2 = getInstance(7u, false);
+        mIcon.uGUIBase::cReferenceUIIconItem::setup(static_cast<uGUIBase*>(this), t1, t2, getInstance(9u, false));
+        mIcon.setAutoDispName(false, false);
+        cGUIInstance* t3 = getInstance(11u, false);
+        cGUIInstance* t4 = getInstance(12u, false);
+        mSkillIcon.setup(static_cast<uGUIBase*>(this), t3, t4, getInstance(13u, false));
+        mSkillIcon.setLevelVisible(false);
+        if (((mBeFlag & 7u) == 2) && ((mUnitAttr & 18u) == 18)) {
+            if (mHideTimer == 0.0f) {
+                mHideTimer = 1.0f;
+            }
+        }
+        setInstanceVisible(static_cast<cGUIInstance*>(mpInstAnimGuide), false);
+        setInstanceVisible(static_cast<cGUIInstance*>(mpInstNullItemIcon), false);
+        setInstanceVisible(static_cast<cGUIInstance*>(mpInstNullSkillIcon), false);
+    }
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPointer::updateInit);
 }
 
 void uGUIPointer::kill() {

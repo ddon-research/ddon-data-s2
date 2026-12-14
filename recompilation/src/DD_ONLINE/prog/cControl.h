@@ -27,15 +27,19 @@ class uGUIBazaarItemSearch;
 class uGUIBazaarPopBuy;
 class uGUIBazaarPopItemList;
 class uGUIBazaarPopPriceSetting;
+class uGUIBoxGachaInfo;
 class uGUICaplinkChat;
 class uGUICaplinkFilter;
 class uGUICaplinkFriendList;
 class uGUICaplinkImageSelect;
+class uGUICaplinkMailNotice;
 class uGUICaplinkMessage;
 class uGUICaplinkProfile;
 class uGUICaplinkProfileEdit;
 class uGUICaplinkTalk;
 class uGUICaplinkTopMenu;
+class uGUICaplinkTrophyList;
+class uGUICaplinkTrophyTop;
 class uGUICharaEditPartsWrap;
 class uGUICharacterEdit;
 class uGUICharacterEditPopCard;
@@ -49,6 +53,7 @@ class uGUIEntryBoard;
 class uGUIEntryBoardInfo;
 class uGUIEntryBoardRecruit;
 class uGUIGPConfirm;
+class uGUIGameMenu;
 class uGUIGiveAndTake;
 class uGUIJobMaster;
 class uGUIJobSelect;
@@ -65,7 +70,9 @@ class uGUIPopItemSelect;
 class uGUIPopPawnPoint;
 class uGUIPresetEquip;
 class uGUIQuestBoard;
+class uGUIQuestInfo;
 class uGUIQuestList;
+class uGUIRetrySelect;
 class uGUIRimStone;
 class uGUIRimWarp;
 class uGUIServerSelectBase;
@@ -96,15 +103,19 @@ class cControl : public MtObject
     friend class uGUIBazaarPopBuy;
     friend class uGUIBazaarPopItemList;
     friend class uGUIBazaarPopPriceSetting;
+    friend class uGUIBoxGachaInfo;
     friend class uGUICaplinkChat;
     friend class uGUICaplinkFilter;
     friend class uGUICaplinkFriendList;
     friend class uGUICaplinkImageSelect;
+    friend class uGUICaplinkMailNotice;
     friend class uGUICaplinkMessage;
     friend class uGUICaplinkProfile;
     friend class uGUICaplinkProfileEdit;
     friend class uGUICaplinkTalk;
     friend class uGUICaplinkTopMenu;
+    friend class uGUICaplinkTrophyList;
+    friend class uGUICaplinkTrophyTop;
     friend class uGUICharaEditPartsWrap;
     friend class uGUICharacterEdit;
     friend class uGUICharacterEditPopCard;
@@ -118,6 +129,7 @@ class cControl : public MtObject
     friend class uGUIEntryBoardInfo;
     friend class uGUIEntryBoardRecruit;
     friend class uGUIGPConfirm;
+    friend class uGUIGameMenu;
     friend class uGUIGiveAndTake;
     friend class uGUIJobMaster;
     friend class uGUIJobSelect;
@@ -134,7 +146,9 @@ class cControl : public MtObject
     friend class uGUIPopPawnPoint;
     friend class uGUIPresetEquip;
     friend class uGUIQuestBoard;
+    friend class uGUIQuestInfo;
     friend class uGUIQuestList;
+    friend class uGUIRetrySelect;
     friend class uGUIRimStone;
     friend class uGUIRimWarp;
     friend class uGUIServerSelectBase;
@@ -523,6 +537,10 @@ inline void cControl::setCheckKeyExtend() {
 
 inline bool cControl::isExecuteMsgEvent() {
     return this->mIsExecuteMsgEvent;
+}
+
+inline bool cControl::isMouseOver() const {
+    return this->mMouseExec.mIsMouseOver;
 }
 
 inline bool cControl::getFocus() {

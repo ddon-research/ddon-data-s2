@@ -224,6 +224,10 @@ inline void sCameraExt::resetBehindPlayer() {
     this->mSetBehindPlayer = false;
 }
 
+inline bool sCameraExt::isPhotoMode() const {
+    return this->mPhotoMode;
+}
+
 inline void sCameraExt::setRateFix() {
     this->mRateFix = true;
 }

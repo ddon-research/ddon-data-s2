@@ -875,6 +875,9 @@ inline void* CDataMDataCraftGradeupRecipe::operator new(size_t sz, void* p_addr)
     return p_addr;
 }
 
+inline CDataMDataCraftGradeupRecipe::CDataMDataCraftGradeupRecipe() : m_unExp(0u), m_unGradeupItemID(0u), m_unCost(0u), m_unRecipeID(0u), m_unItemID(0u) {
+}
+
 inline void* CDataMDataCraftMaterial::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -887,6 +890,9 @@ inline CDataMDataCraftMaterial::CDataMDataCraftMaterial() {
 
 inline void* CDataMDataCraftRecipe::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline CDataMDataCraftRecipe::CDataMDataCraftRecipe() : m_bIsHide(false), m_unNeedRank(0u), m_nNpcAct(0), m_unCost(0u), m_unExp(0u), m_unTime(0u), m_unNum(0u), m_unRecipeID(0u), m_unItemID(0u) {
 }
 
 // Included after the classes: the generic bodies below need these complete.

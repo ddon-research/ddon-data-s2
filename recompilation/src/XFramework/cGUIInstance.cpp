@@ -805,31 +805,19 @@ void cGUIInstNull::setPosition(const MtVector4& pos) {
         if (mPosition.y == pos.y) {
             if (mPosition.z == pos.z) {
                 if (mPosition.w != pos.w) {
-                    mPosition.x = pos.x;
-                    mPosition.y = pos.y;
-                    mPosition.z = pos.z;
-                    mPosition.w = pos.w;
+                    mPosition = pos;
                     *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 90) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 90)) | 1;
                 }
             } else {
-                mPosition.x = pos.x;
-                mPosition.y = pos.y;
-                mPosition.z = pos.z;
-                mPosition.w = pos.w;
+                mPosition = pos;
                 *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 90) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 90)) | 1;
             }
         } else {
-            mPosition.x = pos.x;
-            mPosition.y = pos.y;
-            mPosition.z = pos.z;
-            mPosition.w = pos.w;
+            mPosition = pos;
             *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 90) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 90)) | 1;
         }
     } else {
-        mPosition.x = pos.x;
-        mPosition.y = pos.y;
-        mPosition.z = pos.z;
-        mPosition.w = pos.w;
+        mPosition = pos;
         *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 90) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 90)) | 1;
     }
 }
@@ -934,11 +922,7 @@ void cGUIInstNull::setRotationZ(f32 v) {
 static auto ddon_emit_0x01b717a0 __attribute__((used)) = &cGUIInstNull::getRotationZ;
 
 void cGUIInstNull::setColorScale(const MtVector4& color) {
-    // Approximate from the ELF
-    mColorScale.x = color.x;
-    mColorScale.y = color.y;
-    mColorScale.z = color.z;
-    mColorScale.w = color.w;
+    mColorScale = color;
 }
 
 static auto ddon_emit_0x01b717d0 __attribute__((used)) = &cGUIInstNull::getColorScale;
@@ -1085,18 +1069,9 @@ void cGUIInstRoot::calcMatrix(const MtMatrix& wmat) {
     mMat.m[0].y = wmat.m[0].y;
     mMat.m[0].z = wmat.m[0].z;
     mMat.m[0].w = wmat.m[0].w;
-    mMat.m[1].x = wmat.m[1].x;
-    mMat.m[1].y = wmat.m[1].y;
-    mMat.m[1].z = wmat.m[1].z;
-    mMat.m[1].w = wmat.m[1].w;
-    mMat.m[2].x = wmat.m[2].x;
-    mMat.m[2].y = wmat.m[2].y;
-    mMat.m[2].z = wmat.m[2].z;
-    mMat.m[2].w = wmat.m[2].w;
-    mMat.m[3].x = wmat.m[3].x;
-    mMat.m[3].y = wmat.m[3].y;
-    mMat.m[3].z = wmat.m[3].z;
-    mMat.m[3].w = wmat.m[3].w;
+    mMat.m[1] = wmat.m[1];
+    mMat.m[2] = wmat.m[2];
+    mMat.m[3] = wmat.m[3];
 }
 
 void cGUIInstRoot::triggerEvent(u32 eventNo) {

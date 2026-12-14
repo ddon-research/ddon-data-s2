@@ -238,18 +238,9 @@ inline cHitGeom::cHitGeom() {
     this->mRangeCheckMat.m[0].y = ::MtMatrix::Identity.m[0].y;
     this->mRangeCheckMat.m[0].z = ::MtMatrix::Identity.m[0].z;
     this->mRangeCheckMat.m[0].w = ::MtMatrix::Identity.m[0].w;
-    this->mRangeCheckMat.m[1].x = ::MtMatrix::Identity.m[1].x;
-    this->mRangeCheckMat.m[1].y = ::MtMatrix::Identity.m[1].y;
-    this->mRangeCheckMat.m[1].z = ::MtMatrix::Identity.m[1].z;
-    this->mRangeCheckMat.m[1].w = ::MtMatrix::Identity.m[1].w;
-    this->mRangeCheckMat.m[2].x = ::MtMatrix::Identity.m[2].x;
-    this->mRangeCheckMat.m[2].y = ::MtMatrix::Identity.m[2].y;
-    this->mRangeCheckMat.m[2].z = ::MtMatrix::Identity.m[2].z;
-    this->mRangeCheckMat.m[2].w = ::MtMatrix::Identity.m[2].w;
-    this->mRangeCheckMat.m[3].x = ::MtMatrix::Identity.m[3].x;
-    this->mRangeCheckMat.m[3].y = ::MtMatrix::Identity.m[3].y;
-    this->mRangeCheckMat.m[3].z = ::MtMatrix::Identity.m[3].z;
-    this->mRangeCheckMat.m[3].w = ::MtMatrix::Identity.m[3].w;
+    this->mRangeCheckMat.m[1] = ::MtMatrix::Identity.m[1];
+    this->mRangeCheckMat.m[2] = ::MtMatrix::Identity.m[2];
+    this->mRangeCheckMat.m[3] = ::MtMatrix::Identity.m[3];
 }
 
 inline void* cNodeGeomIterator::operator new(size_t sz, u32 align) {

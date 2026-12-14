@@ -223,9 +223,16 @@ MtUI* cGUIFloorManager::cParam::createUI(MtProperty& prop) {
     return this->MtObject::createUI(prop);
 }
 
-__attribute__((weak)) void cGUIFloorManager::cParam::setResource(rGUIMapSetting* pRes) {
-    DDON_STUB("cGUIFloorManager::cParam::setResource")
-    /* stub */
+void cGUIFloorManager::cParam::setResource(rGUIMapSetting* pRes) {
+    if (mpRes != nullptr) {
+        mpRes->release();
+        mpRes = nullptr;
+    }
+    mpRes = pRes;
+    if (pRes == nullptr) {
+        return;
+    }
+    pRes->addRef();
 }
 
 static auto ddon_emit_0x0198a500 __attribute__((used)) = &cGUIFloorManager::cParam::getResource;

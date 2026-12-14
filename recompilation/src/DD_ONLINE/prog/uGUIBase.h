@@ -71,6 +71,7 @@ class cItemParam;
 class cMenuBase;
 class cMenuCancelClanScoutEntry;
 class cMenuClanInfoManager;
+class cMenuKeyConfig;
 class cMenuLeaveGroupChat;
 class cMenuOnlineShop;
 class cMenuReadyCheck;
@@ -109,6 +110,7 @@ class uGUIAreaMaster;
 class uGUIArisenCard;
 class uGUIArisenCardPop;
 class uGUIBazaar;
+class uGUIBazaarDealSheet;
 class uGUIBazaarItem;
 class uGUIBazaarItemSearch;
 class uGUIBazaarPopBuy;
@@ -117,11 +119,13 @@ class uGUIBazaarPopPriceSetting;
 class uGUIBoughtBox;
 class uGUIBoxGachaInfo;
 class uGUIBrowserBG;
+class uGUICaplinkChat;
 class uGUICaplinkFriendList;
 class uGUICaplinkMenuBase;
 class uGUICaplinkMessage;
 class uGUICaplinkProfile;
 class uGUICaplinkProfileEdit;
+class uGUICaplinkTag;
 class uGUICaplinkTalk;
 class uGUICaplinkTrophyReceive;
 class uGUICharaEditPartsWrap;
@@ -144,6 +148,7 @@ class uGUICraft;
 class uGUIEntryBoardRecruit;
 class uGUIExHint;
 class uGUIFreeGroupChat;
+class uGUIGPConfirm;
 class uGUIGPShop;
 class uGUIGPShopDialog;
 class uGUIGameMenu;
@@ -152,6 +157,7 @@ class uGUIGaugeSkill;
 class uGUIGiveAndTake;
 class uGUIInfo;
 class uGUIItem01;
+class uGUIItemBaggageEx;
 class uGUIItemBase01;
 class uGUIJobExam;
 class uGUIJobMaster;
@@ -173,6 +179,7 @@ class uGUIPartyList;
 class uGUIPhoto;
 class uGUIPhotoAlbum;
 class uGUIPhotoUpload;
+class uGUIPick01;
 class uGUIPopCmd01;
 class uGUIPopFilter;
 class uGUIPopItemSelect;
@@ -205,6 +212,7 @@ class uUIMockUp;
 
 // Declarations
 struct GuideTypeParam;
+struct KeyEvent;
 class uGUIBase;
 
 // Type aliases from DWARF
@@ -236,6 +244,13 @@ public:
     nGUIExt::ICONTAGKB wayType;  // offset: 0x8
 };
 
+struct KeyEvent
+{
+public:
+    u32 mKey;  // offset: 0x0
+    u32 mEvent;  // offset: 0x4
+};
+
 class uGUIBase : public uGUI
 {
     friend class aStage;
@@ -244,6 +259,7 @@ class uGUIBase : public uGUI
     friend class cMenuBase;
     friend class cMenuCancelClanScoutEntry;
     friend class cMenuClanInfoManager;
+    friend class cMenuKeyConfig;
     friend class cMenuLeaveGroupChat;
     friend class cMenuOnlineShop;
     friend class cMenuReadyCheck;
@@ -271,10 +287,12 @@ class uGUIBase : public uGUI
     friend class uGUIBoughtBox;
     friend class uGUIBoxGachaInfo;
     friend class uGUIBrowserBG;
+    friend class uGUICaplinkChat;
     friend class uGUICaplinkFriendList;
     friend class uGUICaplinkMenuBase;
     friend class uGUICaplinkMessage;
     friend class uGUICaplinkProfile;
+    friend class uGUICaplinkTag;
     friend class uGUICaplinkTalk;
     friend class uGUICaplinkTrophyReceive;
     friend class uGUICharaEditPartsWrap;
@@ -299,6 +317,7 @@ class uGUIBase : public uGUI
     friend class uGUIGameMenu;
     friend class uGUIGaugeEnemy;
     friend class uGUIItem01;
+    friend class uGUIItemBaggageEx;
     friend class uGUIItemBase01;
     friend class uGUIJobExam;
     friend class uGUIJobSelect;
@@ -310,6 +329,7 @@ class uGUIBase : public uGUI
     friend class uGUIOption;
     friend class uGUIPSStore;
     friend class uGUIPartyList;
+    friend class uGUIPhotoAlbum;
     friend class uGUIPopCmd01;
     friend class uGUIQuestDelivery;
     friend class uGUIQuestInfo;
@@ -1538,6 +1558,7 @@ public:
     class cTexArcLoader : public uGUIBase::cArcLoader
     {
         friend class uGUIBrowserBG;
+        friend class uGUIGPConfirm;
     public:
         cTexArcLoader();
         virtual ~cTexArcLoader();
@@ -1656,6 +1677,7 @@ public:
         friend class uGUIBrowserBG;
         friend class uGUICaplinkProfile;
         friend class uGUICaplinkTalk;
+        friend class uGUIClanScout;
         friend class uGUICraft;
         friend class uGUIEntryBoardRecruit;
         friend class uGUIGPShop;
@@ -1665,6 +1687,7 @@ public:
         friend class uGUINewspaper;
         friend class uGUINpcWindow;
         friend class uGUIPhoto;
+        friend class uGUIPick01;
         friend class uGUIQuestBoard;
         friend class uGUIQuestInfo;
         friend class uGUIQuestList;
@@ -3225,6 +3248,7 @@ public:
     class cReferenceUIIconItem : public uGUIBase::cReferenceUIBase
     {
         friend class uGUIBazaarPopPriceSetting;
+        friend class uGUICraft;
         friend class uGUIMissionInfo;
         friend class uGUIMissionResult;
     public:
@@ -4636,6 +4660,8 @@ public:
     {
         friend class uGUICharacter;
         friend class uGUIGiveAndTake;
+        friend class uGUIMissionInfo;
+        friend class uGUIQuestInfo;
     public:
         class MyDTI;
         class cPageDotWork;
@@ -4840,6 +4866,7 @@ public:
 public:
     class cReferenceUINumPager : public uGUIBase::cReferenceUIBase
     {
+        friend class uGUIBazaarDealSheet;
         friend class uGUICaplinkFriendList;
         friend class uGUICaplinkTalk;
         friend class uGUIPhotoAlbum;
@@ -5352,6 +5379,7 @@ public:
         friend class uGUIBazaarItemSearch;
         friend class uGUICharaEditPartsWrap;
         friend class uGUICharacterEditPopCard;
+        friend class uGUIItemBaggageEx;
         friend class uGUIJobMaster;
         friend class uGUIKeyConfig;
         friend class uGUIMenuComm;
@@ -6487,6 +6515,9 @@ inline void* uGUIBase::cReferenceUIPullDown::cMsg::operator new(size_t sz, void*
     return p_addr;
 }
 
+inline uGUIBase::cReferenceUIPullDown::cMsg::~cMsg() {
+}
+
 inline void* uGUIBase::cReferenceUIVlCursor::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -6717,6 +6748,9 @@ inline uGUIBase::cReferenceUIChargesInfo::cData::cData() {
     this->mDispF = 0;
     this->mChargesEft = 0;
     this->mEndTime = 0;
+}
+
+inline uGUIBase::cReferenceUIChargesInfo::cData::~cData() {
 }
 
 inline void* uGUIBase::cReferenceUIIconItem::operator new(size_t sz, void* p_addr) {
@@ -6960,7 +6994,10 @@ inline void* uGUIBase::cScreenAdjustPos::operator new(size_t sz, void* p_addr) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "cGUIObjTextureRef.h"
 #include "cQuestSvRequestManager.h"
+#include "../../XFramework/cResource.h"
+#include "../../XFramework/rTexture.h"
 #include "sQuestManagerExt.h"
 
 inline void* uGUIBase::operator new(size_t sz, u32 align) {
@@ -7008,6 +7045,10 @@ inline void uGUIBase::initInputTextKey() {
     this->mInputTextKeyboardHook.mOwner = this;
     this->mInputTextKey.::nInputTextKeyboardHook::Keycode::init();
     this->mInputTextKeyReq.::nInputTextKeyboardHook::Keycode::init();
+}
+
+inline void uGUIBase::addInputTextKey(const nInputTextKeyboardHook::Keycode& keycode) {
+    this->mInputTextKeyReq = keycode;
 }
 
 inline void* uGUIBase::cReferenceUIBase::operator new(size_t sz, u32 align) {
@@ -7192,6 +7233,31 @@ inline void* uGUIBase::cUnitWatcher::operator new(size_t sz, u32 align) {
 
 inline void uGUIBase::cUnitWatcher::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIBase::cUnitWatcher::DTI)->memFree(p_addr);
+}
+
+inline void uGUIBase::cTexRefJpegDownloader::clearMemberJpeg() {
+    if (this->mpTex != nullptr) {
+        if (this->mpObjTexRef != nullptr) {
+            if (this->mIsReplaceTex) {
+                this->mpObjTexRef->::cGUIObjTextureRef::setReferenceTexture(static_cast<rTexture*>(nullptr));
+                if (this->mpTex != nullptr) {
+                    this->mpTex->::cResource::release();
+                    this->mpTex = nullptr;
+                }
+            } else {
+                this->mpTex->::cResource::release();
+                this->mpTex = nullptr;
+            }
+        } else {
+            this->mpTex->::cResource::release();
+            this->mpTex = nullptr;
+        }
+        this->mpTex = nullptr;
+    }
+    this->mIsCrateTex = false;
+    this->mIsReplaceTex = false;
+    this->mIsRequest = false;
+    this->mIsRequestBuf = false;
 }
 
 inline void* uGUIBase::cReferenceUISlider::operator new(size_t sz, u32 align) {

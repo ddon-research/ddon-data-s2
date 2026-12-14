@@ -89,9 +89,35 @@ void cpVibration::setVibration(rVibration* pVibration, u32 ResType) {
     }
 }
 
-__attribute__((weak)) void cpVibration::setVibrationByArc(ARC_TAGID ArchiveTagId, s32 SearchId, u32 ResType) {
-    DDON_STUB("cpVibration::setVibrationByArc")
-    /* stub */
+void cpVibration::setVibrationByArc(ARC_TAGID ArchiveTagId, s32 SearchId, u32 ResType) {
+    // Approximate from the ELF
+    if (ResType <= 3u) {
+        if (mprVibration[ResType] != nullptr) {
+            mprVibration[ResType]->cResource::release();
+            mprVibration[ResType] = nullptr;
+            cResource* t0 = sArchiveManager::getInstance()->createRes(ArchiveTagId, static_cast<ARC_SEARCHID>(SearchId), 1u, false);
+            if (t0 != nullptr) {
+                if (mprVibration[ResType] != nullptr) {
+                    mprVibration[ResType]->cResource::release();
+                    mprVibration[ResType] = nullptr;
+                }
+                mprVibration[ResType] = static_cast<rVibration*>(t0);
+                t0->addRef();
+                t0->release();
+            }
+        } else {
+            cResource* t0 = sArchiveManager::getInstance()->createRes(ArchiveTagId, static_cast<ARC_SEARCHID>(SearchId), 1u, false);
+            if (t0 != nullptr) {
+                if (mprVibration[ResType] != nullptr) {
+                    mprVibration[ResType]->cResource::release();
+                    mprVibration[ResType] = nullptr;
+                }
+                mprVibration[ResType] = static_cast<rVibration*>(t0);
+                t0->addRef();
+                t0->release();
+            }
+        }
+    }
 }
 
 void cpVibration::reqVibration(u32 ResType, u32 ListNo, u32 Priority) {

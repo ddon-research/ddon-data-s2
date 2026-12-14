@@ -325,8 +325,157 @@ cQuestPersonalData::cQuestPersonalData(const cQuestPersonalData& obj) {
 }
 
 __attribute__((noinline)) cQuestPersonalData::~cQuestPersonalData() {
-    DDON_STUB("cQuestPersonalData::~cQuestPersonalData")
-    /* stub */
+    // Approximate from the ELF
+    if (mTalkData.mLength != 0) {
+        u32 v0_0 = mTalkData.mLength;
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (mTalkData.mpArray[i0_3] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                delete mTalkData.mpArray[i0_3];
+                v1_0 = mTalkData.mLength;
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mTalkData.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mTalkData.mpArray));
+    }
+    mTalkData.mpArray = nullptr;
+    mTalkData.mBufsiz = 0;
+    mTalkData.mLength = 0;
+    if (mProcessList.mLength != 0) {
+        u32 v3_0 = mProcessList.mLength;
+        unsigned int i3_3 = 0;
+        u32 v4_0;
+        for (;;) {
+            if (mProcessList.mpArray[i3_3] == nullptr) {
+                v4_0 = v3_0;
+            } else {
+                delete mProcessList.mpArray[i3_3];
+                v4_0 = mProcessList.mLength;
+            }
+            if ((i3_3 + 1u) < v4_0) {
+                v3_0 = v4_0;
+                i3_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mProcessList.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mProcessList.mpArray));
+    }
+    mProcessList.mpArray = nullptr;
+    mProcessList.mBufsiz = 0;
+    mProcessList.mLength = 0;
+    if (mAnnounceLog.mLength != 0) {
+        u32 v6_0 = mAnnounceLog.mLength;
+        unsigned int i6_3 = 0;
+        u32 v7_0;
+        for (;;) {
+            if (mAnnounceLog.mpArray[i6_3] == nullptr) {
+                v7_0 = v6_0;
+            } else {
+                delete mAnnounceLog.mpArray[i6_3];
+                v7_0 = mAnnounceLog.mLength;
+            }
+            if ((i6_3 + 1u) < v7_0) {
+                v6_0 = v7_0;
+                i6_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mAnnounceLog.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mAnnounceLog.mpArray));
+    }
+    mAnnounceLog.mpArray = nullptr;
+    mAnnounceLog.mBufsiz = 0;
+    mAnnounceLog.mLength = 0;
+    if (mQuestFlag.mLength != 0) {
+        u32 v9_0 = mQuestFlag.mLength;
+        unsigned int i9_3 = 0;
+        u32 v10_0;
+        for (;;) {
+            if (mQuestFlag.mpArray[i9_3] == nullptr) {
+                v10_0 = v9_0;
+            } else {
+                delete mQuestFlag.mpArray[i9_3];
+                v10_0 = mQuestFlag.mLength;
+            }
+            if ((i9_3 + 1u) < v10_0) {
+                v9_0 = v10_0;
+                i9_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mQuestFlag.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mQuestFlag.mpArray));
+    }
+    mQuestFlag.mpArray = nullptr;
+    mQuestFlag.mBufsiz = 0;
+    mQuestFlag.mLength = 0;
+    if (mQuestFlagFsm.mLength != 0) {
+        u32 v12_0 = mQuestFlagFsm.mLength;
+        unsigned int i12_3 = 0;
+        u32 v13_0;
+        for (;;) {
+            if (mQuestFlagFsm.mpArray[i12_3] == nullptr) {
+                v13_0 = v12_0;
+            } else {
+                delete mQuestFlagFsm.mpArray[i12_3];
+                v13_0 = mQuestFlagFsm.mLength;
+            }
+            if ((i12_3 + 1u) < v13_0) {
+                v12_0 = v13_0;
+                i12_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mQuestFlagFsm.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mQuestFlagFsm.mpArray));
+    }
+    mQuestFlagFsm.mpArray = nullptr;
+    mQuestFlagFsm.mBufsiz = 0;
+    mQuestFlagFsm.mLength = 0;
+    if (mQuestLayoutFlag.mLength != 0) {
+        u32 v15_0 = mQuestLayoutFlag.mLength;
+        unsigned int i15_3 = 0;
+        u32 v16_0;
+        for (;;) {
+            if (mQuestLayoutFlag.mpArray[i15_3] == nullptr) {
+                v16_0 = v15_0;
+            } else {
+                delete mQuestLayoutFlag.mpArray[i15_3];
+                v16_0 = mQuestLayoutFlag.mLength;
+            }
+            if ((i15_3 + 1u) < v16_0) {
+                v15_0 = v16_0;
+                i15_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mQuestLayoutFlag.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mQuestLayoutFlag.mpArray));
+    }
+    mQuestLayoutFlag.mpArray = nullptr;
+    mQuestLayoutFlag.mBufsiz = 0;
+    mQuestLayoutFlag.mLength = 0;
 }
 
 __attribute__((weak)) void cQuestPersonalData::createProperty(MtPropertyList& s) {
@@ -839,8 +988,7 @@ cQuestManagerBase* cQuestTask::getQuestManager() const {
 }
 
 __attribute__((weak)) nQuest::QUEST_ID cQuestTask::getQuestId() const {
-    DDON_STUB("cQuestTask::getQuestId")
-    __builtin_unreachable();
+    return mQuestId;
 }
 
 __attribute__((weak)) u32 cQuestTask::getQuestIdU32() const {
@@ -849,8 +997,7 @@ __attribute__((weak)) u32 cQuestTask::getQuestIdU32() const {
 }
 
 __attribute__((weak)) nQuest::SCHEDULE_ID cQuestTask::getScheduleId() const {
-    DDON_STUB("cQuestTask::getScheduleId")
-    __builtin_unreachable();
+    return mScheduleId;
 }
 
 __attribute__((weak)) u32 cQuestTask::getScheduleIdU32() const {
@@ -1810,7 +1957,6 @@ inline cQuestTask::cLayoutFlagInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps,
 cQuestTask::cLayoutFlagInfo::MyDTI cQuestTask::cLayoutFlagInfo::DTI("cQuestTask::cLayoutFlagInfo", &::MtObject::DTI, 48ul, 0u, 0u);
 
 MtObject* cQuestTask::cLayoutFlagInfo::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) cQuestTask::cLayoutFlagInfo;
 }
 
@@ -2539,7 +2685,7 @@ __attribute__((weak)) bool cQuestTask::cQuestProcess::checkWarlevel(s32 warLevel
 }
 
 bool cQuestTask::cQuestProcess::checkTalkNpcWithoutMarker(s32 stageNo, s32 npcId, s32 param03, s32 param04) {
-    if ((sGame::mpInstance)->mStageNo == stageNo) {
+    if (sGame::getInstance()->mStageNo == stageNo) {
         if (npcId == sTalkManager::getInstance()->getNpcId()) {
             sTalkManager* t1 = sTalkManager::getInstance();
             bool t2 = t1->isQuestTalkExited(getQuestTask()->getScheduleId());
@@ -3084,7 +3230,7 @@ bool cQuestTask::cQuestProcess::checkDieRaidBoss(s32 param01, s32 param02, s32 p
                                 break;
                             } else {
                                 v0_0 = sEnemyManager::getInstance();
-                                v0_1 = sEnemyManager::getInstance()->mRefArray.mLength;
+                                v0_1 = sEnemyManager::getInstance()->getUnitNum();
                                 i0_3 += 1u;
                             }
                         }
@@ -3093,7 +3239,7 @@ bool cQuestTask::cQuestProcess::checkDieRaidBoss(s32 param01, s32 param02, s32 p
                             break;
                         } else {
                             v0_0 = sEnemyManager::getInstance();
-                            v0_1 = sEnemyManager::getInstance()->mRefArray.mLength;
+                            v0_1 = sEnemyManager::getInstance()->getUnitNum();
                             i0_3 += 1u;
                         }
                     }
@@ -3102,7 +3248,7 @@ bool cQuestTask::cQuestProcess::checkDieRaidBoss(s32 param01, s32 param02, s32 p
                         break;
                     } else {
                         v0_0 = sEnemyManager::getInstance();
-                        v0_1 = sEnemyManager::getInstance()->mRefArray.mLength;
+                        v0_1 = sEnemyManager::getInstance()->getUnitNum();
                         i0_3 += 1u;
                     }
                 }

@@ -41,6 +41,7 @@ class sUnitManager;
 class uControl;
 class uCustomSimSoftBody;
 class uDDOModel;
+class uDynamicSbc;
 class uSimSoftBody;
 
 // Declarations
@@ -76,6 +77,7 @@ class uBaseModel : public uCoord
     friend class uControl;
     friend class uCustomSimSoftBody;
     friend class uDDOModel;
+    friend class uDynamicSbc;
     friend class uSimSoftBody;
 public:
     enum VFCULL_LEVEL

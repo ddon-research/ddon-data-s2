@@ -29,9 +29,26 @@ void* nCaplink::ContentInviteTotalGetReqCtx::operator new(size_t sz, u32 align) 
     return ::MtMemoryAllocator::getAllocator(::nCaplink::ContentInviteTotalGetReqCtx::DTI)->memAlloc(sz, align, ::nCaplink::ContentInviteTotalGetReqCtx::DTI.mID);
 }
 
-nCaplink::ContentInviteTotalGetReqCtx::ContentInviteTotalGetReqCtx(MT_CTSTR from_datetime) {
-    DDON_STUB("nCaplink::ContentInviteTotalGetReqCtx::ContentInviteTotalGetReqCtx")
-    /* stub */
+nCaplink::ContentInviteTotalGetReqCtx::ContentInviteTotalGetReqCtx(MT_CTSTR from_datetime) : nCaplink::HttpRequestContext(35) {
+    // Approximate from the ELF
+    mFromDatetime.value = nullptr;
+    if (from_datetime == "") {
+        return;
+    }
+    if (from_datetime != nullptr) {
+        size_t t0 = ::strlen(from_datetime);
+        if (static_cast<unsigned int>(t0) != 0) {
+            void* t1 = (::MtString::mpAllocator)->memAlloc(static_cast<size_t>(static_cast<unsigned int>(t0)) + 12, 16u);
+            mFromDatetime.value = static_cast<MtString::STRING*>(t1);
+            mFromDatetime.value->ref = 1;
+            mFromDatetime.value->length = static_cast<unsigned int>(t0);
+            ::strcpy(reinterpret_cast<char*>(mFromDatetime.value->str), from_datetime);
+        } else {
+            mFromDatetime.value = nullptr;
+        }
+    } else {
+        mFromDatetime.value = nullptr;
+    }
 }
 
 __attribute__((weak)) void nCaplink::ContentInviteTotalGetReqCtx::update() {

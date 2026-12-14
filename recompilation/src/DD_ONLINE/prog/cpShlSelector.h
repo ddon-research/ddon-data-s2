@@ -197,8 +197,16 @@ inline MtAllocator* cShlParamCompSelector::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cShlParamCompSelector::DTI);
 }
 
+inline void* cpShlList::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cpShlList::DTI)->memAlloc(sz, align, ::cpShlList::DTI.::MtDTI::getID());
+}
+
 inline void cpShlList::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cpShlList::DTI)->memFree(p_addr);
+}
+
+inline void* cpShlSelector::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cpShlSelector::DTI)->memAlloc(sz, align, ::cpShlSelector::DTI.::MtDTI::getID());
 }
 
 inline void cpShlSelector::operator delete(void* p_addr) {

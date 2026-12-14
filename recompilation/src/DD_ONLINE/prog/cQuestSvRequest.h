@@ -28,8 +28,10 @@ class cQuestSvReqCycleContentsPlayEnd;
 class cQuestSvReqDecideDeliveryItem;
 class cQuestSvReqGetActiveQuest;
 class cQuestSvReqGetAreaBonusList;
+class cQuestSvReqGetAreaInfoList;
 class cQuestSvReqGetAreaQuestInfoList;
 class cQuestSvReqGetCycleContentsBorderRewardList;
+class cQuestSvReqGetCycleContentsNewsList;
 class cQuestSvReqGetCycleContentsPointList;
 class cQuestSvReqGetCycleContentsRankingRewardList;
 class cQuestSvReqGetLightQuestList;
@@ -303,6 +305,37 @@ public:
     static MyDTI DTI;
 };
 
+class cQuestSvReqGetAreaInfoList : public cQuestSvRequest
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    virtual u32 getComId() const;  // vtable slot 6
+    virtual bool serverRequest() const;  // vtable slot 8
+public:
+    static MyDTI DTI;
+};
+
 class cQuestSvReqGetAreaQuestInfoList : public cQuestSvRequest
 {
 public:
@@ -375,6 +408,39 @@ public:
     cQuestSvReqGetCycleContentsBorderRewardList();
 protected:
     nQuest::SCHEDULE_ID mScheduleId;  // offset: 0x28
+public:
+    static MyDTI DTI;
+};
+
+class cQuestSvReqGetCycleContentsNewsList : public cQuestSvRequest
+{
+public:
+    class MyDTI;
+public:
+    class MyDTI : public MtDTI
+    {
+    public:
+        MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr);
+        virtual MtObject* newInstance() const;  // vtable slot 2
+    };
+public:
+    static MtDTI* getMyDTIPtr();
+    static void usage();
+    virtual const MtDTI& getDTI() const;  // vtable slot 5
+    static MtAllocator* getAllocator();
+    static void setAllocator(u32);
+    static void* operator new(size_t sz, u32 align);
+    static void* operator new[](size_t sz, u32 align);
+    static void* operator new(size_t sz, void* p_addr);
+    static void* operator new[](size_t sz, void* p_addr);
+    static void operator delete(void* p_addr);
+    static void operator delete[](void* p_addr);
+    static void operator delete(void* p_addr, u32 align);
+    static void operator delete[](void* p_addr, u32 align);
+    virtual u32 getComId() const;  // vtable slot 6
+    virtual bool serverRequest() const;  // vtable slot 8
+protected:
+    virtual void executeCallbackFunc(u32 errorCode);  // vtable slot 10
 public:
     static MyDTI DTI;
 };
@@ -1202,6 +1268,10 @@ inline void* cQuestSvReqGetAreaBonusList::operator new(size_t sz, void* p_addr) 
     return p_addr;
 }
 
+inline void* cQuestSvReqGetAreaInfoList::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
 inline void* cQuestSvReqGetAreaQuestInfoList::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -1211,6 +1281,10 @@ inline cQuestSvReqGetAreaQuestInfoList::cQuestSvReqGetAreaQuestInfoList() {
 }
 
 inline void* cQuestSvReqGetCycleContentsBorderRewardList::operator new(size_t sz, void* p_addr) {
+    return p_addr;
+}
+
+inline void* cQuestSvReqGetCycleContentsNewsList::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
@@ -1372,6 +1446,14 @@ inline void cQuestSvReqGetAreaBonusList::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cQuestSvReqGetAreaBonusList::DTI)->memFree(p_addr);
 }
 
+inline void* cQuestSvReqGetAreaInfoList::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cQuestSvReqGetAreaInfoList::DTI)->memAlloc(sz, align, ::cQuestSvReqGetAreaInfoList::DTI.::MtDTI::getID());
+}
+
+inline void cQuestSvReqGetAreaInfoList::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cQuestSvReqGetAreaInfoList::DTI)->memFree(p_addr);
+}
+
 inline void* cQuestSvReqGetAreaQuestInfoList::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cQuestSvReqGetAreaQuestInfoList::DTI)->memAlloc(sz, align, ::cQuestSvReqGetAreaQuestInfoList::DTI.::MtDTI::getID());
 }
@@ -1382,6 +1464,14 @@ inline void cQuestSvReqGetAreaQuestInfoList::operator delete(void* p_addr) {
 
 inline void cQuestSvReqGetCycleContentsBorderRewardList::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cQuestSvReqGetCycleContentsBorderRewardList::DTI)->memFree(p_addr);
+}
+
+inline void* cQuestSvReqGetCycleContentsNewsList::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cQuestSvReqGetCycleContentsNewsList::DTI)->memAlloc(sz, align, ::cQuestSvReqGetCycleContentsNewsList::DTI.::MtDTI::getID());
+}
+
+inline void cQuestSvReqGetCycleContentsNewsList::operator delete(void* p_addr) {
+    ::MtMemoryAllocator::getAllocator(::cQuestSvReqGetCycleContentsNewsList::DTI)->memFree(p_addr);
 }
 
 inline void cQuestSvReqGetCycleContentsPointList::operator delete(void* p_addr) {

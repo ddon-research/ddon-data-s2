@@ -538,6 +538,9 @@ inline void* cGatherItemList::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline cGatherItemList::~cGatherItemList() {
+}
+
 inline void* cpOmFell::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }

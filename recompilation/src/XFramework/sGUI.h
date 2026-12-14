@@ -28,7 +28,6 @@ class cGUIObjPolygon;
 class cGUIObjTexture;
 class cpOmBaseEx;
 class cpOmRanking;
-class cpOmWarehouse;
 namespace nDraw { class IndexBuffer; }
 namespace nDraw { class Texture; }
 namespace nDraw { class VertexBuffer; }
@@ -77,7 +76,6 @@ class sGUI : public cSystem
     friend class cGUIObjTexture;
     friend class cpOmBaseEx;
     friend class cpOmRanking;
-    friend class cpOmWarehouse;
     friend class rItemList;
     friend class uCharacterEdit;
     friend class uGUIAreaMaster;

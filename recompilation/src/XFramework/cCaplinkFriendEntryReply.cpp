@@ -29,9 +29,30 @@ void* nCaplink::FriendEntryReplyReqCtx::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nCaplink::FriendEntryReplyReqCtx::DTI)->memAlloc(sz, align, ::nCaplink::FriendEntryReplyReqCtx::DTI.mID);
 }
 
-nCaplink::FriendEntryReplyReqCtx::FriendEntryReplyReqCtx(MT_CTSTR uniqueId, s32 reply) {
-    DDON_STUB("nCaplink::FriendEntryReplyReqCtx::FriendEntryReplyReqCtx")
-    /* stub */
+nCaplink::FriendEntryReplyReqCtx::FriendEntryReplyReqCtx(MT_CTSTR uniqueId, s32 reply) : nCaplink::HttpRequestContext(16) {
+    // Approximate from the ELF
+    mUniqueId.value = nullptr;
+    if (uniqueId != "") {
+        if (uniqueId != nullptr) {
+            size_t t0 = ::strlen(uniqueId);
+            if (static_cast<unsigned int>(t0) != 0) {
+                void* t1 = (::MtString::mpAllocator)->memAlloc(static_cast<size_t>(static_cast<unsigned int>(t0)) + 12, 16u);
+                mUniqueId.value = static_cast<MtString::STRING*>(t1);
+                mUniqueId.value->ref = 1;
+                mUniqueId.value->length = static_cast<unsigned int>(t0);
+                ::strcpy(reinterpret_cast<char*>(mUniqueId.value->str), uniqueId);
+                mReply = reply;
+            } else {
+                mUniqueId.value = nullptr;
+                mReply = reply;
+            }
+        } else {
+            mUniqueId.value = nullptr;
+            mReply = reply;
+        }
+    } else {
+        mReply = reply;
+    }
 }
 
 __attribute__((weak)) void nCaplink::FriendEntryReplyReqCtx::update() {

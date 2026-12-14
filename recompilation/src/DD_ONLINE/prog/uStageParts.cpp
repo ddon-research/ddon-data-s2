@@ -87,9 +87,15 @@ __attribute__((noinline)) uStagePartsCtrl::~uStagePartsCtrl() {
     /* stub */
 }
 
-__attribute__((weak)) void uStagePartsCtrl::setup() {
-    DDON_STUB("uStagePartsCtrl::setup")
-    /* stub */
+void uStagePartsCtrl::setup() {
+    // Approximate from the ELF
+    this->cUnit::setup();
+    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
+    if ((t0 & 18439u) == 18434) {
+        callbackChangeVisibleTrueToFalse();
+    }
+    uStageCustomCtrlSetup();
 }
 
 void uStagePartsCtrl::move() {

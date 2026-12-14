@@ -275,6 +275,10 @@ inline sCamera::Viewport::Viewport() {
     this->mRegion.t = 0;
 }
 
+inline uCamera* sCamera::Viewport::getCamera() {
+    return this->mpCamera;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"

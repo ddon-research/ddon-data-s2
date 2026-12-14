@@ -300,8 +300,19 @@ const MtDTI& uHuman::getDTI() const {
 }
 
 __attribute__((noinline)) uHuman::~uHuman() {
-    DDON_STUB("uHuman::~uHuman")
-    /* stub */
+    // Approximate from the ELF
+    if (mSpecialEquipArray.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mSpecialEquipArray.mpArray));
+    }
+    mSpecialEquipArray.mpArray = nullptr;
+    mSpecialEquipArray.mLength = 0;
+    mSpecialEquipArray.mBufsiz = 0;
+    if (mEnchantEquipArray.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mEnchantEquipArray.mpArray));
+    }
+    mEnchantEquipArray.mpArray = nullptr;
+    mEnchantEquipArray.mLength = 0;
+    mEnchantEquipArray.mBufsiz = 0;
 }
 
 __attribute__((weak)) void uHuman::createComponent() {
@@ -600,9 +611,24 @@ __attribute__((weak)) void uHuman::calcWorldMatrix(u32 mode, bool debug_disp, Mt
     /* stub */
 }
 
-__attribute__((weak)) void uHuman::updateWorldMatrix() {
-    DDON_STUB("uHuman::updateWorldMatrix")
-    /* stub */
+void uHuman::updateWorldMatrix() {
+    // Approximate from the ELF
+    u32 v0_0 = mJointNum;
+    if (v0_0 != 0) {
+        Joint* p0_1 = mJoint;
+        for (u32 i = 0;;) {
+            if (p0_1 != nullptr) {
+                p0_1->mWmat.m[3] = mWmat.m[3];
+            }
+            if ((i + 1u) < v0_0) {
+                p0_1 += 1;
+                i += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    this->uCharacter::updateWorldMatrix();
 }
 
 void uHuman::updateObjStatus() {
@@ -3123,9 +3149,19 @@ __attribute__((weak)) bool uHuman::getCustomSkillPalletFromSkillID(const nHuman:
     return {};
 }
 
-__attribute__((weak)) void uHuman::setJobParam(rAdjustParam* pParam) {
-    DDON_STUB("uHuman::setJobParam")
-    /* stub */
+void uHuman::setJobParam(rAdjustParam* pParam) {
+    if (pParam == nullptr) {
+        return;
+    }
+    if (pParam == mprJobParam) {
+        return;
+    }
+    if (mprJobParam != nullptr) {
+        mprJobParam->release();
+        mprJobParam = nullptr;
+    }
+    mprJobParam = pParam;
+    pParam->addRef();
 }
 
 f32 uHuman::getComAdjustParam(u32 index) const {
@@ -3154,9 +3190,19 @@ f32 uHuman::getJobAdjustParam(u32 index) const {
     }
 }
 
-__attribute__((weak)) void uHuman::setStaminaDecTbl(u32 bank, rStaminaDecTbl* pParam) {
-    DDON_STUB("uHuman::setStaminaDecTbl")
-    /* stub */
+void uHuman::setStaminaDecTbl(u32 bank, rStaminaDecTbl* pParam) {
+    if (pParam == nullptr) {
+        return;
+    }
+    if (pParam == mprStaminaDecTbl.elems[(bank <= 1u) ? bank : 0u]) {
+        return;
+    }
+    if (mprStaminaDecTbl.elems[(bank <= 1u) ? bank : 0u] != nullptr) {
+        mprStaminaDecTbl.elems[(bank <= 1u) ? bank : 0u]->cResource::release();
+        mprStaminaDecTbl.elems[(bank <= 1u) ? bank : 0u] = nullptr;
+    }
+    mprStaminaDecTbl.elems[(bank <= 1u) ? bank : 0u] = pParam;
+    pParam->addRef();
 }
 
 cStaminaDecList* uHuman::getStaminaDecList(u32 bank, u32 tblIndex) const {
@@ -3172,9 +3218,19 @@ __attribute__((weak)) bool uHuman::requestStaminaUpdate(nHuman::STMN_TBL_BANK ba
     return {};
 }
 
-__attribute__((weak)) void uHuman::setJumpParamTbl(u32 bank, rJumpParamTbl* pParam) {
-    DDON_STUB("uHuman::setJumpParamTbl")
-    /* stub */
+void uHuman::setJumpParamTbl(u32 bank, rJumpParamTbl* pParam) {
+    if (pParam == nullptr) {
+        return;
+    }
+    if (pParam == mpJumpParamTbl.elems[(bank <= 1u) ? bank : 0u]) {
+        return;
+    }
+    if (mpJumpParamTbl.elems[(bank <= 1u) ? bank : 0u] != nullptr) {
+        mpJumpParamTbl.elems[(bank <= 1u) ? bank : 0u]->cResource::release();
+        mpJumpParamTbl.elems[(bank <= 1u) ? bank : 0u] = nullptr;
+    }
+    mpJumpParamTbl.elems[(bank <= 1u) ? bank : 0u] = pParam;
+    pParam->addRef();
 }
 
 __attribute__((weak)) void uHuman::setJumpParam(u32 bank, u32 JumpParamIndex) {
@@ -3182,9 +3238,19 @@ __attribute__((weak)) void uHuman::setJumpParam(u32 bank, u32 JumpParamIndex) {
     /* stub */
 }
 
-__attribute__((weak)) void uHuman::setMagicChantParam(rMagicChantParam* pParam) {
-    DDON_STUB("uHuman::setMagicChantParam")
-    /* stub */
+void uHuman::setMagicChantParam(rMagicChantParam* pParam) {
+    if (pParam == nullptr) {
+        return;
+    }
+    if (pParam == mprMagicChantParam) {
+        return;
+    }
+    if (mprMagicChantParam != nullptr) {
+        mprMagicChantParam->release();
+        mprMagicChantParam = nullptr;
+    }
+    mprMagicChantParam = pParam;
+    pParam->addRef();
 }
 
 rMagicChantParam* uHuman::getMagicChantParam() const {
@@ -3205,13 +3271,9 @@ __attribute__((weak)) uDDOModel* uHuman::getClimbEnemy() const {
 }
 
 void uHuman::initEnemyClimbInfo() {
-    // Approximate from the ELF
     mEnemyClimbInfo.init();
     mEnemyClimbInfo.mTgtPos = mPos;
-    mEnemyClimbInfo.mTgtQuat.x = mQuat.x;
-    mEnemyClimbInfo.mTgtQuat.y = mQuat.y;
-    mEnemyClimbInfo.mTgtQuat.z = mQuat.z;
-    mEnemyClimbInfo.mTgtQuat.w = mQuat.w;
+    mEnemyClimbInfo.mTgtQuat = mQuat;
 }
 
 __attribute__((weak)) bool uHuman::checkCliffHang() {
@@ -5181,9 +5243,8 @@ __attribute__((weak)) void uHuman::updateAwakeningBracelet() {
     /* stub */
 }
 
-__attribute__((weak)) bool uHuman::isAwakeningActive(nDDOModel::AWAKENING_BRACELET_TYPE type) {
-    DDON_STUB("uHuman::isAwakeningActive")
-    return {};
+bool uHuman::isAwakeningActive(nDDOModel::AWAKENING_BRACELET_TYPE type) {
+    return (type & mAwakeningBraceletType) != 0;
 }
 
 __attribute__((weak)) void uHuman::setDeadEffect() {
@@ -5331,9 +5392,18 @@ void uHuman::requestChangeCSGUIPreDisp() {
     static_cast<sGUIExt*>(sGUI::getInstance())->showHudCustomSkillPallet(mpContextPlayerInfo->getNowCustomSkillGroup());
 }
 
-__attribute__((weak)) bool uHuman::isCanCsChangeAction() {
-    DDON_STUB("uHuman::isCanCsChangeAction")
-    return {};
+bool uHuman::isCanCsChangeAction() {
+    f32 t0 = mPushCsChangeButtonFrame;
+    if (mprComParam != nullptr) {
+        cAdjustParam* t1 = mprComParam->getData(150u);
+        if (t1 != nullptr) {
+            return !(t1->mParam > t0);
+        } else {
+            return !(0.0f > t0);
+        }
+    } else {
+        return !(0.0f > t0);
+    }
 }
 
 __attribute__((weak)) void uHuman::updateCsChange() {
@@ -5574,72 +5644,33 @@ __attribute__((weak)) void uHuman::cEnemyClimbInfo::init() {
     mStableLMat.m[0].y = MtMatrix::Identity.m[0].y;
     mStableLMat.m[0].z = MtMatrix::Identity.m[0].z;
     mStableLMat.m[0].w = MtMatrix::Identity.m[0].w;
-    mStableLMat.m[1].x = MtMatrix::Identity.m[1].x;
-    mStableLMat.m[1].y = MtMatrix::Identity.m[1].y;
-    mStableLMat.m[1].z = MtMatrix::Identity.m[1].z;
-    mStableLMat.m[1].w = MtMatrix::Identity.m[1].w;
-    mStableLMat.m[2].x = MtMatrix::Identity.m[2].x;
-    mStableLMat.m[2].y = MtMatrix::Identity.m[2].y;
-    mStableLMat.m[2].z = MtMatrix::Identity.m[2].z;
-    mStableLMat.m[2].w = MtMatrix::Identity.m[2].w;
-    mStableLMat.m[3].x = MtMatrix::Identity.m[3].x;
-    mStableLMat.m[3].y = MtMatrix::Identity.m[3].y;
-    mStableLMat.m[3].z = MtMatrix::Identity.m[3].z;
-    mStableLMat.m[3].w = MtMatrix::Identity.m[3].w;
+    mStableLMat.m[1] = MtMatrix::Identity.m[1];
+    mStableLMat.m[2] = MtMatrix::Identity.m[2];
+    mStableLMat.m[3] = MtMatrix::Identity.m[3];
     mStableWMat.m[0].x = MtMatrix::Identity.m[0].x;
     mStableWMat.m[0].y = MtMatrix::Identity.m[0].y;
     mStableWMat.m[0].z = MtMatrix::Identity.m[0].z;
     mStableWMat.m[0].w = MtMatrix::Identity.m[0].w;
-    mStableWMat.m[1].x = MtMatrix::Identity.m[1].x;
-    mStableWMat.m[1].y = MtMatrix::Identity.m[1].y;
-    mStableWMat.m[1].z = MtMatrix::Identity.m[1].z;
-    mStableWMat.m[1].w = MtMatrix::Identity.m[1].w;
-    mStableWMat.m[2].x = MtMatrix::Identity.m[2].x;
-    mStableWMat.m[2].y = MtMatrix::Identity.m[2].y;
-    mStableWMat.m[2].z = MtMatrix::Identity.m[2].z;
-    mStableWMat.m[2].w = MtMatrix::Identity.m[2].w;
-    mStableWMat.m[3].x = MtMatrix::Identity.m[3].x;
-    mStableWMat.m[3].y = MtMatrix::Identity.m[3].y;
-    mStableWMat.m[3].z = MtMatrix::Identity.m[3].z;
-    mStableWMat.m[3].w = MtMatrix::Identity.m[3].w;
+    mStableWMat.m[1] = MtMatrix::Identity.m[1];
+    mStableWMat.m[2] = MtMatrix::Identity.m[2];
+    mStableWMat.m[3] = MtMatrix::Identity.m[3];
     mStableCapLDir = MtVector3::Zero;
     mOrgCapMat.m[0].x = MtMatrix::Identity.m[0].x;
     mOrgCapMat.m[0].y = MtMatrix::Identity.m[0].y;
     mOrgCapMat.m[0].z = MtMatrix::Identity.m[0].z;
     mOrgCapMat.m[0].w = MtMatrix::Identity.m[0].w;
-    mOrgCapMat.m[1].x = MtMatrix::Identity.m[1].x;
-    mOrgCapMat.m[1].y = MtMatrix::Identity.m[1].y;
-    mOrgCapMat.m[1].z = MtMatrix::Identity.m[1].z;
-    mOrgCapMat.m[1].w = MtMatrix::Identity.m[1].w;
-    mOrgCapMat.m[2].x = MtMatrix::Identity.m[2].x;
-    mOrgCapMat.m[2].y = MtMatrix::Identity.m[2].y;
-    mOrgCapMat.m[2].z = MtMatrix::Identity.m[2].z;
-    mOrgCapMat.m[2].w = MtMatrix::Identity.m[2].w;
-    mOrgCapMat.m[3].x = MtMatrix::Identity.m[3].x;
-    mOrgCapMat.m[3].y = MtMatrix::Identity.m[3].y;
-    mOrgCapMat.m[3].z = MtMatrix::Identity.m[3].z;
-    mOrgCapMat.m[3].w = MtMatrix::Identity.m[3].w;
+    mOrgCapMat.m[1] = MtMatrix::Identity.m[1];
+    mOrgCapMat.m[2] = MtMatrix::Identity.m[2];
+    mOrgCapMat.m[3] = MtMatrix::Identity.m[3];
     mCurrentCapMat.m[0].x = MtMatrix::Identity.m[0].x;
     mCurrentCapMat.m[0].y = MtMatrix::Identity.m[0].y;
     mCurrentCapMat.m[0].z = MtMatrix::Identity.m[0].z;
     mCurrentCapMat.m[0].w = MtMatrix::Identity.m[0].w;
-    mCurrentCapMat.m[1].x = MtMatrix::Identity.m[1].x;
-    mCurrentCapMat.m[1].y = MtMatrix::Identity.m[1].y;
-    mCurrentCapMat.m[1].z = MtMatrix::Identity.m[1].z;
-    mCurrentCapMat.m[1].w = MtMatrix::Identity.m[1].w;
-    mCurrentCapMat.m[2].x = MtMatrix::Identity.m[2].x;
-    mCurrentCapMat.m[2].y = MtMatrix::Identity.m[2].y;
-    mCurrentCapMat.m[2].z = MtMatrix::Identity.m[2].z;
-    mCurrentCapMat.m[2].w = MtMatrix::Identity.m[2].w;
-    mCurrentCapMat.m[3].x = MtMatrix::Identity.m[3].x;
-    mCurrentCapMat.m[3].y = MtMatrix::Identity.m[3].y;
-    mCurrentCapMat.m[3].z = MtMatrix::Identity.m[3].z;
-    mCurrentCapMat.m[3].w = MtMatrix::Identity.m[3].w;
+    mCurrentCapMat.m[1] = MtMatrix::Identity.m[1];
+    mCurrentCapMat.m[2] = MtMatrix::Identity.m[2];
+    mCurrentCapMat.m[3] = MtMatrix::Identity.m[3];
     mTgtPos = MtVector3::Zero;
-    mTgtQuat.x = MtQuaternion::Identity.x;
-    mTgtQuat.y = MtQuaternion::Identity.y;
-    mTgtQuat.z = MtQuaternion::Identity.z;
-    mTgtQuat.w = MtQuaternion::Identity.w;
+    mTgtQuat = MtQuaternion::Identity;
     mBlend = 0.0f;
     mAutoMove = false;
     mCantAutoMove = false;

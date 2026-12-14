@@ -17,7 +17,6 @@
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 #include "../../MT/MtSynchronize.h"
-#include "../../XFramework/cDraw.h"
 #include "../../XFramework/cEffect.h"
 #include "../../XFramework/cParticle.h"
 #include "../../XFramework/cParticleGenerator.h"
@@ -127,9 +126,63 @@ __attribute__((weak)) void uEffectExt::moveAfter() {
     /* stub */
 }
 
-__attribute__((weak)) void uEffectExt::draw(cDraw* pDraw) {
-    DDON_STUB("uEffectExt::draw")
-    /* stub */
+void uEffectExt::draw(cDraw* pDraw) {
+    // Approximate from the ELF
+    if (!isPossibleDrawFromDrawBuffer()) {
+        return;
+    }
+    unsigned int v3_0;
+    if (mpParent != nullptr) {
+        if (sUnit::getInstance() != nullptr) {
+            if (!sUnit::getInstance()->isGroupDraw(static_cast<const cUnit*>(mpParent))) {
+                return;
+            }
+        }
+        unsigned int v2_0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 652);
+        if ((mParentTransparency & 1u) != 0) {
+            if (((mpParent->mBeFlag & 7u) != 2) || ((mpParent->mUnitAttr & 18u) != 18)) {
+                return;
+            } else {
+                v3_0 = v2_0;
+            }
+        } else {
+            v3_0 = v2_0;
+        }
+    } else {
+        v3_0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 652);
+    }
+    unsigned int v5_0;
+    if ((v3_0 & 32u) != 0) {
+        if (sWeatherManager::getInstance() != nullptr) {
+            if (0.0f >= sWeatherManager::getInstance()->getTransparencyLensFlare()) {
+                return;
+            } else {
+                v5_0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 652);
+            }
+        } else {
+            v5_0 = v3_0;
+        }
+    } else {
+        v5_0 = v3_0;
+    }
+    unsigned int v7_0;
+    if ((v5_0 & 0x40000u) != 0) {
+        if (sWeatherManager::getInstance() != nullptr) {
+            if (0.0f >= sWeatherManager::getInstance()->getTransparencyMoonEffect()) {
+                return;
+            } else {
+                v7_0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 652);
+            }
+        } else {
+            v7_0 = v5_0;
+        }
+    } else {
+        v7_0 = v5_0;
+    }
+    if (((v7_0 >> 8) & 64u) != 0) {
+        static_cast<sCameraExt*>(sCamera::getInstance())->isPlayerTargetCamera();
+    }
+    this->uEffect::draw(pDraw);
 }
 
 void uEffectExt::kill() {
@@ -174,9 +227,12 @@ MtUI* uEffectExt::createUI(MtProperty& prop) {
     return this->uEffect::createUI(prop);
 }
 
-__attribute__((weak)) void uEffectExt::updateDeltaTimeRate() {
-    DDON_STUB("uEffectExt::updateDeltaTimeRate")
-    /* stub */
+void uEffectExt::updateDeltaTimeRate() {
+    f32 t0 = mBaseFps;
+    f32 t1 = mDeltaTimeCoef;
+    f32 t2 = mDeltaTime;
+    f32 t3 = sEffect::getInstance()->getFps();
+    mDeltaTimeRate = !(((t1 * t2) * (t0 / t3)) > 4.99f) ? ((t1 * t2) * (t0 / t3)) : 4.99f;
 }
 
 void uEffectExt::updateParentPtr() {
@@ -506,9 +562,43 @@ void uEffectExt::doFinish() {
     }
 }
 
-__attribute__((weak)) bool uEffectExt::getWorldOffsetDifference(MtVector3* WorldOffsetDifference) {
-    DDON_STUB("uEffectExt::getWorldOffsetDifference")
-    return {};
+bool uEffectExt::getWorldOffsetDifference(MtVector3* WorldOffsetDifference) {
+    // Approximate from the ELF
+    if (mpParent == nullptr) {
+        if (!(((mFollowSun & 1u) != 0) || ((mFollowMoon & 1u) != 0))) {
+            if (sWorldOffset::getInstance() != nullptr) {
+                if (sWorldOffset::getInstance()->isWorldOffset()) {
+                    if (!static_cast<sAreaExt*>(sArea::getInstance())->isLestaniaStage()) {
+                        if ((mStatus & 8u) != 0) {
+                            f32 t0 = sWorldOffset::getInstance()->mWorldAbsoluteOffset.y;
+                            f32 t1 = sWorldOffset::getInstance()->mWorldAbsoluteOffset.z;
+                            WorldOffsetDifference->x = sWorldOffset::getInstance()->mWorldAbsoluteOffset.x;
+                            WorldOffsetDifference->y = t0;
+                            WorldOffsetDifference->z = t1;
+                            WorldOffsetDifference->pad_ = 0.0f;
+                            return true;
+                        }
+                        if (isEffectSt()) {
+                            if (static_cast<sAreaExt*>(sArea::getInstance())->isStage()) {
+                                f32 t2 = mEpvPos.y;
+                                f32 t3 = mPos.y;
+                                f32 t4 = mEpvPos.z;
+                                f32 t5 = mPos.z;
+                                f32 t6 = sWorldOffset::getInstance()->mWorldAbsoluteOffset.y;
+                                f32 t7 = sWorldOffset::getInstance()->mWorldAbsoluteOffset.z;
+                                WorldOffsetDifference->x = sWorldOffset::getInstance()->mWorldAbsoluteOffset.x + (mEpvPos.x - mPos.x);
+                                WorldOffsetDifference->y = t6 + (t2 - t3);
+                                WorldOffsetDifference->z = t7 + (t4 - t5);
+                                WorldOffsetDifference->pad_ = 0.0f;
+                                return true;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return false;
 }
 
 inline uEffectExt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

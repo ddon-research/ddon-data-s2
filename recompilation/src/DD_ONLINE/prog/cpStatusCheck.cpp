@@ -55,9 +55,16 @@ void cpStatusCheck::updatePtr() {
     this->cpComponent::updatePtr();
 }
 
-__attribute__((weak)) void cpStatusCheck::setResource(rStatusCheck* pRes) {
-    DDON_STUB("cpStatusCheck::setResource")
-    /* stub */
+void cpStatusCheck::setResource(rStatusCheck* pRes) {
+    if (pRes == nullptr) {
+        return;
+    }
+    if (mpStatusCheckRes != nullptr) {
+        mpStatusCheckRes->release();
+        mpStatusCheckRes = nullptr;
+    }
+    mpStatusCheckRes = pRes;
+    pRes->addRef();
 }
 
 __attribute__((weak)) u32 cpStatusCheck::checkSelectGroupType(s32 groupNo) {

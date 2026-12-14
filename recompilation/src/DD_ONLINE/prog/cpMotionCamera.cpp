@@ -54,9 +54,13 @@ void cpMotionCamera::updatePtr() {
     this->cpComponent::updatePtr();
 }
 
-__attribute__((weak)) void cpMotionCamera::setCameraParamList(rCameraParamList* pCameraParamList) {
-    DDON_STUB("cpMotionCamera::setCameraParamList")
-    /* stub */
+void cpMotionCamera::setCameraParamList(rCameraParamList* pCameraParamList) {
+    if (mprCameraParamList != nullptr) {
+        mprCameraParamList->release();
+        mprCameraParamList = nullptr;
+    }
+    mprCameraParamList = pCameraParamList;
+    pCameraParamList->addRef();
 }
 
 __attribute__((weak)) void cpMotionCamera::updateMotion() {

@@ -690,19 +690,133 @@ void uCharacter::callbackGuard_apply(cHitInfo* pHitInfo) {
     playGuardHitStop(pHitInfo);
 }
 
-__attribute__((weak)) void uCharacter::callbackShrink(cHitInfoAfter* pHitInfo) {
-    DDON_STUB("uCharacter::callbackShrink")
-    /* stub */
+void uCharacter::callbackShrink(cHitInfoAfter* pHitInfo) {
+    // Approximate from the ELF
+    this->uDDOModel::callbackShrink(pHitInfo);
+    if (getActMgrPtr() == nullptr) {
+        return;
+    }
+    if (mGuardComponent.mpActionRequest == nullptr) {
+        return;
+    }
+    if (!getActMgrPtr()->checkPriority(nAction::PRIO_DMG_SHRINK, pHitInfo, false)) {
+        return;
+    }
+    const cAttackParam* pAttackParam = pHitInfo->mCommonInfo.mpAttackParam;
+    if (pAttackParam == nullptr) {
+        return;
+    }
+    if (pHitInfo == nullptr) {
+        return;
+    }
+    if (mDmActParam.mpAttackParam != nullptr) {
+        mDmActParam.mpAttackParam->copy(*pAttackParam);
+        rAttackParam* t0 = pHitInfo->mCommonInfo.mpAttackParamTable;
+        if (t0 != mDmActParam.mpAttackParamTable) {
+            if (mDmActParam.mpAttackParamTable != nullptr) {
+                mDmActParam.mpAttackParamTable->release();
+                mDmActParam.mpAttackParamTable = nullptr;
+            }
+            mDmActParam.mpAttackParamTable = t0;
+            if (mDmActParam.mpAttackParamTable != nullptr) {
+                t0->addRef();
+            }
+        }
+        mDmActParam.mWeight = pHitInfo->mBlowShrinkDmInfo.mWeight;
+    } else {
+        rAttackParam* t0 = pHitInfo->mCommonInfo.mpAttackParamTable;
+        if (t0 != mDmActParam.mpAttackParamTable) {
+            if (mDmActParam.mpAttackParamTable != nullptr) {
+                mDmActParam.mpAttackParamTable->release();
+                mDmActParam.mpAttackParamTable = nullptr;
+            }
+            mDmActParam.mpAttackParamTable = t0;
+            if (mDmActParam.mpAttackParamTable != nullptr) {
+                t0->addRef();
+            }
+        }
+        mDmActParam.mWeight = pHitInfo->mBlowShrinkDmInfo.mWeight;
+    }
 }
 
-__attribute__((weak)) void uCharacter::callbackBlow(cHitInfoAfter* pHitInfo) {
-    DDON_STUB("uCharacter::callbackBlow")
-    /* stub */
+void uCharacter::callbackBlow(cHitInfoAfter* pHitInfo) {
+    // Approximate from the ELF
+    this->uDDOModel::callbackBlow(pHitInfo);
+    if (getActMgrPtr() == nullptr) {
+        return;
+    }
+    if (mGuardComponent.mpActionRequest == nullptr) {
+        return;
+    }
+    if (!getActMgrPtr()->checkPriority(nAction::PRIO_DMG_BLOW, pHitInfo, false)) {
+        return;
+    }
+    const cAttackParam* pAttackParam = pHitInfo->mCommonInfo.mpAttackParam;
+    if (pAttackParam == nullptr) {
+        return;
+    }
+    if (mDmActParam.mpAttackParam != nullptr) {
+        mDmActParam.mpAttackParam->copy(*pAttackParam);
+        rAttackParam* t0 = pHitInfo->mCommonInfo.mpAttackParamTable;
+        if (t0 != mDmActParam.mpAttackParamTable) {
+            if (mDmActParam.mpAttackParamTable != nullptr) {
+                mDmActParam.mpAttackParamTable->release();
+                mDmActParam.mpAttackParamTable = nullptr;
+            }
+            mDmActParam.mpAttackParamTable = t0;
+            if (mDmActParam.mpAttackParamTable != nullptr) {
+                t0->addRef();
+            }
+        }
+        mDmActParam.mWeight = pHitInfo->mBlowShrinkDmInfo.mWeight;
+    } else {
+        rAttackParam* t0 = pHitInfo->mCommonInfo.mpAttackParamTable;
+        if (t0 != mDmActParam.mpAttackParamTable) {
+            if (mDmActParam.mpAttackParamTable != nullptr) {
+                mDmActParam.mpAttackParamTable->release();
+                mDmActParam.mpAttackParamTable = nullptr;
+            }
+            mDmActParam.mpAttackParamTable = t0;
+            if (mDmActParam.mpAttackParamTable != nullptr) {
+                t0->addRef();
+            }
+        }
+        mDmActParam.mWeight = pHitInfo->mBlowShrinkDmInfo.mWeight;
+    }
 }
 
-__attribute__((weak)) void uCharacter::callbackStorm(cHitInfoAfter* pHitInfo) {
-    DDON_STUB("uCharacter::callbackStorm")
-    /* stub */
+void uCharacter::callbackStorm(cHitInfoAfter* pHitInfo) {
+    // Approximate from the ELF
+    const cAttackParam* pAttackParam = pHitInfo->mCommonInfo.mpAttackParam;
+    if (pAttackParam == nullptr) {
+        return;
+    }
+    if (mDmActParam.mpAttackParam != nullptr) {
+        mDmActParam.mpAttackParam->copy(*pAttackParam);
+        rAttackParam* t0 = pHitInfo->mCommonInfo.mpAttackParamTable;
+        if (t0 != mDmActParam.mpAttackParamTable) {
+            if (mDmActParam.mpAttackParamTable != nullptr) {
+                mDmActParam.mpAttackParamTable->release();
+                mDmActParam.mpAttackParamTable = nullptr;
+            }
+            mDmActParam.mpAttackParamTable = t0;
+            if (mDmActParam.mpAttackParamTable != nullptr) {
+                t0->addRef();
+            }
+        }
+    } else {
+        rAttackParam* t0 = pHitInfo->mCommonInfo.mpAttackParamTable;
+        if (t0 != mDmActParam.mpAttackParamTable) {
+            if (mDmActParam.mpAttackParamTable != nullptr) {
+                mDmActParam.mpAttackParamTable->release();
+                mDmActParam.mpAttackParamTable = nullptr;
+            }
+            mDmActParam.mpAttackParamTable = t0;
+            if (mDmActParam.mpAttackParamTable != nullptr) {
+                t0->addRef();
+            }
+        }
+    }
 }
 
 bool uCharacter::isEnableStorm(cHitInfoAfter* pHitInfo) {
@@ -725,9 +839,43 @@ bool uCharacter::isEnableQuake(cHitInfoAfter* pHitInfo) {
     return false;
 }
 
-__attribute__((weak)) void uCharacter::callbackShrinkSub(cHitInfoAfter* pHitInfo) {
-    DDON_STUB("uCharacter::callbackShrinkSub")
-    /* stub */
+void uCharacter::callbackShrinkSub(cHitInfoAfter* pHitInfo) {
+    // Approximate from the ELF
+    if (pHitInfo == nullptr) {
+        return;
+    }
+    const cAttackParam* pAttackParam = pHitInfo->mCommonInfo.mpAttackParam;
+    if (pAttackParam == nullptr) {
+        return;
+    }
+    if (mDmActParam.mpAttackParam != nullptr) {
+        mDmActParam.mpAttackParam->copy(*pAttackParam);
+        rAttackParam* t0 = pHitInfo->mCommonInfo.mpAttackParamTable;
+        if (t0 != mDmActParam.mpAttackParamTable) {
+            if (mDmActParam.mpAttackParamTable != nullptr) {
+                mDmActParam.mpAttackParamTable->release();
+                mDmActParam.mpAttackParamTable = nullptr;
+            }
+            mDmActParam.mpAttackParamTable = t0;
+            if (mDmActParam.mpAttackParamTable != nullptr) {
+                t0->addRef();
+            }
+        }
+        mDmActParam.mWeight = pHitInfo->mBlowShrinkDmInfo.mWeight;
+    } else {
+        rAttackParam* t0 = pHitInfo->mCommonInfo.mpAttackParamTable;
+        if (t0 != mDmActParam.mpAttackParamTable) {
+            if (mDmActParam.mpAttackParamTable != nullptr) {
+                mDmActParam.mpAttackParamTable->release();
+                mDmActParam.mpAttackParamTable = nullptr;
+            }
+            mDmActParam.mpAttackParamTable = t0;
+            if (mDmActParam.mpAttackParamTable != nullptr) {
+                t0->addRef();
+            }
+        }
+        mDmActParam.mWeight = pHitInfo->mBlowShrinkDmInfo.mWeight;
+    }
 }
 
 void uCharacter::makeDamageAttackInfo(cHitInfoAfter* pHitInfo) {
@@ -1346,8 +1494,18 @@ void uCharacter::stDmActColParam::setAttackParam(const cAttackParam* pParam) {
     mpAttackParam->copy(*pParam);
 }
 
-__attribute__((weak)) void uCharacter::stDmActColParam::setAttackParamTable(rAttackParam* pParam) {
-    DDON_STUB("uCharacter::stDmActColParam::setAttackParamTable")
-    /* stub */
+void uCharacter::stDmActColParam::setAttackParamTable(rAttackParam* pParam) {
+    if (pParam == mpAttackParamTable) {
+        return;
+    }
+    if (mpAttackParamTable != nullptr) {
+        mpAttackParamTable->release();
+        mpAttackParamTable = nullptr;
+    }
+    mpAttackParamTable = pParam;
+    if (pParam == nullptr) {
+        return;
+    }
+    pParam->addRef();
 }
 

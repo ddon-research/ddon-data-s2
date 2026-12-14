@@ -550,19 +550,19 @@ void cEquipData::calcDurabilityUpElement(rItemList::rParam* pElementParam) {
     mStDurability = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mStDurability;
 }
 
-__attribute__((weak)) void cEquipData::calcSpiritUpElement(rItemList::rParam* pElementParam) {
-    DDON_STUB("cEquipData::calcSpiritUpElement")
-    /* stub */
+void cEquipData::calcSpiritUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
+    mKindParamU8[0] = static_cast<unsigned short>(pElementParam->getKindParam() + mKindParamU8[0]);
 }
 
-__attribute__((weak)) void cEquipData::calcHPUpElement(rItemList::rParam* pElementParam) {
-    DDON_STUB("cEquipData::calcHPUpElement")
-    /* stub */
+void cEquipData::calcHPUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
+    mStMaxHpRev = static_cast<unsigned short>(pElementParam->getKindParam() + mStMaxHpRev);
 }
 
-__attribute__((weak)) void cEquipData::calcSTUpElement(rItemList::rParam* pElementParam) {
-    DDON_STUB("cEquipData::calcSTUpElement")
-    /* stub */
+void cEquipData::calcSTUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
+    mStMaxStRev = static_cast<unsigned short>(pElementParam->getKindParam() + mStMaxStRev);
 }
 
 __attribute__((weak)) void cEquipData::calcShinRyokuRevUpElement(rItemList::rParam* pElementParam) {
@@ -593,129 +593,129 @@ void cEquipData::calcDarkEleDefUpElement(rItemList::rParam* pElementParam) {
     mKindParamS16[4] = (*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(pElementParam) + 10)) + mKindParamS16[4];
 }
 
-__attribute__((weak)) void cEquipData::calcSpredDefUpElement(rItemList::rParam* pElementParam) {
-    DDON_STUB("cEquipData::calcSpredDefUpElement")
-    /* stub */
+void cEquipData::calcSpredDefUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
+    mKindParamS8[10] = static_cast<short>(static_cast<unsigned short>(static_cast<unsigned long>(pElementParam->getKindParam()) + static_cast<unsigned long>(mKindParamS8[10])));
 }
 
-__attribute__((weak)) void cEquipData::calcFreezeDefUpElement(rItemList::rParam* pElementParam) {
-    DDON_STUB("cEquipData::calcFreezeDefUpElement")
-    /* stub */
+void cEquipData::calcFreezeDefUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
+    mKindParamS8[11] = static_cast<short>(static_cast<unsigned short>(static_cast<unsigned long>(pElementParam->getKindParam()) + static_cast<unsigned long>(mKindParamS8[11])));
 }
 
-__attribute__((weak)) void cEquipData::calcShockDefUpElement(rItemList::rParam* pElementParam) {
-    DDON_STUB("cEquipData::calcShockDefUpElement")
-    /* stub */
+void cEquipData::calcShockDefUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
+    mKindParamS8[12] = static_cast<short>(static_cast<unsigned short>(static_cast<unsigned long>(pElementParam->getKindParam()) + static_cast<unsigned long>(mKindParamS8[12])));
 }
 
-__attribute__((weak)) void cEquipData::calcCrossDefUpElement(rItemList::rParam* pElementParam) {
-    DDON_STUB("cEquipData::calcCrossDefUpElement")
-    /* stub */
+void cEquipData::calcCrossDefUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
+    mKindParamS8[13] = static_cast<short>(static_cast<unsigned short>(static_cast<unsigned long>(pElementParam->getKindParam()) + static_cast<unsigned long>(mKindParamS8[13])));
 }
 
-__attribute__((weak)) void cEquipData::calcBlindDefUpElement(rItemList::rParam* pElementParam) {
-    DDON_STUB("cEquipData::calcBlindDefUpElement")
-    /* stub */
+void cEquipData::calcBlindDefUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
+    mKindParamS8[3] = static_cast<short>(static_cast<unsigned short>(static_cast<unsigned long>(pElementParam->getKindParam()) + static_cast<unsigned long>(mKindParamS8[3])));
 }
 
-__attribute__((weak)) void cEquipData::calcPoisonDefUpElement(rItemList::rParam* pElementParam) {
-    DDON_STUB("cEquipData::calcPoisonDefUpElement")
-    /* stub */
+void cEquipData::calcPoisonDefUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
+    mKindParamS8[0] = static_cast<short>(static_cast<unsigned short>(static_cast<unsigned long>(pElementParam->getKindParam()) + static_cast<unsigned long>(mKindParamS8[0])));
 }
 
-__attribute__((weak)) void cEquipData::calcSlowDefUpElement(rItemList::rParam* pElementParam) {
-    DDON_STUB("cEquipData::calcSlowDefUpElement")
-    /* stub */
+void cEquipData::calcSlowDefUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
+    mKindParamS8[1] = static_cast<short>(static_cast<unsigned short>(static_cast<unsigned long>(pElementParam->getKindParam()) + static_cast<unsigned long>(mKindParamS8[1])));
 }
 
-__attribute__((weak)) void cEquipData::calcSleepDefUpElement(rItemList::rParam* pElementParam) {
-    DDON_STUB("cEquipData::calcSleepDefUpElement")
-    /* stub */
+void cEquipData::calcSleepDefUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
+    mKindParamS8[4] = static_cast<short>(static_cast<unsigned short>(static_cast<unsigned long>(pElementParam->getKindParam()) + static_cast<unsigned long>(mKindParamS8[4])));
 }
 
-__attribute__((weak)) void cEquipData::calcStanDefUpElement(rItemList::rParam* pElementParam) {
-    DDON_STUB("cEquipData::calcStanDefUpElement")
-    /* stub */
+void cEquipData::calcStanDefUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
+    mKindParamS8[14] = static_cast<short>(static_cast<unsigned short>(static_cast<unsigned long>(pElementParam->getKindParam()) + static_cast<unsigned long>(mKindParamS8[14])));
 }
 
-__attribute__((weak)) void cEquipData::calcWaterDefUpElement(rItemList::rParam* pElementParam) {
-    DDON_STUB("cEquipData::calcWaterDefUpElement")
-    /* stub */
+void cEquipData::calcWaterDefUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
+    mKindParamS8[5] = static_cast<short>(static_cast<unsigned short>(static_cast<unsigned long>(pElementParam->getKindParam()) + static_cast<unsigned long>(mKindParamS8[5])));
 }
 
-__attribute__((weak)) void cEquipData::calcOilDefUpElement(rItemList::rParam* pElementParam) {
-    DDON_STUB("cEquipData::calcOilDefUpElement")
-    /* stub */
+void cEquipData::calcOilDefUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
+    mKindParamS8[2] = static_cast<short>(static_cast<unsigned short>(static_cast<unsigned long>(pElementParam->getKindParam()) + static_cast<unsigned long>(mKindParamS8[2])));
 }
 
-__attribute__((weak)) void cEquipData::calcSealDefUpElement(rItemList::rParam* pElementParam) {
-    DDON_STUB("cEquipData::calcSealDefUpElement")
-    /* stub */
+void cEquipData::calcSealDefUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
+    mKindParamS8[6] = static_cast<short>(static_cast<unsigned short>(static_cast<unsigned long>(pElementParam->getKindParam()) + static_cast<unsigned long>(mKindParamS8[6])));
 }
 
-__attribute__((weak)) void cEquipData::calcCurseDefUpElement(rItemList::rParam* pElementParam) {
-    DDON_STUB("cEquipData::calcCurseDefUpElement")
-    /* stub */
+void cEquipData::calcCurseDefUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
+    mKindParamS8[15] = static_cast<short>(static_cast<unsigned short>(static_cast<unsigned long>(pElementParam->getKindParam()) + static_cast<unsigned long>(mKindParamS8[15])));
 }
 
-__attribute__((weak)) void cEquipData::calcSoftBodyDefUpElement(rItemList::rParam* pElementParam) {
-    DDON_STUB("cEquipData::calcSoftBodyDefUpElement")
-    /* stub */
+void cEquipData::calcSoftBodyDefUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
+    mKindParamS8[7] = static_cast<short>(static_cast<unsigned short>(static_cast<unsigned long>(pElementParam->getKindParam()) + static_cast<unsigned long>(mKindParamS8[7])));
 }
 
-__attribute__((weak)) void cEquipData::calcStoneDefUpElement(rItemList::rParam* pElementParam) {
-    DDON_STUB("cEquipData::calcStoneDefUpElement")
-    /* stub */
+void cEquipData::calcStoneDefUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
+    mKindParamS8[8] = static_cast<short>(static_cast<unsigned short>(static_cast<unsigned long>(pElementParam->getKindParam()) + static_cast<unsigned long>(mKindParamS8[8])));
 }
 
-__attribute__((weak)) void cEquipData::calcGoldDefUpElement(rItemList::rParam* pElementParam) {
-    DDON_STUB("cEquipData::calcGoldDefUpElement")
-    /* stub */
+void cEquipData::calcGoldDefUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
+    mKindParamS8[9] = static_cast<short>(static_cast<unsigned short>(static_cast<unsigned long>(pElementParam->getKindParam()) + static_cast<unsigned long>(mKindParamS8[9])));
 }
 
-__attribute__((weak)) void cEquipData::calcFallFireDefUpElement(rItemList::rParam* pElementParam) {
-    DDON_STUB("cEquipData::calcFallFireDefUpElement")
-    /* stub */
+void cEquipData::calcFallFireDefUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
+    mKindParamS8[16] = static_cast<short>(static_cast<unsigned short>(static_cast<unsigned long>(pElementParam->getKindParam()) + static_cast<unsigned long>(mKindParamS8[16])));
 }
 
-__attribute__((weak)) void cEquipData::calcFallIceDefUpElement(rItemList::rParam* pElementParam) {
-    DDON_STUB("cEquipData::calcFallIceDefUpElement")
-    /* stub */
+void cEquipData::calcFallIceDefUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
+    mKindParamS8[17] = static_cast<short>(static_cast<unsigned short>(static_cast<unsigned long>(pElementParam->getKindParam()) + static_cast<unsigned long>(mKindParamS8[17])));
 }
 
-__attribute__((weak)) void cEquipData::calcFallThunderDefUpElement(rItemList::rParam* pElementParam) {
-    DDON_STUB("cEquipData::calcFallThunderDefUpElement")
-    /* stub */
+void cEquipData::calcFallThunderDefUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
+    mKindParamS8[18] = static_cast<short>(static_cast<unsigned short>(static_cast<unsigned long>(pElementParam->getKindParam()) + static_cast<unsigned long>(mKindParamS8[18])));
 }
 
-__attribute__((weak)) void cEquipData::calcFallSaintDefUpElement(rItemList::rParam* pElementParam) {
-    DDON_STUB("cEquipData::calcFallSaintDefUpElement")
-    /* stub */
+void cEquipData::calcFallSaintDefUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
+    mKindParamS8[19] = static_cast<short>(static_cast<unsigned short>(static_cast<unsigned long>(pElementParam->getKindParam()) + static_cast<unsigned long>(mKindParamS8[19])));
 }
 
-__attribute__((weak)) void cEquipData::calcFallBlindDefUpElement(rItemList::rParam* pElementParam) {
-    DDON_STUB("cEquipData::calcFallBlindDefUpElement")
-    /* stub */
+void cEquipData::calcFallBlindDefUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
+    mKindParamS8[20] = static_cast<short>(static_cast<unsigned short>(static_cast<unsigned long>(pElementParam->getKindParam()) + static_cast<unsigned long>(mKindParamS8[20])));
 }
 
-__attribute__((weak)) void cEquipData::calcFallAttackDefUpElement(rItemList::rParam* pElementParam) {
-    DDON_STUB("cEquipData::calcFallAttackDefUpElement")
-    /* stub */
+void cEquipData::calcFallAttackDefUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
+    mKindParamS8[21] = static_cast<short>(static_cast<unsigned short>(static_cast<unsigned long>(pElementParam->getKindParam()) + static_cast<unsigned long>(mKindParamS8[21])));
 }
 
-__attribute__((weak)) void cEquipData::calcFallDefenceDefUpElement(rItemList::rParam* pElementParam) {
-    DDON_STUB("cEquipData::calcFallDefenceDefUpElement")
-    /* stub */
+void cEquipData::calcFallDefenceDefUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
+    mKindParamS8[22] = static_cast<short>(static_cast<unsigned short>(static_cast<unsigned long>(pElementParam->getKindParam()) + static_cast<unsigned long>(mKindParamS8[22])));
 }
 
-__attribute__((weak)) void cEquipData::calcFallMagicAttackDefUpElement(rItemList::rParam* pElementParam) {
-    DDON_STUB("cEquipData::calcFallMagicAttackDefUpElement")
-    /* stub */
+void cEquipData::calcFallMagicAttackDefUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
+    mKindParamS8[23] = static_cast<short>(static_cast<unsigned short>(static_cast<unsigned long>(pElementParam->getKindParam()) + static_cast<unsigned long>(mKindParamS8[23])));
 }
 
-__attribute__((weak)) void cEquipData::calcFallMagicDefenceDefUpElement(rItemList::rParam* pElementParam) {
-    DDON_STUB("cEquipData::calcFallMagicDefenceDefUpElement")
-    /* stub */
+void cEquipData::calcFallMagicDefenceDefUpElement(rItemList::rParam* pElementParam) {
+    // Approximate from the ELF
+    mKindParamS8[24] = static_cast<short>(static_cast<unsigned short>(static_cast<unsigned long>(pElementParam->getKindParam()) + static_cast<unsigned long>(mKindParamS8[24])));
 }
 
 void cEquipData::calcVsEm00UpElement(rItemList::rParam* pElementParam) {

@@ -14,8 +14,8 @@ class MtDTI;
 class MtObject;
 class MtPropertyList;
 class MtVector3;
-class cAIGrid;
 namespace nNetMsgData { struct stNetPos; }
+class uEffectExt;
 
 // Declarations
 class sWorldOffset;
@@ -30,7 +30,7 @@ using u32 = unsigned int;
 
 class sWorldOffset : public cSystem
 {
-    friend class cAIGrid;
+    friend class uEffectExt;
 public:
     enum
     {

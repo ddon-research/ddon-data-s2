@@ -168,10 +168,6 @@ const MtDTI& uGUICredit::cElement::getDTI() const {
     return uGUICredit::cElement::DTI;
 }
 
-uGUICredit::cElement::~cElement() {
-    // Approximate from the ELF
-}
-
 inline uGUICredit::cElement::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uGUICredit::cElement::MyDTI uGUICredit::cElement::DTI("uGUICredit::cElement", &::MtObject::DTI, 96ul, 0u, 0u);

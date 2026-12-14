@@ -2,6 +2,7 @@
 #include <new>
 #include <string.h>
 #include "rSoundStreamRequest.h"
+#include "../MT/MtAllocator.h"
 #include "../MT/MtCollection.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtDataReader.h"
@@ -135,13 +136,14 @@ const MtDTI& rSoundStreamRequest::getDTI() const {
     return rSoundStreamRequest::DTI;
 }
 
-__attribute__((noinline)) rSoundStreamRequest::~rSoundStreamRequest() {
-    MtMemoryAllocator::getAllocator(rSoundStreamRequest::DTI)->memFree(mpReqNoToIndexTbl);
+rSoundStreamRequest::~rSoundStreamRequest() {
+    MtMemoryAllocator::getAllocator(rSoundStreamRequest::DTI)->memFree(static_cast<void*>(mpReqNoToIndexTbl));
     freeMemory();
-    if (mpStreamSourcePackage != nullptr) {
-        mpStreamSourcePackage->release();
-        mpStreamSourcePackage = nullptr;
+    if (mpStreamSourcePackage == nullptr) {
+        return;
     }
+    mpStreamSourcePackage->release();
+    mpStreamSourcePackage = nullptr;
 }
 
 __attribute__((weak)) bool rSoundStreamRequest::load(MtStream& in) {

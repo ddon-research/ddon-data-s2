@@ -126,9 +126,23 @@ void uGUIBazaarPopItemList::begin(u32 itemId) {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBazaarPopItemList::updateInit);
 }
 
-__attribute__((weak)) void uGUIBazaarPopItemList::hide() {
-    DDON_STUB("uGUIBazaarPopItemList::hide")
-    /* stub */
+void uGUIBazaarPopItemList::hide() {
+    // Approximate from the ELF
+    setWindowActive(false);
+    mFocus = false;
+    mpPriceListCtrl->setFocus(false);
+    mpPageCtrl->setFocus(false);
+    (&mNumPageBtn)->setFocus(false);
+    (&mCloseButton)->setFocus(false);
+    mCloseButton.mEnable = false;
+    mStay = false;
+    mIsBegin = false;
+    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
+    if ((t0 & 18439u) == 18434) {
+        callbackChangeVisibleTrueToFalse();
+    }
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBazaarPopItemList::updateWait);
 }
 
 void uGUIBazaarPopItemList::stay() {
@@ -143,9 +157,22 @@ void uGUIBazaarPopItemList::stay() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBazaarPopItemList::updateWait);
 }
 
-__attribute__((weak)) void uGUIBazaarPopItemList::moveInput() {
-    DDON_STUB("uGUIBazaarPopItemList::moveInput")
-    /* stub */
+void uGUIBazaarPopItemList::moveInput() {
+    // Approximate from the ELF
+    if (((mBeFlag & 7u) == 2) && ((mUnitAttr & 18u) == 18)) {
+        if (mpPriceListCtrl != nullptr) {
+            if (mpPriceListCtrl->getFocus()) {
+                mpPriceListCtrl->execute();
+            }
+        }
+        if (mpPageCtrl != nullptr) {
+            if (mpPageCtrl->getFocus()) {
+                mNumPageBtn.execute();
+                mpPageCtrl->execute();
+            }
+        }
+        mCloseButton.execute();
+    }
 }
 
 __attribute__((weak)) void uGUIBazaarPopItemList::moveEvent() {

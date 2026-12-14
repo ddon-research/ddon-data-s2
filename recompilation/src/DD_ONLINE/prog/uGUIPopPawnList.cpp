@@ -115,7 +115,6 @@ __attribute__((weak)) void uGUIPopPawnList::updateWait() {
 }
 
 void uGUIPopPawnList::moveInput() {
-    // Approximate from the ELF
     if (!isWindowActive()) {
         return;
     }
@@ -132,7 +131,7 @@ void uGUIPopPawnList::moveInput() {
     mPulldowns.elems[5].mPulldown.execute();
     cReferenceUIPullDown::STATE t5 = mPulldowns.elems[5].mPulldown.mState;
     mPulldowns.elems[6].mPulldown.execute();
-    if (((((((static_cast<unsigned long>(t0) | static_cast<unsigned long>(t1)) | static_cast<unsigned long>(t2)) | static_cast<unsigned long>(t3)) | static_cast<unsigned long>(t4)) | static_cast<unsigned long>(t5)) | static_cast<unsigned long>(mPulldowns.elems[6].mPulldown.mState)) == 0) {
+    if (((((((t0 | t1) | t2) | t3) | t4) | t5) | mPulldowns.elems[6].mPulldown.mState) == 0) {
         mControlMgr.moveInput();
     }
 }

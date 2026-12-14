@@ -173,10 +173,6 @@ cShlParamBase::cShlParamBase() {
     pGroupParam = nullptr;
 }
 
-cShlParamBase::~cShlParamBase() {
-    // Approximate from the ELF
-}
-
 void cShlParamBase::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "axis", reinterpret_cast<s32*>(&axis), 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "shlSetType", reinterpret_cast<s32*>(&shlSetType), 0u, 0u);

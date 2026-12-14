@@ -101,6 +101,79 @@ MtObject* cCamInterAll::MyDTI::newInstance() const {
     return new (16u) cCamInterAll;
 }
 
+const MtDTI& cCamInterporate<MtVector3>::getDTI() const {
+    return cCamInterporate<MtVector3>::DTI;
+}
+
+void cCamInterporate<MtVector3>::createProperty(MtPropertyList& s) {
+    s << ::MtProperty(static_cast<MtObject*>(this), "mNow", &this->mNow, 1u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "mVelocity", &this->mVelocity, 1u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "mSpring", &this->mSpring, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "mDamping", &this->mDamping, 1u, 0u);
+}
+
+MtUI* cCamInterporate<MtVector3>::createUI(MtProperty& prop) {
+    return this->::MtObject::createUI(prop);
+}
+
+void cCamInterporate<MtVector3>::copy(const cCamInterporate<MtVector3>* pParam) {
+    this->mNow = pParam->mNow;
+    this->mVelocity = pParam->mVelocity;
+    this->mSpring = pParam->mSpring;
+    this->mDamping = pParam->mDamping;
+}
+
+void cCamInterporate<MtVector3>::updateVelocity(const MtVector3& accel) {
+    this->mVelocity.x = accel.x + this->mVelocity.x;
+    this->mVelocity.y = accel.y + this->mVelocity.y;
+    this->mVelocity.z = accel.z + this->mVelocity.z;
+}
+
+void cCamInterporate<MtVector3>::updatePosition(const MtVector3& velocity) {
+    this->mNow.x = this->mVelocity.x + this->mNow.x;
+    this->mNow.y = this->mVelocity.y + this->mNow.y;
+    this->mNow.z = this->mVelocity.z + this->mNow.z;
+}
+
+const MtDTI& cCamInterporate<float>::getDTI() const {
+    return cCamInterporate<float>::DTI;
+}
+
+void cCamInterporate<float>::createProperty(MtPropertyList& s) {
+    s << ::MtProperty(static_cast<MtObject*>(this), "mNow", &this->mNow, 1u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "mVelocity", &this->mVelocity, 1u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "mSpring", &this->mSpring, 0u, 0u);
+    s << ::MtProperty(static_cast<MtObject*>(this), "mDamping", &this->mDamping, 1u, 0u);
+}
+
+MtUI* cCamInterporate<float>::createUI(MtProperty& prop) {
+    return this->::MtObject::createUI(prop);
+}
+
+void cCamInterporate<float>::copy(const cCamInterporate<float>* pParam) {
+    // Approximate from the ELF
+    this->mNow = pParam->mNow;
+    this->mVelocity = pParam->mVelocity;
+    this->mSpring = pParam->mSpring;
+    this->mDamping = pParam->mDamping;
+}
+
+float cCamInterporate<float>::calcDisplace(const float& now, const float& end) {
+    return (now) - (end);
+}
+
+float cCamInterporate<float>::calcAccel(const float& displace, const float& velocity) {
+    return (-((displace) * this->mSpring)) - ((velocity) * this->mDamping);
+}
+
+void cCamInterporate<float>::updateVelocity(const float& accel) {
+    this->mVelocity = (accel) + this->mVelocity;
+}
+
+void cCamInterporate<float>::updatePosition(const float& velocity) {
+    this->mNow = this->mVelocity + this->mNow;
+}
+
 const MtDTI& cCamInterporateAng::getDTI() const {
     return cCamInterporateAng::DTI;
 }

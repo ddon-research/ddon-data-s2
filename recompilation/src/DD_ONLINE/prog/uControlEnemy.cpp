@@ -23,7 +23,6 @@ const MtDTI& uControlEnemy::getDTI() const {
 }
 
 uControlEnemy::~uControlEnemy() {
-    // Approximate from the ELF
 }
 
 void uControlEnemy::createProperty(MtPropertyList& s) {

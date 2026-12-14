@@ -23,8 +23,6 @@ const MtDTI& rSoundPhysicsJoint::getDTI() const {
 }
 
 rSoundPhysicsJoint::~rSoundPhysicsJoint() {
-    DDON_STUB("rSoundPhysicsJoint::~rSoundPhysicsJoint")
-    /* stub */
 }
 
 void rSoundPhysicsJoint::createProperty(MtPropertyList& s) {

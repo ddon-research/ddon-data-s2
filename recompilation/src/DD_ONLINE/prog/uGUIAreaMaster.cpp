@@ -771,9 +771,43 @@ __attribute__((weak)) void uGUIAreaMaster::hideListItem(uGUIBase::cScrollListIte
     /* stub */
 }
 
-__attribute__((weak)) void uGUIAreaMaster::setDrawMap(bool isDraw) {
-    DDON_STUB("uGUIAreaMaster::setDrawMap")
-    /* stub */
+void uGUIAreaMaster::setDrawMap(bool isDraw) {
+    // Approximate from the ELF
+    if (mpGUIMap != nullptr) {
+        mMap.mIsDrawMap = isDraw;
+        setInstanceVisible(static_cast<cGUIInstance*>(mMap.mpInstNull), isDraw);
+        unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUIMap) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUIMap) + 16) = !isDraw ? (t0 & 0xFFFFF7FFu) : (t0 | 2048u);
+        if ((t0 & 18439u) == 18434) {
+            if (((!isDraw ? (t0 & 0xFFFFF7FFu) : (t0 | 2048u)) & 18439u) != 18434) {
+                mpGUIMap->callbackChangeVisibleTrueToFalse();
+            }
+        }
+        if (isDraw) {
+            static_cast<sGUIExt*>(sGUI::getInstance())->setFocusMap(static_cast<uGUIMap*>(mpGUIMap));
+            mpGUIMap->mPos.x = mMiniMapPos.x;
+            mpGUIMap->mPos.y = mMiniMapPos.y;
+            mpGUIMap->mPos.z = mMiniMapPos.z;
+            mpGUIMap->mPos.pad_ = 0.0f;
+            cGUIObjMessage* t1 = mMap.mpObjMsgTitle;
+            setObjectMessage(static_cast<cGUIObject*>(t1), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 33u), 0u, false);
+            mMap.mIsFirstDraw = true;
+            calcMapPos(true);
+        } else {
+            mpGUIMap->mPos.x = 2000.0f;
+            mpGUIMap->mPos.y = 0.0f;
+            mpGUIMap->mPos.z = 0.0f;
+            mpGUIMap->mPos.pad_ = 0.0f;
+            if (mMap.mpObjMsgPosX != nullptr) {
+                if (mMap.mpObjMsgPosY != nullptr) {
+                    setObjectMessage(static_cast<cGUIObject*>(mMap.mpObjMsgPosX), "", 0u, false);
+                    setObjectMessage(static_cast<cGUIObject*>(mMap.mpObjMsgPosY), "", 0u, false);
+                }
+            }
+        }
+    } else {
+        setInstanceVisible(static_cast<cGUIInstance*>(mMap.mpInstNull), false);
+    }
 }
 
 __attribute__((weak)) bool uGUIAreaMaster::isDrawMap() {

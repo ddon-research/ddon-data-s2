@@ -142,9 +142,14 @@ __attribute__((weak)) bool uControl::initialize(u32 gitk, u32 uniqId) {
     return true;
 }
 
-__attribute__((weak)) void uControl::setup() {
-    DDON_STUB("uControl::setup")
-    /* stub */
+void uControl::setup() {
+    // Approximate from the ELF
+    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
+    if ((t0 & 18439u) != 18434) {
+        return;
+    }
+    callbackChangeVisibleTrueToFalse();
 }
 
 void uControl::move() {

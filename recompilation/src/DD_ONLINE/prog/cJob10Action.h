@@ -101,6 +101,10 @@ inline void* cJob10NormalAttackBase::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void* cJob10ExecuteBoost::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cJob10ExecuteBoost::DTI)->memAlloc(sz, align, ::cJob10ExecuteBoost::DTI.::MtDTI::getID());
+}
+
 inline void cJob10ExecuteBoost::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cJob10ExecuteBoost::DTI)->memFree(p_addr);
 }

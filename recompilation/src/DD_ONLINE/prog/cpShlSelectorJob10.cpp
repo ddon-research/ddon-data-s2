@@ -167,8 +167,7 @@ inline cpShlSelectorJob10Cs08::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 
 cpShlSelectorJob10Cs08::MyDTI cpShlSelectorJob10Cs08::DTI("cpShlSelectorJob10Cs08", &::cpShlSelector::DTI, 96ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpShlSelectorJob10Cs08::MyDTI::newInstance() const {
-    DDON_STUB("cpShlSelectorJob10Cs08::MyDTI::newInstance")
-    return nullptr;
+MtObject* cpShlSelectorJob10Cs08::MyDTI::newInstance() const {
+    return new (16u) cpShlSelectorJob10Cs08;
 }
 

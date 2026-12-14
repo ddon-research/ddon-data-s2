@@ -1346,9 +1346,20 @@ bool sGUIExt::isTelopFSMEnd() {
     }
 }
 
-__attribute__((weak)) void sGUIExt::setVisibleTelop(bool b) {
-    DDON_STUB("sGUIExt::setVisibleTelop")
-    /* stub */
+void sGUIExt::setVisibleTelop(bool b) {
+    // Approximate from the ELF
+    if (mpGUITelop == nullptr) {
+        return;
+    }
+    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUITelop) + 16);
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUITelop) + 16) = !b ? (t0 & 0xFFFFBFFFu) : (t0 | 16384u);
+    if ((t0 & 18439u) != 18434) {
+        return;
+    }
+    if (((!b ? (t0 & 0xFFFFBFFFu) : (t0 | 16384u)) & 18439u) == 18434) {
+        return;
+    }
+    mpGUITelop->callbackChangeVisibleTrueToFalse();
 }
 
 u32 sGUIExt::getTelopCurrentPage() {
@@ -1443,8 +1454,27 @@ uGUIBase* sGUIExt::newSingletonMenu(const MtDTI* pDTI) {
 }
 
 __attribute__((weak)) void sGUIExt::setSingletonMenu(uGUIBase* p) {
-    DDON_STUB("sGUIExt::setSingletonMenu")
-    /* stub */
+    // Approximate from the ELF
+    if (p == nullptr) {
+        return;
+    }
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    if (mpSingletonMenu != nullptr) {
+        mpSingletonMenu->kill();
+        mpSingletonMenu = nullptr;
+    }
+    mpSingletonMenu = p;
+    sUnit::getInstance()->addBottom(LINE_18, static_cast<cUnit*>(p), sUnitExt::GPT_UI_SUB);
+    if (!(mThreadSafe || (cSystem::mJobSafe))) {
+        return;
+    }
+    if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+        abort();
+    }
 }
 
 void sGUIExt::killSingletonMenu() {
@@ -3692,8 +3722,34 @@ void sGUIExt::deleteActionPalette() {
 }
 
 __attribute__((weak)) void sGUIExt::setActionPaletteVisible(bool bVisible) {
-    DDON_STUB("sGUIExt::setActionPaletteVisible")
-    /* stub */
+    // Approximate from the ELF
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    if (mpGUIActionPalette != nullptr) {
+        unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUIActionPalette) + 16);
+        if ((mpGUIActionPalette->mBeFlag - 1u) <= 1u) {
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUIActionPalette) + 16) = !bVisible ? (t0 & 0xFFFFBFFFu) : (t0 | 16384u);
+            if ((t0 & 18439u) == 18434) {
+                if (((!bVisible ? (t0 & 0xFFFFBFFFu) : (t0 | 16384u)) & 18439u) != 18434) {
+                    mpGUIActionPalette->callbackChangeVisibleTrueToFalse();
+                }
+            }
+        }
+        if (mThreadSafe || (cSystem::mJobSafe)) {
+            if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                abort();
+            }
+        }
+    } else {
+        if (mThreadSafe || (cSystem::mJobSafe)) {
+            if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                abort();
+            }
+        }
+    }
 }
 
 void sGUIExt::setActionPaletteSCMEditMode(u32 uMode, bool bFKey) {
@@ -3787,9 +3843,28 @@ void sGUIExt::setSaveIndicatorVisibleOff(bool bVisible) {
     mDispOffIndicator = bVisible;
 }
 
-__attribute__((weak)) void sGUIExt::reqDispCommIndicator() {
-    DDON_STUB("sGUIExt::reqDispCommIndicator")
-    /* stub */
+void sGUIExt::reqDispCommIndicator() {
+    // Approximate from the ELF
+    if (mDispCommIndicator) {
+        if (0.0f > mCommIndicatorTimer) {
+            mCommIndicatorTimer = 0.0f;
+        }
+    } else {
+        mCommIndicatorTimer = 60.0f;
+        mDispCommIndicator = true;
+        if (mpGUINetIndicator != nullptr) {
+            mpGUINetIndicator->mType = 2;
+            if (mpGUINetIndicator != nullptr) {
+                unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUINetIndicator) + 16);
+                *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUINetIndicator) + 16) = t0 | 16384u;
+                if ((t0 & 18439u) == 18434) {
+                    if (((t0 | 16384u) & 18439u) != 18434) {
+                        mpGUINetIndicator->callbackChangeVisibleTrueToFalse();
+                    }
+                }
+            }
+        }
+    }
 }
 
 void sGUIExt::createGameMenu(u32 uMenuId, s32 infoFlag, u32 infoId) {
@@ -4157,9 +4232,33 @@ void sGUIExt::deleteGaugeSkill() {
     }
 }
 
-__attribute__((weak)) void sGUIExt::setGaugeSkillVisible(bool isVisible) {
-    DDON_STUB("sGUIExt::setGaugeSkillVisible")
-    /* stub */
+void sGUIExt::setGaugeSkillVisible(bool isVisible) {
+    // Approximate from the ELF
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    if (mpGUIGaugeSkill != nullptr) {
+        unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUIGaugeSkill) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUIGaugeSkill) + 16) = !isVisible ? (t0 & 0xFFFFBFFFu) : (t0 | 16384u);
+        if ((t0 & 18439u) == 18434) {
+            if (((!isVisible ? (t0 & 0xFFFFBFFFu) : (t0 | 16384u)) & 18439u) != 18434) {
+                mpGUIGaugeSkill->callbackChangeVisibleTrueToFalse();
+            }
+        }
+        if (mThreadSafe || (cSystem::mJobSafe)) {
+            if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                abort();
+            }
+        }
+    } else {
+        if (mThreadSafe || (cSystem::mJobSafe)) {
+            if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                abort();
+            }
+        }
+    }
 }
 
 void sGUIExt::gaugeSkillRendaStart(nKeyCustom::KB_CUSTOM keyCustom, bool isIgnoreModifierKey) {
@@ -5775,9 +5874,60 @@ void sGUIExt::createMapGrid(u32 uMapType) {
     }
 }
 
-__attribute__((weak)) void sGUIExt::setFocusMap(uGUIMap* pGUIMap) {
-    DDON_STUB("sGUIExt::setFocusMap")
-    /* stub */
+void sGUIExt::setFocusMap(uGUIMap* pGUIMap) {
+    // Approximate from the ELF
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+            return;
+        }
+    }
+    if (mMap.getGUIMap() != nullptr) {
+        unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mMap.getGUIMap()) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mMap.getGUIMap()) + 16) = t0 & 0xFFFFF3FFu;
+        if ((t0 & 18439u) == 18434) {
+            mMap.getGUIMap()->callbackChangeVisibleTrueToFalse();
+        }
+    }
+    if (pGUIMap != nullptr) {
+        const MtDTI& t1 = pGUIMap->getDTI();
+        MT_CTSTR v0_1 = uGUIMap::DTI.mName;
+        for (const MtDTI* v0_0 = &t1;;) {
+            if (v0_1 == v0_0->mName) {
+                mMap.mpGUIMap = pGUIMap;
+                unsigned int t2 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pGUIMap) + 16);
+                *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(pGUIMap) + 16) = t2 | 3072u;
+                if ((t2 & 18439u) == 18434) {
+                    if (((t2 | 3072u) & 18439u) != 18434) {
+                        pGUIMap->callbackChangeVisibleTrueToFalse();
+                    }
+                }
+                mMap.mIsReloadGridMapTex = true;
+                mMap.mIsReloadFloor = true;
+                pGUIMap->clearUpdFrm();
+                if (mThreadSafe || (cSystem::mJobSafe)) {
+                    if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                        abort();
+                        return;
+                    }
+                }
+                return;
+            } else {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
+    mMap.mpGUIMap = nullptr;
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+            abort();
+            return;
+        }
+    }
 }
 
 uGUIMap* sGUIExt::getFocusMap() {
@@ -7788,7 +7938,6 @@ MtObject* sGUIExt::cMap::MyDTI::newInstance() const {
 }
 
 sGUIExt::cMap::cMapGrid::~cMapGrid() {
-    // Approximate from the ELF
 }
 
 const MtDTI& sGUIExt::cMap::cMarkerSave::getDTI() const {

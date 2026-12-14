@@ -73,9 +73,32 @@ __attribute__((weak)) void uGUICaplinkChat::setup() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUICaplinkChat::kill() {
-    DDON_STUB("uGUICaplinkChat::kill")
-    /* stub */
+void uGUICaplinkChat::kill() {
+    // Approximate from the ELF
+    if (mpGUICaplinkTalk != nullptr) {
+        mpGUICaplinkTalk->mEndType = 0;
+        mpGUICaplinkTalk->mpCheckExitGUIFunc = &::uGUIBase::forceExitFunc;
+        unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUICaplinkTalk) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUICaplinkTalk) + 16) = t0 & 0xFFFFF7FFu;
+        if ((t0 & 18439u) == 18434) {
+            mpGUICaplinkTalk->callbackChangeVisibleTrueToFalse();
+        }
+        mpGUICaplinkTalk = nullptr;
+        if (sKeyboardInterface::getInstance()->isBusy()) {
+            sKeyboardInterface::getInstance()->requestClose(true);
+        }
+        static_cast<sGUIExt*>(sGUI::getInstance())->setChatForbid(false);
+        sCaplinkManager::getInstance()->clearChatList();
+        this->uGUICaplinkMenuBase::kill();
+    } else {
+        mpGUICaplinkTalk = nullptr;
+        if (sKeyboardInterface::getInstance()->isBusy()) {
+            sKeyboardInterface::getInstance()->requestClose(true);
+        }
+        static_cast<sGUIExt*>(sGUI::getInstance())->setChatForbid(false);
+        sCaplinkManager::getInstance()->clearChatList();
+        this->uGUICaplinkMenuBase::kill();
+    }
 }
 
 void uGUICaplinkChat::move() {
@@ -387,9 +410,8 @@ inline uGUICaplinkChat::cMessageItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* p
 
 uGUICaplinkChat::cMessageItem::MyDTI uGUICaplinkChat::cMessageItem::DTI("uGUICaplinkChat::cMessageItem", &::uGUIBase::cScrollListItemBase::DTI, 224ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUICaplinkChat::cMessageItem::MyDTI::newInstance() const {
-    DDON_STUB("uGUICaplinkChat::cMessageItem::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICaplinkChat::cMessageItem::MyDTI::newInstance() const {
+    return new (16u) uGUICaplinkChat::cMessageItem;
 }
 
 const MtDTI& uGUICaplinkChat::cDateInfo::getDTI() const {

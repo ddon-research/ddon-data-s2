@@ -64,9 +64,22 @@ __attribute__((weak)) void uGUICaplinkTag::setup() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUICaplinkTag::kill() {
-    DDON_STUB("uGUICaplinkTag::kill")
-    /* stub */
+void uGUICaplinkTag::kill() {
+    // Approximate from the ELF
+    if (mpGUITextBox != nullptr) {
+        mpGUITextBox->mEndType = 0;
+        mpGUITextBox->mpCheckExitGUIFunc = &::uGUIBase::forceExitFunc;
+        unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUITextBox) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUITextBox) + 16) = t0 & 0xFFFFF7FFu;
+        if ((t0 & 18439u) == 18434) {
+            mpGUITextBox->callbackChangeVisibleTrueToFalse();
+        }
+        mpGUITextBox = nullptr;
+        this->uGUIBase::kill();
+    } else {
+        mpGUITextBox = nullptr;
+        this->uGUIBase::kill();
+    }
 }
 
 void uGUICaplinkTag::move() {

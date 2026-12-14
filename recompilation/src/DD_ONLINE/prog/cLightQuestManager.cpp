@@ -194,7 +194,6 @@ const MtDTI& cLightQuestManager::cLightQuestInfo::getDTI() const {
 }
 
 cLightQuestManager::cLightQuestInfo::~cLightQuestInfo() {
-    // Approximate from the ELF
 }
 
 inline cLightQuestManager::cLightQuestInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

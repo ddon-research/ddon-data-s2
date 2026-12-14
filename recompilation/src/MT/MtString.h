@@ -18,7 +18,22 @@ class cMenuLostPawnRevive;
 class cMenuSubMenu;
 class cNetGameServer;
 class cScenario;
+namespace nCaplink { class ChatGroupMemberLeaveReqCtx; }
+namespace nCaplink { class ChatGroupRemoveReqCtx; }
+namespace nCaplink { class ChatGroupResignReqCtx; }
+namespace nCaplink { class ChatLastIdReqCtx; }
+namespace nCaplink { class ChatReadReqCtx; }
+namespace nCaplink { class ContentAchievementGetReqCtx; }
+namespace nCaplink { class ContentAchievementListGetReqCtx; }
+namespace nCaplink { class ContentAchievementRelationGetReqCtx; }
+namespace nCaplink { class ContentInviteTotalGetReqCtx; }
 namespace nCaplink { class ContextListener; }
+namespace nCaplink { class FriendAttributeReqCtx; }
+namespace nCaplink { class FriendEntryCancelReqCtx; }
+namespace nCaplink { class FriendEntryReplyReqCtx; }
+namespace nCaplink { class FriendReleaseReqCtx; }
+namespace nCaplink { class UserIgnoreRemoveReqCtx; }
+namespace nCaplink { class UserProfileGetReqCtx; }
 namespace nUserSession { class CPacket_S2C_CLAN_JOIN_DISAPPROVE_NTC; }
 namespace nUserSession { class CPacket_S2C_CLAN_SCOUT_ENTRY_INVITE_NTC; }
 namespace nUserSession { class CPacket_S2C_CLAN_SHOP_BUY_ITEM_NTC; }
@@ -83,7 +98,22 @@ class MtString
     friend class cMenuSubMenu;
     friend class cNetGameServer;
     friend class cScenario;
+    friend class nCaplink::ChatGroupMemberLeaveReqCtx;
+    friend class nCaplink::ChatGroupRemoveReqCtx;
+    friend class nCaplink::ChatGroupResignReqCtx;
+    friend class nCaplink::ChatLastIdReqCtx;
+    friend class nCaplink::ChatReadReqCtx;
+    friend class nCaplink::ContentAchievementGetReqCtx;
+    friend class nCaplink::ContentAchievementListGetReqCtx;
+    friend class nCaplink::ContentAchievementRelationGetReqCtx;
+    friend class nCaplink::ContentInviteTotalGetReqCtx;
     friend class nCaplink::ContextListener;
+    friend class nCaplink::FriendAttributeReqCtx;
+    friend class nCaplink::FriendEntryCancelReqCtx;
+    friend class nCaplink::FriendEntryReplyReqCtx;
+    friend class nCaplink::FriendReleaseReqCtx;
+    friend class nCaplink::UserIgnoreRemoveReqCtx;
+    friend class nCaplink::UserProfileGetReqCtx;
     friend void nDDOIO::writeData(MtDataWriter& w, const MtString& data);
     friend class nUserSession::CPacket_S2C_CLAN_JOIN_DISAPPROVE_NTC;
     friend class nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_INVITE_NTC;

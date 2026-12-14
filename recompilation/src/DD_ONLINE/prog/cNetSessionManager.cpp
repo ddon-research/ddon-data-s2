@@ -246,12 +246,12 @@ __attribute__((weak)) bool nSessionManager::cNetSessionManager::isPartyLarge(boo
 
 u32 nSessionManager::cNetSessionManager::getPartyMemberCharId(s32 memberIndex) {
     // Approximate from the ELF
-    u32 v0_3 = static_cast<sNetworkExt*>(::sNetwork::mpInstance)->getGameServer()->mPartyMemberInfoVec.size();
+    u32 v0_3 = static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->mPartyMemberInfoVec.mLength;
     unsigned int v2_0;
     if (static_cast<int>(v0_3) <= 0) {
         v2_0 = 0;
     } else {
-        MtObject* * v0_1 = static_cast<sNetworkExt*>(::sNetwork::mpInstance)->getGameServer()->mPartyMemberInfoVec.getBuffer();
+        MtObject* * v0_1 = static_cast<sNetworkExt*>(::sNetwork::getInstance())->getGameServer()->mPartyMemberInfoVec.mpArray;
         for (int i0_2 = 0;;) {
             if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_1[i0_2]) + 116)) != static_cast<unsigned char>(memberIndex)) {
                 if ((i0_2 + 1) < static_cast<int>(v0_3)) {

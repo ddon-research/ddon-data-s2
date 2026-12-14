@@ -140,9 +140,8 @@ inline cpShlList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 
 
 cpShlList::MyDTI cpShlList::DTI("cpShlList", &::cpShlBase::DTI, 88ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpShlList::MyDTI::newInstance() const {
-    DDON_STUB("cpShlList::MyDTI::newInstance")
-    return nullptr;
+MtObject* cpShlList::MyDTI::newInstance() const {
+    return new (16u) cpShlList;
 }
 
 const MtDTI& cpShlSelector::getDTI() const {
@@ -162,9 +161,8 @@ inline cpShlSelector::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 
 cpShlSelector::MyDTI cpShlSelector::DTI("cpShlSelector", &::cpShlBase::DTI, 88ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpShlSelector::MyDTI::newInstance() const {
-    DDON_STUB("cpShlSelector::MyDTI::newInstance")
-    return nullptr;
+MtObject* cpShlSelector::MyDTI::newInstance() const {
+    return new (16u) cpShlSelector;
 }
 
 template MtTypedArray<cShlParamComponent>::~MtTypedArray();

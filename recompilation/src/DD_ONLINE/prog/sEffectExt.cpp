@@ -1319,9 +1319,91 @@ void sEffectExt::addInvalidHandle(cEfcHandle* pHandle) {
     }
 }
 
-__attribute__((weak)) void sEffectExt::updateInvalidHandle() {
-    DDON_STUB("sEffectExt::updateInvalidHandle")
-    /* stub */
+void sEffectExt::updateInvalidHandle() {
+    // Approximate from the ELF
+    cEfcHandle* v0_8;
+    if (sMain::getInstance()->mSkip == 0) {
+        if (!sMain::getInstance()->mPause) {
+            if (mpInvalidHandle != nullptr) {
+                v0_8 = mpInvalidHandle;
+            } else {
+                return;
+            }
+        } else {
+            return;
+        }
+    } else {
+        if (mpInvalidHandle != nullptr) {
+            v0_8 = mpInvalidHandle;
+        } else {
+            return;
+        }
+    }
+    cEfcHandle* v1_1;
+    cEfcHandle* v1_0;
+    for (;;) {
+        cEfcHandle* v1_7 = v0_8->mpNext;
+        cUnit* t0 = v0_8->getOwner();
+        if (t0 != nullptr) {
+            if ((t0->mBeFlag - 1u) <= 1u) {
+                if (sUnit::getInstance() != nullptr) {
+                    if ((sUnit::getInstance()->mMoveLine[t0->mMoveLine].mPause & 1u) == 0) {
+                        if (sUnit::getInstance()->isGroupMove(t0)) {
+                            if (((t0->mBeFlag & 7u) != 2) || ((t0->mUnitAttr & 1u) != 1)) {
+                                goto region_76a720;
+                            } else {
+                                v1_0 = nullptr;
+                                v1_1 = mpInvalidHandle;
+                            }
+                        } else {
+                            goto region_76a720;
+                        }
+                    } else {
+                        goto region_76a720;
+                    }
+                } else {
+                    if (((t0->mBeFlag & 7u) != 2) || ((t0->mUnitAttr & 1u) != 1)) {
+                        goto region_76a720;
+                    } else {
+                        v1_0 = nullptr;
+                        v1_1 = mpInvalidHandle;
+                    }
+                }
+            } else {
+                v1_0 = nullptr;
+                v1_1 = mpInvalidHandle;
+            }
+        } else {
+            v1_0 = nullptr;
+            v1_1 = mpInvalidHandle;
+        }
+        for (;;) {
+            if (v1_1 == nullptr) {
+                break;
+            } else {
+                if (v0_8 == v1_1) {
+                    cEfcHandle* t1 = v0_8->mpNext;
+                    if (v1_0 != nullptr) {
+                        v1_0->mpNext = t1;
+                    } else {
+                        mpInvalidHandle = t1;
+                    }
+                    v0_8->mpNext = nullptr;
+                    delete v0_8;
+                    break;
+                } else {
+                    v1_0 = v1_1;
+                    v1_1 = v1_1->mpNext;
+                }
+            }
+        }
+        region_76a720:;
+        if (v1_7 != nullptr) {
+            v0_8 = v1_7;
+        } else {
+            break;
+        }
+    }
 }
 
 rVfxLightInfluence* sEffectExt::getCommonELI() {

@@ -63,18 +63,9 @@ cHitNode::cHitNode() {
     mWmat.m[0].y = MtMatrix::Identity.m[0].y;
     mWmat.m[0].z = MtMatrix::Identity.m[0].z;
     mWmat.m[0].w = MtMatrix::Identity.m[0].w;
-    mWmat.m[1].x = MtMatrix::Identity.m[1].x;
-    mWmat.m[1].y = MtMatrix::Identity.m[1].y;
-    mWmat.m[1].z = MtMatrix::Identity.m[1].z;
-    mWmat.m[1].w = MtMatrix::Identity.m[1].w;
-    mWmat.m[2].x = MtMatrix::Identity.m[2].x;
-    mWmat.m[2].y = MtMatrix::Identity.m[2].y;
-    mWmat.m[2].z = MtMatrix::Identity.m[2].z;
-    mWmat.m[2].w = MtMatrix::Identity.m[2].w;
-    mWmat.m[3].x = MtMatrix::Identity.m[3].x;
-    mWmat.m[3].y = MtMatrix::Identity.m[3].y;
-    mWmat.m[3].z = MtMatrix::Identity.m[3].z;
-    mWmat.m[3].w = MtMatrix::Identity.m[3].w;
+    mWmat.m[1] = MtMatrix::Identity.m[1];
+    mWmat.m[2] = MtMatrix::Identity.m[2];
+    mWmat.m[3] = MtMatrix::Identity.m[3];
 }
 
 __attribute__((noinline)) cHitNode::~cHitNode() {
@@ -173,9 +164,13 @@ void cHitNode::setAttackParamFromAttackNo(u32 no) {
     }
 }
 
-__attribute__((weak)) void cHitNode::setAttackParamRes(rAttackParam* mpr) {
-    DDON_STUB("cHitNode::setAttackParamRes")
-    /* stub */
+void cHitNode::setAttackParamRes(rAttackParam* mpr) {
+    if (mpAttackParamRes != nullptr) {
+        mpAttackParamRes->release();
+        mpAttackParamRes = nullptr;
+    }
+    mpAttackParamRes = mpr;
+    mpr->addRef();
 }
 
 const MtSphere* cHitNode::getSphere(u32 index) const {

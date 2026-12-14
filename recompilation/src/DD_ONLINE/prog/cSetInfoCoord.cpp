@@ -42,7 +42,6 @@ cSetInfoCoord::cSetInfoCoord() {
 }
 
 cSetInfoCoord::~cSetInfoCoord() {
-    // Approximate from the ELF
 }
 
 void cSetInfoCoord::createProperty(MtPropertyList& s) {

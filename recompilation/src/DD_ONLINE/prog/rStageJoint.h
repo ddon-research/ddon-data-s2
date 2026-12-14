@@ -281,6 +281,9 @@ inline void* rStageJoint::Info::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline rStageJoint::Info::~Info() {
+}
+
 inline MT_CTSTR rStageJoint::Info::getModelName() const {
     return &this->mModel[0];
 }

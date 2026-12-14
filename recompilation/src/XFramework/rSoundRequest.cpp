@@ -2,6 +2,7 @@
 #include <new>
 #include <string.h>
 #include "rSoundRequest.h"
+#include "../MT/MtAllocator.h"
 #include "../MT/MtCollection.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtDataReader.h"
@@ -28,8 +29,9 @@ const MtDTI& rSoundRequest::getDTI() const {
     return rSoundRequest::DTI;
 }
 
-__attribute__((noinline)) rSoundRequest::~rSoundRequest() {
-    MtMemoryAllocator::getAllocator(rSoundRequest::DTI)->memFree(mpReqNoToIndexTbl);
+rSoundRequest::~rSoundRequest() {
+    u16* t0 = mpReqNoToIndexTbl;
+    MtMemoryAllocator::getAllocator(rSoundRequest::DTI)->memFree(static_cast<void*>(t0));
     freeMemory();
 }
 

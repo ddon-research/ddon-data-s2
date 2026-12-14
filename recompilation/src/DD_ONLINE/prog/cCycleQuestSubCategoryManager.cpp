@@ -72,9 +72,8 @@ const nQuest::CycleContentsSituationInfoArray& cCycleQuestSubCategoryManager::ge
     return mSituationInfo;
 }
 
-__attribute__((weak)) nQuest::SCHEDULE_ID cCycleQuestSubCategoryManager::getCycleContentsScheduleId() const {
-    DDON_STUB("cCycleQuestSubCategoryManager::getCycleContentsScheduleId")
-    __builtin_unreachable();
+nQuest::SCHEDULE_ID cCycleQuestSubCategoryManager::getCycleContentsScheduleId() const {
+    return mCycleContentsScheduleId;
 }
 
 void cCycleQuestSubCategoryManager::setCycleContentsScheduleId(nQuest::SCHEDULE_ID scheduleId) {

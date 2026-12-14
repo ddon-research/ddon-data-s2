@@ -138,9 +138,23 @@ void cpShakeCtrl::setOwner(MtObject* pOwner) {
 __attribute__((weak)) void cpShakeCtrl::setupComponentPtr() {
 }
 
-__attribute__((weak)) void cpShakeCtrl::setResource(rShakeCtrl* pRes, u32 bank) {
-    DDON_STUB("cpShakeCtrl::setResource")
-    /* stub */
+void cpShakeCtrl::setResource(rShakeCtrl* pRes, u32 bank) {
+    if (mpBank[bank] != nullptr) {
+        mpBank[bank]->cResource::release();
+        mpBank[bank] = nullptr;
+    }
+    if (pRes == nullptr) {
+        return;
+    }
+    mpBank[bank] = pRes;
+    pRes->addRef();
+    if (mpResource != nullptr) {
+        mpResource->release();
+        mpResource = nullptr;
+    }
+    mpResource = pRes;
+    pRes->addRef();
+    initShakeCtrl();
 }
 
 __attribute__((weak)) void cpShakeCtrl::initShakeCtrl() {

@@ -19,7 +19,6 @@
 #include "cItemParam.h"
 #include "cPlayerLoadManager.h"
 #include "../../XFramework/cResource.h"
-#include "../../XFramework/cUnit.h"
 #include "cpActionManager.h"
 #include "cpCharacterEdit.h"
 #include "cpComponent.h"
@@ -29,6 +28,7 @@
 #include "cpJointEx2.h"
 #include "cpMotionFilter.h"
 #include "cpPivotCtrl.h"
+#include "cpRootComponent.h"
 #include "cpTinyChain.h"
 #include "../../XFramework/nMotion.h"
 #include "rArchiveListArray.h"
@@ -688,9 +688,44 @@ void uMockUpModel::setDisp(bool isDisp) {
     }
 }
 
-__attribute__((weak)) void uMockUpModel::setMannequinEquip(u32 itemId, s32 color, cItemParam* pParam) {
-    DDON_STUB("uMockUpModel::setMannequinEquip")
-    /* stub */
+void uMockUpModel::setMannequinEquip(u32 itemId, s32 color, cItemParam* pParam) {
+    // Approximate from the ELF
+    mIsMannequinMode = true;
+    for (unsigned int i0_3 = 1; i0_3 != 16; i0_3 += 1u) {
+        if (resetEquipReq(static_cast<unsigned char>(i0_3))) {
+            mpEquip->removeEquip(static_cast<const nCharacterData::EQUIP_SLOT_TYPE>(i0_3));
+        }
+    }
+    cpComponent* t0 = mComponentMgr.getRootComponent()->find(cpDDMrlMgr::DTI, true, true);
+    if (t0 != nullptr) {
+        static_cast<cpDDMrlMgr*>(t0)->requestBlackModel();
+    }
+    requestLoadEquip(itemId, color, pParam);
+    if (mpEquip->getHair() != nullptr) {
+        uArmor* t1 = mpEquip->getHair();
+        unsigned int t2 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t1) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t1) + 16) = t2 & 0xFFFFBFFFu;
+        if ((t2 & 18439u) == 18434) {
+            t1->callbackChangeVisibleTrueToFalse();
+        }
+    }
+    if (mpEquip->getBeard() != nullptr) {
+        uArmor* t3 = mpEquip->getBeard();
+        unsigned int t4 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t3) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t3) + 16) = t4 & 0xFFFFBFFFu;
+        if ((t4 & 18439u) == 18434) {
+            t3->callbackChangeVisibleTrueToFalse();
+        }
+    }
+    if (mpEquip->getMakeup() != nullptr) {
+        uArmor* t5 = mpEquip->getMakeup();
+        unsigned int t6 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t5) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t5) + 16) = t6 & 0xFFFFBFFFu;
+        if ((t6 & 18439u) == 18434) {
+            t5->callbackChangeVisibleTrueToFalse();
+        }
+    }
+    setMotionSpeed(0u, 0.0f);
 }
 
 void uMockUpModel::resetSimulation() {

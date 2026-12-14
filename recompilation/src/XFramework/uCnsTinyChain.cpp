@@ -247,18 +247,9 @@ void uCnsTinyChain::setTransParent(uModel* parent_model_ptr) {
     mTransParentMatOld.m[0].y = parent_model_ptr->mWmat.m[0].y;
     mTransParentMatOld.m[0].z = parent_model_ptr->mWmat.m[0].z;
     mTransParentMatOld.m[0].w = parent_model_ptr->mWmat.m[0].w;
-    mTransParentMatOld.m[1].x = parent_model_ptr->mWmat.m[1].x;
-    mTransParentMatOld.m[1].y = parent_model_ptr->mWmat.m[1].y;
-    mTransParentMatOld.m[1].z = parent_model_ptr->mWmat.m[1].z;
-    mTransParentMatOld.m[1].w = parent_model_ptr->mWmat.m[1].w;
-    mTransParentMatOld.m[2].x = parent_model_ptr->mWmat.m[2].x;
-    mTransParentMatOld.m[2].y = parent_model_ptr->mWmat.m[2].y;
-    mTransParentMatOld.m[2].z = parent_model_ptr->mWmat.m[2].z;
-    mTransParentMatOld.m[2].w = parent_model_ptr->mWmat.m[2].w;
-    mTransParentMatOld.m[3].x = parent_model_ptr->mWmat.m[3].x;
-    mTransParentMatOld.m[3].y = parent_model_ptr->mWmat.m[3].y;
-    mTransParentMatOld.m[3].z = parent_model_ptr->mWmat.m[3].z;
-    mTransParentMatOld.m[3].w = parent_model_ptr->mWmat.m[3].w;
+    mTransParentMatOld.m[1] = parent_model_ptr->mWmat.m[1];
+    mTransParentMatOld.m[2] = parent_model_ptr->mWmat.m[2];
+    mTransParentMatOld.m[3] = parent_model_ptr->mWmat.m[3];
 }
 
 static auto ddon_emit_0x01b681f0 __attribute__((used)) = &uCnsTinyChain::getTransParent;

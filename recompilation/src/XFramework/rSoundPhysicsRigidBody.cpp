@@ -23,8 +23,6 @@ const MtDTI& rSoundPhysicsRigidBody::getDTI() const {
 }
 
 rSoundPhysicsRigidBody::~rSoundPhysicsRigidBody() {
-    DDON_STUB("rSoundPhysicsRigidBody::~rSoundPhysicsRigidBody")
-    /* stub */
 }
 
 void rSoundPhysicsRigidBody::createProperty(MtPropertyList& s) {

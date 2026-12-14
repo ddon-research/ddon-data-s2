@@ -328,9 +328,54 @@ __attribute__((weak)) void uGUICharacterEdit::resetVoiceIdx() {
     /* stub */
 }
 
-__attribute__((weak)) s32 uGUICharacterEdit::getEditImageOffset(nCharacterEdit::EDIT_TYPE type, u32 index) const {
-    DDON_STUB("uGUICharacterEdit::getEditImageOffset")
-    return {};
+s32 uGUICharacterEdit::getEditImageOffset(nCharacterEdit::EDIT_TYPE type, u32 index) const {
+    // Approximate from the ELF
+    if (static_cast<int>(type) <= 44) {
+        if (static_cast<int>(type) <= 31) {
+            if (static_cast<int>(type) <= 19) {
+                switch (static_cast<unsigned int>(type - 5)) {
+                    case 0:
+                    {
+                        return 500;
+                    }
+                    case 2:
+                    {
+                        return 600;
+                    }
+                    case 4:
+                    {
+                        return (index == 0) ? 700 : 601;
+                    }
+                    case 6:
+                    {
+                        return 200;
+                    }
+                    default:
+                    {
+                        return 0;
+                    }
+                }
+            } else {
+                if (type == nCharacterEdit::EDIT_TYPE_EYE) {
+                    return 100;
+                } else {
+                    return 0;
+                }
+            }
+        } else {
+            if (type == nCharacterEdit::EDIT_TYPE_NOSE) {
+                return 300;
+            } else {
+                return 0;
+            }
+        }
+    } else {
+        if (type == nCharacterEdit::EDIT_TYPE_MOUSE) {
+            return 400;
+        } else {
+            return 0;
+        }
+    }
 }
 
 __attribute__((weak)) void uGUICharacterEdit::updateGpUI() {

@@ -146,8 +146,7 @@ sNpcManager::sNpcManager() {
     mpNpcIsUseJobParamEx = nullptr;
 }
 
-__attribute__((noinline)) sNpcManager::~sNpcManager() {
-    // Approximate from the ELF
+sNpcManager::~sNpcManager() {
     releaseResource();
     if (mpNpcClassNameMsg != nullptr) {
         mpNpcClassNameMsg->release();

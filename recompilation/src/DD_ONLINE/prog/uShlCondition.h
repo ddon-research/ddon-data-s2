@@ -347,6 +347,12 @@ inline cShlConditionInfo::cShlConditionInfo() {
     this->mBoostLv = static_cast<nObjCondition::IMMUNE_BOOST_LV>(9);
 }
 
+inline uShlCondition<uShlBase>::~uShlCondition() {
+}
+
+inline uShlCondition<uShlFollowMove>::~uShlCondition() {
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"

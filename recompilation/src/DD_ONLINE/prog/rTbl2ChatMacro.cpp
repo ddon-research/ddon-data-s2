@@ -23,7 +23,6 @@ void* cTbl2ChatMacro::operator new(size_t sz, u32 align) {
 }
 
 cTbl2ChatMacro::~cTbl2ChatMacro() {
-    // Approximate from the ELF
 }
 
 void cTbl2ChatMacro::createProperty(MtPropertyList& s) {

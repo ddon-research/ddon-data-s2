@@ -443,9 +443,16 @@ void uGUIClanEditInputNameBase::moveEvent() {
     }
 }
 
-__attribute__((weak)) u32 uGUIClanEditInputNameBase::onEvCtrlDecide(cControl::Message* msg) {
-    DDON_STUB("uGUIClanEditInputNameBase::onEvCtrlDecide")
-    return {};
+u32 uGUIClanEditInputNameBase::onEvCtrlDecide(cControl::Message* msg) {
+    if (msg != nullptr) {
+        if (msg->reason == nGUIExt::MOUSE_LCLICK) {
+            if (msg->click_vol > -1) {
+                mControlMgr.setCurrentPos(0u, msg->click_vol);
+            }
+        }
+    }
+    setInputEvent((mControlMgr.getCurrentPos(0u) == 0) ? 67u : 4u);
+    return 0;
 }
 
 void uGUIClanEditInputNameBase::onUpdateInit() {

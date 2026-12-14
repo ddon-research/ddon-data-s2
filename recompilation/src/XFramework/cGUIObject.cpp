@@ -92,31 +92,19 @@ void cGUIObj2D::setPosition(const MtVector4& pos) {
         if (mPosition.y == pos.y) {
             if (mPosition.z == pos.z) {
                 if (mPosition.w != pos.w) {
-                    mPosition.x = pos.x;
-                    mPosition.y = pos.y;
-                    mPosition.z = pos.z;
-                    mPosition.w = pos.w;
+                    mPosition = pos;
                     *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 86) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 86)) | 2;
                 }
             } else {
-                mPosition.x = pos.x;
-                mPosition.y = pos.y;
-                mPosition.z = pos.z;
-                mPosition.w = pos.w;
+                mPosition = pos;
                 *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 86) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 86)) | 2;
             }
         } else {
-            mPosition.x = pos.x;
-            mPosition.y = pos.y;
-            mPosition.z = pos.z;
-            mPosition.w = pos.w;
+            mPosition = pos;
             *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 86) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 86)) | 2;
         }
     } else {
-        mPosition.x = pos.x;
-        mPosition.y = pos.y;
-        mPosition.z = pos.z;
-        mPosition.w = pos.w;
+        mPosition = pos;
         *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 86) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 86)) | 2;
     }
 }
@@ -512,11 +500,7 @@ void cGUIObjColorAdjust::setColorControl(u32 type) {
 static auto ddon_emit_0x01b72670 __attribute__((used)) = &cGUIObjColorAdjust::getColorControl;
 
 void cGUIObjColorAdjust::setColorScale(const MtVector4& color) {
-    // Approximate from the ELF
-    mColorScale.x = color.x;
-    mColorScale.y = color.y;
-    mColorScale.z = color.z;
-    mColorScale.w = color.w;
+    mColorScale = color;
 }
 
 static auto ddon_emit_0x01b72680 __attribute__((used)) = &cGUIObjColorAdjust::getColorScale;
@@ -704,9 +688,8 @@ MtSize cGUIObjMessage::getFontSize() const {
     return result;
 }
 
-__attribute__((weak)) void cGUIObjMessage::setSize(const MtFloat2& size) {
-    DDON_STUB("cGUIObjMessage::setSize")
-    /* stub */
+void cGUIObjMessage::setSize(const MtFloat2& size) {
+    mSize = size;
 }
 
 static auto ddon_emit_0x01b72fe0 __attribute__((used)) = &cGUIObjMessage::getSize;
@@ -1363,9 +1346,16 @@ bool cGUIObjPolygon::isReverseClockwise() const {
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 249)) & 16) >> 4);
 }
 
-__attribute__((weak)) void cGUIObjPolygon::setSize(const MtFloat2& size) {
-    DDON_STUB("cGUIObjPolygon::setSize")
-    /* stub */
+void cGUIObjPolygon::setSize(const MtFloat2& size) {
+    if (mSize.x == size.x) {
+        if (mSize.y != size.y) {
+            mSize = size;
+            setUpdateDraw();
+        }
+    } else {
+        mSize = size;
+        setUpdateDraw();
+    }
 }
 
 static auto ddon_emit_0x01b72900 __attribute__((used)) = &cGUIObjPolygon::getSize;
@@ -1761,9 +1751,24 @@ void cGUIObjTexture::setSamplerState(u32 state) {
 
 static auto ddon_emit_0x01b72a50 __attribute__((used)) = &cGUIObjTexture::getSamplerState;
 
-__attribute__((weak)) void cGUIObjTexture::setSize(const MtFloat2& size) {
-    DDON_STUB("cGUIObjTexture::setSize")
-    /* stub */
+void cGUIObjTexture::setSize(const MtFloat2& size) {
+    if (mSize.x == size.x) {
+        if (mSize.y != size.y) {
+            mSize = size;
+            if ((mTiling & 3u) != 0) {
+                (sGUI::mpInstance)->sGUI::freeVertexBuffer(mVertexObject);
+                (sGUI::mpInstance)->sGUI::freeIndexBuffer(mIndexObject);
+            }
+            setUpdateDraw();
+        }
+    } else {
+        mSize = size;
+        if ((mTiling & 3u) != 0) {
+            (sGUI::mpInstance)->sGUI::freeVertexBuffer(mVertexObject);
+            (sGUI::mpInstance)->sGUI::freeIndexBuffer(mIndexObject);
+        }
+        setUpdateDraw();
+    }
 }
 
 void cGUIObjTexture::setTiling(u32 mode) {
@@ -2173,18 +2178,9 @@ void cGUIObject::calcMatrix(const MtMatrix& wmat) {
     mMat.m[0].y = wmat.m[0].y;
     mMat.m[0].z = wmat.m[0].z;
     mMat.m[0].w = wmat.m[0].w;
-    mMat.m[1].x = wmat.m[1].x;
-    mMat.m[1].y = wmat.m[1].y;
-    mMat.m[1].z = wmat.m[1].z;
-    mMat.m[1].w = wmat.m[1].w;
-    mMat.m[2].x = wmat.m[2].x;
-    mMat.m[2].y = wmat.m[2].y;
-    mMat.m[2].z = wmat.m[2].z;
-    mMat.m[2].w = wmat.m[2].w;
-    mMat.m[3].x = wmat.m[3].x;
-    mMat.m[3].y = wmat.m[3].y;
-    mMat.m[3].z = wmat.m[3].z;
-    mMat.m[3].w = wmat.m[3].w;
+    mMat.m[1] = wmat.m[1];
+    mMat.m[2] = wmat.m[2];
+    mMat.m[3] = wmat.m[3];
 }
 
 bool cGUIObject::checkHit(const MtVector3& pt, f32 ratio, const MtRay* const pRay) const {

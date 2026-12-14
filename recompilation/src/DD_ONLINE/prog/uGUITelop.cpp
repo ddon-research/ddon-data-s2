@@ -72,9 +72,17 @@ void uGUITelop::move() {
 
 static auto ddon_emit_0x01b07ce0 __attribute__((used)) = &uGUITelop::getMessageResource;
 
-__attribute__((weak)) void uGUITelop::setMessageResource(rGUIMessage* pRes) {
-    DDON_STUB("uGUITelop::setMessageResource")
-    /* stub */
+void uGUITelop::setMessageResource(rGUIMessage* pRes) {
+    if (mpMessageResource != nullptr) {
+        mpMessageResource->release();
+        mpMessageResource = nullptr;
+    }
+    mpMessageResource = pRes;
+    mReserve = true;
+    if (pRes == nullptr) {
+        return;
+    }
+    pRes->addRef();
 }
 
 __attribute__((weak)) void uGUITelop::setNameNpc(MT_CTSTR msg, u32 uPage) {

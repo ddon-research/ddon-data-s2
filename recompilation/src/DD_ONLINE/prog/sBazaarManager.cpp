@@ -818,10 +818,6 @@ const MtDTI& sBazaarManager::cBazaarCharListData::getDTI() const {
     return sBazaarManager::cBazaarCharListData::DTI;
 }
 
-sBazaarManager::cBazaarCharListData::~cBazaarCharListData() {
-    // Approximate from the ELF
-}
-
 void sBazaarManager::cBazaarCharListData::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "出品状況", &mState, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "アイテムID", &mItemId, 0u, 0u);
@@ -1165,10 +1161,6 @@ MtObject* sBazaarManager::cBazaarItemInfoCtrl::MyDTI::newInstance() const {
 
 const MtDTI& sBazaarManager::cBazaarItemInfoData::getDTI() const {
     return sBazaarManager::cBazaarItemInfoData::DTI;
-}
-
-sBazaarManager::cBazaarItemInfoData::~cBazaarItemInfoData() {
-    // Approximate from the ELF
 }
 
 void sBazaarManager::cBazaarItemInfoData::createProperty(MtPropertyList& s) {

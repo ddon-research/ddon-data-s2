@@ -3483,9 +3483,9 @@ const MtDTI& sCaplinkManager::cProfIconLoader::getDTI() const {
 
 sCaplinkManager::cProfIconLoader::~cProfIconLoader() {
     if (mHandle <= 8u) {
-        if (sHttpClient::getInstance()->mClientList[mHandle].mpHttp != nullptr) {
-            if (!sHttpClient::getInstance()->mClientList[mHandle].mpHttp->isExecOpeningServerFlow()) {
-                sHttpClient::getInstance()->mClientList[mHandle].mpHttp->abort();
+        if (sHttpClient::getInstance()->mClientList[mHandle].getClient() != nullptr) {
+            if (!sHttpClient::getInstance()->mClientList[mHandle].getClient()->isExecOpeningServerFlow()) {
+                sHttpClient::getInstance()->mClientList[mHandle].getClient()->abort();
             }
         }
     }
@@ -3503,7 +3503,7 @@ bool sCaplinkManager::cProfIconLoader::update() {
     if (sCaplinkManager::getInstance()->mIsConnection) {
         if (mHandle != 0) {
             if (mHandle <= 8u) {
-                if ((sHttpClient::getInstance()->mClientList[mHandle].mpHttp != nullptr) && (sHttpClient::getInstance()->mClientList[mHandle].mpHttp->mRno != 8)) {
+                if ((sHttpClient::getInstance()->mClientList[mHandle].getClient() != nullptr) && (sHttpClient::getInstance()->mClientList[mHandle].getClient()->mRno != 8)) {
                     return false;
                 }
                 if (sHttpClient::getInstance()->mClientList[mHandle].mErrorCode == 0) {
@@ -3524,9 +3524,9 @@ bool sCaplinkManager::cProfIconLoader::update() {
         }
     } else {
         if (mHandle <= 8u) {
-            if (sHttpClient::getInstance()->mClientList[mHandle].mpHttp != nullptr) {
-                if (!sHttpClient::getInstance()->mClientList[mHandle].mpHttp->isExecOpeningServerFlow()) {
-                    sHttpClient::getInstance()->mClientList[mHandle].mpHttp->abort();
+            if (sHttpClient::getInstance()->mClientList[mHandle].getClient() != nullptr) {
+                if (!sHttpClient::getInstance()->mClientList[mHandle].getClient()->isExecOpeningServerFlow()) {
+                    sHttpClient::getInstance()->mClientList[mHandle].getClient()->abort();
                 }
             }
         }

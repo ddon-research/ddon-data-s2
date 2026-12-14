@@ -120,9 +120,23 @@ void uGeometry2::setParentGeometryGroup(uGeometry2Group* pNewParent) {
     mpGeometryGroupUnit = pNewParent;
 }
 
-__attribute__((weak)) bool uGeometry2::loadResource(rGeometry2* pRGeometry2) {
-    DDON_STUB("uGeometry2::loadResource")
-    return {};
+bool uGeometry2::loadResource(rGeometry2* pRGeometry2) {
+    if (mpRGeometry2 != nullptr) {
+        if (!mpRGeometry2->isIncludeResource()) {
+            if (mpRGeometry2 != nullptr) {
+                mpRGeometry2->release();
+                mpRGeometry2 = nullptr;
+            }
+        }
+    }
+    mpRGeometry2 = pRGeometry2;
+    evLoadResource();
+    if (mpRGeometry2 != nullptr) {
+        if (!mpRGeometry2->isIncludeResource()) {
+            mpRGeometry2->addRef();
+        }
+    }
+    return true;
 }
 
 __attribute__((weak)) void uGeometry2::restoreGeometryFromResource() {
@@ -166,9 +180,23 @@ void uGeometry2::evLoadResource() {
     restoreGeometryFromResource();
 }
 
-__attribute__((weak)) void uGeometry2::setResourceForUI(cResource* pRGeometry2) {
-    DDON_STUB("uGeometry2::setResourceForUI")
-    /* stub */
+void uGeometry2::setResourceForUI(cResource* pRGeometry2) {
+    if (mpRGeometry2 != nullptr) {
+        if (!mpRGeometry2->isIncludeResource()) {
+            if (mpRGeometry2 != nullptr) {
+                mpRGeometry2->release();
+                mpRGeometry2 = nullptr;
+            }
+        }
+    }
+    mpRGeometry2 = static_cast<rGeometry2*>(pRGeometry2);
+    evLoadResource();
+    if (mpRGeometry2 == nullptr) {
+        return;
+    }
+    if (!mpRGeometry2->isIncludeResource()) {
+        mpRGeometry2->addRef();
+    }
 }
 
 cResource* uGeometry2::getResourceForUI() {

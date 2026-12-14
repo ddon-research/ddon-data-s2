@@ -101,8 +101,118 @@ void sHttpPatch::reqExeVerCheck() {
 }
 
 __attribute__((weak)) void sHttpPatch::moveExeVerCheck() {
-    DDON_STUB("sHttpPatch::moveExeVerCheck")
-    /* stub */
+    // Approximate from the ELF
+    switch (mExeVerCheckRno) {
+        case 0:
+        {
+            if (_ExeVersionResultCtrl != nullptr) {
+                delete _ExeVersionResultCtrl;
+                _ExeVersionResultCtrl = nullptr;
+                mpHPManager->setupResultPtr(static_cast<via::module::http_patch::ResultBase*>(nullptr));
+                mExeVerCheckRno = 1;
+                via::module::http_patch::ExeVersionResult* t0 = mpHPManager->exeVersionCheck(_Param, 0x2020005u, 0x2020005u);
+                _ExeVersionResultCtrl = t0;
+                mDLParam.lsrValid = 0;
+                mDLParam.lsrTimeLimit = 600;
+                mDLParam.lsrAveMbps = 2.4f;
+                mDLParam.maxRtCount = 0;
+                if (_ExeVersionResultCtrl != nullptr) {
+                    t0->setDLRetryParams(&mDLParam);
+                    mExeVerCheckRno = 2;
+                } else {
+                    mExeVerCheckRno = 2;
+                }
+            } else {
+                _ExeVersionResultCtrl = nullptr;
+                mpHPManager->setupResultPtr(static_cast<via::module::http_patch::ResultBase*>(nullptr));
+                mExeVerCheckRno = 1;
+                via::module::http_patch::ExeVersionResult* t0 = mpHPManager->exeVersionCheck(_Param, 0x2020005u, 0x2020005u);
+                _ExeVersionResultCtrl = t0;
+                mDLParam.lsrValid = 0;
+                mDLParam.lsrTimeLimit = 600;
+                mDLParam.lsrAveMbps = 2.4f;
+                mDLParam.maxRtCount = 0;
+                if (_ExeVersionResultCtrl != nullptr) {
+                    t0->setDLRetryParams(&mDLParam);
+                    mExeVerCheckRno = 2;
+                } else {
+                    mExeVerCheckRno = 2;
+                }
+            }
+            break;
+        }
+        case 1:
+        {
+            via::module::http_patch::ExeVersionResult* t0 = mpHPManager->exeVersionCheck(_Param, 0x2020005u, 0x2020005u);
+            _ExeVersionResultCtrl = t0;
+            mDLParam.lsrValid = 0;
+            mDLParam.lsrTimeLimit = 600;
+            mDLParam.lsrAveMbps = 2.4f;
+            mDLParam.maxRtCount = 0;
+            if (_ExeVersionResultCtrl != nullptr) {
+                t0->setDLRetryParams(&mDLParam);
+                mExeVerCheckRno = 2;
+            } else {
+                mExeVerCheckRno = 2;
+            }
+            break;
+        }
+        case 2:
+        {
+            if (_ExeVersionResultCtrl->mPhase == via::module::http_patch::Phase_Failed) {
+                mExeVerCheckRno = 4;
+                if (_ExeVersionResultCtrl != nullptr) {
+                    if (_ExeVersionResultCtrl->mEcType == HPDE_Http) {
+                        s32 t1 = _ExeVersionResultCtrl->mErCode;
+                        mIsError = true;
+                        if (isAbort()) {
+                            mErrorCode = -1;
+                        } else {
+                            mErrorCode = t1;
+                        }
+                    } else {
+                        mIsError = true;
+                        if (isAbort()) {
+                            mErrorCode = -1;
+                        } else {
+                            mErrorCode = static_cast<s32>(_ExeVersionResultCtrl->mEcType);
+                        }
+                    }
+                } else {
+                    mIsError = true;
+                    if (isAbort()) {
+                        mErrorCode = -1;
+                    } else {
+                        mErrorCode = 0;
+                    }
+                }
+            } else {
+                if (_ExeVersionResultCtrl->mPhase == via::module::http_patch::Phase_Finish) {
+                    mExeVerCheckRno = 3;
+                }
+            }
+            break;
+        }
+        case 3:
+        {
+            mExeVerCheckRno = 5;
+            break;
+        }
+        case 4:
+        {
+            mExeVerCheckRno = 99;
+            break;
+        }
+        case 5:
+        {
+            mExeVerCheckRno = 99;
+            break;
+        }
+        default:
+        {
+            break;
+        }
+    }
 }
 
 bool sHttpPatch::isUpdateExeLauncher() {
@@ -128,8 +238,114 @@ void sHttpPatch::reqNormalVerCheck() {
 }
 
 __attribute__((weak)) void sHttpPatch::moveNormalVerCheck() {
-    DDON_STUB("sHttpPatch::moveNormalVerCheck")
-    /* stub */
+    // Approximate from the ELF
+    switch (mNormalVerCheckRno) {
+        case 0:
+        {
+            if (_VersionResultCtrl != nullptr) {
+                delete _VersionResultCtrl;
+                _VersionResultCtrl = nullptr;
+                mpHPManager->setupResultPtr(static_cast<via::module::http_patch::ResultBase*>(nullptr));
+                mNormalVerCheckRno = 1;
+                via::module::http_patch::VersionResult* t0 = mpHPManager->nomalVersionCheck(_Param);
+                _VersionResultCtrl = t0;
+                mDLParam.lsrValid = 0;
+                mDLParam.lsrTimeLimit = 600;
+                mDLParam.lsrAveMbps = 2.4f;
+                mDLParam.maxRtCount = 0;
+                if (_VersionResultCtrl != nullptr) {
+                    t0->setDLRetryParams(&mDLParam);
+                    mNormalVerCheckRno = 2;
+                } else {
+                    mNormalVerCheckRno = 2;
+                }
+            } else {
+                _VersionResultCtrl = nullptr;
+                mpHPManager->setupResultPtr(static_cast<via::module::http_patch::ResultBase*>(nullptr));
+                mNormalVerCheckRno = 1;
+                via::module::http_patch::VersionResult* t0 = mpHPManager->nomalVersionCheck(_Param);
+                _VersionResultCtrl = t0;
+                mDLParam.lsrValid = 0;
+                mDLParam.lsrTimeLimit = 600;
+                mDLParam.lsrAveMbps = 2.4f;
+                mDLParam.maxRtCount = 0;
+                if (_VersionResultCtrl != nullptr) {
+                    t0->setDLRetryParams(&mDLParam);
+                    mNormalVerCheckRno = 2;
+                } else {
+                    mNormalVerCheckRno = 2;
+                }
+            }
+            break;
+        }
+        case 1:
+        {
+            via::module::http_patch::VersionResult* t0 = mpHPManager->nomalVersionCheck(_Param);
+            _VersionResultCtrl = t0;
+            mDLParam.lsrValid = 0;
+            mDLParam.lsrTimeLimit = 600;
+            mDLParam.lsrAveMbps = 2.4f;
+            mDLParam.maxRtCount = 0;
+            if (_VersionResultCtrl != nullptr) {
+                t0->setDLRetryParams(&mDLParam);
+                mNormalVerCheckRno = 2;
+            } else {
+                mNormalVerCheckRno = 2;
+            }
+            break;
+        }
+        case 2:
+        {
+            if (_VersionResultCtrl->mPhase == via::module::http_patch::Phase_Failed) {
+                mNormalVerCheckRno = 3;
+                if (_VersionResultCtrl != nullptr) {
+                    if (_VersionResultCtrl->mEcType == HPDE_Http) {
+                        s32 t1 = _VersionResultCtrl->mErCode;
+                        mIsError = true;
+                        if (isAbort()) {
+                            mErrorCode = -1;
+                        } else {
+                            mErrorCode = t1;
+                        }
+                    } else {
+                        mIsError = true;
+                        if (isAbort()) {
+                            mErrorCode = -1;
+                        } else {
+                            mErrorCode = static_cast<s32>(_VersionResultCtrl->mEcType);
+                        }
+                    }
+                } else {
+                    mIsError = true;
+                    if (isAbort()) {
+                        mErrorCode = -1;
+                    } else {
+                        mErrorCode = 0;
+                    }
+                }
+            } else {
+                if (_VersionResultCtrl->mPhase == via::module::http_patch::Phase_Finish) {
+                    mNormalVerCheckRno = 4;
+                    forceMatchedVersionNo = static_cast<s32>(_VersionResultCtrl->mVersionList.mThis.length() - 1u);
+                }
+            }
+            break;
+        }
+        case 3:
+        {
+            mNormalVerCheckRno = 99;
+            break;
+        }
+        case 4:
+        {
+            mNormalVerCheckRno = 99;
+            break;
+        }
+        default:
+        {
+            break;
+        }
+    }
 }
 
 bool sHttpPatch::isUpdate() {

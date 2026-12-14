@@ -903,8 +903,6 @@ sSoundManager::sSoundManager() {
 }
 
 sSoundManager::~sSoundManager() {
-    DDON_STUB("sSoundManager::~sSoundManager")
-    /* stub */
 }
 
 void sSoundManager::createProperty(MtPropertyList& s) {

@@ -100,7 +100,6 @@ inline rTutorialDialogMessage::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 rTutorialDialogMessage::MyDTI rTutorialDialogMessage::DTI("rTutorialDialogMessage", &::cResource::DTI, 152ul, 0u, 0u);
 
 MtObject* rTutorialDialogMessage::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) rTutorialDialogMessage;
 }
 

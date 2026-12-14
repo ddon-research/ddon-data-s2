@@ -1580,6 +1580,7 @@ DD_ONLINE/prog/uGUIIndicator.cpp
 DD_ONLINE/prog/uGUIInfo.cpp
 DD_ONLINE/prog/uGUIInputText.cpp
 DD_ONLINE/prog/uGUIItem01.cpp
+DD_ONLINE/prog/uGUIItemBaggageEx.cpp
 DD_ONLINE/prog/uGUIJobActivateTask.cpp
 DD_ONLINE/prog/uGUIJobMaster.cpp
 DD_ONLINE/prog/uGUIJobMaster.placed.cpp
@@ -1701,6 +1702,7 @@ DD_ONLINE/prog/uGUISkill.cpp
 DD_ONLINE/prog/uGUISkill.placed.cpp
 DD_ONLINE/prog/uGUISkillLvUp.cpp
 DD_ONLINE/prog/uGUIStorage.cpp
+DD_ONLINE/prog/uGUIStorageEx.cpp
 DD_ONLINE/prog/uGUISystemMsg.cpp
 DD_ONLINE/prog/uGUISystemMsg.placed.cpp
 DD_ONLINE/prog/uGUITelop.cpp
@@ -1792,9 +1794,7 @@ DD_ONLINE/prog/uSoundTrigger.cpp
 DD_ONLINE/prog/uSoundZoneBase.cpp
 DD_ONLINE/prog/uStageCraftPawnCtrl.cpp
 DD_ONLINE/prog/uStageField.cpp
-DD_ONLINE/prog/uStageField.placed.cpp
 DD_ONLINE/prog/uStageJoint.cpp
-DD_ONLINE/prog/uStageJoint.placed.cpp
 DD_ONLINE/prog/uStageMyRoom.cpp
 DD_ONLINE/prog/uStageParts.cpp
 DD_ONLINE/prog/uStageParts.placed.cpp

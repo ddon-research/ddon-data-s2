@@ -28,7 +28,6 @@ cpComponent::cpComponent() {
 }
 
 cpComponent::~cpComponent() {
-    // Approximate from the ELF
 }
 
 void cpComponent::setup() {

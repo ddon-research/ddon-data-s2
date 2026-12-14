@@ -531,9 +531,8 @@ __attribute__((weak)) nObjCollision::SHRINK_BLOW_TYPE sObjCollision::getShrinkBl
     return {};
 }
 
-__attribute__((weak)) nObjCollision::SHRINK_BLOW_TYPE sObjCollision::getShrinkBlowTypeWind(bool isAir) const {
-    DDON_STUB("sObjCollision::getShrinkBlowTypeWind")
-    return {};
+nObjCollision::SHRINK_BLOW_TYPE sObjCollision::getShrinkBlowTypeWind(bool isAir) const {
+    return !isAir ? nObjCollision::SHRINK_BLOW_TYPE_BLOW_WIND : nObjCollision::SHRINK_BLOW_TYPE_BLOW_WIND_AIR;
 }
 
 __attribute__((weak)) f32 sObjCollision::getCaughtDamageRate(nCatch::CATCH_TYPE type) const {

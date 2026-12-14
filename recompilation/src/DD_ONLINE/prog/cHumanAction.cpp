@@ -291,9 +291,26 @@ __attribute__((weak)) void cHumanActEmotionBase::move() {
     /* stub */
 }
 
-__attribute__((weak)) void cHumanActEmotionBase::final() {
-    DDON_STUB("cHumanActEmotionBase::final")
-    /* stub */
+void cHumanActEmotionBase::final() {
+    // Approximate from the ELF
+    this->cAction::final();
+    uHuman* t0 = mpHuman;
+    if (t0 != nullptr) {
+        f32 t1 = t0->getComAdjustParam(1u);
+        t0->setDefaultRotateSpeed(0.017453294f * t1);
+        mpHuman->mIsBeforeAttackHit = false;
+        mpHuman->mIsBeforeGuarded = false;
+        mpHuman->mIsRecevedDamage = false;
+        mpHuman->mCanNextCustmSkillLevel = false;
+        if (mpHuman != nullptr) {
+            mpHuman->mActionWorkFlag = false;
+            mpHuman->setFingerMotion();
+        } else {
+            static_cast<uHuman*>(nullptr)->uHuman::setFingerMotion();
+        }
+    } else {
+        static_cast<uHuman*>(nullptr)->uHuman::setFingerMotion();
+    }
 }
 
 void cHumanActEmotionBase::setEmotionFingerMot() {
@@ -385,17 +402,34 @@ void cHumanActEmotionLoop::move() {
     mpHuman->calcSetSitEmoHandPos();
 }
 
-__attribute__((weak)) void cHumanActEmotionLoop::final() {
-    DDON_STUB("cHumanActEmotionLoop::final")
-    /* stub */
+void cHumanActEmotionLoop::final() {
+    // Approximate from the ELF
+    this->cAction::final();
+    uHuman* t0 = mpHuman;
+    if (t0 != nullptr) {
+        f32 t1 = t0->getComAdjustParam(1u);
+        t0->setDefaultRotateSpeed(0.017453294f * t1);
+        mpHuman->mIsBeforeAttackHit = false;
+        mpHuman->mIsBeforeGuarded = false;
+        mpHuman->mIsRecevedDamage = false;
+        mpHuman->mCanNextCustmSkillLevel = false;
+        if (mpHuman != nullptr) {
+            mpHuman->mActionWorkFlag = false;
+            mpHuman->setFingerMotion();
+        } else {
+            static_cast<uHuman*>(nullptr)->uHuman::setFingerMotion();
+        }
+    } else {
+        static_cast<uHuman*>(nullptr)->uHuman::setFingerMotion();
+    }
 }
 
 inline cHumanActEmotionLoop::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cHumanActEmotionLoop::MyDTI cHumanActEmotionLoop::DTI("cHumanActEmotionLoop", &::cHumanActEmotionBase::DTI, 72ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cHumanActEmotionLoop::MyDTI::newInstance() const {
-    return new (MtMemoryAllocator::getAllocator(cHumanActEmotionLoop::DTI)->memAlloc(sizeof(cHumanActEmotionLoop), 16u, cHumanActEmotionLoop::DTI.getID())) cHumanActEmotionLoop;
+MtObject* cHumanActEmotionLoop::MyDTI::newInstance() const {
+    return new (16u) cHumanActEmotionLoop;
 }
 
 const MtDTI& cHumanActEmotionLoopEnd::getDTI() const {
@@ -427,8 +461,8 @@ inline cHumanActEmotionLoopEnd::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 
 cHumanActEmotionLoopEnd::MyDTI cHumanActEmotionLoopEnd::DTI("cHumanActEmotionLoopEnd", &::cHumanActEmotionBase::DTI, 72ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cHumanActEmotionLoopEnd::MyDTI::newInstance() const {
-    return new (MtMemoryAllocator::getAllocator(cHumanActEmotionLoopEnd::DTI)->memAlloc(sizeof(cHumanActEmotionLoopEnd), 16u, cHumanActEmotionLoopEnd::DTI.getID())) cHumanActEmotionLoopEnd;
+MtObject* cHumanActEmotionLoopEnd::MyDTI::newInstance() const {
+    return new (16u) cHumanActEmotionLoopEnd;
 }
 
 const MtDTI& cHumanActEmotionLoopEndNoIK::getDTI() const {
@@ -474,8 +508,8 @@ inline cHumanActEmotionLoopEndNoIK::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps,
 
 cHumanActEmotionLoopEndNoIK::MyDTI cHumanActEmotionLoopEndNoIK::DTI("cHumanActEmotionLoopEndNoIK", &::cHumanActEmotionBase::DTI, 72ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cHumanActEmotionLoopEndNoIK::MyDTI::newInstance() const {
-    return new (MtMemoryAllocator::getAllocator(cHumanActEmotionLoopEndNoIK::DTI)->memAlloc(sizeof(cHumanActEmotionLoopEndNoIK), 16u, cHumanActEmotionLoopEndNoIK::DTI.getID())) cHumanActEmotionLoopEndNoIK;
+MtObject* cHumanActEmotionLoopEndNoIK::MyDTI::newInstance() const {
+    return new (16u) cHumanActEmotionLoopEndNoIK;
 }
 
 const MtDTI& cHumanActEmotionRabbitJump::getDTI() const {
@@ -547,18 +581,51 @@ __attribute__((weak)) void cHumanActEmotionRabbitJump::move() {
     /* stub */
 }
 
-__attribute__((weak)) void cHumanActEmotionRabbitJump::final() {
-    DDON_STUB("cHumanActEmotionRabbitJump::final")
-    /* stub */
+void cHumanActEmotionRabbitJump::final() {
+    // Approximate from the ELF
+    if (mpModel->getChargeCtrlPtr()->mMaxChargeLevel == mpModel->getChargeCtrlPtr()->mNowChargeLevel) {
+        if (!mIsCalledSe) {
+            mIsCalledSe = true;
+            uHuman* t0 = mpHuman;
+            if (t0->isMaster()) {
+                if ((t0->uDDOModel::mUnitId & 8u) != 0) {
+                    sSound* t1 = sSound::getInstance();
+                    rSoundRequest* t2 = mpHuman->mpMotionSe->getRequest(0u);
+                    static_cast<sSoundExt*>(t1)->requestSeEx(t2, 290u, static_cast<MtObject*>(mpHuman), static_cast<const uCoord*>(mpHuman), -1);
+                }
+            }
+        }
+    }
+    if (mpModel->getChargeCtrlPtr() != nullptr) {
+        mpModel->getChargeCtrlPtr()->endCharge();
+    }
+    mpHuman->recoverCommandTblList();
+    this->cAction::final();
+    uHuman* t3 = mpHuman;
+    if (t3 != nullptr) {
+        f32 t4 = t3->getComAdjustParam(1u);
+        t3->setDefaultRotateSpeed(0.017453294f * t4);
+        mpHuman->mIsBeforeAttackHit = false;
+        mpHuman->mIsBeforeGuarded = false;
+        mpHuman->mIsRecevedDamage = false;
+        mpHuman->mCanNextCustmSkillLevel = false;
+        if (mpHuman != nullptr) {
+            mpHuman->mActionWorkFlag = false;
+            mpHuman->setFingerMotion();
+        } else {
+            static_cast<uHuman*>(nullptr)->uHuman::setFingerMotion();
+        }
+    } else {
+        static_cast<uHuman*>(nullptr)->uHuman::setFingerMotion();
+    }
 }
 
 inline cHumanActEmotionRabbitJump::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cHumanActEmotionRabbitJump::MyDTI cHumanActEmotionRabbitJump::DTI("cHumanActEmotionRabbitJump", &::cHumanActEmotionBase::DTI, 80ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cHumanActEmotionRabbitJump::MyDTI::newInstance() const {
-    DDON_STUB("cHumanActEmotionRabbitJump::MyDTI::newInstance")
-    return nullptr;
+MtObject* cHumanActEmotionRabbitJump::MyDTI::newInstance() const {
+    return new (16u) cHumanActEmotionRabbitJump;
 }
 
 const MtDTI& cHumanActSetNpcMotMyRoom::getDTI() const {

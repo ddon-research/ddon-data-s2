@@ -345,9 +345,34 @@ __attribute__((weak)) bool cpEnemyReact::checkPlayType(u32 reactCheckType, rEnem
     return {};
 }
 
-__attribute__((weak)) void cpEnemyReact::setResource(u32 index, rEnemyReactResEx* pRes) {
-    DDON_STUB("cpEnemyReact::setResource")
-    /* stub */
+void cpEnemyReact::setResource(u32 index, rEnemyReactResEx* pRes) {
+    if (pRes == nullptr) {
+        return;
+    }
+    if (index <= 7u) {
+        if (mpEnemyReactRes[index] != nullptr) {
+            mpEnemyReactRes[index]->cResource::release();
+            mpEnemyReactRes[index] = nullptr;
+        }
+        mpEnemyReactRes[index] = pRes;
+        pRes->addRef();
+        mEnemyReactManager[index].mUCount = 0;
+        mEnemyReactManager[index].mFCount = 0.0f;
+        mEnemyReactManager[index].mResetTimer = 0.0f;
+        mEnemyReactManager[index].mResetType = 1;
+        mEnemyReactManager[index].mEnable = false;
+        mEnemyReactManager[index].mResetTypeBlow = false;
+        mEnemyReactManager[index].mResetTypeBlowCount = 0;
+        mEnemyReactManager[index].mResetTypeShrink = false;
+        mEnemyReactManager[index].mResetTypeShrinkCount = 0;
+        mEnemyReactManager[index].mResetTypeDown = false;
+        mEnemyReactManager[index].mShrinkCount = 0;
+        mEnemyReactManager[index].mDownCount = 0;
+        mEnemyReactManager[index].mUResetParam = 0;
+        mEnemyReactManager[index].mBlowCount = 0;
+        mEnemyReactManager[index].mResetTypeDownCount = 0;
+        mEnemyReactManager[index].mFResetParam = 0.0f;
+    }
 }
 
 inline cpEnemyReact::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

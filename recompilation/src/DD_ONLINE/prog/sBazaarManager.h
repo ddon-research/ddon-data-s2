@@ -893,6 +893,9 @@ inline sBazaarManager::cBazaarCharListData::cBazaarCharListData() {
     this->mBazaarId = 0;
 }
 
+inline sBazaarManager::cBazaarCharListData::~cBazaarCharListData() {
+}
+
 inline u32 sBazaarManager::cBazaarCharListData::getItemId() {
     return this->mItemId;
 }
@@ -964,6 +967,9 @@ inline sBazaarManager::cBazaarItemInfoData::cBazaarItemInfoData() : mItemId(0u) 
     this->mPrice = 0;
     this->mBazaarId = 0;
     this->mpItemParam = nullptr;
+}
+
+inline sBazaarManager::cBazaarItemInfoData::~cBazaarItemInfoData() {
 }
 
 inline void* sBazaarManager::cBazaarItemHistoryData::operator new(size_t sz, void* p_addr) {

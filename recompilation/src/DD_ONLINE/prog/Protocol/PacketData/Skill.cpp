@@ -4,7 +4,6 @@
 #include "../../../../MT/MtAllocator.h"
 #include "../../../../MT/MtCollection.h"
 #include "../../../../MT/MtDTI.h"
-#include "../../../../MT/MtMemoryAllocator.h"
 #include "../../../../MT/MtObject.h"
 #include "../../../../MT/MtString.h"
 #include "../../cPacket.h"
@@ -68,9 +67,8 @@ inline CDataAbilityParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 
 CDataAbilityParam::MyDTI CDataAbilityParam::DTI("CDataAbilityParam", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* CDataAbilityParam::MyDTI::newInstance() const {
-    DDON_STUB("CDataAbilityParam::MyDTI::newInstance")
-    return nullptr;
+MtObject* CDataAbilityParam::MyDTI::newInstance() const {
+    return new (16u) CDataAbilityParam;
 }
 
 const MtDTI& CDataLearnNormalSkillParam::getDTI() const {
@@ -150,7 +148,6 @@ inline CDataPresetAbilityParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 CDataPresetAbilityParam::MyDTI CDataPresetAbilityParam::DTI("CDataPresetAbilityParam", &::CPacketDataBase::DTI, 56ul, 0u, 0u);
 
 MtObject* CDataPresetAbilityParam::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) CDataPresetAbilityParam;
 }
 
@@ -251,7 +248,6 @@ inline CDataSkillParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 CDataSkillParam::MyDTI CDataSkillParam::DTI("CDataSkillParam", &::CPacketDataBase::DTI, 48ul, 0u, 0u);
 
 MtObject* CDataSkillParam::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) CDataSkillParam;
 }
 

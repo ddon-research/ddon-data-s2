@@ -73,6 +73,7 @@ class uGUIArisenCard;
 class uGUIBase;
 class uGUIBoughtBox;
 class uGUICharacter;
+class uGUIClanScout;
 class uGUIClanStatus;
 class uGUICommunityList;
 class uGUIDialogTextBox;
@@ -279,6 +280,7 @@ class cMenuBase : public MtObject
     friend class sMenu;
     friend class uGUIArisenCard;
     friend class uGUICharacter;
+    friend class uGUIClanScout;
     friend class uGUIClanStatus;
     friend class uGUICommunityList;
     friend class uGUIEntryBoardRecruit;
@@ -2376,6 +2378,7 @@ private:
 
 class cMenuDispStatus : public cMenuBase
 {
+    friend class uGUIArisenCard;
     friend class uGUICharacter;
 public:
     enum
@@ -2519,7 +2522,8 @@ public:
     static void operator delete(void* p_addr, u32 align);
     static void operator delete[](void* p_addr, u32 align);
     cMenuEditBlackList();
-    virtual ~cMenuEditBlackList();
+    virtual ~cMenuEditBlackList() {
+    }
     void initEditBlackList(u32 type, CCommunityCharacterBaseInfo& baseInfo);
     nMenu::MENU_RET moveEditBlackList();
     virtual void exitMenu();  // vtable slot 15
@@ -4046,6 +4050,7 @@ public:
 
 class cMenuKeyConfigSubMenuCategoryList : public cMenuKeyConfigSubMenu
 {
+    friend class cMenuKeyConfig;
 public:
     enum ITEM_INDEX
     {
@@ -9015,11 +9020,17 @@ inline void* cMenuApplyFriend::operator new(size_t sz, void* p_addr) {
 inline cMenuApplyFriend::cMenuApplyFriend() {
 }
 
+inline cMenuApplyFriend::~cMenuApplyFriend() {
+}
+
 inline void* cMenuApproveFriend::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
 inline cMenuApproveFriend::cMenuApproveFriend() {
+}
+
+inline cMenuApproveFriend::~cMenuApproveFriend() {
 }
 
 inline void* cMenuAreaMaster::operator new(size_t sz, void* p_addr) {
@@ -9114,6 +9125,9 @@ inline void* cMenuCancelFriend::operator new(size_t sz, void* p_addr) {
 }
 
 inline cMenuCancelFriend::cMenuCancelFriend() {
+}
+
+inline cMenuCancelFriend::~cMenuCancelFriend() {
 }
 
 inline void* cMenuChangeServer::operator new(size_t sz, void* p_addr) {
@@ -9339,6 +9353,9 @@ inline void* cMenuEditFavoritePawn::operator new(size_t sz, void* p_addr) {
 inline cMenuEditFavoritePawn::cMenuEditFavoritePawn() {
 }
 
+inline cMenuEditFavoritePawn::~cMenuEditFavoritePawn() {
+}
+
 inline void* cMenuEntryGameSession::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -9351,6 +9368,9 @@ inline void* cMenuFavoriteFriend::operator new(size_t sz, void* p_addr) {
 }
 
 inline cMenuFavoriteFriend::cMenuFavoriteFriend() {
+}
+
+inline cMenuFavoriteFriend::~cMenuFavoriteFriend() {
 }
 
 inline void* cMenuFirstOption::operator new(size_t sz, void* p_addr) {
@@ -9491,6 +9511,9 @@ inline void* cMenuInviteGroupChat::operator new(size_t sz, void* p_addr) {
 inline cMenuInviteGroupChat::cMenuInviteGroupChat() {
 }
 
+inline cMenuInviteGroupChat::~cMenuInviteGroupChat() {
+}
+
 inline void* cMenuJoinGameSession::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -9543,6 +9566,9 @@ inline void* cMenuKickGroupChat::operator new(size_t sz, void* p_addr) {
 inline cMenuKickGroupChat::cMenuKickGroupChat() {
 }
 
+inline cMenuKickGroupChat::~cMenuKickGroupChat() {
+}
+
 inline void* cMenuLeaveGroupChat::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -9571,6 +9597,9 @@ inline void* cMenuLostPawnRevive::operator new(size_t sz, void* p_addr) {
 inline cMenuLostPawnRevive::cMenuLostPawnRevive() {
 }
 
+inline cMenuLostPawnRevive::~cMenuLostPawnRevive() {
+}
+
 inline void* cMenuMail::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -9587,6 +9616,9 @@ inline void* cMenuMailCreate::operator new(size_t sz, void* p_addr) {
 }
 
 inline cMenuMailCreate::cMenuMailCreate() {
+}
+
+inline cMenuMailCreate::~cMenuMailCreate() {
 }
 
 inline void* cMenuMailDelete::operator new(size_t sz, void* p_addr) {
@@ -9808,6 +9840,9 @@ inline void* cMenuQuickMatch::operator new(size_t sz, void* p_addr) {
 inline cMenuQuickMatch::cMenuQuickMatch() {
 }
 
+inline cMenuQuickMatch::~cMenuQuickMatch() {
+}
+
 inline void* cMenuQuickMatchCancel::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -9856,6 +9891,9 @@ inline void* cMenuRemoveFriend::operator new(size_t sz, void* p_addr) {
 }
 
 inline cMenuRemoveFriend::cMenuRemoveFriend() {
+}
+
+inline cMenuRemoveFriend::~cMenuRemoveFriend() {
 }
 
 inline void* cMenuRentalPawnList::operator new(size_t sz, void* p_addr) {

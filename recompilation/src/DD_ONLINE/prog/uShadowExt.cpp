@@ -7,7 +7,6 @@
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
-#include "../../XFramework/cUnit.h"
 #include "../../XFramework/uCoord.h"
 #include "../../XFramework/uLight.h"
 #include "uLightExt.h"
@@ -33,9 +32,46 @@ uPointShadowExt::uPointShadowExt() {
 uPointShadowExt::~uPointShadowExt() {
 }
 
-__attribute__((weak)) void uPointShadowExt::move() {
-    DDON_STUB("uPointShadowExt::move")
-    /* stub */
+void uPointShadowExt::move() {
+    // Approximate from the ELF
+    if (mDisableZone) {
+        return;
+    }
+    if (mTargetLightEnable) {
+        if (mpTargetLight != nullptr) {
+            if (((mpTargetLight->mBeFlag & 7u) == 2) && ((mpTargetLight->mUnitAttr & 18u) == 18)) {
+                unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+                *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 | 2048u;
+                if ((t0 & 18439u) == 18434) {
+                    if (((t0 | 2048u) & 18439u) != 18434) {
+                        callbackChangeVisibleTrueToFalse();
+                    }
+                }
+            } else {
+                unsigned int t1 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+                *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t1 & 0xFFFFF7FFu;
+                if ((t1 & 18439u) == 18434) {
+                    callbackChangeVisibleTrueToFalse();
+                }
+            }
+        } else {
+            unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 | 2048u;
+            if ((t0 & 18439u) == 18434) {
+                if (((t0 | 2048u) & 18439u) != 18434) {
+                    callbackChangeVisibleTrueToFalse();
+                }
+            }
+        }
+    } else {
+        unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 | 2048u;
+        if ((t0 & 18439u) == 18434) {
+            if (((t0 | 2048u) & 18439u) != 18434) {
+                callbackChangeVisibleTrueToFalse();
+            }
+        }
+    }
 }
 
 void uPointShadowExt::setup() {

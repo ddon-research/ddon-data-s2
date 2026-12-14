@@ -24,9 +24,12 @@ cCraftPlusItem::~cCraftPlusItem() {
 __attribute__((weak)) void cCraftPlusItem::createProperty(MtPropertyList& s) {
 }
 
-__attribute__((weak)) void cCraftPlusItem::setQualityResource(rCraftQuality* pResource) {
-    DDON_STUB("cCraftPlusItem::setQualityResource")
-    /* stub */
+void cCraftPlusItem::setQualityResource(rCraftQuality* pResource) {
+    if (mpQualityResource != nullptr) {
+        mpQualityResource->release();
+        mpQualityResource = nullptr;
+    }
+    mpQualityResource = pResource;
 }
 
 __attribute__((weak)) cCraftQualityData* cCraftPlusItem::getQualityResource(u32 itemID) {

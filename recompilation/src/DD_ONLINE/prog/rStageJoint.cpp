@@ -218,10 +218,6 @@ const MtDTI& rStageJoint::Info::getDTI() const {
     return rStageJoint::Info::DTI;
 }
 
-rStageJoint::Info::~Info() {
-    // Approximate from the ELF
-}
-
 void rStageJoint::Info::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_STRING, "mModel", reinterpret_cast<MT_MFUNC>(&::rStageJoint::Info::getModelName), reinterpret_cast<MT_MFUNC>(&::rStageJoint::Info::setModelName), 128u, static_cast<MT_MFUNC>(0), static_cast<MT_MFUNC>(0));
     s << MtProperty(static_cast<MtObject*>(this), MtProperty::TYPE_STRING, "mScrSbc", reinterpret_cast<MT_MFUNC>(&::rStageJoint::Info::getScrSbcName), reinterpret_cast<MT_MFUNC>(&::rStageJoint::Info::setScrSbcName), 160u, reinterpret_cast<MT_MFUNC>(&::rStageJoint::Info::getScrSbcNameNum), reinterpret_cast<MT_MFUNC>(&::rStageJoint::Info::setScrSbcNameNum));

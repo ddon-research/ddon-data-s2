@@ -133,9 +133,32 @@ uWeapon* cpFsmItem::getFsmItem() {
     return static_cast<uWeapon*>(v2_0);
 }
 
-__attribute__((weak)) void cpFsmItem::setFsmItem(u16 item) {
-    DDON_STUB("cpFsmItem::setFsmItem")
-    /* stub */
+void cpFsmItem::setFsmItem(u16 item) {
+    // Approximate from the ELF
+    if (mpModel == nullptr) {
+        return;
+    }
+    if (mpItem != nullptr) {
+        mpItem->kill();
+        mpItem = nullptr;
+    }
+    if (item == 0) {
+        return;
+    }
+    uWeapon* pItem = uWeapon::createWeaponModel(static_cast<nWeapon::NPC_ITEM_INDEX>(item), static_cast<uModel*>(mpModel));
+    if (pItem != nullptr) {
+        pItem->mDDOModelFlag = 2;
+        if (mpItem != nullptr) {
+            mpItem->kill();
+            mpItem = nullptr;
+        }
+        mpItem = static_cast<uDDOModel*>(pItem);
+    } else {
+        if (mpItem != nullptr) {
+            mpItem->kill();
+            mpItem = nullptr;
+        }
+    }
 }
 
 __attribute__((weak)) void cpFsmItem::setItemMyRoom(u16 item) {
@@ -150,9 +173,20 @@ void cpFsmItem::setItemMotion(u16 motion) {
     mpItem->setMotion(motion, 0.0f, 0.0f, 1.0f, 0u);
 }
 
-__attribute__((weak)) void cpFsmItem::setDispItem(bool disp) {
-    DDON_STUB("cpFsmItem::setDispItem")
-    /* stub */
+void cpFsmItem::setDispItem(bool disp) {
+    // Approximate from the ELF
+    if (mpItem == nullptr) {
+        return;
+    }
+    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpItem) + 16);
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpItem) + 16) = !disp ? (t0 & 0xFFFFF7FFu) : (t0 | 2048u);
+    if ((t0 & 18439u) != 18434) {
+        return;
+    }
+    if (((!disp ? (t0 & 0xFFFFF7FFu) : (t0 | 2048u)) & 18439u) == 18434) {
+        return;
+    }
+    mpItem->callbackChangeVisibleTrueToFalse();
 }
 
 inline cpFsmItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

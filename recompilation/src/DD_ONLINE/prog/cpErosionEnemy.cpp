@@ -281,9 +281,16 @@ bool cpErosionEnemy::isErosionRegionActiveNone() const {
     return getErosionRealLevel() == nErosionEnemyBase::EROSION_LEVEL_NONE;
 }
 
-__attribute__((weak)) void cpErosionEnemy::setErosionInfoRes(rErosionInfoRes* pRes) {
-    DDON_STUB("cpErosionEnemy::setErosionInfoRes")
-    /* stub */
+void cpErosionEnemy::setErosionInfoRes(rErosionInfoRes* pRes) {
+    if (pRes == nullptr) {
+        return;
+    }
+    if (mpErosionInfoRes != nullptr) {
+        mpErosionInfoRes->release();
+        mpErosionInfoRes = nullptr;
+    }
+    mpErosionInfoRes = pRes;
+    pRes->addRef();
 }
 
 __attribute__((weak)) void cpErosionEnemy::setErosionRegionRes(rErosionRegion* pRes) {
@@ -291,9 +298,16 @@ __attribute__((weak)) void cpErosionEnemy::setErosionRegionRes(rErosionRegion* p
     /* stub */
 }
 
-__attribute__((weak)) void cpErosionEnemy::setErosionScaleChangeRes(rErosionRegionScaleChange* pRes) {
-    DDON_STUB("cpErosionEnemy::setErosionScaleChangeRes")
-    /* stub */
+void cpErosionEnemy::setErosionScaleChangeRes(rErosionRegionScaleChange* pRes) {
+    if (pRes == nullptr) {
+        return;
+    }
+    if (mpErosionScaleChangeRes != nullptr) {
+        mpErosionScaleChangeRes->release();
+        mpErosionScaleChangeRes = nullptr;
+    }
+    mpErosionScaleChangeRes = pRes;
+    pRes->addRef();
 }
 
 __attribute__((weak)) nRegionStatus::P_REGION_TYPE cpErosionEnemy::getInactiveRegionNo_PriorityHigh() const {
@@ -463,9 +477,16 @@ void cpErosionSuperEnemy::callbackGetUpFromChanceDown() {
     mFlgGetUpFromChanceDown = true;
 }
 
-__attribute__((weak)) void cpErosionSuperEnemy::setErosionSuperSoundRes(rSoundRequest* pRes) {
-    DDON_STUB("cpErosionSuperEnemy::setErosionSuperSoundRes")
-    /* stub */
+void cpErosionSuperEnemy::setErosionSuperSoundRes(rSoundRequest* pRes) {
+    if (pRes == nullptr) {
+        return;
+    }
+    if (mpErosionSuperSoundRes != nullptr) {
+        mpErosionSuperSoundRes->release();
+        mpErosionSuperSoundRes = nullptr;
+    }
+    mpErosionSuperSoundRes = pRes;
+    pRes->addRef();
 }
 
 void cpErosionSuperEnemy::requestTentacleNoticeSe(s32 joint) {

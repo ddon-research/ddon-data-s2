@@ -114,9 +114,40 @@ __attribute__((weak)) void uGUIBazaarItemSearch::begin() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIBazaarItemSearch::hide() {
-    DDON_STUB("uGUIBazaarItemSearch::hide")
-    /* stub */
+void uGUIBazaarItemSearch::hide() {
+    // Approximate from the ELF
+    mFocus = false;
+    mpItemListCtrl->setFocus(false);
+    mpPageCtrl->setFocus(false);
+    if (mpMenuCtrl != nullptr) {
+        mpMenuCtrl->setFocus(false);
+    }
+    if (mpCategoryCtrl != nullptr) {
+        mpCategoryCtrl->setFocus(false);
+        setWindowActive(false);
+        mMainCategoryIdx = static_cast<u32>(mCateBigPullDown.getIdx());
+        mSubCategoryIdx = static_cast<u32>(mCateSmallPullDown.getIdx());
+        mStay = false;
+        unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
+        if ((t0 & 18439u) == 18434) {
+            callbackChangeVisibleTrueToFalse();
+        }
+        mIsBegin = false;
+        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBazaarItemSearch::updateWait);
+    } else {
+        setWindowActive(false);
+        mMainCategoryIdx = static_cast<u32>(mCateBigPullDown.getIdx());
+        mSubCategoryIdx = static_cast<u32>(mCateSmallPullDown.getIdx());
+        mStay = false;
+        unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
+        if ((t0 & 18439u) == 18434) {
+            callbackChangeVisibleTrueToFalse();
+        }
+        mIsBegin = false;
+        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBazaarItemSearch::updateWait);
+    }
 }
 
 void uGUIBazaarItemSearch::stay() {

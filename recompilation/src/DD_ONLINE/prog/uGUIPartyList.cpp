@@ -332,7 +332,7 @@ __attribute__((weak)) void uGUIPartyList::setupPlayerInfo(uGUIPartyList::cPlayer
 void uGUIPartyList::setTitleText(uGUIPartyList::MODE mode, u32 dispMode) {
     // Approximate from the ELF
     if (static_cast<unsigned int>(mode) <= 16) {
-        if (((0x1300Eul >> (static_cast<unsigned long>(mode) & 31)) & 1ul) != 0) {
+        if (((0x1300Eul >> static_cast<unsigned long>(mode & 31)) & 1ul) != 0) {
             if (dispMode == 1) {
                 MT_CTSTR t0 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 20u);
                 if (mTitles.elems[2].mpUnit != nullptr) {

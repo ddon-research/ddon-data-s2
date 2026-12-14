@@ -75,9 +75,319 @@ void uGUICaplinkTrophyTop::move() {
 __attribute__((weak)) void uGUICaplinkTrophyTop::updatePtr() {
 }
 
-__attribute__((weak)) void uGUICaplinkTrophyTop::setFlowId(u32 flow_id) {
-    DDON_STUB("uGUICaplinkTrophyTop::setFlowId")
-    /* stub */
+void uGUICaplinkTrophyTop::setFlowId(u32 flow_id) {
+    // Approximate from the ELF
+    mFlowId = flow_id;
+    cControl* t0 = mpDecideCtrl;
+    if (t0 != nullptr) {
+        unsigned char t1 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t0) + 3132);
+        t0->mCtrlF = t0->mCtrlF | 8u;
+        cControl* t2 = mpCancelCtrl;
+        if (t2 != nullptr) {
+            unsigned char t3 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t2) + 3132);
+            t2->mCtrlF = t2->mCtrlF | 8u;
+            mList.mListCtrl.setEnableKey(false);
+            u32 t5 = mFlowId;
+            switch (t5 - 1u) {
+                case 0:
+                {
+                    mRequestOffset = 0;
+                    sCaplinkManager* t6 = sCaplinkManager::getInstance();
+                    MT_CTSTR t7 = t6->getContentId();
+                    s32 t9 = mRequestOffset;
+                    s32 t10 = mRequestCount;
+                    t6->contentAchievementListGet(t7, 0, 1, 0, t9, t10);
+                    break;
+                }
+                case 1:
+                {
+                    mRequestOffset = 0;
+                    sCaplinkManager* t13 = sCaplinkManager::getInstance();
+                    s32 t14 = mRequestCount;
+                    t13->contentAchievementRelationGet("", 0, 1, 0, 0, t14);
+                    break;
+                }
+                case 2:
+                {
+                    sCaplinkManager* t17 = sCaplinkManager::getInstance();
+                    MT_CTSTR t18 = t17->getContentId();
+                    t17->contentAchievementGet(t18);
+                    break;
+                }
+                case 3:
+                {
+                    sGUI* t20 = sGUI::getInstance();
+                    static_cast<sGUIExt*>(t20)->loadCaplinkTrophyIcon();
+                    break;
+                }
+                case 4:
+                {
+                    cControl* t21 = mpDecideCtrl;
+                    if (t21 != nullptr) {
+                        unsigned char t22 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t21) + 3132);
+                        t21->mCtrlF = t21->mCtrlF & 0xFFFFFFF7u;
+                        cControl* t23 = mpCancelCtrl;
+                        if (t23 != nullptr) {
+                            unsigned char t24 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t23) + 3132);
+                            t23->mCtrlF = t23->mCtrlF & 0xFFFFFFF7u;
+                        }
+                    } else {
+                        cControl* t23 = mpCancelCtrl;
+                        if (t23 != nullptr) {
+                            unsigned char t24 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t23) + 3132);
+                            t23->mCtrlF = t23->mCtrlF & 0xFFFFFFF7u;
+                        }
+                    }
+                    mList.mListCtrl.setEnableKey(true);
+                    setupList();
+                    break;
+                }
+                case 5:
+                {
+                    unsigned int t26 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+                    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t26 & 0xFFFFF7FFu;
+                    if ((t26 & 18439u) == 18434) {
+                        callbackChangeVisibleTrueToFalse();
+                        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICaplinkTrophyTop::updateExit);
+                    } else {
+                        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICaplinkTrophyTop::updateExit);
+                    }
+                    break;
+                }
+                default:
+                {
+                    break;
+                }
+            }
+        } else {
+            mList.mListCtrl.setEnableKey(false);
+            u32 t5 = mFlowId;
+            switch (t5 - 1u) {
+                case 0:
+                {
+                    mRequestOffset = 0;
+                    sCaplinkManager* t6 = sCaplinkManager::getInstance();
+                    MT_CTSTR t7 = t6->getContentId();
+                    s32 t9 = mRequestOffset;
+                    s32 t10 = mRequestCount;
+                    t6->contentAchievementListGet(t7, 0, 1, 0, t9, t10);
+                    break;
+                }
+                case 1:
+                {
+                    mRequestOffset = 0;
+                    sCaplinkManager* t13 = sCaplinkManager::getInstance();
+                    s32 t14 = mRequestCount;
+                    t13->contentAchievementRelationGet("", 0, 1, 0, 0, t14);
+                    break;
+                }
+                case 2:
+                {
+                    sCaplinkManager* t17 = sCaplinkManager::getInstance();
+                    MT_CTSTR t18 = t17->getContentId();
+                    t17->contentAchievementGet(t18);
+                    break;
+                }
+                case 3:
+                {
+                    sGUI* t20 = sGUI::getInstance();
+                    static_cast<sGUIExt*>(t20)->loadCaplinkTrophyIcon();
+                    break;
+                }
+                case 4:
+                {
+                    cControl* t21 = mpDecideCtrl;
+                    if (t21 != nullptr) {
+                        unsigned char t22 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t21) + 3132);
+                        t21->mCtrlF = t21->mCtrlF & 0xFFFFFFF7u;
+                        cControl* t23 = mpCancelCtrl;
+                        if (t23 != nullptr) {
+                            unsigned char t24 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t23) + 3132);
+                            t23->mCtrlF = t23->mCtrlF & 0xFFFFFFF7u;
+                        }
+                    } else {
+                        cControl* t23 = mpCancelCtrl;
+                        if (t23 != nullptr) {
+                            unsigned char t24 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t23) + 3132);
+                            t23->mCtrlF = t23->mCtrlF & 0xFFFFFFF7u;
+                        }
+                    }
+                    mList.mListCtrl.setEnableKey(true);
+                    setupList();
+                    break;
+                }
+                case 5:
+                {
+                    unsigned int t26 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+                    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t26 & 0xFFFFF7FFu;
+                    if ((t26 & 18439u) == 18434) {
+                        callbackChangeVisibleTrueToFalse();
+                        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICaplinkTrophyTop::updateExit);
+                    } else {
+                        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICaplinkTrophyTop::updateExit);
+                    }
+                    break;
+                }
+                default:
+                {
+                    break;
+                }
+            }
+        }
+    } else {
+        cControl* t2 = mpCancelCtrl;
+        if (t2 != nullptr) {
+            unsigned char t3 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t2) + 3132);
+            t2->mCtrlF = t2->mCtrlF | 8u;
+            mList.mListCtrl.setEnableKey(false);
+            u32 t5 = mFlowId;
+            switch (t5 - 1u) {
+                case 0:
+                {
+                    mRequestOffset = 0;
+                    sCaplinkManager* t6 = sCaplinkManager::getInstance();
+                    MT_CTSTR t7 = t6->getContentId();
+                    s32 t9 = mRequestOffset;
+                    s32 t10 = mRequestCount;
+                    t6->contentAchievementListGet(t7, 0, 1, 0, t9, t10);
+                    break;
+                }
+                case 1:
+                {
+                    mRequestOffset = 0;
+                    sCaplinkManager* t13 = sCaplinkManager::getInstance();
+                    s32 t14 = mRequestCount;
+                    t13->contentAchievementRelationGet("", 0, 1, 0, 0, t14);
+                    break;
+                }
+                case 2:
+                {
+                    sCaplinkManager* t17 = sCaplinkManager::getInstance();
+                    MT_CTSTR t18 = t17->getContentId();
+                    t17->contentAchievementGet(t18);
+                    break;
+                }
+                case 3:
+                {
+                    sGUI* t20 = sGUI::getInstance();
+                    static_cast<sGUIExt*>(t20)->loadCaplinkTrophyIcon();
+                    break;
+                }
+                case 4:
+                {
+                    cControl* t21 = mpDecideCtrl;
+                    if (t21 != nullptr) {
+                        unsigned char t22 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t21) + 3132);
+                        t21->mCtrlF = t21->mCtrlF & 0xFFFFFFF7u;
+                        cControl* t23 = mpCancelCtrl;
+                        if (t23 != nullptr) {
+                            unsigned char t24 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t23) + 3132);
+                            t23->mCtrlF = t23->mCtrlF & 0xFFFFFFF7u;
+                        }
+                    } else {
+                        cControl* t23 = mpCancelCtrl;
+                        if (t23 != nullptr) {
+                            unsigned char t24 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t23) + 3132);
+                            t23->mCtrlF = t23->mCtrlF & 0xFFFFFFF7u;
+                        }
+                    }
+                    mList.mListCtrl.setEnableKey(true);
+                    setupList();
+                    break;
+                }
+                case 5:
+                {
+                    unsigned int t26 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+                    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t26 & 0xFFFFF7FFu;
+                    if ((t26 & 18439u) == 18434) {
+                        callbackChangeVisibleTrueToFalse();
+                        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICaplinkTrophyTop::updateExit);
+                    } else {
+                        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICaplinkTrophyTop::updateExit);
+                    }
+                    break;
+                }
+                default:
+                {
+                    break;
+                }
+            }
+        } else {
+            mList.mListCtrl.setEnableKey(false);
+            u32 t5 = mFlowId;
+            switch (t5 - 1u) {
+                case 0:
+                {
+                    mRequestOffset = 0;
+                    sCaplinkManager* t6 = sCaplinkManager::getInstance();
+                    MT_CTSTR t7 = t6->getContentId();
+                    s32 t9 = mRequestOffset;
+                    s32 t10 = mRequestCount;
+                    t6->contentAchievementListGet(t7, 0, 1, 0, t9, t10);
+                    break;
+                }
+                case 1:
+                {
+                    mRequestOffset = 0;
+                    sCaplinkManager* t13 = sCaplinkManager::getInstance();
+                    s32 t14 = mRequestCount;
+                    t13->contentAchievementRelationGet("", 0, 1, 0, 0, t14);
+                    break;
+                }
+                case 2:
+                {
+                    sCaplinkManager* t17 = sCaplinkManager::getInstance();
+                    MT_CTSTR t18 = t17->getContentId();
+                    t17->contentAchievementGet(t18);
+                    break;
+                }
+                case 3:
+                {
+                    sGUI* t20 = sGUI::getInstance();
+                    static_cast<sGUIExt*>(t20)->loadCaplinkTrophyIcon();
+                    break;
+                }
+                case 4:
+                {
+                    cControl* t21 = mpDecideCtrl;
+                    if (t21 != nullptr) {
+                        unsigned char t22 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t21) + 3132);
+                        t21->mCtrlF = t21->mCtrlF & 0xFFFFFFF7u;
+                        cControl* t23 = mpCancelCtrl;
+                        if (t23 != nullptr) {
+                            unsigned char t24 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t23) + 3132);
+                            t23->mCtrlF = t23->mCtrlF & 0xFFFFFFF7u;
+                        }
+                    } else {
+                        cControl* t23 = mpCancelCtrl;
+                        if (t23 != nullptr) {
+                            unsigned char t24 = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t23) + 3132);
+                            t23->mCtrlF = t23->mCtrlF & 0xFFFFFFF7u;
+                        }
+                    }
+                    mList.mListCtrl.setEnableKey(true);
+                    setupList();
+                    break;
+                }
+                case 5:
+                {
+                    unsigned int t26 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+                    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t26 & 0xFFFFF7FFu;
+                    if ((t26 & 18439u) == 18434) {
+                        callbackChangeVisibleTrueToFalse();
+                        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICaplinkTrophyTop::updateExit);
+                    } else {
+                        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICaplinkTrophyTop::updateExit);
+                    }
+                    break;
+                }
+                default:
+                {
+                    break;
+                }
+            }
+        }
+    }
 }
 
 void uGUICaplinkTrophyTop::moveInput() {
@@ -243,7 +553,6 @@ inline uGUICaplinkTrophyTop::cListItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI*
 uGUICaplinkTrophyTop::cListItem::MyDTI uGUICaplinkTrophyTop::cListItem::DTI("uGUICaplinkTrophyTop::cListItem", &::uGUIBase::cScrollListItemBase::DTI, 160ul, 0u, 0u);
 
 MtObject* uGUICaplinkTrophyTop::cListItem::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) uGUICaplinkTrophyTop::cListItem;
 }
 

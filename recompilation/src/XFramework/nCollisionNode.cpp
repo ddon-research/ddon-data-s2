@@ -332,8 +332,12 @@ nCollision::cCollisionNodeGroup::cCollisionNodeGroup() {
 }
 
 nCollision::cCollisionNodeGroup::~cCollisionNodeGroup() {
-    DDON_STUB("nCollision::cCollisionNodeGroup::~cCollisionNodeGroup")
-    /* stub */
+    if (mGroupNodeArray.mpArray != nullptr) {
+        ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mGroupNodeArray.mpArray));
+    }
+    mGroupNodeArray.mpArray = nullptr;
+    mGroupNodeArray.mLength = 0;
+    mGroupNodeArray.mBufsiz = 0;
 }
 
 void nCollision::cCollisionNodeGroup::createProperty(MtPropertyList& s) {
@@ -353,9 +357,91 @@ void nCollision::cCollisionNodeGroup::clearGroup() {
     mGroupNodeArray.mLength = 0;
 }
 
-__attribute__((weak)) bool nCollision::cCollisionNodeGroup::registNode(nCollision::cCollisionNode& node) {
-    DDON_STUB("nCollision::cCollisionNodeGroup::registNode")
-    return {};
+bool nCollision::cCollisionNodeGroup::registNode(nCollision::cCollisionNode& node) {
+    // Approximate from the ELF
+    u32 t0 = mGroupNodeArray.mLength;
+    if (t0 != 0) {
+        if (node.mBoundingAABB.minpos.x > mAreaAABB.maxpos.x) {
+            return false;
+        } else {
+            f32 t2 = node.mBoundingAABB.maxpos.x;
+            if (mAreaAABB.minpos.x > t2) {
+                return false;
+            } else {
+                f32 t3 = node.mBoundingAABB.minpos.z;
+                if (t3 > mAreaAABB.maxpos.z) {
+                    return false;
+                } else {
+                    f32 t4 = node.mBoundingAABB.maxpos.z;
+                    if (mAreaAABB.minpos.z > t4) {
+                        return false;
+                    } else {
+                        f32 t5 = node.mBoundingAABB.minpos.y;
+                        if (t5 > mAreaAABB.maxpos.y) {
+                            return false;
+                        } else {
+                            f32 t6 = node.mBoundingAABB.maxpos.y;
+                            if (mAreaAABB.minpos.y > t6) {
+                                return false;
+                            } else {
+                                mAreaAABB.minpos.x = !(node.mBoundingAABB.minpos.x > mAreaAABB.minpos.x) ? node.mBoundingAABB.minpos.x : mAreaAABB.minpos.x;
+                                mAreaAABB.minpos.y = !(t5 > mAreaAABB.minpos.y) ? t5 : mAreaAABB.minpos.y;
+                                mAreaAABB.minpos.z = !(t3 > mAreaAABB.minpos.z) ? t3 : mAreaAABB.minpos.z;
+                                mAreaAABB.minpos.pad_ = 0.0f;
+                                mAreaAABB.maxpos.x = !(mAreaAABB.maxpos.x > t2) ? t2 : mAreaAABB.maxpos.x;
+                                mAreaAABB.maxpos.y = !(mAreaAABB.maxpos.y > t6) ? t6 : mAreaAABB.maxpos.y;
+                                mAreaAABB.maxpos.z = !(mAreaAABB.maxpos.z > t4) ? t4 : mAreaAABB.maxpos.z;
+                                mAreaAABB.maxpos.pad_ = 0.0f;
+                                u32 t7 = mGroupNodeArray.mBufsiz;
+                                if (t0 < t7) {
+                                    mGroupNodeArray.mLength = t0 + 1u;
+                                    mGroupNodeArray.mpArray[t0] = static_cast<MtObject*>(&node);
+                                    return true;
+                                } else {
+                                    void* t8 = ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memAlloc(static_cast<size_t>(t7 + 32u) * 8, 16u);
+                                    ::memset(t8, 0, static_cast<size_t>(t7 + 32u) * 8);
+                                    ::memcpy(t8, static_cast<const void*>(mGroupNodeArray.mpArray), static_cast<size_t>(mGroupNodeArray.mLength) * 8);
+                                    ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mGroupNodeArray.mpArray));
+                                    mGroupNodeArray.mpArray = static_cast<MtObject* *>(t8);
+                                    mGroupNodeArray.mBufsiz = t7 + 32u;
+                                    u32 t9 = mGroupNodeArray.mLength;
+                                    mGroupNodeArray.mLength = t9 + 1u;
+                                    mGroupNodeArray.mpArray[t9] = static_cast<MtObject*>(&node);
+                                    return true;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    } else {
+        mAreaAABB.minpos.x = node.mBoundingAABB.minpos.x;
+        mAreaAABB.minpos.y = node.mBoundingAABB.minpos.y;
+        mAreaAABB.minpos.z = node.mBoundingAABB.minpos.z;
+        mAreaAABB.minpos.pad_ = 0.0f;
+        mAreaAABB.maxpos.x = node.mBoundingAABB.maxpos.x;
+        mAreaAABB.maxpos.y = node.mBoundingAABB.maxpos.y;
+        mAreaAABB.maxpos.z = node.mBoundingAABB.maxpos.z;
+        mAreaAABB.maxpos.pad_ = 0.0f;
+        u32 t1 = mGroupNodeArray.mBufsiz;
+        if (t1 != 0) {
+            mGroupNodeArray.mLength = 1;
+            *mGroupNodeArray.mpArray = static_cast<MtObject*>(&node);
+            return true;
+        } else {
+            void* t8 = ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memAlloc(static_cast<size_t>(t1 + 32u) * 8, 16u);
+            ::memset(t8, 0, static_cast<size_t>(t1 + 32u) * 8);
+            ::memcpy(t8, static_cast<const void*>(mGroupNodeArray.mpArray), static_cast<size_t>(mGroupNodeArray.mLength) * 8);
+            ::MtMemoryAllocator::getAllocator(::MtArray::DTI)->memFree(static_cast<void*>(mGroupNodeArray.mpArray));
+            mGroupNodeArray.mpArray = static_cast<MtObject* *>(t8);
+            mGroupNodeArray.mBufsiz = t1 + 32u;
+            u32 t9 = mGroupNodeArray.mLength;
+            mGroupNodeArray.mLength = t9 + 1u;
+            mGroupNodeArray.mpArray[t9] = static_cast<MtObject*>(&node);
+            return true;
+        }
+    }
 }
 
 const MtAABB& nCollision::cCollisionNodeGroup::getBoundingAABB() const {
@@ -503,9 +589,16 @@ static auto ddon_emit_0x01b85730 __attribute__((used)) = &nCollision::cCollision
 
 static auto ddon_emit_0x01b85750 __attribute__((used)) = &nCollision::cCollisionNodeObject::getUserDataPtr;
 
-__attribute__((weak)) void nCollision::cCollisionNodeObject::setUserDataPtr(MtObject* ptr) {
-    DDON_STUB("nCollision::cCollisionNodeObject::setUserDataPtr")
-    /* stub */
+void nCollision::cCollisionNodeObject::setUserDataPtr(MtObject* ptr) {
+    if (mFlgAutoDeleteUserDataPtr) {
+        if (mpUserDataPtr != nullptr) {
+            delete mpUserDataPtr;
+            mpUserDataPtr = nullptr;
+        }
+    } else {
+        mpUserDataPtr = nullptr;
+    }
+    mpUserDataPtr = ptr;
 }
 
 inline nCollision::cCollisionNodeObject::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -676,9 +769,19 @@ __attribute__((weak)) void nCollision::cGeometryExpansion::copy(const nCollision
     /* stub */
 }
 
-__attribute__((weak)) void nCollision::cGeometryExpansion::setUserPtr(MtObject* pNewUserPtr) {
-    DDON_STUB("nCollision::cGeometryExpansion::setUserPtr")
-    /* stub */
+void nCollision::cGeometryExpansion::setUserPtr(MtObject* pNewUserPtr) {
+    if (pNewUserPtr == mpUserPtr) {
+        return;
+    }
+    if (mFlgAutoDeleteUserPtr) {
+        if (mpUserPtr != nullptr) {
+            delete mpUserPtr;
+            mpUserPtr = nullptr;
+        }
+    } else {
+        mpUserPtr = nullptr;
+    }
+    mpUserPtr = pNewUserPtr;
 }
 
 bool nCollision::cGeometryExpansion::loadUserPtr(MtDataReader& r, MtStream& in) {

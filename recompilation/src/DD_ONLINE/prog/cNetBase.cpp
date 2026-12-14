@@ -64,7 +64,7 @@ void nNetBase::cNetBase::castMsgAddress(nNetMsg::cNetMsgBase* pMsg) {
             if (mValid) {
                 RPC_ID t0 = getRpcId();
                 if (t0 != 0) {
-                    static_cast<sRemoteProcedureExt*>(::sRemoteProcedure::mpInstance)->sendNetwork(static_cast<MtObject*>(pMsg), 131072, 0u, static_cast<u32>(getPrio()), t0);
+                    static_cast<sRemoteProcedureExt*>(::sRemoteProcedure::getInstance())->sendNetwork(static_cast<MtObject*>(pMsg), 131072, 0u, static_cast<u32>(getPrio()), t0);
                     sendLocal(t0, *pMsg);
                 }
             }
@@ -74,7 +74,7 @@ void nNetBase::cNetBase::castMsgAddress(nNetMsg::cNetMsgBase* pMsg) {
         {
             if (mValid) {
                 if (getRpcId() != 0) {
-                    static_cast<sRemoteProcedureExt*>(::sRemoteProcedure::mpInstance)->sendNetwork(static_cast<MtObject*>(pMsg), 196608, 0u, static_cast<u32>(getPrio()), getRpcId());
+                    static_cast<sRemoteProcedureExt*>(::sRemoteProcedure::getInstance())->sendNetwork(static_cast<MtObject*>(pMsg), 196608, 0u, static_cast<u32>(getPrio()), getRpcId());
                 }
             }
             break;
@@ -86,7 +86,7 @@ void nNetBase::cNetBase::castMsgAddress(nNetMsg::cNetMsgBase* pMsg) {
                 if (t1 != 0) {
                     u32 t2 = getCharacterId();
                     nNetMsg::MSG_PRIO t3 = getPrio();
-                    bool t4 = (::sGame::mpInstance)->::sGame::isMySelfCharacterId(t2);
+                    bool t4 = ::sGame::getInstance()->isMySelfCharacterId(t2);
                     static_cast<sRemoteProcedureExt*>(::sRemoteProcedure::getInstance())->sendNetwork(static_cast<MtObject*>(pMsg), 0, t2, static_cast<u32>(t3), t1);
                     if (t4) {
                         sendLocal(t1, *pMsg);
@@ -99,7 +99,7 @@ void nNetBase::cNetBase::castMsgAddress(nNetMsg::cNetMsgBase* pMsg) {
         {
             if (mValid) {
                 if (getRpcId() != 0) {
-                    static_cast<sRemoteProcedureExt*>(::sRemoteProcedure::mpInstance)->sendNetwork(static_cast<MtObject*>(pMsg), 262144, 0u, 0u, getRpcId());
+                    static_cast<sRemoteProcedureExt*>(::sRemoteProcedure::getInstance())->sendNetwork(static_cast<MtObject*>(pMsg), 262144, 0u, 0u, getRpcId());
                 }
             }
             break;

@@ -136,23 +136,42 @@ void cSwingModel::setDepthBias(f32 depth_bias) {
     mShadowDepthBias = depth_bias;
 }
 
-__attribute__((weak)) void cSwingModel::setDepthBiasTexture(rTexture* p_depth_bias_texture) {
-    DDON_STUB("cSwingModel::setDepthBiasTexture")
-    /* stub */
+void cSwingModel::setDepthBiasTexture(rTexture* p_depth_bias_texture) {
+    if (mpDepthBiasTexture != nullptr) {
+        mpDepthBiasTexture->release();
+        mpDepthBiasTexture = nullptr;
+    }
+    mpDepthBiasTexture = p_depth_bias_texture;
+    if (p_depth_bias_texture == nullptr) {
+        return;
+    }
+    p_depth_bias_texture->addRef();
 }
 
-__attribute__((weak)) void cSwingModel::setSwing(rSwingModel* p_resource) {
-    DDON_STUB("cSwingModel::setSwing")
-    /* stub */
+void cSwingModel::setSwing(rSwingModel* p_resource) {
+    if (p_resource != nullptr) {
+        p_resource->addRef();
+    }
+    if (mpSwing != nullptr) {
+        mpSwing->release();
+        mpSwing = nullptr;
+    }
+    mpSwing = p_resource;
 }
 
 rSwingModel* cSwingModel::getSwing() {
     return mpSwing;
 }
 
-__attribute__((weak)) void cSwingModel::setAfterSwing(rSwingModel* p_resource) {
-    DDON_STUB("cSwingModel::setAfterSwing")
-    /* stub */
+void cSwingModel::setAfterSwing(rSwingModel* p_resource) {
+    if (p_resource != nullptr) {
+        p_resource->addRef();
+    }
+    if (mpAfterSwing != nullptr) {
+        mpAfterSwing->release();
+        mpAfterSwing = nullptr;
+    }
+    mpAfterSwing = p_resource;
 }
 
 rSwingModel* cSwingModel::getAfterSwing() {

@@ -109,6 +109,9 @@ inline cLayoutPreset::cLayoutPreset() {
     this->mID = 0;
 }
 
+inline cLayoutPreset::~cLayoutPreset() {
+}
+
 inline void* rLayoutPreset::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }

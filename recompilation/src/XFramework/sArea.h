@@ -34,6 +34,7 @@ class sGUIExt;
 class sGame;
 class sMyRoom;
 class sNpcManager;
+class sOccluderEx;
 class sQuestManagerExt;
 class sSoundExt;
 class sSoundManager;
@@ -91,6 +92,7 @@ class sArea : public cSystem
     friend class sGame;
     friend class sMyRoom;
     friend class sNpcManager;
+    friend class sOccluderEx;
     friend class sQuestManagerExt;
     friend class sSoundExt;
     friend class sSoundManager;

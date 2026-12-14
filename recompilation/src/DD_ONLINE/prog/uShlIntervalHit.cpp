@@ -3,6 +3,7 @@
 #include "uShlIntervalHit.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
+#include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
 #include "../../XFramework/cResource.h"
@@ -25,29 +26,6 @@ inline void cShlParamIntervalHit<uShlIntervalHit<uShlBase>, cShlParamBase>::oper
     ::MtMemoryAllocator::getAllocator(cShlParamIntervalHit<uShlIntervalHit<uShlBase>, cShlParamBase>::DTI)->memFree(p_addr);
 }
 
-const MtDTI& cShlParamIntervalHit<uShlIntervalHit<uShlBase>, cShlParamBase>::getDTI() const {
-    return cShlParamIntervalHit<uShlIntervalHit<uShlBase>, cShlParamBase>::DTI;
-}
-
-void cShlParamIntervalHit<uShlIntervalHit<uShlBase>, cShlParamBase>::createProperty(MtPropertyList& proplist) {
-    this->::cShlParamBase::createProperty(proplist);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mHitInterVal", reinterpret_cast<s32*>(&mHitInterVal), 0, 0);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mSeNo", &mSeNo, 0, 0);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mEfNo", &mEfNo, 0, 0);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mColNo", &mColNo, 0, 0);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mIsUseRandamInterVal", &mIsUseRandamInterVal, 0, 0);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mRandamInterVal[0]", &mRandamInterVal.elems[0], 0, 0);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mRandamInterVal[1]", &mRandamInterVal.elems[1], 0, 0);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mRandamInterVal[2]", &mRandamInterVal.elems[2], 0, 0);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mRandamInterVal[3]", &mRandamInterVal.elems[3], 0, 0);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mRandamInterVal[4]", &mRandamInterVal.elems[4], 0, 0);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mRandamInterVal[5]", &mRandamInterVal.elems[5], 0, 0);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mRandamInterVal[6]", &mRandamInterVal.elems[6], 0, 0);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mRandamInterVal[7]", &mRandamInterVal.elems[7], 0, 0);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mRandamInterVal[8]", &mRandamInterVal.elems[8], 0, 0);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mRandamInterVal[9]", &mRandamInterVal.elems[9], 0, 0);
-}
-
 inline cShlParamIntervalHit<uShlIntervalHit<uShlBase>, cShlParamBase>::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cShlParamIntervalHit<uShlIntervalHit<uShlBase>, cShlParamBase>::MyDTI cShlParamIntervalHit<uShlIntervalHit<uShlBase>, cShlParamBase>::DTI("cShlParamIntervalHitBase", &::cShlParamBase::DTI, 416ul, 0u, 0u);
@@ -64,35 +42,107 @@ inline void cShlParamIntervalHit<uShlIntervalHit<uShlStick>, cShlParamStick>::op
     ::MtMemoryAllocator::getAllocator(cShlParamIntervalHit<uShlIntervalHit<uShlStick>, cShlParamStick>::DTI)->memFree(p_addr);
 }
 
-const MtDTI& cShlParamIntervalHit<uShlIntervalHit<uShlStick>, cShlParamStick>::getDTI() const {
-    return cShlParamIntervalHit<uShlIntervalHit<uShlStick>, cShlParamStick>::DTI;
-}
-
-void cShlParamIntervalHit<uShlIntervalHit<uShlStick>, cShlParamStick>::createProperty(MtPropertyList& proplist) {
-    this->::cShlParamStick::createProperty(proplist);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mHitInterVal", reinterpret_cast<s32*>(&mHitInterVal), 0, 0);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mSeNo", &mSeNo, 0, 0);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mEfNo", &mEfNo, 0, 0);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mColNo", &mColNo, 0, 0);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mIsUseRandamInterVal", &mIsUseRandamInterVal, 0, 0);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mRandamInterVal[0]", &mRandamInterVal.elems[0], 0, 0);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mRandamInterVal[1]", &mRandamInterVal.elems[1], 0, 0);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mRandamInterVal[2]", &mRandamInterVal.elems[2], 0, 0);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mRandamInterVal[3]", &mRandamInterVal.elems[3], 0, 0);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mRandamInterVal[4]", &mRandamInterVal.elems[4], 0, 0);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mRandamInterVal[5]", &mRandamInterVal.elems[5], 0, 0);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mRandamInterVal[6]", &mRandamInterVal.elems[6], 0, 0);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mRandamInterVal[7]", &mRandamInterVal.elems[7], 0, 0);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mRandamInterVal[8]", &mRandamInterVal.elems[8], 0, 0);
-    proplist << MtProperty(static_cast<MtObject*>(this), "mRandamInterVal[9]", &mRandamInterVal.elems[9], 0, 0);
-}
-
 inline cShlParamIntervalHit<uShlIntervalHit<uShlStick>, cShlParamStick>::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 cShlParamIntervalHit<uShlIntervalHit<uShlStick>, cShlParamStick>::MyDTI cShlParamIntervalHit<uShlIntervalHit<uShlStick>, cShlParamStick>::DTI("cShlParamIntervalHitStick", &::cShlParamStick::DTI, 416ul, 0u, 0u);
 
 MtObject* cShlParamIntervalHit<uShlIntervalHit<uShlStick>, cShlParamStick>::MyDTI::newInstance() const {
     return new (16u) cShlParamIntervalHit<uShlIntervalHit<uShlStick>, cShlParamStick>;
+}
+
+const MtDTI& cShlParamIntervalHit<uShlIntervalHit<uShlBase>, cShlParamBase>::getDTI() const {
+    return cShlParamIntervalHit<uShlIntervalHit<uShlBase>, cShlParamBase>::DTI;
+}
+
+MtDTI& cShlParamIntervalHit<uShlIntervalHit<uShlBase>, cShlParamBase>::getShlDTI() const {
+    return ::uShlIntervalHit<uShlBase>::DTI;
+}
+
+void cShlParamIntervalHit<uShlIntervalHit<uShlBase>, cShlParamBase>::createProperty(MtPropertyList& proplist) {
+    this->::cShlParamBase::createProperty(proplist);
+    proplist << ::MtProperty(static_cast<MtObject*>(this), "mHitInterVal", reinterpret_cast<s32*>(&this->mHitInterVal), 0u, 0u);
+    proplist << ::MtProperty(static_cast<MtObject*>(this), "mSeNo", &this->mSeNo, 0u, 0u);
+    proplist << ::MtProperty(static_cast<MtObject*>(this), "mEfNo", &this->mEfNo, 0u, 0u);
+    proplist << ::MtProperty(static_cast<MtObject*>(this), "mColNo", &this->mColNo, 0u, 0u);
+    proplist << ::MtProperty(static_cast<MtObject*>(this), "mIsUseRandamInterVal", &this->mIsUseRandamInterVal, 0u, 0u);
+    proplist << ::MtProperty(static_cast<MtObject*>(this), "mRandamInterVal[0]", &this->mRandamInterVal.elems[0], 0u, 0u);
+    proplist << ::MtProperty(static_cast<MtObject*>(this), "mRandamInterVal[1]", &this->mRandamInterVal.elems[1], 0u, 0u);
+    proplist << ::MtProperty(static_cast<MtObject*>(this), "mRandamInterVal[2]", &this->mRandamInterVal.elems[2], 0u, 0u);
+    proplist << ::MtProperty(static_cast<MtObject*>(this), "mRandamInterVal[3]", &this->mRandamInterVal.elems[3], 0u, 0u);
+    proplist << ::MtProperty(static_cast<MtObject*>(this), "mRandamInterVal[4]", &this->mRandamInterVal.elems[4], 0u, 0u);
+    proplist << ::MtProperty(static_cast<MtObject*>(this), "mRandamInterVal[5]", &this->mRandamInterVal.elems[5], 0u, 0u);
+    proplist << ::MtProperty(static_cast<MtObject*>(this), "mRandamInterVal[6]", &this->mRandamInterVal.elems[6], 0u, 0u);
+    proplist << ::MtProperty(static_cast<MtObject*>(this), "mRandamInterVal[7]", &this->mRandamInterVal.elems[7], 0u, 0u);
+    proplist << ::MtProperty(static_cast<MtObject*>(this), "mRandamInterVal[8]", &this->mRandamInterVal.elems[8], 0u, 0u);
+    proplist << ::MtProperty(static_cast<MtObject*>(this), "mRandamInterVal[9]", &this->mRandamInterVal.elems[9], 0u, 0u);
+}
+
+void cShlParamIntervalHit<uShlIntervalHit<uShlBase>, cShlParamBase>::copy(const cShlParamBase* pParamBase) {
+    this->::cShlParamBase::copy(pParamBase);
+    const cShlParamIntervalHit<uShlIntervalHit<uShlBase>, cShlParamBase>::ThisClass* pParam = static_cast<const cShlParamIntervalHit<uShlIntervalHit<uShlBase>, cShlParamBase>::ThisClass*>(pParamBase);
+    this->mHitInterVal = pParam->mHitInterVal;
+    this->mSeNo = pParam->mSeNo;
+    this->mEfNo = pParam->mEfNo;
+    this->mColNo = pParam->mColNo;
+    this->mIsUseRandamInterVal = pParam->mIsUseRandamInterVal;
+    this->mRandamInterVal.elems[0] = pParam->mRandamInterVal.elems[0];
+    this->mRandamInterVal.elems[1] = pParam->mRandamInterVal.elems[1];
+    this->mRandamInterVal.elems[2] = pParam->mRandamInterVal.elems[2];
+    this->mRandamInterVal.elems[3] = pParam->mRandamInterVal.elems[3];
+    this->mRandamInterVal.elems[4] = pParam->mRandamInterVal.elems[4];
+    this->mRandamInterVal.elems[5] = pParam->mRandamInterVal.elems[5];
+    this->mRandamInterVal.elems[6] = pParam->mRandamInterVal.elems[6];
+    this->mRandamInterVal.elems[7] = pParam->mRandamInterVal.elems[7];
+    this->mRandamInterVal.elems[8] = pParam->mRandamInterVal.elems[8];
+    this->mRandamInterVal.elems[9] = pParam->mRandamInterVal.elems[9];
+}
+
+const MtDTI& cShlParamIntervalHit<uShlIntervalHit<uShlStick>, cShlParamStick>::getDTI() const {
+    return cShlParamIntervalHit<uShlIntervalHit<uShlStick>, cShlParamStick>::DTI;
+}
+
+MtDTI& cShlParamIntervalHit<uShlIntervalHit<uShlStick>, cShlParamStick>::getShlDTI() const {
+    return ::uShlIntervalHit<uShlStick>::DTI;
+}
+
+void cShlParamIntervalHit<uShlIntervalHit<uShlStick>, cShlParamStick>::createProperty(MtPropertyList& proplist) {
+    this->::cShlParamStick::createProperty(proplist);
+    proplist << ::MtProperty(static_cast<MtObject*>(this), "mHitInterVal", reinterpret_cast<s32*>(&this->mHitInterVal), 0u, 0u);
+    proplist << ::MtProperty(static_cast<MtObject*>(this), "mSeNo", &this->mSeNo, 0u, 0u);
+    proplist << ::MtProperty(static_cast<MtObject*>(this), "mEfNo", &this->mEfNo, 0u, 0u);
+    proplist << ::MtProperty(static_cast<MtObject*>(this), "mColNo", &this->mColNo, 0u, 0u);
+    proplist << ::MtProperty(static_cast<MtObject*>(this), "mIsUseRandamInterVal", &this->mIsUseRandamInterVal, 0u, 0u);
+    proplist << ::MtProperty(static_cast<MtObject*>(this), "mRandamInterVal[0]", &this->mRandamInterVal.elems[0], 0u, 0u);
+    proplist << ::MtProperty(static_cast<MtObject*>(this), "mRandamInterVal[1]", &this->mRandamInterVal.elems[1], 0u, 0u);
+    proplist << ::MtProperty(static_cast<MtObject*>(this), "mRandamInterVal[2]", &this->mRandamInterVal.elems[2], 0u, 0u);
+    proplist << ::MtProperty(static_cast<MtObject*>(this), "mRandamInterVal[3]", &this->mRandamInterVal.elems[3], 0u, 0u);
+    proplist << ::MtProperty(static_cast<MtObject*>(this), "mRandamInterVal[4]", &this->mRandamInterVal.elems[4], 0u, 0u);
+    proplist << ::MtProperty(static_cast<MtObject*>(this), "mRandamInterVal[5]", &this->mRandamInterVal.elems[5], 0u, 0u);
+    proplist << ::MtProperty(static_cast<MtObject*>(this), "mRandamInterVal[6]", &this->mRandamInterVal.elems[6], 0u, 0u);
+    proplist << ::MtProperty(static_cast<MtObject*>(this), "mRandamInterVal[7]", &this->mRandamInterVal.elems[7], 0u, 0u);
+    proplist << ::MtProperty(static_cast<MtObject*>(this), "mRandamInterVal[8]", &this->mRandamInterVal.elems[8], 0u, 0u);
+    proplist << ::MtProperty(static_cast<MtObject*>(this), "mRandamInterVal[9]", &this->mRandamInterVal.elems[9], 0u, 0u);
+}
+
+void cShlParamIntervalHit<uShlIntervalHit<uShlStick>, cShlParamStick>::copy(const cShlParamBase* pParamBase) {
+    this->::cShlParamBase::copy(pParamBase);
+    const cShlParamIntervalHit<uShlIntervalHit<uShlStick>, cShlParamStick>::ThisClass* pParam = static_cast<const cShlParamIntervalHit<uShlIntervalHit<uShlStick>, cShlParamStick>::ThisClass*>(pParamBase);
+    this->::cShlParamStick::stickOption = pParam->::cShlParamStick::stickOption;
+    this->mHitInterVal = pParam->mHitInterVal;
+    this->mSeNo = pParam->mSeNo;
+    this->mEfNo = pParam->mEfNo;
+    this->mColNo = pParam->mColNo;
+    this->mIsUseRandamInterVal = pParam->mIsUseRandamInterVal;
+    this->mRandamInterVal.elems[0] = pParam->mRandamInterVal.elems[0];
+    this->mRandamInterVal.elems[1] = pParam->mRandamInterVal.elems[1];
+    this->mRandamInterVal.elems[2] = pParam->mRandamInterVal.elems[2];
+    this->mRandamInterVal.elems[3] = pParam->mRandamInterVal.elems[3];
+    this->mRandamInterVal.elems[4] = pParam->mRandamInterVal.elems[4];
+    this->mRandamInterVal.elems[5] = pParam->mRandamInterVal.elems[5];
+    this->mRandamInterVal.elems[6] = pParam->mRandamInterVal.elems[6];
+    this->mRandamInterVal.elems[7] = pParam->mRandamInterVal.elems[7];
+    this->mRandamInterVal.elems[8] = pParam->mRandamInterVal.elems[8];
+    this->mRandamInterVal.elems[9] = pParam->mRandamInterVal.elems[9];
 }
 
 template const MtDTI& uShlIntervalHit<uShlBase>::getDTI() const;

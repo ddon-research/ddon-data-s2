@@ -935,6 +935,7 @@ bool aStage::isEnableJointArea(s32 areaNo) {
 }
 
 s32 aStage::getJointAreaNo(MtVector3& pos) {
+    // Approximate from the ELF
     if (mpStageInfo != nullptr) {
         if ((mpStageInfo->mFlag & 2u) != 0) {
             if (static_cast<aStage*>(sArea::getInstance()->mpArea[2])->getStageJointCtrl() != nullptr) {
@@ -1012,56 +1013,88 @@ __attribute__((weak)) void aStage::loadResStageSound(s32 stgNo) {
     /* stub */
 }
 
-__attribute__((weak)) bool aStage::isJointStage() {
-    DDON_STUB("aStage::isJointStage")
-    return {};
+bool aStage::isJointStage() {
+    // Approximate from the ELF
+    if (mpStageInfo != nullptr) {
+        return static_cast<bool>(static_cast<unsigned long>(static_cast<unsigned char>(mpStageInfo->mFlag) & 2) >> 1);
+    } else {
+        return false;
+    }
 }
 
 bool aStage::isLestaniaStage() const {
     return static_cast<sAreaExt*>(sArea::getInstance())->isLestaniaStage();
 }
 
-__attribute__((weak)) bool aStage::isCustomStage() {
-    DDON_STUB("aStage::isCustomStage")
-    return {};
+bool aStage::isCustomStage() {
+    // Approximate from the ELF
+    if (mpStageInfo != nullptr) {
+        return static_cast<bool>(static_cast<unsigned long>(static_cast<unsigned char>(mpStageInfo->mFlag) & 8) >> 3);
+    } else {
+        return false;
+    }
 }
 
 bool aStage::isRandStage() {
     return false;
 }
 
-__attribute__((weak)) bool aStage::isSoloStage() {
-    DDON_STUB("aStage::isSoloStage")
-    return {};
+bool aStage::isSoloStage() {
+    // Approximate from the ELF
+    if (mpStageInfo != nullptr) {
+        return static_cast<bool>(static_cast<unsigned long>(static_cast<unsigned char>(mpStageInfo->mFlag)) >> 7);
+    } else {
+        return false;
+    }
 }
 
-__attribute__((weak)) bool aStage::isCraftStage() {
-    DDON_STUB("aStage::isCraftStage")
-    return {};
+bool aStage::isCraftStage() {
+    // Approximate from the ELF
+    if (mpStageInfo != nullptr) {
+        return static_cast<bool>(static_cast<unsigned char>(mpStageInfo->mFlag >> 8) & 1);
+    } else {
+        return false;
+    }
 }
 
-__attribute__((weak)) bool aStage::isPartyLargeStage() {
-    DDON_STUB("aStage::isPartyLargeStage")
-    return {};
+bool aStage::isPartyLargeStage() {
+    // Approximate from the ELF
+    if (mpStageInfo != nullptr) {
+        return static_cast<bool>(static_cast<unsigned long>(static_cast<unsigned char>(mpStageInfo->mFlag) & 16) >> 4);
+    } else {
+        return false;
+    }
 }
 
-__attribute__((weak)) bool aStage::isRevivalPawnStage() {
-    DDON_STUB("aStage::isRevivalPawnStage")
-    return {};
+bool aStage::isRevivalPawnStage() {
+    // Approximate from the ELF
+    if (mpStageInfo != nullptr) {
+        return static_cast<bool>(static_cast<unsigned long>(static_cast<unsigned char>(mpStageInfo->mFlag) & 64) >> 6);
+    } else {
+        return false;
+    }
 }
 
-__attribute__((weak)) bool aStage::isMyRoomStage() {
-    DDON_STUB("aStage::isMyRoomStage")
-    return {};
+bool aStage::isMyRoomStage() {
+    // Approximate from the ELF
+    if (mpStageInfo != nullptr) {
+        return static_cast<bool>(static_cast<unsigned long>(static_cast<unsigned char>(mpStageInfo->mFlag >> 8) & 64) >> 6);
+    } else {
+        return false;
+    }
 }
 
 bool aStage::isTrainingRoomStage() const {
     return mTrueStageNo == 212;
 }
 
-__attribute__((weak)) bool aStage::isPartyOnlyStage() {
-    DDON_STUB("aStage::isPartyOnlyStage")
-    return {};
+bool aStage::isPartyOnlyStage() {
+    // Approximate from the ELF
+    if (mpStageInfo != nullptr) {
+        return static_cast<bool>(static_cast<unsigned long>(static_cast<unsigned char>(mpStageInfo->mFlag >> 8)) >> 7);
+    } else {
+        return false;
+    }
 }
 
 bool aStage::isUnitGroupStop() {
@@ -1358,9 +1391,13 @@ bool aStage::isLargeCamera() {
     }
 }
 
-__attribute__((weak)) bool aStage::isDisableCreateCharacter() const {
-    DDON_STUB("aStage::isDisableCreateCharacter")
-    return {};
+bool aStage::isDisableCreateCharacter() const {
+    // Approximate from the ELF
+    if (mpStageInfo != nullptr) {
+        return static_cast<bool>(static_cast<unsigned long>(static_cast<unsigned char>(mpStageInfo->mFlag >> 24) & 16) >> 4);
+    } else {
+        return false;
+    }
 }
 
 __attribute__((weak)) void aStage::setTutorialEquip() {

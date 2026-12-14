@@ -412,6 +412,9 @@ inline cGameHttpClient::cServerEnvironmentInfo::cServerEnvironmentInfo() {
     this->mRomVersion = 0;
 }
 
+inline cGameHttpClient::cServerEnvironmentInfo::~cServerEnvironmentInfo() {
+}
+
 inline cGameHttpClient::hLoginBackDoor::hLoginBackDoor() {
 }
 
@@ -421,6 +424,10 @@ inline void* sHttpClient::operator new(size_t sz, void* p_addr) {
 
 inline sHttpClient* sHttpClient::getInstance() {
     return ::sHttpClient::mpInstance;
+}
+
+inline cGameHttpClient* sHttpClient::cGameHttpClientInfo::getClient() {
+    return this->mpHttp;
 }
 
 // Included after the classes: the generic bodies below need these complete.

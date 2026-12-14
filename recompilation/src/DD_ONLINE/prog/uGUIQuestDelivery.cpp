@@ -480,10 +480,6 @@ const MtDTI& uGUIQuestDelivery::cDeliveryItem::getDTI() const {
     return uGUIQuestDelivery::cDeliveryItem::DTI;
 }
 
-uGUIQuestDelivery::cDeliveryItem::~cDeliveryItem() {
-    // Approximate from the ELF
-}
-
 inline uGUIQuestDelivery::cDeliveryItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
 uGUIQuestDelivery::cDeliveryItem::MyDTI uGUIQuestDelivery::cDeliveryItem::DTI("uGUIQuestDelivery::cDeliveryItem", &::cUIObject::DTI, 24ul, 0u, 0u);

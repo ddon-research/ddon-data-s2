@@ -105,9 +105,21 @@ static auto ddon_emit_0x01b5bc00 __attribute__((used)) = &cUnit::setFix;
 
 static auto ddon_emit_0x01b5bb80 __attribute__((used)) = &cUnit::setMove;
 
-__attribute__((weak)) void cUnit::setDraw(bool draw) {
-    DDON_STUB("cUnit::setDraw")
-    /* stub */
+void cUnit::setDraw(bool draw) {
+    // Approximate from the ELF
+    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+    if (draw) {
+        mUnitAttr = mUnitAttr | 2u;
+    } else {
+        mUnitAttr = mUnitAttr & 61u;
+    }
+    if ((t0 & 18439u) != 18434) {
+        return;
+    }
+    if (((!draw ? (t0 & 0xFFFFF7FFu) : (t0 | 2048u)) & 18439u) == 18434) {
+        return;
+    }
+    callbackChangeVisibleTrueToFalse();
 }
 
 static auto ddon_emit_0x01b5bc30 __attribute__((used)) = &cUnit::setDrawMode;
@@ -125,9 +137,9 @@ bool cUnit::isFix() const {
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<const unsigned char*>(reinterpret_cast<const char*>(this) + 17)) & 32) >> 5);
 }
 
-__attribute__((weak)) bool cUnit::isMove() const {
-    DDON_STUB("cUnit::isMove")
-    return {};
+bool cUnit::isMove() const {
+    // Approximate from the ELF
+    return ((mBeFlag & 7u) == 2) && ((mUnitAttr & 1u) == 1);
 }
 
 void cUnit::getDrawUnitState(u32& type, u32& priority) const {
@@ -204,9 +216,60 @@ void cUnit::cHardwareDispCtrl::init() {
     mpOwner = nullptr;
 }
 
-__attribute__((weak)) void cUnit::cHardwareDispCtrl::update() {
-    DDON_STUB("cUnit::cHardwareDispCtrl::update")
-    /* stub */
+void cUnit::cHardwareDispCtrl::update() {
+    // Approximate from the ELF
+    bool t0 = isDispOperateHard();
+    if (!t0) {
+        cUnit* t1 = mpOwner;
+        unsigned int t2 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t1) + 16);
+        t1->mUnitAttr = t1->mUnitAttr & 47u;
+        if ((t2 & 18439u) == 18434) {
+            t1->callbackChangeVisibleTrueToFalse();
+        }
+        if (!isDispOperateHardOld()) {
+            if (!!t0) {
+                cUnit* t3 = mpOwner;
+                unsigned int t4 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t3) + 16);
+                if (t0) {
+                    t3->mUnitAttr = t3->mUnitAttr | 16u;
+                } else {
+                    t3->mUnitAttr = t3->mUnitAttr & 47u;
+                }
+                if ((t4 & 18439u) == 18434) {
+                    if (((!t0 ? (t4 & 0xFFFFBFFFu) : (t4 | 16384u)) & 18439u) != 18434) {
+                        t3->callbackChangeVisibleTrueToFalse();
+                    }
+                }
+                mOldFlag = mFlag;
+            } else {
+                mOldFlag = mFlag;
+            }
+        } else {
+            mOldFlag = mFlag;
+        }
+    } else {
+        if (!isDispOperateHardOld()) {
+            if (!!t0) {
+                cUnit* t3 = mpOwner;
+                unsigned int t4 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t3) + 16);
+                if (t0) {
+                    t3->mUnitAttr = t3->mUnitAttr | 16u;
+                } else {
+                    t3->mUnitAttr = t3->mUnitAttr & 47u;
+                }
+                if ((t4 & 18439u) == 18434) {
+                    if (((!t0 ? (t4 & 0xFFFFBFFFu) : (t4 | 16384u)) & 18439u) != 18434) {
+                        t3->callbackChangeVisibleTrueToFalse();
+                    }
+                }
+                mOldFlag = mFlag;
+            } else {
+                mOldFlag = mFlag;
+            }
+        } else {
+            mOldFlag = mFlag;
+        }
+    }
 }
 
 bool cUnit::cHardwareDispCtrl::isDispOperateHard() {

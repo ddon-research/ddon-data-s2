@@ -676,19 +676,11 @@ static auto ddon_emit_0x01964540 __attribute__((used)) = &cDDMaterialCtrl::cShad
 static auto ddon_emit_0x01964550 __attribute__((used)) = &cDDMaterialCtrl::cShaderDataOutline::setColorType;
 
 void cDDMaterialCtrl::cShaderDataOutline::setOColor(MtVector4& set) {
-    // Approximate from the ELF
-    mOColor.x = set.x;
-    mOColor.y = set.y;
-    mOColor.z = set.z;
-    mOColor.w = set.w;
+    mOColor = set;
 }
 
 void cDDMaterialCtrl::cShaderDataOutline::setIColor(MtVector4& set) {
-    // Approximate from the ELF
-    mIColor.x = set.x;
-    mIColor.y = set.y;
-    mIColor.z = set.z;
-    mIColor.w = set.w;
+    mIColor = set;
 }
 
 static auto ddon_emit_0x01964580 __attribute__((used)) = &cDDMaterialCtrl::cShaderDataOutline::setBalanceOffset;

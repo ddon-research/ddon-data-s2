@@ -494,8 +494,221 @@ sMarker::sMarker() {
 }
 
 __attribute__((noinline)) sMarker::~sMarker() {
-    DDON_STUB("sMarker::~sMarker")
-    /* stub */
+    // Approximate from the ELF
+    if (mDungeonAdjoinMarkerInfoList.mLength != 0) {
+        u32 v0_0 = mDungeonAdjoinMarkerInfoList.mLength;
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (mDungeonAdjoinMarkerInfoList.mpArray[i0_3] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                delete mDungeonAdjoinMarkerInfoList.mpArray[i0_3];
+                v1_0 = mDungeonAdjoinMarkerInfoList.mLength;
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mDungeonAdjoinMarkerInfoList.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mDungeonAdjoinMarkerInfoList.mpArray));
+    }
+    mDungeonAdjoinMarkerInfoList.mpArray = nullptr;
+    mDungeonAdjoinMarkerInfoList.mBufsiz = 0;
+    mDungeonAdjoinMarkerInfoList.mLength = 0;
+    if (mStageAdjoinMarkerInfoList.mLength != 0) {
+        u32 v4_0 = mStageAdjoinMarkerInfoList.mLength;
+        unsigned int i4_3 = 0;
+        u32 v5_0;
+        for (;;) {
+            if (mStageAdjoinMarkerInfoList.mpArray[i4_3] == nullptr) {
+                v5_0 = v4_0;
+            } else {
+                delete mStageAdjoinMarkerInfoList.mpArray[i4_3];
+                v5_0 = mStageAdjoinMarkerInfoList.mLength;
+            }
+            if ((i4_3 + 1u) < v5_0) {
+                v4_0 = v5_0;
+                i4_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mStageAdjoinMarkerInfoList.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mStageAdjoinMarkerInfoList.mpArray));
+    }
+    mStageAdjoinMarkerInfoList.mpArray = nullptr;
+    mStageAdjoinMarkerInfoList.mBufsiz = 0;
+    mStageAdjoinMarkerInfoList.mLength = 0;
+    if (mFieldAreaAdjoinMarkerInfoList.mLength != 0) {
+        u32 v8_0 = mFieldAreaAdjoinMarkerInfoList.mLength;
+        unsigned int i8_3 = 0;
+        u32 v9_0;
+        for (;;) {
+            if (mFieldAreaAdjoinMarkerInfoList.mpArray[i8_3] == nullptr) {
+                v9_0 = v8_0;
+            } else {
+                delete mFieldAreaAdjoinMarkerInfoList.mpArray[i8_3];
+                v9_0 = mFieldAreaAdjoinMarkerInfoList.mLength;
+            }
+            if ((i8_3 + 1u) < v9_0) {
+                v8_0 = v9_0;
+                i8_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mFieldAreaAdjoinMarkerInfoList.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mFieldAreaAdjoinMarkerInfoList.mpArray));
+    }
+    mFieldAreaAdjoinMarkerInfoList.mpArray = nullptr;
+    mFieldAreaAdjoinMarkerInfoList.mBufsiz = 0;
+    mFieldAreaAdjoinMarkerInfoList.mLength = 0;
+    if (mWarpAdjoinMarkerInfoList.mLength != 0) {
+        u32 v12_0 = mWarpAdjoinMarkerInfoList.mLength;
+        unsigned int i12_3 = 0;
+        u32 v13_0;
+        for (;;) {
+            if (mWarpAdjoinMarkerInfoList.mpArray[i12_3] == nullptr) {
+                v13_0 = v12_0;
+            } else {
+                delete mWarpAdjoinMarkerInfoList.mpArray[i12_3];
+                v13_0 = mWarpAdjoinMarkerInfoList.mLength;
+            }
+            if ((i12_3 + 1u) < v13_0) {
+                v12_0 = v13_0;
+                i12_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mWarpAdjoinMarkerInfoList.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mWarpAdjoinMarkerInfoList.mpArray));
+    }
+    mWarpAdjoinMarkerInfoList.mpArray = nullptr;
+    mWarpAdjoinMarkerInfoList.mBufsiz = 0;
+    mWarpAdjoinMarkerInfoList.mLength = 0;
+    if (mWarpAdjoinMarkerInfoStageList.mLength != 0) {
+        u32 v16_0 = mWarpAdjoinMarkerInfoStageList.mLength;
+        unsigned int i16_3 = 0;
+        u32 v17_0;
+        for (;;) {
+            if (mWarpAdjoinMarkerInfoStageList.mpArray[i16_3] == nullptr) {
+                v17_0 = v16_0;
+            } else {
+                delete mWarpAdjoinMarkerInfoStageList.mpArray[i16_3];
+                v17_0 = mWarpAdjoinMarkerInfoStageList.mLength;
+            }
+            if ((i16_3 + 1u) < v17_0) {
+                v16_0 = v17_0;
+                i16_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mWarpAdjoinMarkerInfoStageList.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mWarpAdjoinMarkerInfoStageList.mpArray));
+    }
+    mWarpAdjoinMarkerInfoStageList.mpArray = nullptr;
+    mWarpAdjoinMarkerInfoStageList.mBufsiz = 0;
+    mWarpAdjoinMarkerInfoStageList.mLength = 0;
+    if (mLoadResourceList.mLength != 0) {
+        u32 v20_0 = mLoadResourceList.mLength;
+        unsigned int i20_3 = 0;
+        u32 v21_0;
+        for (;;) {
+            if (mLoadResourceList.mpArray[i20_3] == nullptr) {
+                v21_0 = v20_0;
+            } else {
+                delete mLoadResourceList.mpArray[i20_3];
+                v21_0 = mLoadResourceList.mLength;
+            }
+            if ((i20_3 + 1u) < v21_0) {
+                v20_0 = v21_0;
+                i20_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (mLoadResourceList.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mLoadResourceList.mpArray));
+    }
+    mLoadResourceList.mpArray = nullptr;
+    mLoadResourceList.mBufsiz = 0;
+    mLoadResourceList.mLength = 0;
+    if (mpStageAdjoinListRes != nullptr) {
+        mpStageAdjoinListRes->release();
+        mpStageAdjoinListRes = nullptr;
+    }
+    if (mpFieldAreaAdjoinListRes != nullptr) {
+        mpFieldAreaAdjoinListRes->release();
+        mpFieldAreaAdjoinListRes = nullptr;
+    }
+    if (mpFieldAreaList != nullptr) {
+        mpFieldAreaList->release();
+        mpFieldAreaList = nullptr;
+    }
+    if (mpFieldAreaName != nullptr) {
+        mpFieldAreaName->release();
+        mpFieldAreaName = nullptr;
+    }
+    if (mpDungeonMarker != nullptr) {
+        mpDungeonMarker->release();
+        mpDungeonMarker = nullptr;
+    }
+    if (mpStageMarkerInfo[0] != nullptr) {
+        mpStageMarkerInfo[0]->cResource::release();
+        mpStageMarkerInfo[0] = nullptr;
+    }
+    if (mpStageMarkerInfo[1] != nullptr) {
+        mpStageMarkerInfo[1]->cResource::release();
+        mpStageMarkerInfo[1] = nullptr;
+    }
+    if (mpStageMarkerInfo[2] != nullptr) {
+        mpStageMarkerInfo[2]->cResource::release();
+        mpStageMarkerInfo[2] = nullptr;
+    }
+    if (mpStageMarkerInfo[3] != nullptr) {
+        mpStageMarkerInfo[3]->cResource::release();
+        mpStageMarkerInfo[3] = nullptr;
+    }
+    if (mpFieldAreaMarkerInfo[0] != nullptr) {
+        mpFieldAreaMarkerInfo[0]->cResource::release();
+        mpFieldAreaMarkerInfo[0] = nullptr;
+    }
+    if (mpFieldAreaMarkerInfo[1] != nullptr) {
+        mpFieldAreaMarkerInfo[1]->cResource::release();
+        mpFieldAreaMarkerInfo[1] = nullptr;
+    }
+    if (mpFieldAreaMarkerInfo[2] != nullptr) {
+        mpFieldAreaMarkerInfo[2]->cResource::release();
+        mpFieldAreaMarkerInfo[2] = nullptr;
+    }
+    if (mpFieldAreaMarkerInfo[3] != nullptr) {
+        mpFieldAreaMarkerInfo[3]->cResource::release();
+        mpFieldAreaMarkerInfo[3] = nullptr;
+    }
+    cArcLoaderBase* v37_8 = sArchiveManager::INVALID_TICKET;
+    if (v37_8 != mTicket[0]) {
+        sArchiveManager::getInstance()->returnTicket(mTicket[0]);
+        mTicket[0] = v37_8;
+    }
+    mIsFinishLoad[0] = false;
+    if (v37_8 != mTicket[1]) {
+        sArchiveManager::getInstance()->returnTicket(mTicket[1]);
+        mTicket[1] = v37_8;
+    }
+    mIsFinishLoad[1] = false;
+    sMarker::mpInstance = nullptr;
 }
 
 __attribute__((weak)) void sMarker::createProperty(MtPropertyList& s) {

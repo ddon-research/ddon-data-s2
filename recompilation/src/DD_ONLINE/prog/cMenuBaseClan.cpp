@@ -44,10 +44,6 @@ const MtDTI& cMenuApplyClan::getDTI() const {
     return cMenuApplyClan::DTI;
 }
 
-cMenuApplyClan::~cMenuApplyClan() {
-    // Approximate from the ELF
-}
-
 __attribute__((weak)) void cMenuApplyClan::initApplyClan(u32 clanId, MtString& clanName) {
     DDON_STUB("cMenuApplyClan::initApplyClan")
     /* stub */
@@ -75,10 +71,6 @@ const MtDTI& cMenuApproveClan::getDTI() const {
     return cMenuApproveClan::DTI;
 }
 
-cMenuApproveClan::~cMenuApproveClan() {
-    // Approximate from the ELF
-}
-
 __attribute__((weak)) void cMenuApproveClan::initApproveClan(u32 type, u32 reqId, MtString& charFirstName, MtString& charLastName) {
     DDON_STUB("cMenuApproveClan::initApproveClan")
     /* stub */
@@ -104,10 +96,6 @@ MtObject* cMenuApproveClan::MyDTI::newInstance() const {
 
 const MtDTI& cMenuApproveInvitedClan::getDTI() const {
     return cMenuApproveInvitedClan::DTI;
-}
-
-cMenuApproveInvitedClan::~cMenuApproveInvitedClan() {
-    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cMenuApproveInvitedClan::initApproveInvitedClan(u32 type, u32 inviteId, MtString& clanName) {
@@ -287,10 +275,6 @@ MtObject* cMenuApproveInvitedClan::MyDTI::newInstance() const {
 
 const MtDTI& cMenuCancelApplyClan::getDTI() const {
     return cMenuCancelApplyClan::DTI;
-}
-
-cMenuCancelApplyClan::~cMenuCancelApplyClan() {
-    // Approximate from the ELF
 }
 
 void cMenuCancelApplyClan::initCancelApplyClan(u32 reqId) {
@@ -688,10 +672,6 @@ const MtDTI& cMenuClanApproveDirectInvite::getDTI() const {
     return cMenuClanApproveDirectInvite::DTI;
 }
 
-cMenuClanApproveDirectInvite::~cMenuClanApproveDirectInvite() {
-    // Approximate from the ELF
-}
-
 __attribute__((weak)) void cMenuClanApproveDirectInvite::initClanApproveDirectInvite(u32 type, u32 clanId, MtString& clanName) {
     DDON_STUB("cMenuClanApproveDirectInvite::initClanApproveDirectInvite")
     /* stub */
@@ -789,10 +769,6 @@ const MtDTI& cMenuClanAuthority::getDTI() const {
     return cMenuClanAuthority::DTI;
 }
 
-cMenuClanAuthority::~cMenuClanAuthority() {
-    // Approximate from the ELF
-}
-
 __attribute__((weak)) void cMenuClanAuthority::initClanAuthority(u32 memberId, MtString& charFirstName, MtString& charLastName, u32 rank, u32 permission, bool change) {
     DDON_STUB("cMenuClanAuthority::initClanAuthority")
     /* stub */
@@ -817,10 +793,6 @@ MtObject* cMenuClanAuthority::MyDTI::newInstance() const {
 
 const MtDTI& cMenuClanChangeMaster::getDTI() const {
     return cMenuClanChangeMaster::DTI;
-}
-
-cMenuClanChangeMaster::~cMenuClanChangeMaster() {
-    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cMenuClanChangeMaster::initClanChangeMaster(u32 memberId, MtString& charFirstName, MtString& charLastName) {
@@ -848,10 +820,6 @@ MtObject* cMenuClanChangeMaster::MyDTI::newInstance() const {
 
 const MtDTI& cMenuClanDirectInvite::getDTI() const {
     return cMenuClanDirectInvite::DTI;
-}
-
-cMenuClanDirectInvite::~cMenuClanDirectInvite() {
-    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cMenuClanDirectInvite::initClanDirectInvite(u32 characterId, MtString& charFirstName, MtString& charLastName) {
@@ -896,10 +864,6 @@ MtObject* cMenuClanDirectInvitedList::MyDTI::newInstance() const {
 
 const MtDTI& cMenuClanExpelMember::getDTI() const {
     return cMenuClanExpelMember::DTI;
-}
-
-cMenuClanExpelMember::~cMenuClanExpelMember() {
-    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cMenuClanExpelMember::initClanExpelMember(u32 memberId, MtString& charFirstName, MtString& charLastName) {
@@ -1245,10 +1209,6 @@ const MtDTI& cMenuClanScoutEntry::getDTI() const {
     return cMenuClanScoutEntry::DTI;
 }
 
-cMenuClanScoutEntry::~cMenuClanScoutEntry() {
-    // Approximate from the ELF
-}
-
 void cMenuClanScoutEntry::initClanScoutEntry() {
     static const s32 menuList[9] = {
         0,
@@ -1314,10 +1274,6 @@ MtObject* cMenuClanScoutEntryList::MyDTI::newInstance() const {
 
 const MtDTI& cMenuClanSetMemberRank::getDTI() const {
     return cMenuClanSetMemberRank::DTI;
-}
-
-cMenuClanSetMemberRank::~cMenuClanSetMemberRank() {
-    // Approximate from the ELF
 }
 
 __attribute__((weak)) void cMenuClanSetMemberRank::initClanSetMemberRank(u32 memberId, s32 rank, MtString& charFirstName, MtString& charLastName) {
@@ -1867,10 +1823,6 @@ const MtDTI& cMenuInviteClan::getDTI() const {
     return cMenuInviteClan::DTI;
 }
 
-cMenuInviteClan::~cMenuInviteClan() {
-    // Approximate from the ELF
-}
-
 __attribute__((weak)) void cMenuInviteClan::initInviteClan(u32 entryId, MtString& charFirstName, MtString& charLastName) {
     DDON_STUB("cMenuInviteClan::initInviteClan")
     /* stub */
@@ -2096,7 +2048,6 @@ MtObject* cMenuSetClanNickName::MyDTI::newInstance() const {
 }
 
 nMenuClanHistory::ListItems::~ListItems() {
-    // Approximate from the ELF
 }
 
 u32 nMenuClanHistory::ListItems::getItemNum() const {

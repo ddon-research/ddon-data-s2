@@ -425,6 +425,9 @@ inline void* uGUIServerSelectBase::cScrollInfoList::operator new(size_t sz, void
     return p_addr;
 }
 
+inline uGUIServerSelectBase::cScrollInfoList::~cScrollInfoList() {
+}
+
 inline void* uGUIServerSelectSMENU::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }

@@ -159,6 +159,10 @@ inline cpEffectStatusManager::cpEffectStatusManager() {
     this->mEffectArray.mAutoDelete = true;
 }
 
+inline cpEffectStatusManager::~cpEffectStatusManager() {
+    this->::cpEffectStatusManager::allKill(static_cast<sEffectExt::EFC_END_TYPE>(2));
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"

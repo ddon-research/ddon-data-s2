@@ -536,6 +536,9 @@ inline void* uGUIClanStatus::cHistoryInfo::operator new(size_t sz, void* p_addr)
     return p_addr;
 }
 
+inline uGUIClanStatus::cHistoryInfo::~cHistoryInfo() {
+}
+
 inline u64 uGUIClanStatus::cHistoryInfo::getDate() const {
     return this->mDate;
 }

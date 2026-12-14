@@ -49,9 +49,19 @@ __attribute__((weak)) void cpEmMontageCtrl::seqPartsOff() {
     /* stub */
 }
 
-__attribute__((weak)) void cpEmMontageCtrl::setEmMontage(rDDOModelMontageEm* pRes) {
-    DDON_STUB("cpEmMontageCtrl::setEmMontage")
-    /* stub */
+void cpEmMontageCtrl::setEmMontage(rDDOModelMontageEm* pRes) {
+    if (pRes == mpEmMontage) {
+        return;
+    }
+    if (mpEmMontage != nullptr) {
+        mpEmMontage->release();
+        mpEmMontage = nullptr;
+    }
+    mpEmMontage = pRes;
+    if (pRes == nullptr) {
+        return;
+    }
+    pRes->addRef();
 }
 
 inline cpEmMontageCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

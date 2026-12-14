@@ -42,8 +42,35 @@ cAIGrid::cAIGrid() {
 }
 
 cAIGrid::cAIGrid(f32 x, f32 z) {
-    DDON_STUB("cAIGrid::cAIGrid")
-    /* stub */
+    // Approximate from the ELF
+    mGridXNum = 0;
+    mGridZNum = 0;
+    const f32 t0 = MtVector3::Zero.x;
+    mGridZeroRealPos.x = t0;
+    const f32 t1 = MtVector3::Zero.y;
+    mGridZeroRealPos.y = t1;
+    const f32 t2 = MtVector3::Zero.z;
+    mGridZeroRealPos.z = t2;
+    mGridZeroRealPos.pad_ = 0.0f;
+    mpGridValue = nullptr;
+    mGridEnableYMin = -50.0f;
+    mGridEnableYMax = 300.0f;
+    float t3 = 150.0f;
+    if ((static_cast<int>(x / t3) | static_cast<int>(z / t3)) > -1) {
+        if (((static_cast<int>(x / t3) + 1) * (static_cast<int>(z / t3) + 1)) <= 1500) {
+            MtAllocator* t4 = MtMemoryAllocator::getAllocator(cAIGrid::DTI);
+            unsigned long t6 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t4) + 0);
+            void* t7 = t4->memAlloc(static_cast<size_t>(static_cast<long>((static_cast<int>(x / t3) + 1) * (static_cast<int>(z / t3) + 1)) * 4), 16u);
+            if ((mpGridValue = static_cast<s32*>(t7)) != nullptr) {
+                mGridZNum = static_cast<int>(z / t3) + 1;
+                mGridXNum = static_cast<int>(x / t3) + 1;
+                void* t9 = memset(t7, 0, static_cast<size_t>((static_cast<long>(static_cast<int>(x / t3) + 1) * (static_cast<int>(z / t3) + 1)) * 4l));
+            } else {
+                mGridXNum = 0;
+                mGridZNum = 0;
+            }
+        }
+    }
 }
 
 cAIGrid::~cAIGrid() {
@@ -238,7 +265,7 @@ bool cAIGrid::createWayGridSubEnableWayDisableSlant(u32 targetGridX, u32 targetG
 
 const s32* cAIGrid::getGridValue(const MtVector3& pos) const {
     // Approximate from the ELF
-    MtVector3 frame56((sWorldOffset::mpInstance)->sWorldOffset::getOffsetPos(mGridZeroRealPos));
+    MtVector3 frame56(sWorldOffset::getInstance()->getOffsetPos(mGridZeroRealPos));
     if (static_cast<int>((pos.x - frame56.x) / 150.0f) > -1) {
         if (static_cast<int>((pos.x - frame56.x) / 150.0f) < mGridXNum) {
             if (static_cast<int>((pos.z - frame56.z) / 150.0f) > -1) {

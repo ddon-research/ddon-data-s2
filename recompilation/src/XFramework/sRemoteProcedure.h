@@ -27,7 +27,6 @@ class MtString;
 class MtUI;
 class cRemoteCall;
 class cRemoteProcedure;
-namespace nNetBase { class cNetBase; }
 
 // Declarations
 class sRemoteProcedure;
@@ -46,7 +45,6 @@ using u8 = unsigned char;
 class sRemoteProcedure : public cSystem
 {
     friend class cRemoteProcedure;
-    friend class nNetBase::cNetBase;
 public:
     enum
     {

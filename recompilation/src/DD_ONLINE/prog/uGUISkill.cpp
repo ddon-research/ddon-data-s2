@@ -530,10 +530,7 @@ void uGUISkill::setupPreset() {
         mpPresetCtrl->mVisibleSize = 10;
         cGUIObjMessage* t0 = mPresetL.mpObjMsgTitle;
         setObjectMessage(static_cast<cGUIObject*>(t0), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 43u), 0u, false);
-        mPresetL.mCursor.mPosTarget.x = mPresetL.mCursor.mPosInit.x;
-        mPresetL.mCursor.mPosTarget.y = mPresetL.mCursor.mPosInit.y;
-        mPresetL.mCursor.mPosTarget.z = mPresetL.mCursor.mPosInit.z;
-        mPresetL.mCursor.mPosTarget.w = mPresetL.mCursor.mPosInit.w;
+        mPresetL.mCursor.mPosTarget = mPresetL.mCursor.mPosInit;
         if (mPresetL.mCursor.mpInstance != nullptr) {
             mPresetL.mCursor.mpInstance->setPosition(mPresetL.mCursor.mPosInit);
         }
@@ -542,10 +539,7 @@ void uGUISkill::setupPreset() {
     } else {
         cGUIObjMessage* t0 = mPresetL.mpObjMsgTitle;
         setObjectMessage(static_cast<cGUIObject*>(t0), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 43u), 0u, false);
-        mPresetL.mCursor.mPosTarget.x = mPresetL.mCursor.mPosInit.x;
-        mPresetL.mCursor.mPosTarget.y = mPresetL.mCursor.mPosInit.y;
-        mPresetL.mCursor.mPosTarget.z = mPresetL.mCursor.mPosInit.z;
-        mPresetL.mCursor.mPosTarget.w = mPresetL.mCursor.mPosInit.w;
+        mPresetL.mCursor.mPosTarget = mPresetL.mCursor.mPosInit;
         if (mPresetL.mCursor.mpInstance != nullptr) {
             mPresetL.mCursor.mpInstance->setPosition(mPresetL.mCursor.mPosInit);
         }

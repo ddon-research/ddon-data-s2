@@ -96,6 +96,8 @@ inline void cpTinyChain::setBlendSpeedCain(f32 blendSpeed) {
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
+#include "../../XFramework/cResource.h"
+#include "../../XFramework/rCnsTinyChain.h"
 
 inline MtAllocator* cpTinyChain::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpTinyChain::DTI);
@@ -103,4 +105,13 @@ inline MtAllocator* cpTinyChain::getAllocator() {
 
 inline void cpTinyChain::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cpTinyChain::DTI)->memFree(p_addr);
+}
+
+inline void cpTinyChain::setResource(rCnsTinyChain* pResource) {
+    if (this->mprCnsTinyChain != nullptr) {
+        this->mprCnsTinyChain->::cResource::release();
+        this->mprCnsTinyChain = nullptr;
+    }
+    this->mprCnsTinyChain = pResource;
+    pResource->::cResource::addRef();
 }

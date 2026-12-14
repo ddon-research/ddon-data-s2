@@ -18,10 +18,6 @@ const MtDTI& cLayoutPreset::getDTI() const {
     return cLayoutPreset::DTI;
 }
 
-cLayoutPreset::~cLayoutPreset() {
-    // Approximate from the ELF
-}
-
 void cLayoutPreset::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mKeyword", &mKeyword, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mCtrlType", &mCtrlType, 0u, 0u);

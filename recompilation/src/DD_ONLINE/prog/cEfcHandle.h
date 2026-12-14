@@ -204,6 +204,10 @@ inline void cEfcHandle::setOwner(cUnit* pOwner) {
     this->mpOwner = pOwner;
 }
 
+inline cUnit* cEfcHandle::getOwner() {
+    return this->mpOwner;
+}
+
 inline void cEfcHandle::addRef() {
     this->mRefCount = this->mRefCount + 1u;
 }

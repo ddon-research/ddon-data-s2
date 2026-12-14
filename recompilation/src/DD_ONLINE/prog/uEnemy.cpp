@@ -231,8 +231,7 @@ uEnemy::uEnemy() {
     /* stub */
 }
 
-__attribute__((noinline)) uEnemy::~uEnemy() {
-    // Approximate from the ELF
+uEnemy::~uEnemy() {
 }
 
 __attribute__((weak)) void uEnemy::createComponent() {
@@ -953,7 +952,7 @@ bool uEnemy::isEnableQuake(cHitInfoAfter* pHitInfo) {
                         } else {
                             if (isHitLand()) {
                                 if (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType) <= 11) {
-                                    if (((21ul >> (static_cast<unsigned long>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType) & 31)) & 1ul) != 0) {
+                                    if (((21ul >> static_cast<unsigned long>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType & 31)) & 1ul) != 0) {
                                         if (getActMgrPtr()->checkPriority(nAction::PRIO_DMG_SHRINK, pHitInfo, false)) {
                                             if (getHpDamageCtrlPtr() != nullptr) {
                                                 if (getHpDamageCtrlPtr()->mIsRequestDie) {
@@ -969,7 +968,7 @@ bool uEnemy::isEnableQuake(cHitInfoAfter* pHitInfo) {
                     } else {
                         if (isHitLand()) {
                             if (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType) <= 11) {
-                                if (((21ul >> (static_cast<unsigned long>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType) & 31)) & 1ul) != 0) {
+                                if (((21ul >> static_cast<unsigned long>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType & 31)) & 1ul) != 0) {
                                     if (getActMgrPtr()->checkPriority(nAction::PRIO_DMG_SHRINK, pHitInfo, false)) {
                                         if (getHpDamageCtrlPtr() != nullptr) {
                                             if (getHpDamageCtrlPtr()->mIsRequestDie) {
@@ -1341,9 +1340,33 @@ __attribute__((weak)) u32 uEnemy::subActSelectBlowActNo(cHitInfoAfter* pHitInfo)
     return {};
 }
 
-__attribute__((weak)) u32 uEnemy::subActSelectDmgShake(cHitInfoAfter* pHitInfo) {
-    DDON_STUB("uEnemy::subActSelectDmgShake")
-    return {};
+u32 uEnemy::subActSelectDmgShake(cHitInfoAfter* pHitInfo) {
+    // Approximate from the ELF
+    if (((mObjStatus >> 8) & 24ul) == 0) {
+        if ((mObjStatus & 2ul) != 0) {
+            if (static_cast<unsigned int>(mEnemyResID) <= 385) {
+                if (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 1) <= 5) {
+                    if (((53ul >> static_cast<unsigned long>(static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 1) & 31)) & 1ul) != 0) {
+                        if (static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 2) <= 4) {
+                            return (((19ul >> static_cast<unsigned long>(static_cast<unsigned int>(nEnemy::emBaseInfoTbl[static_cast<unsigned int>(mEnemyResID)].classType - 2) & 31)) & 1ul) == 0) ? 8301u : 8207u;
+                        } else {
+                            return 8301;
+                        }
+                    } else {
+                        return 8204;
+                    }
+                } else {
+                    return 8204;
+                }
+            } else {
+                return 8204;
+            }
+        } else {
+            return 8202;
+        }
+    } else {
+        return 8207;
+    }
 }
 
 u32 uEnemy::subActSelectDmgChanceDown(cHitInfoAfter* pHitInfo) {

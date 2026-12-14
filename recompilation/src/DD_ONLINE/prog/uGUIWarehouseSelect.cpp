@@ -30,6 +30,7 @@
 #include "sUnitExt.h"
 #include "../../XFramework/uGUI.h"
 #include "uGUIBase.h"
+#include "uGUIStorageEx.h"
 #include "uGUISystemMsg.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -143,9 +144,27 @@ void uGUIWarehouseSelect::updateExit() {
     end();
 }
 
-__attribute__((weak)) void uGUIWarehouseSelect::setBtnFocus(u32 index) {
-    DDON_STUB("uGUIWarehouseSelect::setBtnFocus")
-    /* stub */
+void uGUIWarehouseSelect::setBtnFocus(u32 index) {
+    if (mMain.mButton[0].mIsEnable) {
+        setSequenceId(mMain.mButton[0].mpInstAnim, static_cast<u32>((index == 0) ? 4 : 1), true);
+    } else {
+        setSequenceId(mMain.mButton[0].mpInstAnim, (index == 0) ? 0xF4243u : 7u, true);
+    }
+    if (mMain.mButton[1].mIsEnable) {
+        setSequenceId(mMain.mButton[1].mpInstAnim, static_cast<u32>((index == 1) ? 4 : 1), true);
+    } else {
+        setSequenceId(mMain.mButton[1].mpInstAnim, (index == 1) ? 0xF4243u : 7u, true);
+    }
+    if (mMain.mButton[2].mIsEnable) {
+        setSequenceId(mMain.mButton[2].mpInstAnim, static_cast<u32>((index == 2) ? 4 : 1), true);
+    } else {
+        setSequenceId(mMain.mButton[2].mpInstAnim, (index == 2) ? 0xF4243u : 7u, true);
+    }
+    if (mMain.mButton[3].mIsEnable) {
+        setSequenceId(mMain.mButton[3].mpInstAnim, static_cast<u32>((index == 3) ? 4 : 1), true);
+    } else {
+        setSequenceId(mMain.mButton[3].mpInstAnim, (index == 3) ? 0xF4243u : 7u, true);
+    }
 }
 
 void uGUIWarehouseSelect::setupCharaSelect() {

@@ -777,6 +777,9 @@ inline nDDOUtility::cBitSet<5>::~cBitSet() {
 inline nDDOUtility::cBitSet<7>::~cBitSet() {
 }
 
+inline nDDOUtility::cBitSet<8>::~cBitSet() {
+}
+
 template <> inline nDDOUtility::cBitSet<10>::cBitSet() {
     mBit[0] = 0u;
 }

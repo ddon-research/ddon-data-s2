@@ -515,12 +515,12 @@ void cPlActWpnBow::requestScopeSeBgn() {
     if (getActParam()->seType != nHumanBow::cBowActParam::SE_SKILL) {
         if (t1 > -1) {
             rSoundRequest* t2 = mpHuman->getCommonShlSe();
-            static_cast<sSoundExt*>(sSound::mpInstance)->requestSeEx(t2, t1, static_cast<MtObject*>(mpHuman), static_cast<const uCoord*>(mpHuman), -1);
+            static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(t2, t1, static_cast<MtObject*>(mpHuman), static_cast<const uCoord*>(mpHuman), -1);
         }
     } else {
         if (t1 > -1) {
             rSoundRequest* t3 = mpHuman->getCstmShlSe(static_cast<nHuman::CUSTOM_SKILL_ENUM>(getActParam()->customId));
-            static_cast<sSoundExt*>(sSound::mpInstance)->requestSeEx(t3, t1, static_cast<MtObject*>(mpHuman), static_cast<const uCoord*>(mpHuman), -1);
+            static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(t3, t1, static_cast<MtObject*>(mpHuman), static_cast<const uCoord*>(mpHuman), -1);
         }
     }
 }
@@ -538,12 +538,12 @@ void cPlActWpnBow::requestScopeSeEnd() {
     if (getActParam()->seType != nHumanBow::cBowActParam::SE_SKILL) {
         if (t1 > -1) {
             rSoundRequest* t2 = mpHuman->getCommonShlSe();
-            static_cast<sSoundExt*>(sSound::mpInstance)->requestSeEx(t2, t1, static_cast<MtObject*>(mpHuman), static_cast<const uCoord*>(mpHuman), -1);
+            static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(t2, t1, static_cast<MtObject*>(mpHuman), static_cast<const uCoord*>(mpHuman), -1);
         }
     } else {
         if (t1 > -1) {
             rSoundRequest* t3 = mpHuman->getCstmShlSe(static_cast<nHuman::CUSTOM_SKILL_ENUM>(getActParam()->customId));
-            static_cast<sSoundExt*>(sSound::mpInstance)->requestSeEx(t3, t1, static_cast<MtObject*>(mpHuman), static_cast<const uCoord*>(mpHuman), -1);
+            static_cast<sSoundExt*>(sSound::getInstance())->requestSeEx(t3, t1, static_cast<MtObject*>(mpHuman), static_cast<const uCoord*>(mpHuman), -1);
         }
     }
 }

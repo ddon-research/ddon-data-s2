@@ -225,9 +225,33 @@ void uGUIGaugeEnemyBoss::updateDamage() {
     }
 }
 
-__attribute__((weak)) void uGUIGaugeEnemyBoss::updateDead() {
-    DDON_STUB("uGUIGaugeEnemyBoss::updateDead")
-    /* stub */
+void uGUIGaugeEnemyBoss::updateDead() {
+    // Approximate from the ELF
+    if (mIsInitDisp) {
+        changeFlow(3u);
+        updateDisp();
+        if (getInstNullDesign() != nullptr) {
+            getInstNullDesign()->setVisible(!mIsInitDisp);
+        }
+    } else {
+        if (isEndFlowAnimation(false)) {
+            unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFBFFFu;
+            if ((t0 & 18439u) == 18434) {
+                callbackChangeVisibleTrueToFalse();
+            }
+            mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIGaugeEnemyBoss::updateExit);
+            updateDisp();
+            if (getInstNullDesign() != nullptr) {
+                getInstNullDesign()->setVisible(!mIsInitDisp);
+            }
+        } else {
+            updateDisp();
+            if (getInstNullDesign() != nullptr) {
+                getInstNullDesign()->setVisible(!mIsInitDisp);
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void uGUIGaugeEnemyBoss::updateDisp() {

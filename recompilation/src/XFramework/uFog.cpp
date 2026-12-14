@@ -78,9 +78,82 @@ __attribute__((weak)) void uFog::move() {
     /* stub */
 }
 
-__attribute__((weak)) void uFog::moveAfter() {
-    DDON_STUB("uFog::moveAfter")
-    /* stub */
+void uFog::moveAfter() {
+    // Approximate from the ELF
+    mFogParam.FogHDensity = mHeightDensity;
+    mFogParam.FogHColor.x = mHeightColor.x;
+    mFogParam.FogHColor.y = mHeightColor.y;
+    mFogParam.FogHColor.z = mHeightColor.z;
+    mFogParam.FogHStart = mHeightStart;
+    if ((mHeightEnd - mHeightStart) == 0.0f) {
+        mFogParam.FogHInvRange = 0.0f;
+    } else {
+        mFogParam.FogHInvRange = 1.0f / (mHeightEnd - mHeightStart);
+    }
+    mFogParam.FogUVOffset = mUVOffset;
+    mFogParam.FogUVScale = mUVScale * 0.001f;
+    if (mpHeightMap == nullptr) {
+        mFogParam.FogHSlopeBias = 0.0f;
+    } else {
+        mFogParam.FogHSlopeBias = mHeightSlopeBias * (0.25f * static_cast<float>((mpHeightMap->mOrgWidth < mpHeightMap->mOrgHeight) ? mpHeightMap->mOrgHeight : mpHeightMap->mOrgWidth));
+    }
+    if ((sScene::mpInstance)->mIsUberFog) {
+        if (mHeightType == HEIGHT_WORLD_Y) {
+            mHeightFunction = 0x805264E0;
+            mHeightVTFFunction = 0x805264E0;
+            mFogParam.FogWorldYRate = 1.0f;
+            mFogParam.FogDistanceRate = 0.0f;
+        } else {
+            if (mHeightType == HEIGHT_DISTANCE) {
+                mHeightFunction = 0x805264E0;
+                mHeightVTFFunction = 0x805264E0;
+                mFogParam.FogWorldYRate = 0.0f;
+                mFogParam.FogDistanceRate = 1.0f;
+            } else {
+                mHeightFunction = 0x805264E0;
+                mHeightVTFFunction = 0x805264E0;
+                mFogParam.FogWorldYRate = 0.0f;
+                mFogParam.FogDistanceRate = 0.0f;
+                mFogParam.FogHDensity = 0.0f;
+            }
+        }
+    } else {
+        if (mHeightType != HEIGHT_VOLUME) {
+            if (mHeightType == HEIGHT_DISTANCE) {
+                mHeightFunction = 0xE05F34E1;
+                mHeightVTFFunction = 0xE05F34E1;
+            } else {
+                if (mHeightType == HEIGHT_WORLD_Y) {
+                    mHeightFunction = 0x805264E0;
+                    mHeightVTFFunction = 0x805264E0;
+                } else {
+                    mHeightFunction = 0x4A0DC4DE;
+                    mHeightVTFFunction = 0xD683E4DF;
+                }
+            }
+        } else {
+            if (mpModel == nullptr) {
+                if (mpImplicitSurface == nullptr) {
+                    mHeightFunction = 0x8A91E4E2;
+                    mHeightVTFFunction = 0x8A91E4E2;
+                } else {
+                    if (mUseHighPrecisionModel) {
+                        mHeightFunction = 0x1B2264E5;
+                    } else {
+                        mHeightFunction = 0xAB9514E3;
+                    }
+                    mHeightVTFFunction = 0xD683E4DF;
+                }
+            } else {
+                if (mUseHighPrecisionModel) {
+                    mHeightFunction = 0x1B2264E5;
+                } else {
+                    mHeightFunction = 0xAB9514E3;
+                }
+                mHeightVTFFunction = 0xD683E4DF;
+            }
+        }
+    }
 }
 
 void uFog::sync() {

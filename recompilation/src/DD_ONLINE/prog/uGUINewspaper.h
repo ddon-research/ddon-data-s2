@@ -1202,6 +1202,9 @@ inline uGUINewspaper::cCycleContentsNewsInfo::cCycleContentsNewsInfo() {
     this->mIndex = -1;
 }
 
+inline uGUINewspaper::cCycleContentsNewsInfo::~cCycleContentsNewsInfo() {
+}
+
 inline uGUINewspaper::_AreaInfo::_AreaInfo() {
 }
 
@@ -1278,8 +1281,14 @@ inline void* uGUINewspaper::cScrollAreaItemList::operator new(size_t sz, void* p
     return p_addr;
 }
 
+inline uGUINewspaper::cScrollAreaItemList::~cScrollAreaItemList() {
+}
+
 inline void* uGUINewspaper::cScrollQuestItemList::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline uGUINewspaper::cScrollQuestItemList::~cScrollQuestItemList() {
 }
 
 inline void* uGUINewspaper::cScrollRankingItemList::operator new(size_t sz, void* p_addr) {

@@ -26,7 +26,6 @@ inline rAcquirement::cAbilityAddData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* p
 rAcquirement::cAbilityAddData::MyDTI rAcquirement::cAbilityAddData::DTI("rAcquirement::cAbilityAddData", &::cUIResource::DTI, 48ul, 0u, 0u);
 
 MtObject* rAcquirement::cAbilityAddData::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::rAcquirement::cAbilityAddData;
 }
 
@@ -63,7 +62,6 @@ inline rAcquirement::cCustomSkillData::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* 
 rAcquirement::cCustomSkillData::MyDTI rAcquirement::cCustomSkillData::DTI("rAcquirement::cCustomSkillData", &::cUIResource::DTI, 48ul, 0u, 0u);
 
 MtObject* rAcquirement::cCustomSkillData::MyDTI::newInstance() const {
-    // Approximate from the ELF
     return new (16u) ::rAcquirement::cCustomSkillData;
 }
 

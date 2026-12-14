@@ -24,9 +24,16 @@ cSoundPhysicsJoint::~cSoundPhysicsJoint() {
     mpRes = nullptr;
 }
 
-__attribute__((weak)) void cSoundPhysicsJoint::setResource(rSoundPhysicsJoint* pRes) {
-    DDON_STUB("cSoundPhysicsJoint::setResource")
-    /* stub */
+void cSoundPhysicsJoint::setResource(rSoundPhysicsJoint* pRes) {
+    if (pRes == nullptr) {
+        return;
+    }
+    if (mpRes != nullptr) {
+        mpRes->release();
+        mpRes = nullptr;
+    }
+    mpRes = pRes;
+    pRes->addRef();
 }
 
 void cSoundPhysicsJoint::setRequestCallback(void* function, void* argument) {

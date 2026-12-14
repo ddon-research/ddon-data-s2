@@ -100,9 +100,62 @@ void uGUIGPConfirm::setup() {
     static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 9u);
 }
 
-__attribute__((weak)) void uGUIGPConfirm::kill() {
-    DDON_STUB("uGUIGPConfirm::kill")
-    /* stub */
+void uGUIGPConfirm::kill() {
+    // Approximate from the ELF
+    this->uGUIBase::kill();
+    if (mIsUsingBrowser) {
+        mIsUsingBrowser = false;
+        if (mpOrgTex != nullptr) {
+            mBrowserArea.replaceTex(mpOrgTex, false);
+            static_cast<sGUIExt*>(sGUI::getInstance())->endBrowser();
+            unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFBFFFu;
+            if ((t0 & 18439u) == 18434) {
+                callbackChangeVisibleTrueToFalse();
+            }
+            if (mBrowserArea.mpObjTex != nullptr) {
+                mBrowserArea.mpObjTex->setVisible(false);
+            }
+            if (mpGUIRes != nullptr) {
+                mpGUIRes->release();
+                mpGUIRes = nullptr;
+            }
+            if (mpGMDRes != nullptr) {
+                mpGMDRes->release();
+                mpGMDRes = nullptr;
+            }
+        } else {
+            static_cast<sGUIExt*>(sGUI::getInstance())->endBrowser();
+            unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFBFFFu;
+            if ((t0 & 18439u) == 18434) {
+                callbackChangeVisibleTrueToFalse();
+            }
+            if (mBrowserArea.mpObjTex != nullptr) {
+                mBrowserArea.mpObjTex->setVisible(false);
+            }
+            if (mpGUIRes != nullptr) {
+                mpGUIRes->release();
+                mpGUIRes = nullptr;
+            }
+            if (mpGMDRes != nullptr) {
+                mpGMDRes->release();
+                mpGMDRes = nullptr;
+            }
+        }
+    } else {
+        if (mBrowserArea.mpObjTex != nullptr) {
+            mBrowserArea.mpObjTex->setVisible(false);
+        }
+        if (mpGUIRes != nullptr) {
+            mpGUIRes->release();
+            mpGUIRes = nullptr;
+        }
+        if (mpGMDRes != nullptr) {
+            mpGMDRes->release();
+            mpGMDRes = nullptr;
+        }
+    }
 }
 
 __attribute__((weak)) void uGUIGPConfirm::adjustScale() {
@@ -118,9 +171,326 @@ void uGUIGPConfirm::moveInput() {
     mpCtrl->execute();
 }
 
-__attribute__((weak)) void uGUIGPConfirm::moveEvent() {
-    DDON_STUB("uGUIGPConfirm::moveEvent")
-    /* stub */
+void uGUIGPConfirm::moveEvent() {
+    // Approximate from the ELF
+    switch (getInputEvent() - 66u) {
+        case 0:
+        {
+            if (mIsUsingBrowser) {
+                mIsUsingBrowser = false;
+                if (mpOrgTex != nullptr) {
+                    mBrowserArea.replaceTex(mpOrgTex, false);
+                    static_cast<sGUIExt*>(sGUI::getInstance())->endBrowser();
+                    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+                    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFBFFFu;
+                    if ((t0 & 18439u) == 18434) {
+                        callbackChangeVisibleTrueToFalse();
+                        end();
+                        if (mIsPushOK) {
+                            static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 4u);
+                        } else {
+                            static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 5u);
+                        }
+                    } else {
+                        end();
+                        if (mIsPushOK) {
+                            static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 4u);
+                        } else {
+                            static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 5u);
+                        }
+                    }
+                } else {
+                    static_cast<sGUIExt*>(sGUI::getInstance())->endBrowser();
+                    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+                    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFBFFFu;
+                    if ((t0 & 18439u) == 18434) {
+                        callbackChangeVisibleTrueToFalse();
+                        end();
+                        if (mIsPushOK) {
+                            static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 4u);
+                        } else {
+                            static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 5u);
+                        }
+                    } else {
+                        end();
+                        if (mIsPushOK) {
+                            static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 4u);
+                        } else {
+                            static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 5u);
+                        }
+                    }
+                }
+            } else {
+                end();
+                if (mIsPushOK) {
+                    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 4u);
+                } else {
+                    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 5u);
+                }
+            }
+            break;
+        }
+        case 1:
+        {
+            static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(true);
+            break;
+        }
+        case 2:
+        {
+            static_cast<sGUIExt*>(sGUI::getInstance())->setBrowserActive(false);
+            break;
+        }
+        case 3:
+        {
+            if (mpCtrl != nullptr) {
+                if (mpCtrl->getCurrentPos() == 1) {
+                    mButtonOK.uGUIBase::cReferenceUIButton::setFocus(mCursorX == 0);
+                    mButtonNG.uGUIBase::cReferenceUIButton::setFocus(mCursorX == 1);
+                    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 2u);
+                } else {
+                    if (mpCtrl->getCurrentPos() == 0) {
+                        mButtonOK.uGUIBase::cReferenceUIButton::setFocus(false);
+                        mButtonNG.uGUIBase::cReferenceUIButton::setFocus(false);
+                        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 2u);
+                    } else {
+                        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 2u);
+                    }
+                }
+            } else {
+                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 2u);
+            }
+            break;
+        }
+        case 4:
+        {
+            if (mpCtrl != nullptr) {
+                if (mpCtrl->getCurrentPos() == 1) {
+                    mButtonOK.uGUIBase::cReferenceUIButton::setFocus(mCursorX == 0);
+                    mButtonNG.uGUIBase::cReferenceUIButton::setFocus(mCursorX == 1);
+                    if (mIsUsingBrowser) {
+                        mIsUsingBrowser = false;
+                        if (mpOrgTex != nullptr) {
+                            mBrowserArea.replaceTex(mpOrgTex, false);
+                            static_cast<sGUIExt*>(sGUI::getInstance())->endBrowser();
+                            unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+                            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFBFFFu;
+                            if ((t0 & 18439u) == 18434) {
+                                callbackChangeVisibleTrueToFalse();
+                                end();
+                                if (mIsPushOK) {
+                                    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 4u);
+                                } else {
+                                    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 5u);
+                                }
+                            } else {
+                                end();
+                                if (mIsPushOK) {
+                                    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 4u);
+                                } else {
+                                    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 5u);
+                                }
+                            }
+                        } else {
+                            static_cast<sGUIExt*>(sGUI::getInstance())->endBrowser();
+                            unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+                            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFBFFFu;
+                            if ((t0 & 18439u) == 18434) {
+                                callbackChangeVisibleTrueToFalse();
+                                end();
+                                if (mIsPushOK) {
+                                    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 4u);
+                                } else {
+                                    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 5u);
+                                }
+                            } else {
+                                end();
+                                if (mIsPushOK) {
+                                    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 4u);
+                                } else {
+                                    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 5u);
+                                }
+                            }
+                        }
+                    } else {
+                        end();
+                        if (mIsPushOK) {
+                            static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 4u);
+                        } else {
+                            static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 5u);
+                        }
+                    }
+                } else {
+                    if (mpCtrl->getCurrentPos() == 0) {
+                        mButtonOK.uGUIBase::cReferenceUIButton::setFocus(false);
+                        mButtonNG.uGUIBase::cReferenceUIButton::setFocus(false);
+                        if (mIsUsingBrowser) {
+                            mIsUsingBrowser = false;
+                            if (mpOrgTex != nullptr) {
+                                mBrowserArea.replaceTex(mpOrgTex, false);
+                                static_cast<sGUIExt*>(sGUI::getInstance())->endBrowser();
+                                unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+                                *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFBFFFu;
+                                if ((t0 & 18439u) == 18434) {
+                                    callbackChangeVisibleTrueToFalse();
+                                    end();
+                                    if (mIsPushOK) {
+                                        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 4u);
+                                    } else {
+                                        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 5u);
+                                    }
+                                } else {
+                                    end();
+                                    if (mIsPushOK) {
+                                        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 4u);
+                                    } else {
+                                        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 5u);
+                                    }
+                                }
+                            } else {
+                                static_cast<sGUIExt*>(sGUI::getInstance())->endBrowser();
+                                unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+                                *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFBFFFu;
+                                if ((t0 & 18439u) == 18434) {
+                                    callbackChangeVisibleTrueToFalse();
+                                    end();
+                                    if (mIsPushOK) {
+                                        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 4u);
+                                    } else {
+                                        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 5u);
+                                    }
+                                } else {
+                                    end();
+                                    if (mIsPushOK) {
+                                        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 4u);
+                                    } else {
+                                        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 5u);
+                                    }
+                                }
+                            }
+                        } else {
+                            end();
+                            if (mIsPushOK) {
+                                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 4u);
+                            } else {
+                                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 5u);
+                            }
+                        }
+                    } else {
+                        if (mIsUsingBrowser) {
+                            mIsUsingBrowser = false;
+                            if (mpOrgTex != nullptr) {
+                                mBrowserArea.replaceTex(mpOrgTex, false);
+                                static_cast<sGUIExt*>(sGUI::getInstance())->endBrowser();
+                                unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+                                *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFBFFFu;
+                                if ((t0 & 18439u) == 18434) {
+                                    callbackChangeVisibleTrueToFalse();
+                                    end();
+                                    if (mIsPushOK) {
+                                        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 4u);
+                                    } else {
+                                        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 5u);
+                                    }
+                                } else {
+                                    end();
+                                    if (mIsPushOK) {
+                                        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 4u);
+                                    } else {
+                                        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 5u);
+                                    }
+                                }
+                            } else {
+                                static_cast<sGUIExt*>(sGUI::getInstance())->endBrowser();
+                                unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+                                *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFBFFFu;
+                                if ((t0 & 18439u) == 18434) {
+                                    callbackChangeVisibleTrueToFalse();
+                                    end();
+                                    if (mIsPushOK) {
+                                        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 4u);
+                                    } else {
+                                        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 5u);
+                                    }
+                                } else {
+                                    end();
+                                    if (mIsPushOK) {
+                                        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 4u);
+                                    } else {
+                                        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 5u);
+                                    }
+                                }
+                            }
+                        } else {
+                            end();
+                            if (mIsPushOK) {
+                                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 4u);
+                            } else {
+                                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 5u);
+                            }
+                        }
+                    }
+                }
+            } else {
+                if (mIsUsingBrowser) {
+                    mIsUsingBrowser = false;
+                    if (mpOrgTex != nullptr) {
+                        mBrowserArea.replaceTex(mpOrgTex, false);
+                        static_cast<sGUIExt*>(sGUI::getInstance())->endBrowser();
+                        unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+                        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFBFFFu;
+                        if ((t0 & 18439u) == 18434) {
+                            callbackChangeVisibleTrueToFalse();
+                            end();
+                            if (mIsPushOK) {
+                                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 4u);
+                            } else {
+                                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 5u);
+                            }
+                        } else {
+                            end();
+                            if (mIsPushOK) {
+                                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 4u);
+                            } else {
+                                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 5u);
+                            }
+                        }
+                    } else {
+                        static_cast<sGUIExt*>(sGUI::getInstance())->endBrowser();
+                        unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+                        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFBFFFu;
+                        if ((t0 & 18439u) == 18434) {
+                            callbackChangeVisibleTrueToFalse();
+                            end();
+                            if (mIsPushOK) {
+                                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 4u);
+                            } else {
+                                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 5u);
+                            }
+                        } else {
+                            end();
+                            if (mIsPushOK) {
+                                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 4u);
+                            } else {
+                                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 5u);
+                            }
+                        }
+                    }
+                } else {
+                    end();
+                    if (mIsPushOK) {
+                        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 4u);
+                    } else {
+                        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 5u);
+                    }
+                }
+            }
+            break;
+        }
+        default:
+        {
+            break;
+        }
+    }
 }
 
 __attribute__((weak)) void uGUIGPConfirm::updateWait1st() {

@@ -467,6 +467,9 @@ using u16 = unsigned short;
 using u32 = unsigned int;
 using u8 = unsigned char;
 
+// Functions the classes below befriend, declared first
+namespace nQuest { bool isDispActiveQuest(SCHEDULE_ID ScheduleId); }
+
 namespace nQuest {
 
     enum
@@ -624,6 +627,7 @@ namespace nQuest {
         friend class nQuest::cGUINewspaperSetQuestInfo;
         friend class nQuest::cQuestMarker;
         friend class nQuest::cScheduleInfo;
+        friend bool nQuest::isDispActiveQuest(nQuest::SCHEDULE_ID ScheduleId);
         friend class ::sQuestManagerExt;
     public:
         operator unsigned int() const;

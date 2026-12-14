@@ -140,9 +140,26 @@ void uGUIPopTopSel::begin() {
     mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPopTopSel::updateInit);
 }
 
-__attribute__((weak)) void uGUIPopTopSel::hide() {
-    DDON_STUB("uGUIPopTopSel::hide")
-    /* stub */
+void uGUIPopTopSel::hide() {
+    // Approximate from the ELF
+    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFF7FFu;
+    if ((t0 & 18439u) == 18434) {
+        callbackChangeVisibleTrueToFalse();
+    }
+    if (mpListCtrl != nullptr) {
+        mpListCtrl->setFocus(false);
+    }
+    if (mpSelectorCtrl != nullptr) {
+        mpSelectorCtrl->setFocus(false);
+    }
+    if (mpSelectorLRCtrl != nullptr) {
+        mpSelectorLRCtrl->setFocus(false);
+    }
+    mIsBegin = false;
+    mIsInitialized = false;
+    setWindowActive(false);
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIPopTopSel::updateWait);
 }
 
 void uGUIPopTopSel::stay() {

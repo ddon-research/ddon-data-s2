@@ -30,10 +30,6 @@ const MtDTI& cWeaponResTable::getDTI() const {
     return cWeaponResTable::DTI;
 }
 
-cWeaponResTable::~cWeaponResTable() {
-    // Approximate from the ELF
-}
-
 void cWeaponResTable::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mMTag", &mMTag, 0u, 0u);
     s << MtProperty(static_cast<MtObject*>(this), "mArcTag", &mArcTag, 1u, 0u);

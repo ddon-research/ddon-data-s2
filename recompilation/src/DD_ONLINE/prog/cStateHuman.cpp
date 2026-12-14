@@ -199,10 +199,7 @@ void cStateActEnemyClimb::final() {
         f32 angleY = frame56.y;
         MtQuaternion frame72(nDDOMath::calcQuaternionFromRotationY(angleY));
         uDDOModel* t4 = mpModel;
-        t4->mQuat.x = frame72.x;
-        t4->mQuat.y = frame72.y;
-        t4->mQuat.z = frame72.z;
-        t4->mQuat.w = frame72.w;
+        t4->mQuat = frame72;
         t4->setFinalAngleY(angleY, 3.1415927f);
         u32 actNo = mpModel->getActMgrPtr()->getActionNo();
         if ((actNo - 39u) > 2u) {
@@ -215,10 +212,7 @@ void cStateActEnemyClimb::final() {
         f32 angleY = frame56.y;
         MtQuaternion frame72(nDDOMath::calcQuaternionFromRotationY(angleY));
         uDDOModel* t4 = mpModel;
-        t4->mQuat.x = frame72.x;
-        t4->mQuat.y = frame72.y;
-        t4->mQuat.z = frame72.z;
-        t4->mQuat.w = frame72.w;
+        t4->mQuat = frame72;
         t4->setFinalAngleY(angleY, 3.1415927f);
         u32 actNo = mpModel->getActMgrPtr()->getActionNo();
         if ((actNo - 39u) > 2u) {

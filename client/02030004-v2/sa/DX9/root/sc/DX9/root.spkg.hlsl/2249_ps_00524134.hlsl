@@ -17,9 +17,10 @@ void main(in float3 v0 : TEXCOORD0, in float2 v1 : TEXCOORD1, out float4 oC0 : C
     float4 r4;
     float4 r5;
     r0.xy = __tRayleighScatterMap__invsize.xy + v1;
+    r1.xz = float2(1.0, 0.0);
+    oC0.w = 1.0;
     r0.zw = float2(0.0, 0.0);
     r0 = tex2Dlod(SSPoint__tRayleighScatterMap, r0);
-    r1.xz = float2(1.0, 0.0);
     r2 = __tRayleighScatterMap__invsize.xyxy * r1.xzzx + v1.xyxy;
     r3 = r2.zwxx * float4(1.0, 1.0, 0.0, 0.0);
     r2 = r2.xyxx * float4(1.0, 1.0, 0.0, 0.0);
@@ -57,11 +58,5 @@ void main(in float3 v0 : TEXCOORD0, in float2 v1 : TEXCOORD1, out float4 oC0 : C
     r0.xyz = CBSky__packed6.xyz * r0.xyz + r1.xyz;
     r1.xyz = r0.xyz * CBHDRFactor__packed0.xxx;
     r0.xyz = (r0.xyz >= 0 ? r1.xyz : float3(0.0, 0.0, 0.0));
-    r0.x = rsqrt(r0.x);
-    oC0.x = 1.0 / r0.x;
-    r0.x = rsqrt(r0.y);
-    r0.y = rsqrt(r0.z);
-    oC0.z = 1.0 / r0.y;
-    oC0.y = 1.0 / r0.x;
-    oC0.w = 1.0;
+    oC0.xyz = sqrt(r0.xyz);
 }

@@ -108,12 +108,12 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r6.x = r0.z * sLightParam0.__packed0.w;
     r6.y = r0.w * sLightParam0.__packed1.w;
     r7.y = max(r6.x, r6.y);
+    r5.xyz = (-r3.www >= 0 ? r5.xyz : float3(0.0, 0.0, 0.0));
     r6.x = -r7.y + 1.0;
     r5.w = r5.w * r7.x;
     r5.w = r6.x * r5.w;
     r6.xyz = r5.www * sLightParam0.__packed2.xyz;
     r6.xyz = r6.xyz * sLightParam0.__packed2.www;
-    r5.xyz = (-r3.www >= 0 ? r5.xyz : float3(0.0, 0.0, 0.0));
     r5.x = dot(r3.xyz, r5.xyz);
     r5.y = r5.x * -CBGrassMaterial__packed0.x;
     r5.x = (r5.x >= 0 ? r5.x : r5.y);
@@ -141,12 +141,12 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r6.w = r0.z * sLightParam1.__packed0.w;
     r7.y = r0.w * sLightParam1.__packed1.w;
     r8.x = max(r6.w, r7.y);
+    r6.xyz = (-r3.www >= 0 ? r6.xyz : float3(0.0, 0.0, 0.0));
     r6.w = -r8.x + 1.0;
     r5.w = r5.w * r7.x;
     r5.w = r6.w * r5.w;
     r7.xyz = r5.www * sLightParam1.__packed2.xyz;
     r7.xyz = r7.xyz * sLightParam1.__packed2.www;
-    r6.xyz = (-r3.www >= 0 ? r6.xyz : float3(0.0, 0.0, 0.0));
     r7.xyz = (-r3.www >= 0 ? r7.xyz : float3(0.0, 0.0, 0.0));
     r5.w = dot(r3.xyz, r6.xyz);
     r6.x = r5.w * -CBGrassMaterial__packed0.x;
@@ -175,12 +175,12 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r6.w = r0.z * sLightParam2.__packed0.w;
     r7.y = r0.w * sLightParam2.__packed1.w;
     r8.x = max(r6.w, r7.y);
+    r6.xyz = (-r3.www >= 0 ? r6.xyz : float3(0.0, 0.0, 0.0));
     r6.w = -r8.x + 1.0;
     r5.w = r5.w * r7.x;
     r5.w = r6.w * r5.w;
     r7.xyz = r5.www * sLightParam2.__packed2.xyz;
     r7.xyz = r7.xyz * sLightParam2.__packed2.www;
-    r6.xyz = (-r3.www >= 0 ? r6.xyz : float3(0.0, 0.0, 0.0));
     r7.xyz = (-r3.www >= 0 ? r7.xyz : float3(0.0, 0.0, 0.0));
     r5.w = dot(r3.xyz, r6.xyz);
     r6.x = r5.w * -CBGrassMaterial__packed0.x;
@@ -209,12 +209,12 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r0.z = r0.z * sLightParam3.__packed0.w;
     r0.w = r0.w * sLightParam3.__packed1.w;
     r5.w = max(r0.z, r0.w);
+    r4.xyz = (-r3.www >= 0 ? r4.xyz : float3(0.0, 0.0, 0.0));
     r0.z = -r5.w + 1.0;
     r0.w = r4.w * r6.x;
     r0.z = r0.z * r0.w;
     r6.xyz = r0.zzz * sLightParam3.__packed2.xyz;
     r6.xyz = r6.xyz * sLightParam3.__packed2.www;
-    r4.xyz = (-r3.www >= 0 ? r4.xyz : float3(0.0, 0.0, 0.0));
     r6.xyz = (-r3.www >= 0 ? r6.xyz : float3(0.0, 0.0, 0.0));
     r0.z = dot(r3.xyz, r4.xyz);
     r0.w = r0.z * -CBGrassMaterial__packed0.x;
@@ -262,11 +262,6 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r0.z = CBDissolve__packed0.z;
     r0.w = saturate(r1.w * fGlobalTransparency + r0.z);
     r1.xyz = r1.xyz * CBHDRFactor__packed0.xxx;
-    r1.x = rsqrt(r1.x);
-    r1.y = rsqrt(r1.y);
-    r1.z = rsqrt(r1.z);
-    r0.x = 1.0 / r1.x;
-    r0.y = 1.0 / r1.y;
-    r0.z = 1.0 / r1.z;
+    r0.xyz = sqrt(r1.xyz);
     oC0 = r0;
 }

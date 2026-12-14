@@ -30,6 +30,8 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r2.y = r0.x * r1.y + r0.z;
     r0.xy = r2.xy + v0.xy;
     r0.xy = r0.xy * fPrimInvViewportSize.xy;
+    o2.xyz = float3(1.0, 0.0, 0.0);
+    o3.zw = float2(0.0, 0.0);
     r0.xy = r0.xy * float2(2.0, 2.0) + float2(-1.0, 1.0);
     r0.z = (float)(v1.w < 1e-6);
     r0.z = -r0.z + 1.0;
@@ -37,6 +39,4 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     o0.y = fScreenHalfPixelOffset.y * r0.z + r0.y;
     o0.w = r0.z;
     o1 = v1;
-    o2.xyz = float3(1.0, 0.0, 0.0);
-    o3.zw = float2(0.0, 0.0);
 }

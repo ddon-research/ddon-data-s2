@@ -55,11 +55,12 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r1.y = dot(-CBViewProjection__packed5.xyz, r3.xyz);
     r1.y = r1.y + -fPrimModelAlpha.x;
     r1.x = saturate(r1.x * r1.y);
+    r2.w = 1.0;
+    r5 = v3.xyzx * float4(1.0, 1.0, 1.0, 0.0) + float4(0.0, 0.0, 0.0, 1.0);
     r1.y = r1.x * -2.0 + 3.0;
     r1.x = r1.x * r1.x;
     r1.x = r1.x * r1.y;
     oC0.w = r0.w * r1.x;
-    r2.w = 1.0;
     r1.x = dot(fSHCoef[0], r2);
     r1.y = dot(fSHCoef[1], r2);
     r1.z = dot(fSHCoef[2], r2);
@@ -87,7 +88,6 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r0.w = r0.w * r2.w;
     r4.xyz = r0.www * sLightParam0.__packed2.xyz;
     r4.xyz = r4.xyz * sLightParam0.__packed2.www;
-    r5 = v3.xyzx * float4(1.0, 1.0, 1.0, 0.0) + float4(0.0, 0.0, 0.0, 1.0);
     r6.x = dot(sLightParam0.fLightRangeMat[0], r5);
     r6.y = dot(sLightParam0.fLightRangeMat[1], r5);
     r6.z = dot(sLightParam0.fLightRangeMat[2], r5);
@@ -149,10 +149,5 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r2.xyz = min(r1.xyz, float3(1.0, 1.0, 1.0));
     r0.xyz = r0.xyz * r2.xyz + r3.xyz;
     r0.xyz = r0.xyz * CBHDRFactor__packed0.xxx;
-    r0.x = rsqrt(r0.x);
-    oC0.x = 1.0 / r0.x;
-    r0.x = rsqrt(r0.y);
-    r0.y = rsqrt(r0.z);
-    oC0.z = 1.0 / r0.y;
-    oC0.y = 1.0 / r0.x;
+    oC0.xyz = sqrt(r0.xyz);
 }

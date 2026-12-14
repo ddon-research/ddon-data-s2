@@ -23,10 +23,7 @@ void main(in float4 v0 : TEXCOORD0, in float2 v1 : TEXCOORD1, out float4 oC0 : C
     r0 = r0 * r1 + fGUIAmbientColor;
     r1.x = dot(r0.xyz, float3(0.2989, 0.5866, 0.1145));
     r2 = lerp(r0, r1.xxxx, fGUISaturationParam);
-    r0.x = rsqrt(r2.x);
-    oC0.x = 1.0 / r0.x;
-    r0.x = rsqrt(r2.y);
-    oC0.y = 1.0 / r0.x;
+    oC0.xy = sqrt(r2.xy);
     r0.x = rsqrt(r2.z);
     oC0.w = r2.w;
     oC0.z = 1.0 / r0.x;

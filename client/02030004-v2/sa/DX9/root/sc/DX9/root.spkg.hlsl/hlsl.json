@@ -2,20 +2,15 @@
  {
   "index": 0,
   "file": "0000_vs_00000000.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 16,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 1,
   "file": "0001_vs_00000360.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 26,
-    "class": "the operands of mul"
+    "instruction": 35,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -59,8 +54,8 @@
   "file": "0006_vs_000021dc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 25,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -79,8 +74,8 @@
   "file": "0008_vs_00003374.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 51,
-    "class": "the operands of mov"
+    "instruction": 61,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -89,8 +84,8 @@
   "file": "0009_vs_000040b0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 38,
-    "class": "the operands of mov"
+    "instruction": 48,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -149,20 +144,15 @@
   "file": "0015_vs_00007160.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 43,
-    "class": "the operands of mov"
+    "instruction": 53,
+    "class": "ifc where the original has breakc"
    }
   }
  },
  {
   "index": 16,
   "file": "0016_vs_00007ef0.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 17,
@@ -174,8 +164,8 @@
   "file": "0018_vs_00008714.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 41,
-    "class": "the operands of mov"
+    "instruction": 51,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -204,8 +194,8 @@
   "file": "0021_vs_0000a720.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 37,
-    "class": "the operands of mov"
+    "instruction": 47,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -314,8 +304,8 @@
   "file": "0033_vs_0000f12c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 17,
+    "class": "the operands of rcp"
    }
   }
  },
@@ -339,8 +329,8 @@
   "file": "0036_vs_00010408.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 53,
-    "class": "the operands of mov"
+    "instruction": 63,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -359,8 +349,8 @@
   "file": "0038_vs_00012090.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 23,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -389,27 +379,22 @@
   "file": "0041_vs_000139ec.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 52,
-    "class": "the operands of mov"
+    "instruction": 62,
+    "class": "ifc where the original has breakc"
    }
   }
  },
  {
   "index": 42,
   "file": "0042_vs_00014730.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 18,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 43,
   "file": "0043_vs_00014ae8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -474,8 +459,8 @@
   "file": "0050_vs_00017a54.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 25,
+    "class": "mad where the original has mul"
    }
   }
  },
@@ -484,8 +469,8 @@
   "file": "0051_vs_00017da0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 24,
+    "class": "the operands of dp3"
    }
   }
  },
@@ -504,8 +489,8 @@
   "file": "0053_vs_00018730.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 28,
-    "class": "the operands of mov"
+    "instruction": 38,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -514,8 +499,8 @@
   "file": "0054_vs_00019244.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 27,
+    "class": "mad where the original has mul"
    }
   }
  },
@@ -532,22 +517,12 @@
  {
   "index": 56,
   "file": "0056_vs_0001a284.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 16,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 57,
   "file": "0057_vs_0001a57c.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 11,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 58,
@@ -602,12 +577,7 @@
  {
   "index": 63,
   "file": "0063_vs_0001c700.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 18,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 64,
@@ -634,8 +604,8 @@
   "file": "0066_vs_0001d544.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 36,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -654,8 +624,8 @@
   "file": "0068_vs_0001e864.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 21,
-    "class": "the operands of mul"
+    "instruction": 30,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -704,8 +674,8 @@
   "file": "0073_vs_00022290.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 15,
-    "class": "the operands of rcp"
+    "instruction": 1,
+    "class": "the operands of def"
    }
   }
  },
@@ -744,8 +714,8 @@
   "file": "0077_vs_00024c0c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 17,
+    "class": "the operands of rcp"
    }
   }
  },
@@ -754,8 +724,8 @@
   "file": "0078_vs_000258b4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 42,
-    "class": "the operands of mul"
+    "instruction": 26,
+    "class": "the operands of mov"
    }
   }
  },
@@ -774,8 +744,8 @@
   "file": "0080_vs_00027070.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 36,
-    "class": "the operands of mov"
+    "instruction": 46,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -794,7 +764,7 @@
   "file": "0082_vs_000280ac.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 3,
     "class": "the operands of def"
    }
   }
@@ -804,7 +774,7 @@
   "file": "0083_vs_000286f8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -869,8 +839,8 @@
   "file": "0090_vs_0002a8d0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 33,
-    "class": "mad where the original has add"
+    "instruction": 40,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -899,8 +869,8 @@
   "file": "0093_vs_0002cd74.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 17,
-    "class": "the operands of rcp"
+    "instruction": 1,
+    "class": "the operands of def"
    }
   }
  },
@@ -929,8 +899,8 @@
   "file": "0096_vs_0002ebc0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 21,
-    "class": "the operands of mul"
+    "instruction": 1,
+    "class": "the operands of def"
    }
   }
  },
@@ -939,8 +909,8 @@
   "file": "0097_vs_0002f6f4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 37,
-    "class": "the operands of mov"
+    "instruction": 47,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -957,12 +927,7 @@
  {
   "index": 99,
   "file": "0099_vs_0003073c.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 15,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 100,
@@ -1047,12 +1012,7 @@
  {
   "index": 109,
   "file": "0109_vs_00034f18.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 11,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 110,
@@ -1099,20 +1059,15 @@
   "file": "0114_vs_00037134.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 22,
+    "class": "the operands of dp3"
    }
   }
  },
  {
   "index": 115,
   "file": "0115_vs_000376c8.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 10,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 116,
@@ -1127,22 +1082,12 @@
  {
   "index": 117,
   "file": "0117_vs_000384f4.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 118,
   "file": "0118_vs_00038910.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 16,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 119,
@@ -1169,8 +1114,8 @@
   "file": "0121_vs_00039ef0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 26,
-    "class": "the operands of mul"
+    "instruction": 1,
+    "class": "the operands of def"
    }
   }
  },
@@ -1179,8 +1124,8 @@
   "file": "0122_vs_0003abbc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 25,
-    "class": "the operands of mul"
+    "instruction": 34,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -1214,8 +1159,8 @@
   "file": "0126_vs_0003c670.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 35,
-    "class": "the operands of mov"
+    "instruction": 0,
+    "class": "the operands of def"
    }
   }
  },
@@ -1224,30 +1169,20 @@
   "file": "0127_vs_0003d1d8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 26,
+    "class": "mad where the original has mul"
    }
   }
  },
  {
   "index": 128,
   "file": "0128_vs_0003d574.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 15,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 129,
   "file": "0129_vs_0003d854.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 18,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 130,
@@ -1304,8 +1239,8 @@
   "file": "0135_vs_0004163c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 35,
-    "class": "the operands of mov"
+    "instruction": 0,
+    "class": "the operands of def"
    }
   }
  },
@@ -1314,8 +1249,8 @@
   "file": "0136_vs_00042208.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 43,
-    "class": "the operands of mov"
+    "instruction": 53,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -1357,20 +1292,15 @@
  {
   "index": 141,
   "file": "0141_vs_00044834.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 20,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 142,
   "file": "0142_vs_00044c08.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 51,
-    "class": "the operands of mov"
+    "instruction": 61,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -1387,12 +1317,7 @@
  {
   "index": 144,
   "file": "0144_vs_00046454.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 11,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 145,
@@ -1407,20 +1332,15 @@
  {
   "index": 146,
   "file": "0146_vs_00046a60.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 147,
   "file": "0147_vs_00046df4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 35,
-    "class": "the operands of mov"
+    "instruction": 45,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -1489,7 +1409,7 @@
   "file": "0154_vs_0004a328.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -1519,8 +1439,8 @@
   "file": "0157_vs_0004c4a8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 52,
-    "class": "the operands of mov"
+    "instruction": 62,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -1529,7 +1449,7 @@
   "file": "0158_vs_0004d1fc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
+    "instruction": 0,
     "class": "the operands of def"
    }
   }
@@ -1539,8 +1459,8 @@
   "file": "0159_vs_0004e130.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 31,
-    "class": "mad where the original has add"
+    "instruction": 38,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -1574,8 +1494,8 @@
   "file": "0163_vs_0004fd3c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 41,
-    "class": "the operands of mov"
+    "instruction": 51,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -1627,12 +1547,7 @@
  {
   "index": 169,
   "file": "0169_vs_000535cc.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 16,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 170,
@@ -1649,8 +1564,8 @@
   "file": "0171_vs_000545dc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 33,
-    "class": "the operands of mov"
+    "instruction": 0,
+    "class": "the operands of def"
    }
   }
  },
@@ -1724,8 +1639,8 @@
   "file": "0179_vs_0005848c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 22,
-    "class": "the operands of mul"
+    "instruction": 31,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -1744,8 +1659,8 @@
   "file": "0181_vs_0005958c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 23,
+    "class": "the operands of dp3"
    }
   }
  },
@@ -1804,8 +1719,8 @@
   "file": "0187_vs_0005cc8c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 22,
-    "class": "the operands of mul"
+    "instruction": 1,
+    "class": "the operands of def"
    }
   }
  },
@@ -1837,30 +1752,20 @@
  {
   "index": 191,
   "file": "0191_vs_0005eb04.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 15,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 192,
   "file": "0192_vs_0005ede4.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 16,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 193,
   "file": "0193_vs_0005f0dc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 35,
-    "class": "the operands of mov"
+    "instruction": 45,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -1899,8 +1804,8 @@
   "file": "0197_vs_000623ec.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 15,
-    "class": "the operands of rcp"
+    "instruction": 1,
+    "class": "the operands of def"
    }
   }
  },
@@ -1917,20 +1822,15 @@
  {
   "index": 199,
   "file": "0199_vs_000635e4.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 18,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 200,
   "file": "0200_vs_0006390c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 38,
-    "class": "the operands of mov"
+    "instruction": 48,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -2004,8 +1904,8 @@
   "file": "0208_vs_00067eec.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 16,
-    "class": "the operands of frc"
+    "instruction": 36,
+    "class": "the operands of mul"
    }
   }
  },
@@ -2062,12 +1962,7 @@
  {
   "index": 214,
   "file": "0214_vs_0006b0e4.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 16,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 215,
@@ -2099,8 +1994,8 @@
   "file": "0218_vs_0006c84c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 44,
-    "class": "the operands of mov"
+    "instruction": 54,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -2109,8 +2004,8 @@
   "file": "0219_vs_0006d410.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 38,
-    "class": "the operands of mov"
+    "instruction": 48,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -2119,8 +2014,8 @@
   "file": "0220_vs_0006e008.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 36,
-    "class": "the operands of mov"
+    "instruction": 46,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -2137,12 +2032,7 @@
  {
   "index": 222,
   "file": "0222_vs_0006f6d8.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 17,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 223,
@@ -2177,12 +2067,7 @@
  {
   "index": 226,
   "file": "0226_vs_00070ebc.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 227,
@@ -2209,8 +2094,8 @@
   "file": "0229_vs_00071c7c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 27,
-    "class": "the operands of mov"
+    "instruction": 37,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -2244,28 +2129,23 @@
   "file": "0233_vs_0007332c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 43,
-    "class": "the operands of mov"
+    "instruction": 53,
+    "class": "ifc where the original has breakc"
    }
   }
  },
  {
   "index": 234,
   "file": "0234_vs_000740bc.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 16,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 235,
   "file": "0235_vs_000743b4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 45,
-    "class": "the operands of mov"
+    "instruction": 55,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -2274,8 +2154,8 @@
   "file": "0236_vs_00074fec.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 17,
+    "class": "the operands of mov"
    }
   }
  },
@@ -2304,8 +2184,8 @@
   "file": "0239_vs_00075d68.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 43,
-    "class": "the operands of mov"
+    "instruction": 53,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -2322,12 +2202,7 @@
  {
   "index": 241,
   "file": "0241_vs_000770f0.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 18,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 242,
@@ -2354,8 +2229,8 @@
   "file": "0244_vs_00078504.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 26,
-    "class": "the operands of mul"
+    "instruction": 1,
+    "class": "the operands of def"
    }
   }
  },
@@ -2364,8 +2239,8 @@
   "file": "0245_vs_000791d0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 44,
-    "class": "the operands of frc"
+    "instruction": 48,
+    "class": "the operands of mul"
    }
   }
  },
@@ -2434,8 +2309,8 @@
   "file": "0252_vs_0007c76c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 21,
-    "class": "the operands of mul"
+    "instruction": 1,
+    "class": "the operands of def"
    }
   }
  },
@@ -2497,12 +2372,7 @@
  {
   "index": 259,
   "file": "0259_vs_0007f3e8.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 260,
@@ -2547,20 +2417,15 @@
  {
   "index": 264,
   "file": "0264_vs_00081790.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 265,
   "file": "0265_vs_00081c14.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 28,
-    "class": "the operands of mov"
+    "instruction": 38,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -2569,8 +2434,8 @@
   "file": "0266_vs_000826c4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 41,
-    "class": "the operands of mov"
+    "instruction": 51,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -2579,7 +2444,7 @@
   "file": "0267_vs_0008342c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -2609,8 +2474,8 @@
   "file": "0270_vs_00084a54.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 31,
-    "class": "mad where the original has add"
+    "instruction": 38,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -2647,12 +2512,7 @@
  {
   "index": 274,
   "file": "0274_vs_000872b8.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 18,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 275,
@@ -2707,12 +2567,7 @@
  {
   "index": 280,
   "file": "0280_vs_0008b5a4.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 16,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 281,
@@ -2747,12 +2602,7 @@
  {
   "index": 284,
   "file": "0284_vs_0008c700.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 17,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 285,
@@ -2779,8 +2629,8 @@
   "file": "0287_vs_0008e080.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 22,
-    "class": "the operands of mul"
+    "instruction": 31,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -2789,8 +2639,8 @@
   "file": "0288_vs_0008ebcc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 10,
-    "class": "the operands of frc"
+    "instruction": 13,
+    "class": "the operands of mov"
    }
   }
  },
@@ -2819,8 +2669,8 @@
   "file": "0291_vs_0008fdd4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 18,
+    "class": "the operands of mov"
    }
   }
  },
@@ -2869,8 +2719,8 @@
   "file": "0296_vs_00091d4c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 22,
-    "class": "the operands of mul"
+    "instruction": 31,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -2914,8 +2764,8 @@
   "file": "0301_vs_000939cc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 16,
+    "class": "the operands of mov"
    }
   }
  },
@@ -2944,8 +2794,8 @@
   "file": "0304_vs_00094834.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 31,
-    "class": "mad where the original has add"
+    "instruction": 38,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -2954,8 +2804,8 @@
   "file": "0305_vs_000953c0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 41,
-    "class": "the operands of mov"
+    "instruction": 51,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -3094,20 +2944,15 @@
   "file": "0319_vs_0009ccf0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 50,
-    "class": "the operands of mov"
+    "instruction": 60,
+    "class": "ifc where the original has breakc"
    }
   }
  },
  {
   "index": 320,
   "file": "0320_vs_0009d9f8.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 18,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 321,
@@ -3124,7 +2969,7 @@
   "file": "0322_vs_0009e26c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 3,
     "class": "the operands of def"
    }
   }
@@ -3169,8 +3014,8 @@
   "file": "0327_vs_0009f8d4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 23,
+    "class": "the operands of dp3"
    }
   }
  },
@@ -3187,12 +3032,7 @@
  {
   "index": 329,
   "file": "0329_vs_000a0654.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 330,
@@ -3217,12 +3057,7 @@
  {
   "index": 332,
   "file": "0332_vs_000a12ac.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 16,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 333,
@@ -3247,12 +3082,7 @@
  {
   "index": 335,
   "file": "0335_vs_000a29a8.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 9,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 336,
@@ -3294,8 +3124,8 @@
   "file": "0340_vs_000a3f64.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 27,
-    "class": "the operands of mov"
+    "instruction": 37,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -3317,12 +3147,7 @@
  {
   "index": 343,
   "file": "0343_vs_000a5b04.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 16,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 344,
@@ -3337,20 +3162,15 @@
  {
   "index": 345,
   "file": "0345_vs_000a67ac.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 19,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 346,
   "file": "0346_vs_000a6c04.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 13,
-    "class": "the operands of rcp"
+    "instruction": 1,
+    "class": "the operands of def"
    }
   }
  },
@@ -3359,8 +3179,8 @@
   "file": "0347_vs_000a77d4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 25,
-    "class": "the operands of mul"
+    "instruction": 34,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -3394,8 +3214,8 @@
   "file": "0351_vs_000a9cec.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 50,
-    "class": "the operands of mov"
+    "instruction": 60,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -3462,12 +3282,7 @@
  {
   "index": 358,
   "file": "0358_vs_000ae8fc.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 16,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 359,
@@ -3494,20 +3309,15 @@
   "file": "0361_vs_000afb74.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 45,
-    "class": "the operands of mov"
+    "instruction": 55,
+    "class": "ifc where the original has breakc"
    }
   }
  },
  {
   "index": 362,
   "file": "0362_vs_000b0748.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 18,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 363,
@@ -3534,8 +3344,8 @@
   "file": "0365_vs_000b1adc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 53,
-    "class": "the operands of mov"
+    "instruction": 63,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -3552,12 +3362,7 @@
  {
   "index": 367,
   "file": "0367_vs_000b2fb4.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 19,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 368,
@@ -3572,12 +3377,7 @@
  {
   "index": 369,
   "file": "0369_vs_000b3798.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 14,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 370,
@@ -3612,12 +3412,7 @@
  {
   "index": 373,
   "file": "0373_vs_000b4fe4.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 374,
@@ -3642,12 +3437,7 @@
  {
   "index": 376,
   "file": "0376_vs_000b6ac0.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 377,
@@ -3664,8 +3454,8 @@
   "file": "0378_vs_000b7710.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 16,
-    "class": "the operands of frc"
+    "instruction": 36,
+    "class": "the operands of mul"
    }
   }
  },
@@ -3684,8 +3474,8 @@
   "file": "0380_vs_000b88d0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 13,
-    "class": "the operands of frc"
+    "instruction": 33,
+    "class": "the operands of mul"
    }
   }
  },
@@ -3704,8 +3494,8 @@
   "file": "0382_vs_000b96cc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 25,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -3754,8 +3544,8 @@
   "file": "0387_vs_000bc3bc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 42,
-    "class": "the operands of mov"
+    "instruction": 0,
+    "class": "the operands of def"
    }
   }
  },
@@ -3799,8 +3589,8 @@
   "file": "0392_vs_000be680.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 38,
-    "class": "the operands of mov"
+    "instruction": 48,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -3829,8 +3619,8 @@
   "file": "0395_vs_000bfb90.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 51,
-    "class": "the operands of mov"
+    "instruction": 61,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -3839,8 +3629,8 @@
   "file": "0396_vs_000c0860.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 38,
-    "class": "the operands of mov"
+    "instruction": 48,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -3859,8 +3649,8 @@
   "file": "0398_vs_000c251c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 50,
-    "class": "the operands of mov"
+    "instruction": 60,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -3877,20 +3667,15 @@
  {
   "index": 400,
   "file": "0400_vs_000c3710.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 18,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 401,
   "file": "0401_vs_000c3a38.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 13,
-    "class": "the operands of frc"
+    "instruction": 33,
+    "class": "the operands of mul"
    }
   }
  },
@@ -3909,7 +3694,7 @@
   "file": "0403_vs_000c49b8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 3,
     "class": "the operands of def"
    }
   }
@@ -3917,20 +3702,15 @@
  {
   "index": 404,
   "file": "0404_vs_000c4fec.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 18,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 405,
   "file": "0405_vs_000c5314.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 24,
+    "class": "the operands of dp3"
    }
   }
  },
@@ -3969,8 +3749,8 @@
   "file": "0409_vs_000c712c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 35,
-    "class": "the operands of mov"
+    "instruction": 0,
+    "class": "the operands of def"
    }
   }
  },
@@ -4039,8 +3819,8 @@
   "file": "0416_vs_000cb380.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 22,
-    "class": "the operands of mul"
+    "instruction": 31,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -4069,8 +3849,8 @@
   "file": "0419_vs_000ccda4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 22,
+    "class": "the operands of dp3"
    }
   }
  },
@@ -4079,28 +3859,23 @@
   "file": "0420_vs_000cd2a8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 45,
-    "class": "the operands of mov"
+    "instruction": 55,
+    "class": "ifc where the original has breakc"
    }
   }
  },
  {
   "index": 421,
   "file": "0421_vs_000cdee0.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 16,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 422,
   "file": "0422_vs_000ce1d8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 38,
-    "class": "the operands of mov"
+    "instruction": 48,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -4109,8 +3884,8 @@
   "file": "0423_vs_000ceea0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 54,
-    "class": "the operands of mov"
+    "instruction": 64,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -4119,28 +3894,23 @@
   "file": "0424_vs_000cfc1c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 35,
-    "class": "the operands of mov"
+    "instruction": 45,
+    "class": "ifc where the original has breakc"
    }
   }
  },
  {
   "index": 425,
   "file": "0425_vs_000d0844.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 20,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 426,
   "file": "0426_vs_000d0c18.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 17,
-    "class": "the operands of rcp"
+    "instruction": 1,
+    "class": "the operands of def"
    }
   }
  },
@@ -4174,28 +3944,23 @@
   "file": "0430_vs_000d259c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 51,
-    "class": "the operands of mov"
+    "instruction": 61,
+    "class": "ifc where the original has breakc"
    }
   }
  },
  {
   "index": 431,
   "file": "0431_vs_000d32d8.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 16,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 432,
   "file": "0432_vs_000d35c4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 25,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -4214,8 +3979,8 @@
   "file": "0434_vs_000d48d0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 44,
-    "class": "the operands of mov"
+    "instruction": 54,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -4224,8 +3989,8 @@
   "file": "0435_vs_000d5494.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 23,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -4264,8 +4029,8 @@
   "file": "0439_vs_000d7eb4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 21,
-    "class": "the operands of mul"
+    "instruction": 1,
+    "class": "the operands of def"
    }
   }
  },
@@ -4282,12 +4047,7 @@
  {
   "index": 441,
   "file": "0441_vs_000d9180.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 442,
@@ -4304,8 +4064,8 @@
   "file": "0443_vs_000d9c90.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 43,
-    "class": "the operands of mov"
+    "instruction": 53,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -4314,7 +4074,7 @@
   "file": "0444_vs_000daa8c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -4394,8 +4154,8 @@
   "file": "0452_vs_000df2a8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 35,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -4444,28 +4204,23 @@
   "file": "0457_vs_000e24b0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 11,
-    "class": "the operands of frc"
+    "instruction": 14,
+    "class": "the operands of mov"
    }
   }
  },
  {
   "index": 458,
   "file": "0458_vs_000e285c.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 14,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 459,
   "file": "0459_vs_000e2b80.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 26,
-    "class": "the operands of mov"
+    "instruction": 36,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -4504,7 +4259,7 @@
   "file": "0463_vs_000e4e3c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -4524,8 +4279,8 @@
   "file": "0465_vs_000e59a4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 43,
-    "class": "the operands of mov"
+    "instruction": 53,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -4554,8 +4309,8 @@
   "file": "0468_vs_000e7958.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 41,
-    "class": "the operands of mov"
+    "instruction": 51,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -4574,8 +4329,8 @@
   "file": "0470_vs_000e8ba0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 21,
-    "class": "the operands of mul"
+    "instruction": 30,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -4594,8 +4349,8 @@
   "file": "0472_vs_000e9c00.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 23,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -4614,8 +4369,8 @@
   "file": "0474_vs_000eab48.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 36,
-    "class": "the operands of mov"
+    "instruction": 46,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -4667,20 +4422,15 @@
  {
   "index": 480,
   "file": "0480_vs_000ee008.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 481,
   "file": "0481_vs_000ee3c4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 7,
-    "class": "the operands of frc"
+    "instruction": 10,
+    "class": "the operands of mov"
    }
   }
  },
@@ -4784,8 +4534,8 @@
   "file": "0492_vs_000f2e94.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 17,
-    "class": "the operands of mul"
+    "instruction": 1,
+    "class": "the operands of def"
    }
   }
  },
@@ -4794,8 +4544,8 @@
   "file": "0493_vs_000f38f0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 26,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -4804,8 +4554,8 @@
   "file": "0494_vs_000f43c4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 41,
-    "class": "the operands of frc"
+    "instruction": 45,
+    "class": "the operands of mul"
    }
   }
  },
@@ -4884,8 +4634,8 @@
   "file": "0502_vs_000f76fc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 42,
-    "class": "the operands of mov"
+    "instruction": 52,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -4934,8 +4684,8 @@
   "file": "0507_vs_000f99fc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 41,
-    "class": "the operands of mov"
+    "instruction": 51,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -4962,12 +4712,7 @@
  {
   "index": 510,
   "file": "0510_vs_000faf20.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 511,
@@ -5024,8 +4769,8 @@
   "file": "0516_vs_000fd540.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 38,
-    "class": "the operands of mov"
+    "instruction": 48,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -5034,8 +4779,8 @@
   "file": "0517_vs_000fe19c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 32,
-    "class": "the operands of mov"
+    "instruction": 42,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -5082,12 +4827,7 @@
  {
   "index": 522,
   "file": "0522_vs_001007a8.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 19,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 523,
@@ -5134,8 +4874,8 @@
   "file": "0527_vs_00102308.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 23,
+    "class": "the operands of dp3"
    }
   }
  },
@@ -5184,8 +4924,8 @@
   "file": "0532_vs_00104ed8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 46,
-    "class": "the operands of mov"
+    "instruction": 56,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -5204,20 +4944,15 @@
   "file": "0534_vs_0010660c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 15,
-    "class": "the operands of rcp"
+    "instruction": 1,
+    "class": "the operands of def"
    }
   }
  },
  {
   "index": 535,
   "file": "0535_vs_00107200.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 16,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 536,
@@ -5262,20 +4997,15 @@
  {
   "index": 540,
   "file": "0540_vs_001088fc.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 19,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 541,
   "file": "0541_vs_00108cb8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 44,
-    "class": "the operands of mov"
+    "instruction": 54,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -5289,7 +5019,7 @@
   "file": "0543_vs_00109b6c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -5299,8 +5029,8 @@
   "file": "0544_vs_0010a338.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 39,
-    "class": "the operands of mov"
+    "instruction": 49,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -5319,8 +5049,8 @@
   "file": "0546_vs_0010b5dc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 37,
-    "class": "the operands of mov"
+    "instruction": 47,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -5339,8 +5069,8 @@
   "file": "0548_vs_0010cc14.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 40,
-    "class": "the operands of mov"
+    "instruction": 50,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -5369,8 +5099,8 @@
   "file": "0551_vs_0010ec64.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 36,
-    "class": "the operands of mov"
+    "instruction": 46,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -5384,8 +5114,8 @@
   "file": "0553_vs_0010fc04.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 40,
-    "class": "the operands of mov"
+    "instruction": 50,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -5394,8 +5124,8 @@
   "file": "0554_vs_001108e8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 42,
-    "class": "the operands of mov"
+    "instruction": 52,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -5414,8 +5144,8 @@
   "file": "0556_vs_001122c4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 11,
-    "class": "the operands of frc"
+    "instruction": 14,
+    "class": "the operands of mov"
    }
   }
  },
@@ -5424,8 +5154,8 @@
   "file": "0557_vs_001126e8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 27,
-    "class": "the operands of mov"
+    "instruction": 37,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -5457,12 +5187,7 @@
  {
   "index": 561,
   "file": "0561_vs_0011486c.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 18,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 562,
@@ -5499,8 +5224,8 @@
   "file": "0565_vs_00115c28.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 42,
-    "class": "the operands of mov"
+    "instruction": 52,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -5509,8 +5234,8 @@
   "file": "0566_vs_00116934.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 38,
-    "class": "the operands of mov"
+    "instruction": 48,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -5529,8 +5254,8 @@
   "file": "0568_vs_001179a0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 45,
-    "class": "the operands of mov"
+    "instruction": 55,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -5539,7 +5264,7 @@
   "file": "0569_vs_00118574.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -5549,8 +5274,8 @@
   "file": "0570_vs_00118d10.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 17,
+    "class": "the operands of rcp"
    }
   }
  },
@@ -5569,8 +5294,8 @@
   "file": "0572_vs_00119ea4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 41,
-    "class": "the operands of mov"
+    "instruction": 51,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -5589,8 +5314,8 @@
   "file": "0574_vs_0011b048.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 22,
+    "class": "the operands of dp3"
    }
   }
  },
@@ -5599,20 +5324,15 @@
   "file": "0575_vs_0011b560.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 42,
-    "class": "the operands of mov"
+    "instruction": 52,
+    "class": "ifc where the original has breakc"
    }
   }
  },
  {
   "index": 576,
   "file": "0576_vs_0011c2d8.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 577,
@@ -5669,8 +5389,8 @@
   "file": "0582_vs_0011f6b8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 32,
-    "class": "the operands of mov"
+    "instruction": 42,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -5699,8 +5419,8 @@
   "file": "0585_vs_00120ae8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 13,
+    "class": "the operands of rcp"
    }
   }
  },
@@ -5709,8 +5429,8 @@
   "file": "0586_vs_00121680.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 34,
-    "class": "the operands of mov"
+    "instruction": 44,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -5734,8 +5454,8 @@
   "file": "0589_vs_0012290c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 24,
-    "class": "the operands of mul"
+    "instruction": 33,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -5744,8 +5464,8 @@
   "file": "0590_vs_001234b8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 39,
-    "class": "the operands of mov"
+    "instruction": 49,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -5784,8 +5504,8 @@
   "file": "0594_vs_001263f0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 34,
-    "class": "the operands of frc"
+    "instruction": 38,
+    "class": "the operands of mul"
    }
   }
  },
@@ -5804,8 +5524,8 @@
   "file": "0596_vs_00127050.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 42,
-    "class": "the operands of mov"
+    "instruction": 52,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -5839,8 +5559,8 @@
   "file": "0600_vs_00128c30.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 41,
-    "class": "the operands of mov"
+    "instruction": 51,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -5879,8 +5599,8 @@
   "file": "0604_vs_0012abc4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 23,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -5889,8 +5609,8 @@
   "file": "0605_vs_0012b5bc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 39,
-    "class": "the operands of mov"
+    "instruction": 49,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -5909,8 +5629,8 @@
   "file": "0607_vs_0012c5f0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 32,
-    "class": "the operands of mov"
+    "instruction": 42,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -5957,12 +5677,7 @@
  {
   "index": 613,
   "file": "0613_vs_0012f15c.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 14,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 614,
@@ -6014,8 +5729,8 @@
   "file": "0619_vs_00130c0c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 36,
-    "class": "the operands of mov"
+    "instruction": 46,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -6044,8 +5759,8 @@
   "file": "0622_vs_00133868.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 35,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -6064,8 +5779,8 @@
   "file": "0624_vs_00134a24.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 36,
-    "class": "the operands of mov"
+    "instruction": 46,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -6104,8 +5819,8 @@
   "file": "0628_vs_00136ecc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 28,
-    "class": "the operands of mov"
+    "instruction": 38,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -6142,12 +5857,7 @@
  {
   "index": 632,
   "file": "0632_vs_00138d68.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 633,
@@ -6164,8 +5874,8 @@
   "file": "0634_vs_00139680.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 42,
-    "class": "the operands of mov"
+    "instruction": 52,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -6184,20 +5894,15 @@
   "file": "0636_vs_0013ae4c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 44,
-    "class": "the operands of mov"
+    "instruction": 54,
+    "class": "ifc where the original has breakc"
    }
   }
  },
  {
   "index": 637,
   "file": "0637_vs_0013ba10.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 19,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 638,
@@ -6224,8 +5929,8 @@
   "file": "0640_vs_0013d1f4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 43,
-    "class": "the operands of mov"
+    "instruction": 53,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -6249,8 +5954,8 @@
   "file": "0643_vs_0013eadc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 36,
-    "class": "the operands of mov"
+    "instruction": 46,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -6299,8 +6004,8 @@
   "file": "0648_vs_00141010.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 22,
-    "class": "the operands of mul"
+    "instruction": 1,
+    "class": "the operands of def"
    }
   }
  },
@@ -6349,8 +6054,8 @@
   "file": "0653_vs_001433d0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 27,
-    "class": "the operands of mul"
+    "instruction": 36,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -6359,8 +6064,8 @@
   "file": "0654_vs_001440b4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 23,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -6369,7 +6074,7 @@
   "file": "0655_vs_00144b24.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 3,
     "class": "the operands of def"
    }
   }
@@ -6389,8 +6094,8 @@
   "file": "0657_vs_00145ce4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 14,
+    "class": "the operands of rcp"
    }
   }
  },
@@ -6419,8 +6124,8 @@
   "file": "0660_vs_00147394.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 16,
+    "class": "the operands of rcp"
    }
   }
  },
@@ -6439,8 +6144,8 @@
   "file": "0662_vs_00148b44.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 26,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -6449,8 +6154,8 @@
   "file": "0663_vs_00149618.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 36,
-    "class": "the operands of mov"
+    "instruction": 46,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -6479,8 +6184,8 @@
   "file": "0666_vs_0014b64c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 25,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -6497,20 +6202,15 @@
  {
   "index": 668,
   "file": "0668_vs_0014cbd4.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 11,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 669,
   "file": "0669_vs_0014ce08.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 36,
-    "class": "the operands of mov"
+    "instruction": 46,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -6519,8 +6219,8 @@
   "file": "0670_vs_0014da44.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 17,
-    "class": "the operands of rcp"
+    "instruction": 1,
+    "class": "the operands of def"
    }
   }
  },
@@ -6529,8 +6229,8 @@
   "file": "0671_vs_0014e6a0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 42,
-    "class": "the operands of mov"
+    "instruction": 52,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -6549,8 +6249,8 @@
   "file": "0673_vs_0014f934.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 17,
-    "class": "the operands of rcp"
+    "instruction": 1,
+    "class": "the operands of def"
    }
   }
  },
@@ -6579,8 +6279,8 @@
   "file": "0676_vs_00151e0c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 15,
+    "class": "the operands of rcp"
    }
   }
  },
@@ -6619,8 +6319,8 @@
   "file": "0681_vs_00154124.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 35,
-    "class": "the operands of mov"
+    "instruction": 0,
+    "class": "the operands of def"
    }
   }
  },
@@ -6632,12 +6332,7 @@
  {
   "index": 683,
   "file": "0683_vs_00154e64.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 16,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 684,
@@ -6679,8 +6374,8 @@
   "file": "0688_vs_001568a0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 13,
+    "class": "the operands of mul"
    }
   }
  },
@@ -6719,8 +6414,8 @@
   "file": "0692_vs_00159248.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 20,
+    "class": "the operands of dp3"
    }
   }
  },
@@ -6729,8 +6424,8 @@
   "file": "0693_vs_00159724.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 40,
-    "class": "the operands of mov"
+    "instruction": 50,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -6794,8 +6489,8 @@
   "file": "0700_vs_0015cdd4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 25,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -6844,8 +6539,8 @@
   "file": "0705_vs_0015ece8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 41,
-    "class": "the operands of frc"
+    "instruction": 45,
+    "class": "the operands of mul"
    }
   }
  },
@@ -6874,7 +6569,7 @@
   "file": "0708_vs_00160394.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 2,
     "class": "the operands of def"
    }
   }
@@ -6884,8 +6579,8 @@
   "file": "0709_vs_00161aac.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 23,
-    "class": "the operands of mov"
+    "instruction": 33,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -6909,20 +6604,15 @@
   "file": "0712_vs_001635c0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 21,
-    "class": "the operands of mul"
+    "instruction": 1,
+    "class": "the operands of def"
    }
   }
  },
  {
   "index": 713,
   "file": "0713_vs_001640f4.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 18,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 714,
@@ -7009,8 +6699,8 @@
   "file": "0722_vs_001699f0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 40,
-    "class": "the operands of mov"
+    "instruction": 50,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -7029,8 +6719,8 @@
   "file": "0724_vs_0016ab5c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 32,
-    "class": "the operands of mov"
+    "instruction": 42,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -7054,8 +6744,8 @@
   "file": "0727_vs_0016bb24.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 17,
+    "class": "the operands of mov"
    }
   }
  },
@@ -7064,8 +6754,8 @@
   "file": "0728_vs_0016bf70.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 17,
-    "class": "the operands of mul"
+    "instruction": 26,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -7114,8 +6804,8 @@
   "file": "0733_vs_0016e4ac.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 34,
-    "class": "the operands of mov"
+    "instruction": 44,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -7134,8 +6824,8 @@
   "file": "0735_vs_0016f4dc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 40,
-    "class": "the operands of mov"
+    "instruction": 50,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -7164,8 +6854,8 @@
   "file": "0738_vs_00171344.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 25,
-    "class": "the operands of mul"
+    "instruction": 34,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -7202,12 +6892,7 @@
  {
   "index": 742,
   "file": "0742_vs_0017396c.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 18,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 743,
@@ -7229,8 +6914,8 @@
   "file": "0745_vs_00174710.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 31,
-    "class": "mad where the original has add"
+    "instruction": 38,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -7239,8 +6924,8 @@
   "file": "0746_vs_00175314.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 43,
-    "class": "the operands of mov"
+    "instruction": 53,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -7259,8 +6944,8 @@
   "file": "0748_vs_001773e0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 28,
-    "class": "the operands of mov"
+    "instruction": 38,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -7269,8 +6954,8 @@
   "file": "0749_vs_00177e90.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 17,
-    "class": "the operands of rcp"
+    "instruction": 1,
+    "class": "the operands of def"
    }
   }
  },
@@ -7279,8 +6964,8 @@
   "file": "0750_vs_00178a8c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 50,
-    "class": "the operands of mov"
+    "instruction": 60,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -7339,8 +7024,8 @@
   "file": "0756_vs_0017ba3c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 9,
-    "class": "the operands of mul"
+    "instruction": 12,
+    "class": "mul where the original has mov"
    }
   }
  },
@@ -7374,8 +7059,8 @@
   "file": "0760_vs_0017cf84.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 41,
-    "class": "the operands of mov"
+    "instruction": 51,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -7414,8 +7099,8 @@
   "file": "0764_vs_00180f3c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 34,
-    "class": "the operands of mov"
+    "instruction": 44,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -7454,8 +7139,8 @@
   "file": "0768_vs_00183224.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 40,
-    "class": "the operands of mov"
+    "instruction": 50,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -7472,12 +7157,7 @@
  {
   "index": 770,
   "file": "0770_vs_00184268.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 17,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 771,
@@ -7504,8 +7184,8 @@
   "file": "0773_vs_00185eac.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 36,
-    "class": "the operands of mov"
+    "instruction": 46,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -7532,20 +7212,15 @@
  {
   "index": 776,
   "file": "0776_vs_00187ccc.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 15,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 777,
   "file": "0777_vs_00187fa0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 8,
-    "class": "the operands of frc"
+    "instruction": 11,
+    "class": "the operands of mov"
    }
   }
  },
@@ -7564,8 +7239,8 @@
   "file": "0779_vs_00188ea0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 24,
-    "class": "the operands of mul"
+    "instruction": 33,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -7574,8 +7249,8 @@
   "file": "0780_vs_00189b28.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 16,
-    "class": "the operands of rcp"
+    "instruction": 1,
+    "class": "the operands of def"
    }
   }
  },
@@ -7624,8 +7299,8 @@
   "file": "0785_vs_0018c038.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 21,
+    "class": "the operands of dp3"
    }
   }
  },
@@ -7664,8 +7339,8 @@
   "file": "0789_vs_0018d8a4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 25,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -7704,8 +7379,8 @@
   "file": "0793_vs_0018f394.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 52,
-    "class": "the operands of mov"
+    "instruction": 62,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -7724,7 +7399,7 @@
   "file": "0795_vs_001901e0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 3,
     "class": "the operands of def"
    }
   }
@@ -7734,7 +7409,7 @@
   "file": "0796_vs_00190958.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -7764,8 +7439,8 @@
   "file": "0799_vs_001925f0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 22,
+    "class": "the operands of dp3"
    }
   }
  },
@@ -7774,8 +7449,8 @@
   "file": "0800_vs_00192b08.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 22,
+    "class": "the operands of dp3"
    }
   }
  },
@@ -7784,8 +7459,8 @@
   "file": "0801_vs_0019309c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 23,
-    "class": "the operands of mov"
+    "instruction": 33,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -7864,8 +7539,8 @@
   "file": "0809_vs_001977b4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 17,
+    "class": "the operands of mov"
    }
   }
  },
@@ -7904,8 +7579,8 @@
   "file": "0813_vs_00199760.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 35,
-    "class": "the operands of mov"
+    "instruction": 45,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -7959,8 +7634,8 @@
   "file": "0819_vs_0019c4b4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 8,
-    "class": "the operands of frc"
+    "instruction": 11,
+    "class": "the operands of mov"
    }
   }
  },
@@ -8024,20 +7699,15 @@
   "file": "0826_vs_0019f804.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 22,
-    "class": "the operands of mul"
+    "instruction": 1,
+    "class": "the operands of def"
    }
   }
  },
  {
   "index": 827,
   "file": "0827_vs_001a0350.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 18,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 828,
@@ -8074,8 +7744,8 @@
   "file": "0831_vs_001a1b0c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 13,
+    "class": "the operands of rcp"
    }
   }
  },
@@ -8134,28 +7804,23 @@
   "file": "0838_vs_001a4420.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 32,
-    "class": "the operands of mov"
+    "instruction": 42,
+    "class": "ifc where the original has breakc"
    }
   }
  },
  {
   "index": 839,
   "file": "0839_vs_001a4f88.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 17,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 840,
   "file": "0840_vs_001a5298.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 43,
-    "class": "the operands of mov"
+    "instruction": 53,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -8214,8 +7879,8 @@
   "file": "0846_vs_001a8644.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 26,
-    "class": "the operands of mul"
+    "instruction": 35,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -8224,8 +7889,8 @@
   "file": "0847_vs_001a922c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 39,
-    "class": "the operands of mov"
+    "instruction": 49,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -8339,8 +8004,8 @@
   "file": "0859_vs_001ae9c8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 39,
-    "class": "the operands of mov"
+    "instruction": 49,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -8354,8 +8019,8 @@
   "file": "0861_vs_001af8a0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 27,
-    "class": "the operands of mul"
+    "instruction": 1,
+    "class": "the operands of def"
    }
   }
  },
@@ -8424,8 +8089,8 @@
   "file": "0868_vs_001b379c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 28,
-    "class": "the operands of mov"
+    "instruction": 38,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -8444,28 +8109,23 @@
   "file": "0870_vs_001b48cc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 16,
+    "class": "the operands of rcp"
    }
   }
  },
  {
   "index": 871,
   "file": "0871_vs_001b549c.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 872,
   "file": "0872_vs_001b5890.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 43,
-    "class": "the operands of mov"
+    "instruction": 0,
+    "class": "the operands of def"
    }
   }
  },
@@ -8512,12 +8172,7 @@
  {
   "index": 877,
   "file": "0877_vs_001b8c90.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 19,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 878,
@@ -8544,7 +8199,7 @@
   "file": "0880_vs_001ba21c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -8562,20 +8217,15 @@
  {
   "index": 882,
   "file": "0882_vs_001bae44.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 16,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 883,
   "file": "0883_vs_001bb130.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 43,
-    "class": "the operands of mov"
+    "instruction": 53,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -8664,8 +8314,8 @@
   "file": "0892_vs_001bf518.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 28,
-    "class": "the operands of mov"
+    "instruction": 38,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -8684,8 +8334,8 @@
   "file": "0894_vs_001c0584.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 36,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -8714,8 +8364,8 @@
   "file": "0897_vs_001c28c4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 37,
-    "class": "the operands of mov"
+    "instruction": 47,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -8744,7 +8394,7 @@
   "file": "0900_vs_001c4494.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -8764,8 +8414,8 @@
   "file": "0902_vs_001c4e68.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 34,
-    "class": "the operands of mov"
+    "instruction": 44,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -8774,8 +8424,8 @@
   "file": "0903_vs_001c5a0c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 13,
+    "class": "the operands of rcp"
    }
   }
  },
@@ -8792,12 +8442,7 @@
  {
   "index": 905,
   "file": "0905_vs_001c6a0c.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 19,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 906,
@@ -8879,8 +8524,8 @@
   "file": "0914_vs_001cb3a8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 36,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -8909,8 +8554,8 @@
   "file": "0917_vs_001cddbc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 10,
-    "class": "the operands of frc"
+    "instruction": 13,
+    "class": "the operands of mov"
    }
   }
  },
@@ -8994,8 +8639,8 @@
   "file": "0926_vs_001d20a0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 14,
+    "class": "the operands of rcp"
    }
   }
  },
@@ -9044,8 +8689,8 @@
   "file": "0931_vs_001d45ac.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 38,
-    "class": "the operands of mov"
+    "instruction": 48,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -9079,8 +8724,8 @@
   "file": "0935_vs_001d67a0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 42,
-    "class": "the operands of mov"
+    "instruction": 0,
+    "class": "the operands of def"
    }
   }
  },
@@ -9139,8 +8784,8 @@
   "file": "0941_vs_001d9c04.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 25,
-    "class": "the operands of mul"
+    "instruction": 34,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -9159,8 +8804,8 @@
   "file": "0943_vs_001db31c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 26,
-    "class": "the operands of mul"
+    "instruction": 35,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -9179,8 +8824,8 @@
   "file": "0945_vs_001dc31c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 36,
-    "class": "the operands of mov"
+    "instruction": 46,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -9189,8 +8834,8 @@
   "file": "0946_vs_001dcf3c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 44,
-    "class": "the operands of mov"
+    "instruction": 54,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -9384,8 +9029,8 @@
   "file": "0967_vs_001e9838.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 48,
-    "class": "the operands of mov"
+    "instruction": 58,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -9424,20 +9069,15 @@
   "file": "0971_vs_001ec9c4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 37,
-    "class": "the operands of mov"
+    "instruction": 47,
+    "class": "ifc where the original has breakc"
    }
   }
  },
  {
   "index": 972,
   "file": "0972_vs_001ed618.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 19,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 973,
@@ -9469,8 +9109,8 @@
   "file": "0976_vs_001eedd0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 23,
-    "class": "the operands of mul"
+    "instruction": 32,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -9489,8 +9129,8 @@
   "file": "0978_vs_001efdc4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 22,
-    "class": "the operands of mul"
+    "instruction": 31,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -9542,22 +9182,12 @@
  {
   "index": 984,
   "file": "0984_vs_001f2b7c.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 985,
   "file": "0985_vs_001f2f10.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 19,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 986,
@@ -9584,8 +9214,8 @@
   "file": "0988_vs_001f4300.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 35,
-    "class": "the operands of mov"
+    "instruction": 45,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -9594,8 +9224,8 @@
   "file": "0989_vs_001f4ebc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 27,
-    "class": "the operands of mov"
+    "instruction": 37,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -9654,8 +9284,8 @@
   "file": "0995_vs_001f8260.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 17,
+    "class": "the operands of rcp"
    }
   }
  },
@@ -9672,12 +9302,7 @@
  {
   "index": 997,
   "file": "0997_vs_001f93dc.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 35,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 998,
@@ -9694,8 +9319,8 @@
   "file": "0999_vs_001fa1d8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 27,
-    "class": "the operands of mul"
+    "instruction": 36,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -9719,8 +9344,8 @@
   "file": "1002_vs_001fbd7c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 16,
-    "class": "the operands of frc"
+    "instruction": 36,
+    "class": "the operands of mul"
    }
   }
  },
@@ -9799,8 +9424,8 @@
   "file": "1010_vs_001ff954.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 16,
-    "class": "the operands of rcp"
+    "instruction": 1,
+    "class": "the operands of def"
    }
   }
  },
@@ -9819,8 +9444,8 @@
   "file": "1012_vs_0020101c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 17,
+    "class": "the operands of mov"
    }
   }
  },
@@ -9829,8 +9454,8 @@
   "file": "1013_vs_00201490.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 22,
-    "class": "the operands of mul"
+    "instruction": 1,
+    "class": "the operands of def"
    }
   }
  },
@@ -9847,20 +9472,15 @@
  {
   "index": 1015,
   "file": "1015_vs_00202838.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 17,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 1016,
   "file": "1016_vs_00202b3c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 32,
-    "class": "the operands of mov"
+    "instruction": 42,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -9894,8 +9514,8 @@
   "file": "1020_vs_00205408.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 7,
-    "class": "the operands of frc"
+    "instruction": 10,
+    "class": "the operands of mov"
    }
   }
  },
@@ -9957,12 +9577,7 @@
  {
   "index": 1027,
   "file": "1027_vs_00208938.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 1028,
@@ -9979,8 +9594,8 @@
   "file": "1029_vs_002093dc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 37,
-    "class": "the operands of mov"
+    "instruction": 47,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -10009,8 +9624,8 @@
   "file": "1032_vs_0020a8e4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 24,
-    "class": "the operands of mul"
+    "instruction": 33,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -10064,8 +9679,8 @@
   "file": "1038_vs_0020d94c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 46,
-    "class": "the operands of mov"
+    "instruction": 56,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -10084,8 +9699,8 @@
   "file": "1040_vs_0020e9d0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 36,
-    "class": "the operands of mov"
+    "instruction": 46,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -10114,8 +9729,8 @@
   "file": "1043_vs_00210ca0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 43,
-    "class": "the operands of mov"
+    "instruction": 53,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -10144,8 +9759,8 @@
   "file": "1046_vs_00212a9c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 13,
+    "class": "the operands of rcp"
    }
   }
  },
@@ -10154,8 +9769,8 @@
   "file": "1047_vs_002135cc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 36,
-    "class": "the operands of mov"
+    "instruction": 46,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -10174,8 +9789,8 @@
   "file": "1049_vs_00214f7c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 23,
-    "class": "the operands of mov"
+    "instruction": 33,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -10194,8 +9809,8 @@
   "file": "1051_vs_00215fac.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 28,
-    "class": "the operands of mov"
+    "instruction": 38,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -10204,8 +9819,8 @@
   "file": "1052_vs_00216ac0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 17,
-    "class": "the operands of rcp"
+    "instruction": 1,
+    "class": "the operands of def"
    }
   }
  },
@@ -10244,8 +9859,8 @@
   "file": "1056_vs_002186d8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 24,
+    "class": "the operands of dp3"
    }
   }
  },
@@ -10254,8 +9869,8 @@
   "file": "1057_vs_00218c18.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 21,
+    "class": "the operands of dp3"
    }
   }
  },
@@ -10274,7 +9889,7 @@
   "file": "1059_vs_00219564.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -10284,7 +9899,7 @@
   "file": "1060_vs_00219bd8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -10304,8 +9919,8 @@
   "file": "1062_vs_0021ac8c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 7,
-    "class": "the operands of frc"
+    "instruction": 10,
+    "class": "the operands of mov"
    }
   }
  },
@@ -10332,22 +9947,12 @@
  {
   "index": 1065,
   "file": "1065_vs_0021c714.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 16,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 1066,
   "file": "1066_vs_0021ca00.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 19,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 1067,
@@ -10357,12 +9962,7 @@
  {
   "index": 1068,
   "file": "1068_vs_0021d06c.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 15,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 1069,
@@ -10389,8 +9989,8 @@
   "file": "1071_vs_0021e2cc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 25,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -10439,8 +10039,8 @@
   "file": "1076_vs_00220b24.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 38,
-    "class": "the operands of mov"
+    "instruction": 48,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -10449,8 +10049,8 @@
   "file": "1077_vs_002217cc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 36,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -10479,28 +10079,23 @@
   "file": "1080_vs_00223744.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 39,
-    "class": "the operands of mov"
+    "instruction": 49,
+    "class": "ifc where the original has breakc"
    }
   }
  },
  {
   "index": 1081,
   "file": "1081_vs_00224290.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 18,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 1082,
   "file": "1082_vs_00224620.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 40,
-    "class": "the operands of mov"
+    "instruction": 0,
+    "class": "the operands of def"
    }
   }
  },
@@ -10519,7 +10114,7 @@
   "file": "1084_vs_00225f60.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 3,
     "class": "the operands of def"
    }
   }
@@ -10529,8 +10124,8 @@
   "file": "1085_vs_00226408.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 15,
+    "class": "the operands of rcp"
    }
   }
  },
@@ -10569,8 +10164,8 @@
   "file": "1089_vs_00228594.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 34,
-    "class": "mad where the original has add"
+    "instruction": 41,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -10579,8 +10174,8 @@
   "file": "1090_vs_00229288.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 17,
+    "class": "the operands of rcp"
    }
   }
  },
@@ -10599,8 +10194,8 @@
   "file": "1092_vs_0022a694.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 32,
-    "class": "the operands of mov"
+    "instruction": 42,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -10619,8 +10214,8 @@
   "file": "1094_vs_0022b6bc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 32,
-    "class": "the operands of mov"
+    "instruction": 42,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -10647,29 +10242,19 @@
  {
   "index": 1097,
   "file": "1097_vs_0022caf8.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 1098,
   "file": "1098_vs_0022cf2c.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 1099,
   "file": "1099_vs_0022d360.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -10679,8 +10264,8 @@
   "file": "1100_vs_0022d96c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 13,
-    "class": "the operands of rcp"
+    "instruction": 1,
+    "class": "the operands of def"
    }
   }
  },
@@ -10729,8 +10314,8 @@
   "file": "1105_vs_0022fe00.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 21,
+    "class": "the operands of dp3"
    }
   }
  },
@@ -10769,8 +10354,8 @@
   "file": "1109_vs_00231bc0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 27,
-    "class": "the operands of mul"
+    "instruction": 1,
+    "class": "the operands of def"
    }
   }
  },
@@ -10824,8 +10409,8 @@
   "file": "1115_vs_002349a8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 25,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -10864,8 +10449,8 @@
   "file": "1119_vs_0023687c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 17,
-    "class": "the operands of mul"
+    "instruction": 26,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -10954,8 +10539,8 @@
   "file": "1129_vs_0023a638.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 18,
+    "class": "the operands of mov"
    }
   }
  },
@@ -10974,8 +10559,8 @@
   "file": "1131_vs_0023b140.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 36,
-    "class": "the operands of mov"
+    "instruction": 46,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -11024,8 +10609,8 @@
   "file": "1136_vs_0023e7ac.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 52,
-    "class": "the operands of mov"
+    "instruction": 62,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -11044,8 +10629,8 @@
   "file": "1138_vs_0023fb50.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 51,
-    "class": "the operands of mov"
+    "instruction": 61,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -11064,8 +10649,8 @@
   "file": "1140_vs_00240e14.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 41,
-    "class": "the operands of mov"
+    "instruction": 51,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -11079,8 +10664,8 @@
   "file": "1142_vs_00241da4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 44,
-    "class": "the operands of frc"
+    "instruction": 48,
+    "class": "the operands of mul"
    }
   }
  },
@@ -11089,8 +10674,8 @@
   "file": "1143_vs_002427e8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 20,
-    "class": "the operands of mul"
+    "instruction": 29,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -11104,8 +10689,8 @@
   "file": "1145_vs_00243440.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 43,
-    "class": "the operands of mov"
+    "instruction": 0,
+    "class": "the operands of def"
    }
   }
  },
@@ -11129,8 +10714,8 @@
   "file": "1148_vs_0024603c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 41,
-    "class": "the operands of mov"
+    "instruction": 51,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -11199,8 +10784,8 @@
   "file": "1155_vs_002493c0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 36,
-    "class": "the operands of mov"
+    "instruction": 46,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -11239,7 +10824,7 @@
   "file": "1159_vs_0024bfbc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 3,
     "class": "the operands of def"
    }
   }
@@ -11259,8 +10844,8 @@
   "file": "1161_vs_0024d1c4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 25,
-    "class": "the operands of mul"
+    "instruction": 34,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -11269,20 +10854,15 @@
   "file": "1162_vs_0024dd88.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 25,
-    "class": "the operands of mul"
+    "instruction": 34,
+    "class": "ifc where the original has breakc"
    }
   }
  },
  {
   "index": 1163,
   "file": "1163_vs_0024e9c4.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 1164,
@@ -11299,8 +10879,8 @@
   "file": "1165_vs_0024f9b8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 42,
-    "class": "the operands of mul"
+    "instruction": 26,
+    "class": "the operands of mov"
    }
   }
  },
@@ -11309,8 +10889,8 @@
   "file": "1166_vs_00250570.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 38,
-    "class": "the operands of mov"
+    "instruction": 48,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -11369,7 +10949,7 @@
   "file": "1172_vs_00254434.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 3,
     "class": "the operands of def"
    }
   }
@@ -11389,8 +10969,8 @@
   "file": "1174_vs_0025521c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 37,
-    "class": "the operands of mov"
+    "instruction": 47,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -11409,8 +10989,8 @@
   "file": "1176_vs_002562ec.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 23,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -11439,8 +11019,8 @@
   "file": "1179_vs_00258624.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 17,
+    "class": "the operands of rcp"
    }
   }
  },
@@ -11449,8 +11029,8 @@
   "file": "1180_vs_002592cc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 8,
-    "class": "the operands of frc"
+    "instruction": 11,
+    "class": "the operands of mov"
    }
   }
  },
@@ -11499,8 +11079,8 @@
   "file": "1185_vs_0025b2b8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 22,
-    "class": "the operands of mul"
+    "instruction": 31,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -11529,8 +11109,8 @@
   "file": "1188_vs_0025dab4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 41,
-    "class": "the operands of mov"
+    "instruction": 51,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -11539,8 +11119,8 @@
   "file": "1189_vs_0025e628.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 17,
+    "class": "the operands of rcp"
    }
   }
  },
@@ -11552,12 +11132,7 @@
  {
   "index": 1191,
   "file": "1191_vs_0025f5a0.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 1192,
@@ -11624,8 +11199,8 @@
   "file": "1198_vs_00263b34.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 15,
-    "class": "the operands of rcp"
+    "instruction": 1,
+    "class": "the operands of def"
    }
   }
  },
@@ -11634,8 +11209,8 @@
   "file": "1199_vs_0026470c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 25,
+    "class": "the operands of dp3"
    }
   }
  },
@@ -11654,8 +11229,8 @@
   "file": "1201_vs_00265160.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 49,
-    "class": "the operands of mov"
+    "instruction": 59,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -11769,8 +11344,8 @@
   "file": "1213_vs_00269b64.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 24,
-    "class": "the operands of mul"
+    "instruction": 33,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -11829,8 +11404,8 @@
   "file": "1219_vs_0026d05c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 15,
-    "class": "the operands of frc"
+    "instruction": 35,
+    "class": "the operands of mul"
    }
   }
  },
@@ -11839,8 +11414,8 @@
   "file": "1220_vs_0026d874.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 23,
+    "class": "the operands of dp3"
    }
   }
  },
@@ -11874,8 +11449,8 @@
   "file": "1224_vs_0026efec.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 34,
-    "class": "the operands of mov"
+    "instruction": 44,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -11884,8 +11459,8 @@
   "file": "1225_vs_0026fbf0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 39,
-    "class": "the operands of mov"
+    "instruction": 49,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -11907,12 +11482,7 @@
  {
   "index": 1228,
   "file": "1228_vs_002712c0.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 1229,
@@ -11929,8 +11499,8 @@
   "file": "1230_vs_00271a10.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 26,
-    "class": "the operands of mul"
+    "instruction": 35,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -11969,8 +11539,8 @@
   "file": "1234_vs_002735b8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 17,
-    "class": "the operands of rcp"
+    "instruction": 1,
+    "class": "the operands of def"
    }
   }
  },
@@ -12034,8 +11604,8 @@
   "file": "1241_vs_00276bec.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 19,
+    "class": "the operands of dp3"
    }
   }
  },
@@ -12044,8 +11614,8 @@
   "file": "1242_vs_002770b0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 22,
-    "class": "the operands of mul"
+    "instruction": 31,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -12054,8 +11624,8 @@
   "file": "1243_vs_00277b84.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 13,
+    "class": "the operands of mul"
    }
   }
  },
@@ -12114,8 +11684,8 @@
   "file": "1249_vs_0027acc4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 21,
+    "class": "the operands of dp3"
    }
   }
  },
@@ -12209,8 +11779,8 @@
   "file": "1259_vs_0027fcc0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 42,
-    "class": "the operands of mov"
+    "instruction": 52,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -12219,20 +11789,15 @@
   "file": "1260_vs_00280aac.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 40,
-    "class": "the operands of mov"
+    "instruction": 50,
+    "class": "ifc where the original has breakc"
    }
   }
  },
  {
   "index": 1261,
   "file": "1261_vs_002817fc.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 16,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 1262,
@@ -12289,8 +11854,8 @@
   "file": "1267_vs_002842fc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 16,
+    "class": "the operands of mov"
    }
   }
  },
@@ -12329,8 +11894,8 @@
   "file": "1271_vs_002865e0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 16,
-    "class": "the operands of frc"
+    "instruction": 36,
+    "class": "the operands of mul"
    }
   }
  },
@@ -12424,8 +11989,8 @@
   "file": "1281_vs_0028b21c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 51,
-    "class": "the operands of mov"
+    "instruction": 61,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -12442,12 +12007,7 @@
  {
   "index": 1283,
   "file": "1283_vs_0028c2ec.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 16,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 1284,
@@ -12469,8 +12029,8 @@
   "file": "1286_vs_0028cea8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 32,
-    "class": "the operands of mul"
+    "instruction": 23,
+    "class": "mad where the original has mov"
    }
   }
  },
@@ -12534,8 +12094,8 @@
   "file": "1293_vs_00290294.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 26,
-    "class": "the operands of mul"
+    "instruction": 35,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -12544,8 +12104,8 @@
   "file": "1294_vs_00290ee0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 11,
-    "class": "the operands of frc"
+    "instruction": 14,
+    "class": "the operands of mov"
    }
   }
  },
@@ -12644,8 +12204,8 @@
   "file": "1304_vs_00296440.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 34,
-    "class": "the operands of mov"
+    "instruction": 44,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -12664,8 +12224,8 @@
   "file": "1306_vs_00297aa0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 18,
+    "class": "the operands of mov"
    }
   }
  },
@@ -12674,8 +12234,8 @@
   "file": "1307_vs_00297f38.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 37,
-    "class": "the operands of mov"
+    "instruction": 47,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -12692,12 +12252,7 @@
  {
   "index": 1309,
   "file": "1309_vs_00298f9c.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 17,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 1310,
@@ -12734,7 +12289,7 @@
   "file": "1314_vs_0029a79c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 2,
+    "instruction": 0,
     "class": "the operands of def"
    }
   }
@@ -12742,30 +12297,20 @@
  {
   "index": 1315,
   "file": "1315_vs_0029c080.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 25,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 1316,
   "file": "1316_vs_0029c580.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 16,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 1317,
   "file": "1317_vs_0029c86c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 36,
-    "class": "the operands of mov"
+    "instruction": 46,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -12784,8 +12329,8 @@
   "file": "1319_vs_0029df78.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 34,
-    "class": "the operands of mov"
+    "instruction": 44,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -12794,8 +12339,8 @@
   "file": "1320_vs_0029eb10.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 39,
-    "class": "the operands of mov"
+    "instruction": 49,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -12839,7 +12384,7 @@
   "file": "1325_vs_002a0c8c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -12869,8 +12414,8 @@
   "file": "1328_vs_002a237c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 16,
+    "class": "the operands of rcp"
    }
   }
  },
@@ -12899,8 +12444,8 @@
   "file": "1331_vs_002a44fc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 23,
-    "class": "the operands of mul"
+    "instruction": 32,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -12919,8 +12464,8 @@
   "file": "1333_vs_002a5e2c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 32,
-    "class": "the operands of mov"
+    "instruction": 42,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -12929,7 +12474,7 @@
   "file": "1334_vs_002a699c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 3,
     "class": "the operands of def"
    }
   }
@@ -12969,7 +12514,7 @@
   "file": "1338_vs_002a8488.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -13039,8 +12584,8 @@
   "file": "1345_vs_002ac24c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 39,
-    "class": "the operands of mov"
+    "instruction": 49,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -13089,8 +12634,8 @@
   "file": "1350_vs_002af710.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 17,
+    "class": "the operands of mov"
    }
   }
  },
@@ -13119,8 +12664,8 @@
   "file": "1353_vs_002b0be0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 33,
-    "class": "the operands of mov"
+    "instruction": 43,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -13169,8 +12714,8 @@
   "file": "1358_vs_002b27d4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 26,
-    "class": "the operands of mul"
+    "instruction": 35,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -13179,8 +12724,8 @@
   "file": "1359_vs_002b3434.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 14,
+    "class": "the operands of rcp"
    }
   }
  },
@@ -13224,8 +12769,8 @@
   "file": "1364_vs_002b57e4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 41,
-    "class": "the operands of mov"
+    "instruction": 51,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -13304,8 +12849,8 @@
   "file": "1372_vs_002baffc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 25,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -13332,12 +12877,7 @@
  {
   "index": 1375,
   "file": "1375_vs_002bce14.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 17,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 1376,
@@ -13389,8 +12929,8 @@
   "file": "1381_vs_002be694.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 34,
-    "class": "mad where the original has add"
+    "instruction": 41,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -13419,8 +12959,8 @@
   "file": "1384_vs_002c03a0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 42,
-    "class": "the operands of frc"
+    "instruction": 46,
+    "class": "the operands of mul"
    }
   }
  },
@@ -13504,8 +13044,8 @@
   "file": "1393_vs_002c4e48.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 38,
-    "class": "the operands of mov"
+    "instruction": 48,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -13514,8 +13054,8 @@
   "file": "1394_vs_002c5b5c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 38,
+    "class": "the operands of mul"
    }
   }
  },
@@ -13524,8 +13064,8 @@
   "file": "1395_vs_002c78f8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 43,
-    "class": "the operands of mov"
+    "instruction": 53,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -13534,8 +13074,8 @@
   "file": "1396_vs_002c84f4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 39,
-    "class": "the operands of mov"
+    "instruction": 49,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -13604,8 +13144,8 @@
   "file": "1404_vs_002cccb0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 17,
+    "class": "the operands of rcp"
    }
   }
  },
@@ -13659,8 +13199,8 @@
   "file": "1410_vs_002d026c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 25,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -13679,8 +13219,8 @@
   "file": "1412_vs_002d10b8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 20,
-    "class": "the operands of mul"
+    "instruction": 29,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -13744,7 +13284,7 @@
   "file": "1419_vs_002d4064.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -13754,8 +13294,8 @@
   "file": "1420_vs_002d43dc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 41,
-    "class": "the operands of mul"
+    "instruction": 25,
+    "class": "the operands of mov"
    }
   }
  },
@@ -13824,8 +13364,8 @@
   "file": "1427_vs_002d7424.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 16,
+    "class": "the operands of mov"
    }
   }
  },
@@ -13844,8 +13384,8 @@
   "file": "1429_vs_002d8318.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 44,
-    "class": "the operands of mov"
+    "instruction": 54,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -13869,8 +13409,8 @@
   "file": "1432_vs_002d98b4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 16,
+    "class": "the operands of rcp"
    }
   }
  },
@@ -13939,8 +13479,8 @@
   "file": "1439_vs_002dd3d0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 13,
+    "class": "the operands of rcp"
    }
   }
  },
@@ -13964,8 +13504,8 @@
   "file": "1442_vs_002dec3c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 20,
-    "class": "the operands of mul"
+    "instruction": 29,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -14044,8 +13584,8 @@
   "file": "1450_vs_002e307c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 39,
-    "class": "the operands of mov"
+    "instruction": 49,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -14074,8 +13614,8 @@
   "file": "1453_vs_002e49e4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 17,
+    "class": "the operands of rcp"
    }
   }
  },
@@ -14114,8 +13654,8 @@
   "file": "1457_vs_002e6f44.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 13,
+    "class": "the operands of rcp"
    }
   }
  },
@@ -14144,7 +13684,7 @@
   "file": "1460_vs_002e8980.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -14199,8 +13739,8 @@
   "file": "1466_vs_002ebbfc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 17,
+    "class": "the operands of rcp"
    }
   }
  },
@@ -14259,30 +13799,20 @@
   "file": "1472_vs_002ef328.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 13,
+    "class": "the operands of rcp"
    }
   }
  },
  {
   "index": 1473,
   "file": "1473_vs_002efed0.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 16,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 1474,
   "file": "1474_vs_002f01bc.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 16,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 1475,
@@ -14324,8 +13854,8 @@
   "file": "1479_vs_002f265c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 23,
-    "class": "the operands of mul"
+    "instruction": 32,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -14334,8 +13864,8 @@
   "file": "1480_vs_002f3268.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 22,
-    "class": "the operands of mul"
+    "instruction": 1,
+    "class": "the operands of def"
    }
   }
  },
@@ -14359,8 +13889,8 @@
   "file": "1483_vs_002f42ec.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 48,
-    "class": "the operands of mov"
+    "instruction": 58,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -14389,8 +13919,8 @@
   "file": "1486_vs_002f6884.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 17,
+    "class": "the operands of rcp"
    }
   }
  },
@@ -14399,8 +13929,8 @@
   "file": "1487_vs_002f7558.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 28,
-    "class": "the operands of mov"
+    "instruction": 38,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -14409,8 +13939,8 @@
   "file": "1488_vs_002f8008.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 17,
+    "class": "the operands of mov"
    }
   }
  },
@@ -14494,8 +14024,8 @@
   "file": "1497_vs_002fb64c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 16,
+    "class": "the operands of rcp"
    }
   }
  },
@@ -14549,8 +14079,8 @@
   "file": "1503_vs_0030047c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 17,
+    "class": "the operands of rcp"
    }
   }
  },
@@ -14619,8 +14149,8 @@
   "file": "1510_vs_003049ac.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 12,
-    "class": "the operands of frc"
+    "instruction": 32,
+    "class": "the operands of mul"
    }
   }
  },
@@ -14629,8 +14159,8 @@
   "file": "1511_vs_00305160.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 17,
+    "class": "the operands of rcp"
    }
   }
  },
@@ -14649,8 +14179,8 @@
   "file": "1513_vs_00306354.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 17,
-    "class": "the operands of mul"
+    "instruction": 1,
+    "class": "the operands of def"
    }
   }
  },
@@ -14659,8 +14189,8 @@
   "file": "1514_vs_00306db0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 53,
-    "class": "the operands of mov"
+    "instruction": 63,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -14679,8 +14209,8 @@
   "file": "1516_vs_0030859c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 26,
-    "class": "the operands of mov"
+    "instruction": 36,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -14694,8 +14224,8 @@
   "file": "1518_vs_00309438.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 25,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -14724,8 +14254,8 @@
   "file": "1521_vs_0030abf4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 17,
-    "class": "the operands of rcp"
+    "instruction": 1,
+    "class": "the operands of def"
    }
   }
  },
@@ -14742,20 +14272,15 @@
  {
   "index": 1523,
   "file": "1523_vs_0030c3a4.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 16,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 1524,
   "file": "1524_vs_0030c6f8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 39,
-    "class": "the operands of mov"
+    "instruction": 49,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -14814,8 +14339,8 @@
   "file": "1530_vs_003108a4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 12,
-    "class": "the operands of frc"
+    "instruction": 32,
+    "class": "the operands of mul"
    }
   }
  },
@@ -14824,8 +14349,8 @@
   "file": "1531_vs_00310fe0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 126,
-    "class": "the operands of mul"
+    "instruction": 23,
+    "class": "mul where the original has mov"
    }
   }
  },
@@ -14874,8 +14399,8 @@
   "file": "1536_vs_00313fe4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 16,
+    "class": "the operands of rcp"
    }
   }
  },
@@ -14884,8 +14409,8 @@
   "file": "1537_vs_00314bf0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 40,
-    "class": "the operands of mov"
+    "instruction": 0,
+    "class": "the operands of def"
    }
   }
  },
@@ -14894,8 +14419,8 @@
   "file": "1538_vs_0031588c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 24,
-    "class": "the operands of mul"
+    "instruction": 33,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -14934,7 +14459,7 @@
   "file": "1542_vs_00317e78.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -14964,8 +14489,8 @@
   "file": "1545_vs_0031953c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 10,
-    "class": "the operands of frc"
+    "instruction": 13,
+    "class": "the operands of mov"
    }
   }
  },
@@ -14974,8 +14499,8 @@
   "file": "1546_vs_003198c4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 17,
+    "class": "the operands of rcp"
    }
   }
  },
@@ -14994,7 +14519,7 @@
   "file": "1548_vs_0031b018.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -15024,8 +14549,8 @@
   "file": "1551_vs_0031c2bc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 13,
+    "class": "the operands of rcp"
    }
   }
  },
@@ -15089,8 +14614,8 @@
   "file": "1558_vs_00320930.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 13,
+    "class": "the operands of rcp"
    }
   }
  },
@@ -15139,8 +14664,8 @@
   "file": "1563_vs_00323554.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 49,
-    "class": "the operands of mov"
+    "instruction": 59,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -15149,8 +14674,8 @@
   "file": "1564_vs_003241e8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 32,
-    "class": "the operands of mov"
+    "instruction": 42,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -15184,8 +14709,8 @@
   "file": "1568_vs_00325f20.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 16,
+    "class": "the operands of rcp"
    }
   }
  },
@@ -15194,8 +14719,8 @@
   "file": "1569_vs_00326ba4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 13,
+    "class": "the operands of rcp"
    }
   }
  },
@@ -15244,7 +14769,7 @@
   "file": "1574_vs_00328b58.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
+    "instruction": 0,
     "class": "the operands of def"
    }
   }
@@ -15314,8 +14839,8 @@
   "file": "1582_vs_0032ce3c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 33,
-    "class": "the operands of mov"
+    "instruction": 43,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -15324,8 +14849,8 @@
   "file": "1583_vs_0032d9bc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 25,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -15349,8 +14874,8 @@
   "file": "1586_vs_0032f25c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 41,
-    "class": "the operands of mul"
+    "instruction": 25,
+    "class": "the operands of mov"
    }
   }
  },
@@ -15359,8 +14884,8 @@
   "file": "1587_vs_0032fdfc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 17,
+    "class": "the operands of rcp"
    }
   }
  },
@@ -15419,8 +14944,8 @@
   "file": "1593_vs_00332e50.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 25,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -15439,8 +14964,8 @@
   "file": "1595_vs_0033444c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 10,
-    "class": "the operands of frc"
+    "instruction": 13,
+    "class": "the operands of mov"
    }
   }
  },
@@ -15469,8 +14994,8 @@
   "file": "1598_vs_00334fec.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 41,
-    "class": "the operands of mov"
+    "instruction": 51,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -15499,8 +15024,8 @@
   "file": "1601_vs_003366fc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 23,
-    "class": "the operands of mov"
+    "instruction": 33,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -15509,8 +15034,8 @@
   "file": "1602_vs_00337134.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 20,
+    "class": "the operands of dp3"
    }
   }
  },
@@ -15579,7 +15104,7 @@
   "file": "1609_vs_0033a68c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -15639,8 +15164,8 @@
   "file": "1616_vs_0033cd04.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 32,
-    "class": "the operands of mul"
+    "instruction": 23,
+    "class": "mad where the original has mov"
    }
   }
  },
@@ -15669,8 +15194,8 @@
   "file": "1619_vs_0033e4ec.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 33,
-    "class": "the operands of mov"
+    "instruction": 0,
+    "class": "the operands of def"
    }
   }
  },
@@ -15699,8 +15224,8 @@
   "file": "1622_vs_00340730.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 19,
+    "class": "the operands of dp3"
    }
   }
  },
@@ -15719,8 +15244,8 @@
   "file": "1624_vs_00340fb0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 40,
-    "class": "the operands of mov"
+    "instruction": 50,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -15739,8 +15264,8 @@
   "file": "1626_vs_003426a4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 22,
+    "class": "the operands of dp3"
    }
   }
  },
@@ -15767,12 +15292,7 @@
  {
   "index": 1629,
   "file": "1629_vs_003439c0.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 16,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 1630,
@@ -15789,8 +15309,8 @@
   "file": "1631_vs_0034423c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 24,
-    "class": "the operands of mul"
+    "instruction": 33,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -15844,8 +15364,8 @@
   "file": "1637_vs_00346cc8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 14,
+    "class": "the operands of mul"
    }
   }
  },
@@ -15914,8 +15434,8 @@
   "file": "1644_vs_0034acc4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 33,
-    "class": "mad where the original has add"
+    "instruction": 40,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -15934,7 +15454,7 @@
   "file": "1646_vs_0034bf6c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 2,
     "class": "the operands of def"
    }
   }
@@ -16004,8 +15524,8 @@
   "file": "1653_vs_00350850.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 25,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -16069,8 +15589,8 @@
   "file": "1660_vs_00354720.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 25,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -16149,8 +15669,8 @@
   "file": "1668_vs_00357fcc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 16,
-    "class": "the operands of frc"
+    "instruction": 36,
+    "class": "the operands of mul"
    }
   }
  },
@@ -16179,8 +15699,8 @@
   "file": "1671_vs_00359278.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 14,
+    "class": "the operands of rcp"
    }
   }
  },
@@ -16259,8 +15779,8 @@
   "file": "1679_vs_0035dd0c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 16,
-    "class": "the operands of rcp"
+    "instruction": 1,
+    "class": "the operands of def"
    }
   }
  },
@@ -16299,8 +15819,8 @@
   "file": "1683_vs_00360874.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 23,
-    "class": "the operands of mul"
+    "instruction": 32,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -16309,8 +15829,8 @@
   "file": "1684_vs_00361408.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 33,
-    "class": "the operands of mov"
+    "instruction": 43,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -16329,8 +15849,8 @@
   "file": "1686_vs_00362a18.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 41,
-    "class": "the operands of mov"
+    "instruction": 0,
+    "class": "the operands of def"
    }
   }
  },
@@ -16339,8 +15859,8 @@
   "file": "1687_vs_00363668.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 25,
+    "class": "ifc where the original has breakc"
    }
   }
  },
@@ -16389,7 +15909,7 @@
   "file": "1692_ps_00366940.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -16429,7 +15949,7 @@
   "file": "1696_ps_00369494.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -16439,7 +15959,7 @@
   "file": "1697_ps_0036b384.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -16509,7 +16029,7 @@
   "file": "1704_ps_0036f6a8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -16687,12 +16207,7 @@
  {
   "index": 1722,
   "file": "1722_ps_0037b660.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 1723,
@@ -16799,7 +16314,7 @@
   "file": "1733_ps_00383cc4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -16819,7 +16334,7 @@
   "file": "1735_ps_003853b0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -16847,12 +16362,7 @@
  {
   "index": 1738,
   "file": "1738_ps_00387af4.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 1739,
@@ -16869,7 +16379,7 @@
   "file": "1740_ps_00388cfc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -16879,7 +16389,7 @@
   "file": "1741_ps_003897d0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -16907,12 +16417,7 @@
  {
   "index": 1744,
   "file": "1744_ps_0038d9d4.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 12,
-    "class": "the operands of rsq"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 1745,
@@ -17004,7 +16509,7 @@
   "file": "1754_ps_00391ab0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -17072,19 +16577,14 @@
  {
   "index": 1761,
   "file": "1761_ps_00398afc.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 1762,
   "file": "1762_ps_00398e04.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -17122,12 +16622,7 @@
  {
   "index": 1766,
   "file": "1766_ps_0039be74.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 1767,
@@ -17154,7 +16649,7 @@
   "file": "1769_ps_0039cc28.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
+    "instruction": 0,
     "class": "the operands of def"
    }
   }
@@ -17184,7 +16679,7 @@
   "file": "1772_ps_0039fa70.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
+    "instruction": 0,
     "class": "the operands of def"
    }
   }
@@ -17254,7 +16749,7 @@
   "file": "1779_ps_003a4198.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -17379,8 +16874,8 @@
   "file": "1792_ps_003ac6d8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 17,
-    "class": "the operands of mul"
+    "instruction": 22,
+    "class": "the operands of add"
    }
   }
  },
@@ -17469,8 +16964,8 @@
   "file": "1801_ps_003b2a1c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 21,
-    "class": "the operands of mov"
+    "instruction": 0,
+    "class": "the operands of def"
    }
   }
  },
@@ -17509,8 +17004,8 @@
   "file": "1805_ps_003b69e8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 5,
+    "class": "the operands of add"
    }
   }
  },
@@ -17794,7 +17289,7 @@
   "file": "1834_ps_003cb0a4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
+    "instruction": 0,
     "class": "the operands of def"
    }
   }
@@ -17894,7 +17389,7 @@
   "file": "1845_ps_003d5f18.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
+    "instruction": 0,
     "class": "the operands of def"
    }
   }
@@ -17954,7 +17449,7 @@
   "file": "1851_ps_003db8ac.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
+    "instruction": 0,
     "class": "the operands of def"
    }
   }
@@ -18084,7 +17579,7 @@
   "file": "1864_ps_003e734c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -18104,7 +17599,7 @@
   "file": "1866_ps_003e98a4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
+    "instruction": 0,
     "class": "the operands of def"
    }
   }
@@ -18114,7 +17609,7 @@
   "file": "1867_ps_003eb5ac.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -18124,7 +17619,7 @@
   "file": "1868_ps_003ecce0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -18144,7 +17639,7 @@
   "file": "1870_ps_003eda64.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
+    "instruction": 0,
     "class": "the operands of def"
    }
   }
@@ -18194,7 +17689,7 @@
   "file": "1875_ps_003f2a5c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
+    "instruction": 0,
     "class": "the operands of def"
    }
   }
@@ -18234,8 +17729,8 @@
   "file": "1879_ps_003f72f4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 22,
-    "class": "the operands of mov"
+    "instruction": 0,
+    "class": "the operands of def"
    }
   }
  },
@@ -18254,7 +17749,7 @@
   "file": "1881_ps_003f99f8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -18294,7 +17789,7 @@
   "file": "1885_ps_003fc94c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
+    "instruction": 0,
     "class": "the operands of def"
    }
   }
@@ -18369,7 +17864,7 @@
   "file": "1893_ps_004015e4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 22,
+    "instruction": 30,
     "class": "the operands of mul"
    }
   }
@@ -18449,7 +17944,7 @@
   "file": "1901_ps_004052f0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -18544,8 +18039,8 @@
   "file": "1911_ps_0040a48c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 20,
-    "class": "the operands of mul"
+    "instruction": 25,
+    "class": "the operands of add"
    }
   }
  },
@@ -18644,7 +18139,7 @@
   "file": "1921_ps_004134d4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 4,
+    "instruction": 11,
     "class": "the operands of add"
    }
   }
@@ -18724,7 +18219,7 @@
   "file": "1929_ps_004181e4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
+    "instruction": 0,
     "class": "the operands of def"
    }
   }
@@ -18824,7 +18319,7 @@
   "file": "1939_ps_00421e8c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -18834,8 +18329,8 @@
   "file": "1940_ps_00423778.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 7,
+    "class": "the operands of add"
    }
   }
  },
@@ -18844,7 +18339,7 @@
   "file": "1941_ps_00423aa4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -18874,8 +18369,8 @@
   "file": "1944_ps_00426b10.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 24,
-    "class": "the operands of mov"
+    "instruction": 0,
+    "class": "the operands of def"
    }
   }
  },
@@ -18924,7 +18419,7 @@
   "file": "1949_ps_0042bb64.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
+    "instruction": 0,
     "class": "the operands of def"
    }
   }
@@ -18944,7 +18439,7 @@
   "file": "1951_ps_0042ddb0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -18954,7 +18449,7 @@
   "file": "1952_ps_0042f4ec.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
+    "instruction": 0,
     "class": "the operands of def"
    }
   }
@@ -18964,7 +18459,7 @@
   "file": "1953_ps_00431344.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -19154,7 +18649,7 @@
   "file": "1972_ps_0044437c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
+    "instruction": 0,
     "class": "the operands of def"
    }
   }
@@ -19229,7 +18724,7 @@
   "file": "1980_ps_0044dfbc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -19409,7 +18904,7 @@
   "file": "1998_ps_0045aa2c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -19469,7 +18964,7 @@
   "file": "2004_ps_0045fb88.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -19499,7 +18994,7 @@
   "file": "2007_ps_004634b0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -19509,7 +19004,7 @@
   "file": "2008_ps_00464e78.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -19539,7 +19034,7 @@
   "file": "2011_ps_0046601c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -19664,7 +19159,7 @@
   "file": "2024_ps_0046eafc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -19724,8 +19219,8 @@
   "file": "2030_ps_004726e4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 7,
+    "class": "the operands of add"
    }
   }
  },
@@ -19764,8 +19259,8 @@
   "file": "2034_ps_00474e98.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 8,
+    "class": "the operands of min"
    }
   }
  },
@@ -19914,7 +19409,7 @@
   "file": "2049_ps_00481cc4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -19934,7 +19429,7 @@
   "file": "2051_ps_00485bdc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -20104,7 +19599,7 @@
   "file": "2068_ps_00490894.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -20124,7 +19619,7 @@
   "file": "2070_ps_00492898.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -20132,12 +19627,7 @@
  {
   "index": 2071,
   "file": "2071_ps_00494560.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 37,
-    "class": "the operands of rsq"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 2072,
@@ -20174,7 +19664,7 @@
   "file": "2075_ps_0049a0fc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
+    "instruction": 0,
     "class": "the operands of def"
    }
   }
@@ -20204,7 +19694,7 @@
   "file": "2078_ps_0049de0c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -20224,7 +19714,7 @@
   "file": "2080_ps_0049ec70.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -20324,7 +19814,7 @@
   "file": "2090_ps_004a7f68.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -20389,7 +19879,7 @@
   "file": "2097_ps_004ae720.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -20399,8 +19889,8 @@
   "file": "2098_ps_004aff6c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 7,
+    "class": "the operands of min"
    }
   }
  },
@@ -20549,7 +20039,7 @@
   "file": "2113_ps_004b77e8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
+    "instruction": 0,
     "class": "the operands of def"
    }
   }
@@ -20569,7 +20059,7 @@
   "file": "2115_ps_004b9b60.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -20579,8 +20069,8 @@
   "file": "2116_ps_004bb784.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 17,
-    "class": "the operands of mul"
+    "instruction": 26,
+    "class": "the operands of add"
    }
   }
  },
@@ -20599,7 +20089,7 @@
   "file": "2118_ps_004bc31c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
+    "instruction": 0,
     "class": "the operands of def"
    }
   }
@@ -20629,7 +20119,7 @@
   "file": "2121_ps_004bf060.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -20669,7 +20159,7 @@
   "file": "2125_ps_004c4e98.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
+    "instruction": 0,
     "class": "the operands of def"
    }
   }
@@ -20709,7 +20199,7 @@
   "file": "2129_ps_004c9df8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -20769,7 +20259,7 @@
   "file": "2135_ps_004cd230.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
+    "instruction": 0,
     "class": "the operands of def"
    }
   }
@@ -20809,7 +20299,7 @@
   "file": "2139_ps_004d05f8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -20849,8 +20339,8 @@
   "file": "2143_ps_004d29b0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 7,
+    "class": "mul where the original has texld"
    }
   }
  },
@@ -20889,7 +20379,7 @@
   "file": "2147_ps_004d6ad0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -20959,7 +20449,7 @@
   "file": "2154_ps_004dc170.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -20969,7 +20459,7 @@
   "file": "2155_ps_004ddb84.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -21119,7 +20609,7 @@
   "file": "2170_ps_004e7ecc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -21209,7 +20699,7 @@
   "file": "2179_ps_004efb50.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
+    "instruction": 0,
     "class": "the operands of def"
    }
   }
@@ -21299,7 +20789,7 @@
   "file": "2188_ps_004f7ee8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
+    "instruction": 0,
     "class": "the operands of def"
    }
   }
@@ -21574,8 +21064,8 @@
   "file": "2216_ps_0050e1e8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 6,
+    "class": "the operands of add"
    }
   }
  },
@@ -21614,7 +21104,7 @@
   "file": "2220_ps_005128c8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -21662,12 +21152,7 @@
  {
   "index": 2225,
   "file": "2225_ps_005171ec.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 7,
-    "class": "the operands of rsq"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 2226,
@@ -21744,7 +21229,7 @@
   "file": "2233_ps_0051d190.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -21782,12 +21267,7 @@
  {
   "index": 2237,
   "file": "2237_ps_0051f5d4.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 29,
-    "class": "the operands of rsq"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 2238,
@@ -21844,8 +21324,8 @@
   "file": "2243_ps_00520bb0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 8,
+    "class": "the operands of add"
    }
   }
  },
@@ -21864,7 +21344,7 @@
   "file": "2245_ps_00521448.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -21884,7 +21364,7 @@
   "file": "2247_ps_005232f8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -22009,7 +21489,7 @@
   "file": "2260_ps_0052b780.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -22079,7 +21559,7 @@
   "file": "2267_ps_005332e0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -22089,7 +21569,7 @@
   "file": "2268_ps_00533ca0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -22129,7 +21609,7 @@
   "file": "2272_ps_00535d40.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -22299,7 +21779,7 @@
   "file": "2289_ps_00540b50.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -22357,12 +21837,7 @@
  {
   "index": 2295,
   "file": "2295_ps_00545398.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 11,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 2296,
@@ -22419,7 +21894,7 @@
   "file": "2301_ps_005485b4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -22429,7 +21904,7 @@
   "file": "2302_ps_005490d8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -22519,7 +21994,7 @@
   "file": "2311_ps_00552428.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -22549,7 +22024,7 @@
   "file": "2314_ps_00554950.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
+    "instruction": 0,
     "class": "the operands of def"
    }
   }
@@ -22569,7 +22044,7 @@
   "file": "2316_ps_005589c4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -22579,7 +22054,7 @@
   "file": "2317_ps_0055967c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -22649,7 +22124,7 @@
   "file": "2324_ps_005620f8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
+    "instruction": 0,
     "class": "the operands of def"
    }
   }
@@ -22657,12 +22132,7 @@
  {
   "index": 2325,
   "file": "2325_ps_00563ccc.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 11,
-    "class": "the operands of rsq"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 2326,
@@ -22779,8 +22249,8 @@
   "file": "2337_ps_0056ab40.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 8,
+    "class": "the operands of min"
    }
   }
  },
@@ -22799,8 +22269,8 @@
   "file": "2339_ps_0056bf04.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 6,
+    "class": "the operands of mul"
    }
   }
  },
@@ -22929,7 +22399,7 @@
   "file": "2352_ps_00574ba0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
+    "instruction": 0,
     "class": "the operands of def"
    }
   }
@@ -22939,7 +22409,7 @@
   "file": "2353_ps_005768a8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -22989,8 +22459,8 @@
   "file": "2358_ps_0057a6f8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 10,
+    "class": "the operands of texldl"
    }
   }
  },
@@ -23019,8 +22489,8 @@
   "file": "2361_ps_0057d478.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 2,
-    "class": "the operands of def"
+    "instruction": 12,
+    "class": "the operands of texldl"
    }
   }
  },
@@ -23059,8 +22529,8 @@
   "file": "2365_ps_0058161c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 9,
+    "class": "mul where the original has texld"
    }
   }
  },
@@ -23209,7 +22679,7 @@
   "file": "2380_ps_0058f560.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -23289,7 +22759,7 @@
   "file": "2388_ps_00597b04.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
+    "instruction": 0,
     "class": "the operands of def"
    }
   }
@@ -23369,8 +22839,8 @@
   "file": "2396_ps_0059df78.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 7,
+    "class": "the operands of min"
    }
   }
  },
@@ -23399,7 +22869,7 @@
   "file": "2399_ps_005a0fc8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -23429,7 +22899,7 @@
   "file": "2402_ps_005a4600.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -23584,8 +23054,8 @@
   "file": "2418_ps_005b11f8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 25,
+    "class": "the operands of mov"
    }
   }
  },
@@ -23654,7 +23124,7 @@
   "file": "2425_ps_005b6b28.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -23669,7 +23139,7 @@
   "file": "2427_ps_005b88a4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -23737,12 +23207,7 @@
  {
   "index": 2434,
   "file": "2434_ps_005be520.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 16,
-    "class": "the operands of rsq"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 2435,
@@ -23759,8 +23224,8 @@
   "file": "2436_ps_005c0368.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 17,
-    "class": "the operands of mul"
+    "instruction": 22,
+    "class": "the operands of add"
    }
   }
  },
@@ -23797,12 +23262,7 @@
  {
   "index": 2440,
   "file": "2440_ps_005c3f68.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 10,
-    "class": "the operands of rsq"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 2441,
@@ -23817,20 +23277,15 @@
  {
   "index": 2442,
   "file": "2442_ps_005c43fc.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 7,
-    "class": "the operands of rsq"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 2443,
   "file": "2443_ps_005c4524.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 8,
+    "class": "the operands of add"
    }
   }
  },
@@ -23869,7 +23324,7 @@
   "file": "2447_ps_005c7874.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -23909,7 +23364,7 @@
   "file": "2451_ps_005cbd44.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -23949,7 +23404,7 @@
   "file": "2455_ps_005cff70.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -23959,7 +23414,7 @@
   "file": "2456_ps_005d0a2c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -23979,7 +23434,7 @@
   "file": "2458_ps_005d3da8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -24049,7 +23504,7 @@
   "file": "2465_ps_005d6b3c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -24069,8 +23524,8 @@
   "file": "2467_ps_005d93b0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 22,
-    "class": "the operands of mul"
+    "instruction": 27,
+    "class": "the operands of add"
    }
   }
  },
@@ -24117,12 +23572,7 @@
  {
   "index": 2472,
   "file": "2472_ps_005db0a4.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 10,
-    "class": "the operands of rsq"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 2473,
@@ -24139,7 +23589,7 @@
   "file": "2474_ps_005dcad0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -24147,12 +23597,7 @@
  {
   "index": 2475,
   "file": "2475_ps_005dd37c.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 20,
-    "class": "the operands of rsq"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 2476,
@@ -24189,8 +23634,8 @@
   "file": "2479_ps_005de718.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 22,
-    "class": "the operands of mul"
+    "instruction": 27,
+    "class": "the operands of add"
    }
   }
  },
@@ -24209,8 +23654,8 @@
   "file": "2481_ps_005e004c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 5,
+    "class": "the operands of add"
    }
   }
  },
@@ -24249,7 +23694,7 @@
   "file": "2485_ps_005e2588.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -24339,7 +23784,7 @@
   "file": "2494_ps_005e9240.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -24409,7 +23854,7 @@
   "file": "2501_ps_005ed63c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -24459,7 +23904,7 @@
   "file": "2506_ps_005f0470.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -24479,7 +23924,7 @@
   "file": "2508_ps_005f1024.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
+    "instruction": 0,
     "class": "the operands of def"
    }
   }
@@ -24499,7 +23944,7 @@
   "file": "2510_ps_005f3f40.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
+    "instruction": 0,
     "class": "the operands of def"
    }
   }
@@ -24569,7 +24014,7 @@
   "file": "2517_ps_005f94a0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -24627,19 +24072,14 @@
  {
   "index": 2523,
   "file": "2523_ps_005fc318.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 7,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 2524,
   "file": "2524_ps_005fc6b0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -24669,7 +24109,7 @@
   "file": "2527_ps_005fcfb8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 19,
+    "instruction": 26,
     "class": "the operands of mul"
    }
   }
@@ -24677,12 +24117,7 @@
  {
   "index": 2528,
   "file": "2528_ps_005fd604.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 2529,
@@ -24744,8 +24179,8 @@
   "file": "2535_ps_006007c4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 8,
+    "class": "mul where the original has texld"
    }
   }
  },
@@ -24814,7 +24249,7 @@
   "file": "2542_ps_00603cac.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -24834,7 +24269,7 @@
   "file": "2544_ps_006059f4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -24844,7 +24279,7 @@
   "file": "2545_ps_00606a84.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
+    "instruction": 0,
     "class": "the operands of def"
    }
   }
@@ -24854,7 +24289,7 @@
   "file": "2546_ps_0060886c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -24872,12 +24307,7 @@
  {
   "index": 2548,
   "file": "2548_ps_00609614.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 29,
-    "class": "the operands of rsq"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 2549,
@@ -24914,7 +24344,7 @@
   "file": "2552_ps_0060b5d0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -24944,7 +24374,7 @@
   "file": "2555_ps_0060ce70.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 20,
+    "instruction": 26,
     "class": "the operands of mul"
    }
   }
@@ -24984,7 +24414,7 @@
   "file": "2559_ps_0060f080.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -25244,8 +24674,8 @@
   "file": "2585_ps_006207f4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 8,
+    "class": "mul where the original has texld"
    }
   }
  },
@@ -25324,7 +24754,7 @@
   "file": "2593_ps_00624f50.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -25364,7 +24794,7 @@
   "file": "2597_ps_00627b34.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -25394,7 +24824,7 @@
   "file": "2600_ps_00628960.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -25452,19 +24882,14 @@
  {
   "index": 2606,
   "file": "2606_ps_0062dc84.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 9,
-    "class": "the operands of rsq"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 2607,
   "file": "2607_ps_0062de28.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -25472,12 +24897,7 @@
  {
   "index": 2608,
   "file": "2608_ps_0062e850.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 15,
-    "class": "the operands of rsq"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 2609,
@@ -25509,7 +24929,7 @@
   "file": "2612_ps_0062f6dc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -25519,7 +24939,7 @@
   "file": "2613_ps_0062fa6c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -25669,7 +25089,7 @@
   "file": "2628_ps_006397f4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -25689,8 +25109,8 @@
   "file": "2630_ps_0063b460.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 7,
+    "class": "mul where the original has texld"
    }
   }
  },
@@ -25729,8 +25149,8 @@
   "file": "2634_ps_0063f1e4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 20,
-    "class": "the operands of mul"
+    "instruction": 25,
+    "class": "the operands of add"
    }
   }
  },
@@ -25749,7 +25169,7 @@
   "file": "2636_ps_00640130.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -25769,7 +25189,7 @@
   "file": "2638_ps_00640ec0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -25779,7 +25199,7 @@
   "file": "2639_ps_00641a08.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -25789,7 +25209,7 @@
   "file": "2640_ps_00642448.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 18,
+    "instruction": 26,
     "class": "the operands of mul"
    }
   }
@@ -25799,7 +25219,7 @@
   "file": "2641_ps_00642b24.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -25829,7 +25249,7 @@
   "file": "2644_ps_00644814.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -25864,7 +25284,7 @@
   "file": "2648_ps_00645d14.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -25954,7 +25374,7 @@
   "file": "2657_ps_00649b2c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 20,
+    "instruction": 26,
     "class": "the operands of mul"
    }
   }
@@ -26009,8 +25429,8 @@
   "file": "2663_ps_0064bce0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 8,
+    "class": "the operands of add"
    }
   }
  },
@@ -26019,8 +25439,8 @@
   "file": "2664_ps_0064c0ec.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 18,
-    "class": "the operands of mul"
+    "instruction": 23,
+    "class": "the operands of add"
    }
   }
  },
@@ -26049,7 +25469,7 @@
   "file": "2667_ps_0064d21c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
+    "instruction": 0,
     "class": "the operands of def"
    }
   }
@@ -26079,7 +25499,7 @@
   "file": "2670_ps_0064f3e4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -26149,7 +25569,7 @@
   "file": "2677_ps_00657bec.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -26209,7 +25629,7 @@
   "file": "2683_ps_0065b8b0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -26369,8 +25789,8 @@
   "file": "2699_ps_00667dfc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 8,
+    "class": "the operands of add"
    }
   }
  },
@@ -26419,7 +25839,7 @@
   "file": "2704_ps_0066aa28.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -26484,7 +25904,7 @@
   "file": "2711_ps_0066f64c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 2,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -26512,12 +25932,7 @@
  {
   "index": 2714,
   "file": "2714_ps_0067478c.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 20,
-    "class": "the operands of rsq"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 2715,
@@ -26562,12 +25977,7 @@
  {
   "index": 2719,
   "file": "2719_ps_0067607c.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 74,
-    "class": "the operands of rsq"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 2720,
@@ -26639,8 +26049,8 @@
   "file": "2727_ps_0067a8b8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 17,
-    "class": "the operands of mul"
+    "instruction": 22,
+    "class": "the operands of add"
    }
   }
  },
@@ -26687,12 +26097,7 @@
  {
   "index": 2732,
   "file": "2732_ps_0067f460.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 24,
-    "class": "the operands of rsq"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 2733,
@@ -26737,12 +26142,7 @@
  {
   "index": 2737,
   "file": "2737_ps_00681264.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 15,
-    "class": "the operands of rsq"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 2738,
@@ -26779,7 +26179,7 @@
   "file": "2741_ps_006848d4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 17,
+    "instruction": 25,
     "class": "the operands of mul"
    }
   }
@@ -26859,8 +26259,8 @@
   "file": "2749_ps_0068900c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 8,
+    "class": "mul where the original has texld"
    }
   }
  },
@@ -26877,20 +26277,15 @@
  {
   "index": 2751,
   "file": "2751_ps_00689878.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 17,
-    "class": "the operands of rsq"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 2752,
   "file": "2752_ps_00689a84.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 6,
+    "class": "the operands of add"
    }
   }
  },
@@ -26927,12 +26322,7 @@
  {
   "index": 2756,
   "file": "2756_ps_0068bbd8.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 14,
-    "class": "the operands of rsq"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 2757,
@@ -27052,12 +26442,7 @@
  {
   "index": 2769,
   "file": "2769_ps_00694758.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 6,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 2770,
@@ -27114,7 +26499,7 @@
   "file": "2775_ps_006971fc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -27164,7 +26549,7 @@
   "file": "2780_ps_006996c8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -27199,8 +26584,8 @@
   "file": "2784_ps_0069aa2c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 18,
-    "class": "the operands of mul"
+    "instruction": 27,
+    "class": "the operands of add"
    }
   }
  },
@@ -27219,7 +26604,7 @@
   "file": "2786_ps_0069b348.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -27227,12 +26612,7 @@
  {
   "index": 2787,
   "file": "2787_ps_0069be10.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 24,
-    "class": "the operands of rsq"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 2788,
@@ -27299,7 +26679,7 @@
   "file": "2794_ps_0069f904.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
+    "instruction": 0,
     "class": "the operands of def"
    }
   }
@@ -27344,7 +26724,7 @@
   "file": "2799_ps_006a2468.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -27414,7 +26794,7 @@
   "file": "2806_ps_006a9784.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -27424,7 +26804,7 @@
   "file": "2807_ps_006aa244.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -27442,12 +26822,7 @@
  {
   "index": 2809,
   "file": "2809_ps_006ab1b8.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 5,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 2810,
@@ -27502,12 +26877,7 @@
  {
   "index": 2815,
   "file": "2815_ps_006b035c.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 28,
-    "class": "the operands of rsq"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 2816,
@@ -27604,7 +26974,7 @@
   "file": "2825_ps_006b6aac.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -27714,8 +27084,8 @@
   "file": "2836_ps_006bdf14.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 14,
+    "class": "the operands of mul"
    }
   }
  },
@@ -27874,7 +27244,7 @@
   "file": "2853_ps_006c7c98.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
+    "instruction": 0,
     "class": "the operands of def"
    }
   }
@@ -27884,7 +27254,7 @@
   "file": "2854_ps_006c939c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -27932,12 +27302,7 @@
  {
   "index": 2859,
   "file": "2859_ps_006ccd14.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 8,
-    "class": "the operands of rsq"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 2860,
@@ -27994,20 +27359,15 @@
   "file": "2865_ps_006cfb7c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 19,
-    "class": "the operands of mul"
+    "instruction": 24,
+    "class": "the operands of add"
    }
   }
  },
  {
   "index": 2866,
   "file": "2866_ps_006d013c.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 74,
-    "class": "the operands of rsq"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 2867,
@@ -28129,7 +27489,7 @@
   "file": "2879_ps_006d97bc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -28139,8 +27499,8 @@
   "file": "2880_ps_006da9bc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 7,
-    "class": "the operands of mul"
+    "instruction": 12,
+    "class": "the operands of cmp"
    }
   }
  },
@@ -28199,7 +27559,7 @@
   "file": "2886_ps_006ded90.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -28209,7 +27569,7 @@
   "file": "2887_ps_006e0a6c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -28269,8 +27629,8 @@
   "file": "2893_ps_006e52c0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 8,
+    "class": "mul where the original has texld"
    }
   }
  },
@@ -28297,12 +27657,7 @@
  {
   "index": 2896,
   "file": "2896_ps_006e727c.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 33,
-    "class": "the operands of rsq"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 2897,
@@ -28319,7 +27674,7 @@
   "file": "2898_ps_006e79e0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -28417,12 +27772,7 @@
  {
   "index": 2908,
   "file": "2908_ps_006ee174.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 14,
-    "class": "the operands of rsq"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 2909,
@@ -28474,7 +27824,7 @@
   "file": "2914_ps_006f0ec0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -28534,8 +27884,8 @@
   "file": "2920_ps_006f47e0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 7,
+    "class": "the operands of add"
    }
   }
  },
@@ -28552,12 +27902,7 @@
  {
   "index": 2922,
   "file": "2922_ps_006f52e4.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 42,
-    "class": "the operands of rsq"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 2923,
@@ -28624,7 +27969,7 @@
   "file": "2929_ps_006f7cc0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -28642,12 +27987,7 @@
  {
   "index": 2931,
   "file": "2931_ps_006f8b5c.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 5,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 2932,
@@ -28682,12 +28022,7 @@
  {
   "index": 2935,
   "file": "2935_ps_006fb158.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 7,
-    "class": "the operands of rsq"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 2936,
@@ -28837,12 +28172,7 @@
  {
   "index": 2951,
   "file": "2951_ps_00704a74.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 15,
-    "class": "the operands of rsq"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 2952,
@@ -28879,7 +28209,7 @@
   "file": "2955_ps_0070878c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -28964,8 +28294,8 @@
   "file": "2964_ps_0070be4c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 1,
-    "class": "the operands of def"
+    "instruction": 28,
+    "class": "the operands of add"
    }
   }
  },
@@ -28974,7 +28304,7 @@
   "file": "2965_ps_0070c9b0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 19,
+    "instruction": 26,
     "class": "the operands of mul"
    }
   }
@@ -29064,7 +28394,7 @@
   "file": "2974_ps_00711f48.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 2,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -29124,8 +28454,8 @@
   "file": "2980_ps_007185d0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 6,
+    "class": "mad where the original has add"
    }
   }
  },
@@ -29142,19 +28472,14 @@
  {
   "index": 2982,
   "file": "2982_ps_0071abe0.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 42,
-    "class": "the operands of rsq"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 2983,
   "file": "2983_ps_0071af9c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -29164,7 +28489,7 @@
   "file": "2984_ps_0071b394.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -29204,8 +28529,8 @@
   "file": "2988_ps_0071d79c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 6,
+    "class": "the operands of add"
    }
   }
  },
@@ -29274,7 +28599,7 @@
   "file": "2995_ps_007220e8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -29389,8 +28714,8 @@
   "file": "3007_ps_007261fc.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 11,
-    "class": "the operands of mul"
+    "instruction": 22,
+    "class": "the operands of min"
    }
   }
  },
@@ -29419,8 +28744,8 @@
   "file": "3010_ps_00727524.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 7,
+    "class": "the operands of add"
    }
   }
  },
@@ -29449,7 +28774,7 @@
   "file": "3013_ps_00728ae0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -29479,8 +28804,8 @@
   "file": "3016_ps_0072a550.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 21,
+    "class": "the operands of mov"
    }
   }
  },
@@ -29614,7 +28939,7 @@
   "file": "3030_ps_0073212c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -29694,7 +29019,7 @@
   "file": "3038_ps_0073700c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -29774,7 +29099,7 @@
   "file": "3046_ps_0073ab08.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -29824,8 +29149,8 @@
   "file": "3051_ps_0073d09c.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 19,
-    "class": "the operands of mul"
+    "instruction": 24,
+    "class": "the operands of add"
    }
   }
  },
@@ -29834,8 +29159,8 @@
   "file": "3052_ps_0073d6c4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 9,
+    "class": "mul where the original has texld"
    }
   }
  },
@@ -29854,7 +29179,7 @@
   "file": "3054_ps_0073e5f4.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -29862,12 +29187,7 @@
  {
   "index": 3055,
   "file": "3055_ps_0073e910.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 50,
-    "class": "the operands of rsq"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 3056,
@@ -29894,7 +29214,7 @@
   "file": "3058_ps_0073fac0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -29904,7 +29224,7 @@
   "file": "3059_ps_007406d8.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }
@@ -30012,20 +29332,15 @@
  {
   "index": 3070,
   "file": "3070_ps_00746100.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 6,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 3071,
   "file": "3071_ps_00746318.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 7,
+    "class": "the operands of add"
    }
   }
  },
@@ -30057,12 +29372,7 @@
  {
   "index": 3075,
   "file": "3075_ps_00748820.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 7,
-    "class": "the operands of rsq"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 3076,
@@ -30117,22 +29427,12 @@
  {
   "index": 3081,
   "file": "3081_ps_0074bb34.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 8,
-    "class": "the operands of pow"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 3082,
   "file": "3082_ps_0074bcb8.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 29,
-    "class": "the operands of rsq"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 3083,
@@ -30149,8 +29449,8 @@
   "file": "3084_ps_0074c478.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 7,
+    "class": "the operands of add"
    }
   }
  },
@@ -30234,7 +29534,7 @@
   "file": "3093_ps_00751468.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
+    "instruction": 1,
     "class": "the operands of def"
    }
   }

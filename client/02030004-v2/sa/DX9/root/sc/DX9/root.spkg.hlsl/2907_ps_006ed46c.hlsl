@@ -52,8 +52,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r0.x = r0.x + fProj[2].z;
     r0.x = 1.0 / r0.x;
     r0.x = fProj[3].z * r0.x + -v0.y;
-    r0.y = 1.0 / CBMaterial__packed1.w;
-    r0.x = r0.y * abs(r0.x);
+    r0.x = abs(r0.x) / CBMaterial__packed1.w;
     r1.x = min(r0.x, 1.0);
     r0 = tex2D(SSNormalMap__tNormalMap, v6.zw);
     r0.xy = r0.wy + float2(-0.49803922, -0.49803922);
@@ -72,8 +71,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r0.x = dot(-CBViewProjection__packed5.xyz, r2.xyz);
     r0.x = r0.x + -fPrimModelAlpha.x;
     r0.y = -fPrimModelAlpha.x + fPrimModelAlpha.y;
-    r0.y = 1.0 / r0.y;
-    r0.x = saturate(r0.y * r0.x);
+    r0.x = saturate(r0.x / r0.y);
     r0.y = r0.x * -2.0 + 3.0;
     r0.x = r0.x * r0.x;
     r0.x = r0.x * r0.y;
@@ -105,7 +103,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r5.x = dot(sLightParam0.fLightRangeMat[0], r4);
     r5.y = dot(sLightParam0.fLightRangeMat[1], r4);
     r5.z = dot(sLightParam0.fLightRangeMat[2], r4);
-    r5.xyz = abs(r5.xyz) + float3(-1.0, -1.0, -1.0);
+    r5.xyz = abs(r5.xyz) - float3(1.0, 1.0, 1.0);
     r5.xyz = (r5.xyz >= 0 ? float3(1.0, 1.0, 1.0) : float3(0.0, 0.0, 0.0));
     r0.w = dot(r5.xyz, r5.xyz);
     r0.xyz = (-r0.www >= 0 ? r0.xyz : float3(0.0, 0.0, 0.0));
@@ -116,7 +114,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r3.x = dot(sLightParam1.fLightRangeMat[0], r4);
     r3.y = dot(sLightParam1.fLightRangeMat[1], r4);
     r3.z = dot(sLightParam1.fLightRangeMat[2], r4);
-    r3.xyz = abs(r3.xyz) + float3(-1.0, -1.0, -1.0);
+    r3.xyz = abs(r3.xyz) - float3(1.0, 1.0, 1.0);
     r3.xyz = (r3.xyz >= 0 ? float3(1.0, 1.0, 1.0) : float3(0.0, 0.0, 0.0));
     r0.w = dot(r3.xyz, r3.xyz);
     r3.xyz = sLightParam1.__packed0.xyz + -v3;
@@ -162,10 +160,5 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r2.xyz = min(r0.xyz, float3(1.0, 1.0, 1.0));
     r0.xyz = r1.xyz * r2.xyz + r3.xyz;
     r0.xyz = r0.xyz * CBHDRFactor__packed0.xxx;
-    r0.x = rsqrt(r0.x);
-    oC0.x = 1.0 / r0.x;
-    r0.x = rsqrt(r0.y);
-    r0.y = rsqrt(r0.z);
-    oC0.z = 1.0 / r0.y;
-    oC0.y = 1.0 / r0.x;
+    oC0.xyz = sqrt(r0.xyz);
 }

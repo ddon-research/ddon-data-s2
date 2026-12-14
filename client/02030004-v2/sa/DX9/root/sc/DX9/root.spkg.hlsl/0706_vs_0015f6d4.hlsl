@@ -22,13 +22,13 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     float4 r6;
     float4 r7;
     float4 r8;
+    r2.xzw = float3(2.0, 1.0, 0.0);
+    r3 = v0.xyzx * float4(1.0, 1.0, 1.0, 0.0) + float4(0.0, 0.0, 0.0, 1.0);
     r0.zw = float2(0.0, 0.0);
     r1.x = v1.x * CBSkinning__packed0.x + CBSkinning__packed0.y;
-    r2.xzw = float3(2.0, 1.0, 0.0);
     r1.yzw = r2.zww * CBSkinning__packed0.zzz;
     r0.xy = __tMatrixMap__invsize.xy * r2.zw + r1.xy;
     r0 = tex2Dlod(SSPoint__tMatrixMap, r0);
-    r3 = v0.xyzx * float4(1.0, 1.0, 1.0, 0.0) + float4(0.0, 0.0, 0.0, 1.0);
     r0.w = dot(r0, r3);
     r4.xyz = r0.www * fView[1].xyz;
     r5 = tex2Dlod(SSPoint__tMatrixMap, r1.xyww);
@@ -60,8 +60,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r2.xyz = r1.xxx * fProjPF[0].xyw + r2.xyz;
     r2.xyz = r1.zzz * fProjPF[2].xyw + r2.xyz;
     r2.xyz = r2.xyz + fProjPF[3].xyw;
-    r0.w = 1.0 / r2.z;
-    r2.xy = r0.ww * r2.xy;
+    r2.xy = r2.xy / r2.z;
     r3 = r4.yyyy * fProj[1];
     r3 = r4.xxxx * fProj[0] + r3;
     r3 = r4.zzzz * fProj[2] + r3;
@@ -96,7 +95,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r2 = lerp(r1, r3, r0.xxxx);
     o2 = r1;
     o1.xyw = r3.xyw;
-    o0.z = r0.w * -100.0 + r2.z;
+    o0.z = r2.z - r0.w * 100.0;
     o0.x = fScreenHalfPixelOffset.x * -r2.w + r2.x;
     o0.y = fScreenHalfPixelOffset.y * r2.w + r2.y;
     o0.w = r2.w;

@@ -41,8 +41,7 @@ void main(in float4 v0 : TEXCOORD0, in float3 v1 : TEXCOORD1, in float3 v2 : TEX
     r0.w = r1.z * -r1.z + 1.0;
     r0.w = r1.w * -r1.w + r0.w;
     r2.x = max(r0.w, 0.0);
-    r0.w = rsqrt(r2.x);
-    r0.w = 1.0 / r0.w;
+    r0.w = sqrt(r2.x);
     r2.xyz = r1.www * v4;
     r2.xyz = v3 * r1.zzz + r2.xyz;
     r0.xyz = r0.xyz * r0.www + r2.xyz;

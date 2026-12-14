@@ -23,8 +23,7 @@ void main(in float4 v0 : TEXCOORD0, in float3 v1 : TEXCOORD1, in float3 v2 : TEX
     r0.w = r1.x * -r1.x + 1.0;
     r0.w = r1.y * -r1.y + r0.w;
     r1.z = -r0.w + 0.0001;
-    r0.w = rsqrt(r0.w);
-    r0.w = 1.0 / r0.w;
+    r0.w = sqrt(r0.w);
     r0.w = (r1.z >= 0 ? 0.01 : r0.w);
     r1.yzw = r1.yyy * v3;
     r1.xyz = v2 * r1.xxx + r1.yzw;

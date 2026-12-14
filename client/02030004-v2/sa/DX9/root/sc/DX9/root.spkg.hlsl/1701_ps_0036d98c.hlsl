@@ -56,11 +56,6 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     clip(r1.xyzw);
     r1.w = saturate(r0.w * v1.w + CBDissolve__packed0.z);
     r0.xyz = r0.xyz * CBHDRFactor__packed0.xxx;
-    r0.x = rsqrt(r0.x);
-    r0.y = rsqrt(r0.y);
-    r0.z = rsqrt(r0.z);
-    r1.x = 1.0 / r0.x;
-    r1.y = 1.0 / r0.y;
-    r1.z = 1.0 / r0.z;
+    r1.xyz = sqrt(r0.xyz);
     oC0 = r1;
 }

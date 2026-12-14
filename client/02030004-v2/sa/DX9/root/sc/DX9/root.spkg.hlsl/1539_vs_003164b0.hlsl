@@ -25,11 +25,10 @@ void main(in float4 v0 : TEXCOORD0, in float4 v1 : TEXCOORD1, in float4 v2 : TEX
         r2.y = dot(fWorld[1], r0);
         r2.z = dot(fWorld[2], r0);
     } else {
+        r6.w = 1.0;
         r0.xy = float2(2000.0, 2000.0) + v0.xz;
         r0.z = 1.0 / CBLatticeDeform__packed3.y;
-        r3.xy = r0.zz * r0.xy;
-        r3.zw = frac(r3.xy);
-        r3.xy = -r3.zw + r3.xy;
+        r3.xy = floor(r0.zz * r0.xy);
         r0.xy = CBLatticeDeform__packed3.yy * -r3.xy + r0.xy;
         r0.xy = r0.xy + float2(0.25, 0.25);
         r4.xy = r0.zz * r0.xy;
@@ -40,16 +39,14 @@ void main(in float4 v0 : TEXCOORD0, in float4 v1 : TEXCOORD1, in float4 v2 : TEX
         r5 = tex2Dlod(SSPoint__tWcVtfPos, r4.xzww);
         r3.zw = r4.yw;
         r3 = tex2Dlod(SSPoint__tWcVtfPos, r3.zyww);
+        r4.zw = float2(0.0, 0.0);
         r0.x = 2000.0 + v1.x;
-        r0.y = r0.z * r0.x;
-        r1.w = frac(r0.y);
-        r0.y = r0.y + -r1.w;
+        r0.y = floor(r0.z * r0.x);
         r0.x = CBLatticeDeform__packed3.y * -r0.y + r0.x;
         r0.x = r0.x + 0.25;
         r4.x = r0.z * r0.x;
         r0.x = r0.y + 0.25;
         r4.y = r0.w * r0.x;
-        r4.zw = float2(0.0, 0.0);
         r0 = tex2Dlod(SSPoint__tWcVtfPos, r4);
         r4.xyz = -r5.zxy + r0.zxy;
         r6.xyz = -r5.yzx + r3.yzx;
@@ -75,7 +72,6 @@ void main(in float4 v0 : TEXCOORD0, in float4 v1 : TEXCOORD1, in float4 v2 : TEX
         r3.xyz = r5.xyz * v1.www + r3.xyz;
         r0.xyz = r0.xyz * v2.www + r3.xyz;
         r0.xyz = r4.xyz * r1.www + r0.xyz;
-        r6.w = 1.0;
         r2.x = dot(fSbNullWorldMatrix[0], r6);
         r2.y = dot(fSbNullWorldMatrix[1], r6);
         r2.z = dot(fSbNullWorldMatrix[2], r6);
@@ -94,9 +90,7 @@ void main(in float4 v0 : TEXCOORD0, in float4 v1 : TEXCOORD1, in float4 v2 : TEX
     r0 = r2.xxxx * fViewProj[0] + r0;
     r0 = r2.zzzz * fViewProj[2] + r0;
     r0 = r0 + fViewProj[3];
-    r1.w = dot(r1.xyz, r1.xyz);
-    r1.w = rsqrt(r1.w);
-    o1.xyz = r1.www * r1.xyz;
+    o1.xyz = normalize(r1.xyz);
     o0.x = fScreenHalfPixelOffset.x * -r0.w + r0.x;
     o0.y = fScreenHalfPixelOffset.y * r0.w + r0.y;
     o0.zw = r0.zw;

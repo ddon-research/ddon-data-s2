@@ -66,11 +66,6 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r0.z = CBDissolve__packed0.z;
     r0.w = saturate(r1.w * fGlobalTransparency + r0.z);
     r1.xyz = r1.xyz * CBHDRFactor__packed0.xxx;
-    r1.x = rsqrt(r1.x);
-    r1.y = rsqrt(r1.y);
-    r1.z = rsqrt(r1.z);
-    r0.x = 1.0 / r1.x;
-    r0.y = 1.0 / r1.y;
-    r0.z = 1.0 / r1.z;
+    r0.xyz = sqrt(r1.xyz);
     oC0 = r0;
 }

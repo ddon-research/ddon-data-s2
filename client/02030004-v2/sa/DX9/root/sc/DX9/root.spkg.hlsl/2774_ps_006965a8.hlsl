@@ -64,6 +64,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r0.z = r3.x * -r3.x + 1.0;
     r0.z = r3.y * -r3.y + r0.z;
     r0.w = rsqrt(r0.z);
+    r2.w = 1.0;
     r0.z = -r0.z + 0.0001;
     r0.w = 1.0 / r0.w;
     r3.z = (r0.z >= 0 ? 0.01 : r0.w);
@@ -79,7 +80,6 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r2.xyz = r0.zzz * r2.xyz;
     r1.xyz = r2.xyz * r4.zzz + r1.xyz;
     r2.xyz = normalize(r1.xyz).xyz;
-    r2.w = 1.0;
     r1.x = dot(fSHCoef[0], r2);
     r1.y = dot(fSHCoef[1], r2);
     r1.z = dot(fSHCoef[2], r2);
@@ -135,10 +135,5 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r2.xyz = min(r0.xyz, float3(1.0, 1.0, 1.0));
     r0.xyz = r1.xyz * r2.xyz + r3.xyz;
     r0.xyz = r0.xyz * CBHDRFactor__packed0.xxx;
-    r0.x = rsqrt(r0.x);
-    oC0.x = 1.0 / r0.x;
-    r0.x = rsqrt(r0.y);
-    r0.y = rsqrt(r0.z);
-    oC0.z = 1.0 / r0.y;
-    oC0.y = 1.0 / r0.x;
+    oC0.xyz = sqrt(r0.xyz);
 }

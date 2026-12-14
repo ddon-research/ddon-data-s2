@@ -83,8 +83,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r1.y = r1.x + fProj[2].z;
     r1.y = 1.0 / r1.y;
     r1.y = fProj[3].z * r1.y + -v0.y;
-    r1.z = 1.0 / CBMaterial__packed1.w;
-    r1.y = r1.z * abs(r1.y);
+    r1.y = abs(r1.y) / CBMaterial__packed1.w;
     r2.x = min(r1.y, 1.0);
     r1.y = r2.x * v1.w;
     r1.y = r1.y * CBMaterial__packed0.w;
@@ -97,8 +96,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r1.xw = r1.xw + fViewProjI[3].yw;
     r1.w = 1.0 / r1.w;
     r1.x = r1.x * -r1.w + v3.y;
-    r1.w = 1.0 / CBWaterColor__packed0.w;
-    r1.x = saturate(r1.w * abs(r1.x));
+    r1.x = saturate(abs(r1.x) / CBWaterColor__packed0.w);
     r1.y = r1.y * -r2.w + CBWaterColor__packed1.w;
     r1.y = r1.x * r1.y + r1.z;
     r1.z = -r1.y + CBROPTest__packed0.x;
@@ -108,6 +106,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r1.z = dot(r3.xyz, r3.xyz);
     r1.z = rsqrt(r1.z);
     r1.w = 1.0 / r1.z;
+    r4.w = 1.0;
     r1.w = -r1.w + 1e-6;
     r2.w = dot(v4, v4);
     r2.w = rsqrt(r2.w);
@@ -143,8 +142,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r1.w = r8.x * -r8.x + 1.0;
     r1.w = r8.y * -r8.y + r1.w;
     r2.w = max(r1.w, 0.0);
-    r1.w = rsqrt(r2.w);
-    r1.w = 1.0 / r1.w;
+    r1.w = sqrt(r2.w);
     r4.xyz = r4.xyz * r8.yyy;
     r4.xyz = r5.xyz * r8.xxx + r4.xyz;
     r3.xyz = r3.xyz * r1.www + r4.xyz;
@@ -162,7 +160,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r7.x = dot(sLightParam0.fLightRangeMat[0], r5);
     r7.y = dot(sLightParam0.fLightRangeMat[1], r5);
     r7.z = dot(sLightParam0.fLightRangeMat[2], r5);
-    r7.xyz = abs(r7.xyz) + float3(-1.0, -1.0, -1.0);
+    r7.xyz = abs(r7.xyz) - float3(1.0, 1.0, 1.0);
     r7.xyz = (r7.xyz >= 0 ? float3(1.0, 1.0, 1.0) : float3(0.0, 0.0, 0.0));
     r1.x = dot(r7.xyz, r7.xyz);
     r7.xyz = sLightParam0.__packed0.xyz + -v3;
@@ -185,11 +183,11 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r1.w = r1.w * r3.w;
     r1.w = r2.w * r1.w;
     r8.xyz = r1.www * sLightParam0.__packed2.xyz;
+    r7.xyz = (-r1.xxx >= 0 ? r7.xyz : float3(0.0, 0.0, 0.0));
     r9.x = 2.0;
     r1.w = r9.x + -sLightParam0.__packed2.w;
     r9.yzw = r1.www * r8.xyz;
     r8.xyz = r8.xyz * sLightParam0.__packed2.www;
-    r7.xyz = (-r1.xxx >= 0 ? r7.xyz : float3(0.0, 0.0, 0.0));
     r1.w = dot(r4.xyz, r7.xyz);
     r2.w = max(r1.w, 0.0);
     r7.xyz = r6.xyz * -r1.zzz + r7.xyz;
@@ -207,7 +205,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r10.x = dot(sLightParam1.fLightRangeMat[0], r5);
     r10.y = dot(sLightParam1.fLightRangeMat[1], r5);
     r10.z = dot(sLightParam1.fLightRangeMat[2], r5);
-    r9.yzw = abs(r10.xyz) + float3(-1.0, -1.0, -1.0);
+    r9.yzw = abs(r10.xyz) - float3(1.0, 1.0, 1.0);
     r9.yzw = (r9.yzw >= 0 ? float3(1.0, 1.0, 1.0) : float3(0.0, 0.0, 0.0));
     r1.x = dot(r9.yzw, r9.yzw);
     r9.yzw = sLightParam1.__packed0.xyz + -v3;
@@ -253,7 +251,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r10.x = dot(sLightParam2.fLightRangeMat[0], r5);
     r10.y = dot(sLightParam2.fLightRangeMat[1], r5);
     r10.z = dot(sLightParam2.fLightRangeMat[2], r5);
-    r5.xyz = abs(r10.xyz) + float3(-1.0, -1.0, -1.0);
+    r5.xyz = abs(r10.xyz) - float3(1.0, 1.0, 1.0);
     r5.xyz = (r5.xyz >= 0 ? float3(1.0, 1.0, 1.0) : float3(0.0, 0.0, 0.0));
     r1.x = dot(r5.xyz, r5.xyz);
     r5.xyz = sLightParam2.__packed0.xyz + -v3;
@@ -296,7 +294,6 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r5.xyz = r10.xyz * r1.zzz + r8.xyz;
     r6.xyz = (-r1.xxx >= 0 ? r9.xyz : r7.xyz);
     r1.xzw = (-r1.xxx >= 0 ? r5.xyz : r8.xyz);
-    r4.w = 1.0;
     r5.x = dot(fSHCoef[0], r4);
     r5.y = dot(fSHCoef[1], r4);
     r5.z = dot(fSHCoef[2], r4);
@@ -346,11 +343,6 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r0.z = CBDissolve__packed0.z;
     r0.w = saturate(r1.y * fGlobalTransparency + r0.z);
     r1.xyz = r1.xzw * CBHDRFactor__packed0.xxx;
-    r1.x = rsqrt(r1.x);
-    r1.y = rsqrt(r1.y);
-    r1.z = rsqrt(r1.z);
-    r0.x = 1.0 / r1.x;
-    r0.y = 1.0 / r1.y;
-    r0.z = 1.0 / r1.z;
+    r0.xyz = sqrt(r1.xyz);
     oC0 = r0;
 }

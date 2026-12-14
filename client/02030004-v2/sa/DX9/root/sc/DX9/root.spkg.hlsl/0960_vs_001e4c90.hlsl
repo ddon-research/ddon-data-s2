@@ -54,10 +54,11 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r3.y = fViewProj[1].w;
     r3.z = fViewProj[2].w;
     r3.w = fViewProj[3].w;
+    r6.z = 0.0;
+    o2.zw = float2(0.0, 0.0);
     r0.w = 1.0;
     r1.w = dot(r0, r3);
-    r1.w = 1.0 / r1.w;
-    r2 = r1.wwww * r2;
+    r2 = r2 / r1.w;
     o0.z = dot(r0, r2);
     r0.x = 32768.0 + v3.y;
     r0.x = r0.x * 0.00390625;
@@ -97,7 +98,6 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r0.xy = min(r5.zw, r0.xy);
     r3.zw = max(r3.xy, r5.xy);
     r6.xy = min(r5.zw, r3.zw);
-    r6.z = 0.0;
     r0.zw = r6.zy;
     r7 = tex2Dlod(SSPrimOcclusionMap__tPrimDepthMap, r0.xwzz);
     r1.w = dot(r7.xyz, float3(1.0, 0.003921569, 1.53787e-5));
@@ -240,8 +240,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r0.x = r0.x * 0.04;
     r0.yzw = -CBViewProjection__packed4.xyz + v0.xyz;
     r0.y = dot(r0.yzw, r0.yzw);
-    r0.y = rsqrt(r0.y);
-    r0.y = 1.0 / r0.y;
+    r0.y = sqrt(r0.y);
     r2.x = lerp(r0.y, r1.z, CBFog__packed5.x);
     r0.y = r2.x + -CBFog__packed1.z;
     r0.y = saturate(r0.y * CBFog__packed1.w);
@@ -257,5 +256,4 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     o0.x = fScreenHalfPixelOffset.x * -r0.x + r1.x;
     o0.y = fScreenHalfPixelOffset.y * r0.x + r1.y;
     o0.w = r0.x;
-    o2.zw = float2(0.0, 0.0);
 }

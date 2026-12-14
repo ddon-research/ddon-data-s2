@@ -13,8 +13,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float2 v2 : TEXCOO
     float4 r0;
     float4 r1;
     float4 r2;
-    r0.x = 1.0 / v0.y;
-    r0.x = r0.x * v0.x;
+    r0.x = v0.x / v0.y;
     r0.yz = float2(0.5, 0.5) + vPos;
     r0.w = v1.w;
     r0 = r0;
@@ -88,7 +87,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float2 v2 : TEXCOO
     r2 = r0.yyyy * float4(1.0, 1.0, 1.0, 1.0);
     clip(r2.xyzw);
     r0.x = r0.x + CBDissolve__packed0.z;
-    r0.y = r0.x + -0.0;
+    r0.y = r0.x - 0.0;
     r0.x = (r0.y >= 0 ? r0.x : 0.0);
     r0.y = r0.x + -1.0;
     r0.x = (r0.y >= 0 ? 1.0 : r0.x);

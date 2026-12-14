@@ -18,6 +18,7 @@ void main(in float4 v0 : TEXCOORD0, in float4 v1 : TEXCOORD1, in float4 v2 : TEX
     r0.xy = float2(0.5, 0.5) + vPos;
     r0.zw = r0.xy * CBScreen__packed1.zw;
     r1 = tex2D(SSWrapLinear__tBaseMap, v5);
+    r3.zw = float2(0.5, 0.0);
     r2.xy = r1.xy * float2(2.0, 2.0) + float2(-1.5, -1.5);
     r2.zw = fViewProj[1].zw * v3.yy;
     r2.zw = v3.xx * fViewProj[0].zw + r2.zw;
@@ -27,7 +28,6 @@ void main(in float4 v0 : TEXCOORD0, in float4 v1 : TEXCOORD1, in float4 v2 : TEX
     r3.xy = r0.xy * CBScreen__packed1.zw + r2.xy;
     r4.xy = max(r3.xy, fPrimSceneUVClamp.xy);
     r3.xy = min(fPrimSceneUVClamp.zw, r4.xy);
-    r3.zw = float2(0.5, 0.0);
     r3 = tex2Dlod(SSPoint__tPrimDepthMap, r3);
     r3.x = dot(r3.xyz, float3(1.0, 0.003921569, 1.53787e-5));
     r2.w = 1.0 / r2.w;
@@ -51,11 +51,6 @@ void main(in float4 v0 : TEXCOORD0, in float4 v1 : TEXCOORD1, in float4 v2 : TEX
     r0.y = r1.w * -r2.x + CBROPTest__packed0.x;
     r2 = (r0.yyyy >= 0 ? float4(-1.0, -1.0, -1.0, -1.0) : float4(-0.0, -0.0, -0.0, -0.0));
     clip(r2.xyzw);
-    r0.y = rsqrt(r1.x);
-    r0.z = rsqrt(r1.y);
-    r0.w = rsqrt(r1.z);
-    oC0.x = 1.0 / r0.y;
-    oC0.y = 1.0 / r0.z;
-    oC0.z = 1.0 / r0.w;
+    oC0.xyz = sqrt(r1.xyz);
     oC0.w = r0.x;
 }

@@ -63,7 +63,7 @@ void main(in float3 v0 : TEXCOORD0, in float2 vPos : VPOS, out float4 oC0 : COLO
     r0.x = dot(r0.xy, float2(1.0, 0.003921569)) + 0.0;
     r0.x = r0.x * CBViewProjection__packed6.x;
     r0.x = exp2(r0.x);
-    r0.x = r0.x + -1.0;
+    r0.x = r0.x - 1.0;
     r2.x = r0.x + -CBLightVolume__packed0.y;
     r2.yzw = -r0.xxx + CBLightVolume__packed0.zzz;
     clip(r2.xyzw);
@@ -77,8 +77,7 @@ void main(in float3 v0 : TEXCOORD0, in float2 vPos : VPOS, out float4 oC0 : COLO
     r2 = (r0.yyyy >= 0 ? float4(-1.0, -1.0, -1.0, -1.0) : float4(-0.0, -0.0, -0.0, -0.0));
     clip(r2.xyzw);
     r0.z = dot(CBViewProjection__packed5.xyz, v0);
-    r0.z = 1.0 / r0.z;
-    r2.xyz = r0.zzz * v0;
+    r2.xyz = v0 / r0.z;
     r3.xyz = r0.xxx * r2.xyz + CBViewProjection__packed4.xyz;
     r4 = r3.yyyy * sShadowReceiveParam.fShadowProjectNear[1];
     r4 = r3.xxxx * sShadowReceiveParam.fShadowProjectNear[0] + r4;
@@ -99,6 +98,8 @@ void main(in float3 v0 : TEXCOORD0, in float2 vPos : VPOS, out float4 oC0 : COLO
         r6.zw = float2(0.0, 0.0);
         r6 = tex2Dlod(SSShadowDepth__tShadowMapCombine, r6);
         r7.xy = __tShadowMapCombine__invsize.xy;
+        r5.w = 0.0;
+        r14.zw = float2(0.0, 0.0);
         r8 = r7.xyxy * float4(-1.0, 0.0, -1.0, 1.0) + r5.xyxy;
         r9 = r8.xyxx * float4(1.0, 1.0, 0.0, 0.0);
         r9 = tex2Dlod(SSShadowDepth__tShadowMapCombine, r9);
@@ -107,7 +108,6 @@ void main(in float3 v0 : TEXCOORD0, in float2 vPos : VPOS, out float4 oC0 : COLO
         r10 = r7.xyxy * float4(0.0, -1.0, 0.0, 1.0) + r5.xyxy;
         r11 = r10.xyxx * float4(1.0, 1.0, 0.0, 0.0);
         r11 = tex2Dlod(SSShadowDepth__tShadowMapCombine, r11);
-        r5.w = 0.0;
         r12 = tex2Dlod(SSShadowDepth__tShadowMapCombine, r5.xyww);
         r10 = r10.zwxx * float4(1.0, 1.0, 0.0, 0.0);
         r10 = tex2Dlod(SSShadowDepth__tShadowMapCombine, r10);
@@ -117,7 +117,6 @@ void main(in float3 v0 : TEXCOORD0, in float2 vPos : VPOS, out float4 oC0 : COLO
         r7 = r7.zwxx * float4(1.0, 1.0, 0.0, 0.0);
         r7 = tex2Dlod(SSShadowDepth__tShadowMapCombine, r7);
         r14.xy = r4.xy * r0.xx + __tShadowMapCombine__invsize.xy;
-        r14.zw = float2(0.0, 0.0);
         r14 = tex2Dlod(SSShadowDepth__tShadowMapCombine, r14);
         r6.y = r9.x;
         r6.z = r8.x;
@@ -148,16 +147,16 @@ void main(in float3 v0 : TEXCOORD0, in float2 vPos : VPOS, out float4 oC0 : COLO
     r4.x = dot(sLightParam0.fLightRangeMat[0], r3);
     r4.y = dot(sLightParam0.fLightRangeMat[1], r3);
     r4.z = dot(sLightParam0.fLightRangeMat[2], r3);
-    r4.xyz = abs(r4.xyz) + float3(-1.0, -1.0, -1.0);
+    r4.xyz = abs(r4.xyz) - float3(1.0, 1.0, 1.0);
     r4.xyz = (r4.xyz >= 0 ? float3(1.0, 1.0, 1.0) : float3(0.0, 0.0, 0.0));
     r0.z = dot(r4.xyz, r4.xyz);
     [branch] if (-r0.z >= 0.0) {
-        r0.w = r1.z * 11.54156;
         r1.xy = r1.xy * float2(4.0, 4.0) + float2(-2.0, -2.0);
+        r5.y = 1.0;
+        r0.w = r1.z * 11.54156;
         r1.z = dot(r1.xy, r1.xy) + 0.0;
-        r1.zw = r1.zz * float2(-0.25, -0.5) + float2(1.0, 1.0);
-        r1.z = rsqrt(r1.z);
-        r1.z = 1.0 / r1.z;
+        r1.zw = float2(1.0, 1.0) - r1.zz * float2(0.25, 0.5);
+        r1.z = sqrt(r1.z);
         r1.xy = r1.zz * r1.xy;
         r4.xyz = r1.yyy * fViewI[1].xyz;
         r1.xyz = r1.xxx * fViewI[0].xyz + r4.xyz;
@@ -182,17 +181,16 @@ void main(in float3 v0 : TEXCOORD0, in float2 vPos : VPOS, out float4 oC0 : COLO
         r3.w = saturate(r3.w * sLightParam0.fAttenuation.w);
         r4.w = pow(r3.w, sLightParam0.fAttenuation2.x);
         r3.w = r0.x * sLightParam0.__packed0.w;
-        r5.y = 1.0;
         r0.x = r0.x * -sLightParam0.__packed0.w + r5.y;
         r0.x = (r3.w >= 0 ? r0.x : 1.0);
         r2.w = r2.w * r4.w;
         r0.x = r0.x * r2.w;
         r1.yzw = r0.xxx * r1.yzw;
+        r3.xyz = (-r0.zzz >= 0 ? r3.xyz : float3(0.0, 0.0, 0.0));
         r2.w = 2.0;
         r0.x = r2.w + -sLightParam0.__packed2.w;
         r5.xyz = r0.xxx * r1.yzw;
         r1.yzw = r1.yzw * sLightParam0.__packed2.www;
-        r3.xyz = (-r0.zzz >= 0 ? r3.xyz : float3(0.0, 0.0, 0.0));
         r1.yzw = (-r0.zzz >= 0 ? r1.yzw : float3(0.0, 0.0, 0.0));
         r5.xyz = (-r0.zzz >= 0 ? r5.xyz : float3(0.0, 0.0, 0.0));
         r0.x = dot(r4.xyz, r3.xyz);

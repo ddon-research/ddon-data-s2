@@ -22,8 +22,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float2 v2 : TEXCOO
     r0.x = r0.x + -CBDissolve__packed0.z;
     r0 = r0.xxxx + float4(1.0, 1.0, 1.0, 1.0);
     clip(r0.xyzw);
-    r0.x = 1.0 / v0.y;
-    r0.x = r0.x * v0.x;
+    r0.x = v0.x / v0.y;
     r0.y = ddx(r0.x);
     r0.z = ddy(r0.x);
     r0.y = abs(r0.z) + abs(r0.y);

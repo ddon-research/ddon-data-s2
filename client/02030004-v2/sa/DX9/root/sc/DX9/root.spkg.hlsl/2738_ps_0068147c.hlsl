@@ -41,8 +41,7 @@ void main(in float3 v0 : TEXCOORD0, in float2 vPos : VPOS, out float4 oC0 : COLO
     r0 = tex2D(SSPoint__tDepthMap, r0.xy);
     r0.x = dot(r0.xyz, float3(1.0, 0.003921569, 1.53787e-5));
     r0.x = r0.x + fProj[2].z;
-    r0.x = 1.0 / r0.x;
-    r0.x = r0.x * fProj[3].z;
+    r0.x = fProj[3].z / r0.x;
     [branch] if (r0.x < sShadowReceiveParam.fShadowRange.z) {
         r0.yzw = r0.xxx * v0 + CBViewProjection__packed4.xyz;
         r1.xyz = r0.zzz * sShadowReceiveParam.fShadowProjectNear[1].xyz;
@@ -162,8 +161,8 @@ void main(in float3 v0 : TEXCOORD0, in float2 vPos : VPOS, out float4 oC0 : COLO
         r0.y = r0.y * r1.y + r0.z;
         r0.y = r0.y * 0.25;
         r0.z = max(r3.x, r3.y);
-        r0.z = saturate(r0.z * -16.080402 + 8.0);
         r0.w = r2.x * 0.25 + -r0.y;
+        r0.z = saturate(8.0 - r0.z * 16.080402);
         r0.y = r0.z * r0.w + r0.y;
     } else {
         r0.y = 0.0;

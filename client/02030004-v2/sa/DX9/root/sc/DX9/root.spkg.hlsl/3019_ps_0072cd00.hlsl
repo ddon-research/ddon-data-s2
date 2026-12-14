@@ -15,11 +15,6 @@ void main(in float4 v0 : TEXCOORD0, in float2 v1 : TEXCOORD1, out float4 oC0 : C
     r0.xyz = r1.xyz * CBHDRFactor__packed0.www;
     r0.xyz = r1.www * r0.xyz;
     r0.xyz = r0.xyz * CBHDRFactor__packed0.xxx;
-    r0.x = rsqrt(r0.x);
-    r0.y = rsqrt(r0.y);
-    r0.z = rsqrt(r0.z);
-    oC0.x = 1.0 / r0.x;
-    oC0.y = 1.0 / r0.y;
-    oC0.z = 1.0 / r0.z;
+    oC0.xyz = sqrt(r0.xyz);
     oC0.w = r1.w;
 }

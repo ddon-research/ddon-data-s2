@@ -22,11 +22,6 @@ void main(in float4 v0 : TEXCOORD0, in float4 v1 : TEXCOORD1, in float3 v2 : TEX
     r1 = (r0.yyyy >= 0 ? float4(-1.0, -1.0, -1.0, -1.0) : float4(-0.0, -0.0, -0.0, -0.0));
     clip(r1.xyzw);
     r0.yzw = CBHDRFactor__packed0.xxx * v0.xyz;
-    r0.y = rsqrt(r0.y);
-    r0.z = rsqrt(r0.z);
-    r0.w = rsqrt(r0.w);
-    oC0.x = 1.0 / r0.y;
-    oC0.y = 1.0 / r0.z;
-    oC0.z = 1.0 / r0.w;
+    oC0.xyz = sqrt(r0.yzw);
     oC0.w = r0.x;
 }

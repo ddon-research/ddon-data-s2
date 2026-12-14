@@ -54,8 +54,7 @@ void main(in float4 v0 : TEXCOORD0, in float3 v1 : TEXCOORD1, in float3 v2 : TEX
     r0.z = r0.x * -r0.x + 1.0;
     r0.z = r0.y * -r0.y + r0.z;
     r0.w = -r0.z + 0.0001;
-    r0.z = rsqrt(r0.z);
-    r0.z = 1.0 / r0.z;
+    r0.z = sqrt(r0.z);
     r0.z = (r0.w >= 0 ? 0.01 : r0.z);
     r2.xyz = r0.yyy * v4;
     r0.xyw = v3 * r0.xxx + r2.xyz;

@@ -54,10 +54,10 @@ void main(in float3 v0 : TEXCOORD0, in float2 vPos : VPOS, out float4 oC0 : COLO
     r2 = (r0.yyyy >= 0 ? float4(-1.0, -1.0, -1.0, -1.0) : float4(-0.0, -0.0, -0.0, -0.0));
     clip(r2.xyzw);
     r1.w = dot(CBViewProjection__packed5.xyz, v0);
-    r1.w = 1.0 / r1.w;
-    r2.xyz = r1.www * v0;
+    r2.xyz = v0 / r1.w;
     r3.xyz = r0.xxx * r2.xyz + CBViewProjection__packed4.xyz;
     r4 = tex2D(SSPoint__tLightMaskMap, r0.zw);
+    r3.w = 1.0;
     r5 = float4(0.25, 0.75, 0.75, 0.25) + vPos.xyxy;
     r5 = r5 * CBScreen__packed1.zwzw;
     r6 = tex2D(SSPoint__tLightMaskMap, r5.xy);
@@ -65,7 +65,6 @@ void main(in float3 v0 : TEXCOORD0, in float2 vPos : VPOS, out float4 oC0 : COLO
     r0.xz = float2(0.75, 0.75) + vPos;
     r0.xz = r0.xz * CBScreen__packed1.zw;
     r7 = tex2D(SSPoint__tLightMaskMap, r0.xz);
-    r3.w = 1.0;
     r8.x = dot(sLightParam0.fLightRangeMat[0], r3);
     r8.y = dot(sLightParam0.fLightRangeMat[1], r3);
     r8.z = dot(sLightParam0.fLightRangeMat[2], r3);
@@ -73,12 +72,11 @@ void main(in float3 v0 : TEXCOORD0, in float2 vPos : VPOS, out float4 oC0 : COLO
     r0.xzw = (r0.xzw >= 0 ? float3(1.0, 1.0, 1.0) : float3(0.0, 0.0, 0.0));
     r0.x = dot(r0.xzw, r0.xzw);
     [branch] if (-r0.x >= 0.0) {
-        r0.z = r1.z * 11.54156;
         r1.xy = r1.xy * float2(4.0, 4.0) + float2(-2.0, -2.0);
         r0.w = dot(r1.xy, r1.xy) + 0.0;
+        r0.z = r1.z * 11.54156;
         r1.zw = r0.ww * float2(-0.25, -0.5) + float2(1.0, 1.0);
-        r0.w = rsqrt(r1.z);
-        r0.w = 1.0 / r0.w;
+        r0.w = sqrt(r1.z);
         r1.xy = r0.ww * r1.xy;
         r8.xyz = r1.yyy * fViewI[1].xyz;
         r1.xyz = r1.xxx * fViewI[0].xyz + r8.xyz;
@@ -113,11 +111,11 @@ void main(in float3 v0 : TEXCOORD0, in float2 vPos : VPOS, out float4 oC0 : COLO
         r1.w = r1.w * r3.w;
         r1.w = r2.w * r1.w;
         r1.xyz = r1.www * r1.xyz;
+        r3.xyz = (-r0.xxx >= 0 ? r3.xyz : float3(0.0, 0.0, 0.0));
         r1.w = 2.0;
         r1.w = r1.w + -sLightParam0.__packed2.w;
         r4.xyz = r1.www * r1.xyz;
         r1.xyz = r1.xyz * sLightParam0.__packed2.www;
-        r3.xyz = (-r0.xxx >= 0 ? r3.xyz : float3(0.0, 0.0, 0.0));
         r1.xyz = (-r0.xxx >= 0 ? r1.xyz : float3(0.0, 0.0, 0.0));
         r4.xyz = (-r0.xxx >= 0 ? r4.xyz : float3(0.0, 0.0, 0.0));
         r0.x = dot(r8.xyz, r3.xyz);

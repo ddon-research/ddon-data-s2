@@ -8,8 +8,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : BINORMAL0, in float4 v2 : TEX
     float4 r1;
     float4 r2;
     r0.xyz = float3(1.001, 1.001, 1.001) + -v2.xyz;
-    r0.x = 1.0 / r0.x;
-    r0.x = r0.x * v2.x;
+    r0.x = v2.x / r0.x;
     r1.x = log2(r0.x);
     r0.x = 1.0 / r0.y;
     r0.y = 1.0 / r0.z;

@@ -45,12 +45,12 @@ void main(in float3 v0 : TEXCOORD0, in float2 vPos : VPOS, out float4 oC0 : COLO
     r0.w = 1.0 / r0.w;
     r2.xyz = r0.www * v0;
     r3 = tex2D(SSPoint__tDSFBuffer, r0.xy);
+    r3.w = 1.0;
     r0.x = dot(r3.xy, float2(1.0, 0.003921569)) + 0.0;
     r0.x = r0.x * CBViewProjection__packed6.x;
     r0.x = exp2(r0.x);
     r0.x = r0.x + -1.0;
     r3.xyz = r0.xxx * r2.xyz + CBViewProjection__packed4.xyz;
-    r3.w = 1.0;
     r4.x = dot(sLightParam0.fLightRangeMat[0], r3);
     r4.y = dot(sLightParam0.fLightRangeMat[1], r3);
     r4.z = dot(sLightParam0.fLightRangeMat[2], r3);
@@ -61,9 +61,8 @@ void main(in float3 v0 : TEXCOORD0, in float2 vPos : VPOS, out float4 oC0 : COLO
         r0.y = r1.z * 11.54156;
         r1.xy = r1.xy * float2(4.0, 4.0) + float2(-2.0, -2.0);
         r0.w = dot(r1.xy, r1.xy) + 0.0;
-        r1.zw = r0.ww * float2(-0.25, -0.5) + float2(1.0, 1.0);
-        r0.w = rsqrt(r1.z);
-        r0.w = 1.0 / r0.w;
+        r1.zw = float2(1.0, 1.0) - r0.ww * float2(0.25, 0.5);
+        r0.w = sqrt(r1.z);
         r1.xy = r0.ww * r1.xy;
         r4.xyz = r1.yyy * fViewI[1].xyz;
         r1.xyz = r1.xxx * fViewI[0].xyz + r4.xyz;
@@ -81,6 +80,7 @@ void main(in float3 v0 : TEXCOORD0, in float2 vPos : VPOS, out float4 oC0 : COLO
         r3.xyz = r2.www * r3.xyz;
         r2.w = r3.w + -sLightParam0.fAttenuation.x;
         r2.w = saturate(r2.w * sLightParam0.fAttenuation.y);
+        r1.w = -r1.w + 2.0;
         r2.w = -r2.w + 1.0;
         r2.w = r2.w * r2.w;
         r3.w = dot(-sLightParam0.__packed1.xyz, r3.xyz);
@@ -89,7 +89,6 @@ void main(in float3 v0 : TEXCOORD0, in float2 vPos : VPOS, out float4 oC0 : COLO
         r4.w = pow(r3.w, sLightParam0.fAttenuation2.x);
         r2.w = r2.w * r4.w;
         r1.xyz = r1.xyz * r2.www;
-        r1.w = -r1.w + 2.0;
         r5.xyz = r1.www * r1.xyz;
         r1.xyz = r1.xyz * sLightParam0.__packed2.www;
         r3.xyz = (-r0.xxx >= 0 ? r3.xyz : float3(0.0, 0.0, 0.0));

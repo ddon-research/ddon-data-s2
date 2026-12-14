@@ -26,16 +26,15 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     float4 r9;
     r0.xyz = v1.xyz * float3(2.0, 2.0, 2.0) + float3(-1.0, -1.0, -1.0);
     r1 = v2 * float4(2.0, 2.0, 2.0, 2.0) + float4(-1.0, -1.0, -1.0, -1.0);
+    r4.yw = float2(-1.0, -0.0);
     r2.xyz = float3(1.001, 1.001, 1.001) + -v4.xyz;
-    r0.w = 1.0 / r2.x;
-    r0.w = r0.w * v4.x;
+    r0.w = v4.x / r2.x;
     r2.x = 1.0 / r2.y;
     r2.y = 1.0 / r2.z;
     r2.xy = r2.xy * v4.yz;
     r3 = fWorld[0].yyyy * v6;
     r3 = fWorld[0].xxxx * v5 + r3;
     r3 = fWorld[0].zzzz * v7 + r3;
-    r4.yw = float2(-1.0, -0.0);
     r3 = fWorld[0].wwww * -r4.wwwy + r3;
     r5 = fWorld[1].yyyy * v6;
     r5 = fWorld[1].xxxx * v5 + r5;
@@ -52,12 +51,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r7.y = dot(r5, r6);
     r7.z = dot(r4.xzyw, r6);
     r3.x = fWindNum.x;
-    r2.z = r3.x * 0.1;
-    r2.w = frac(r2.z);
-    r3.x = r2.z + -r2.w;
-    r2.z = (float)(r2.z < -r2.z);
-    r2.w = (float)(-r2.w < r2.w);
-    r2.z = r2.z * r2.w + r3.x;
+    r2.z = trunc(r3.x * 0.1);
     r3.x = 0.0;
     r3.z = r2.z;
     [loop] for (int i0 = 0; i0 < 255; i0++) {
@@ -65,18 +59,11 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
         a0.x = r3.z;
         r2.w = dot(r7.xyz, fWinds[a0.x].xyz);
         r2.w = r2.w * fWindParams[a0.x].y + fWindParams[a0.x].z;
-        r2.w = r2.w * 0.15915494 + 0.5;
-        r2.w = frac(r2.w);
-        r2.w = r2.w * 6.2831855 + -3.1415927;
         r8.y = sin(r2.w);
         r3.x = r8.y * fWindParams[a0.x].x + r3.x;
         r3.z = r3.z + 1.0;
     }
-    r2.zw = frac(fWindNum.xy);
-    r3.zw = -r2.zw + fWindNum.xy;
-    r5.xz = (float2)(fWindNum.xy < -fWindNum.xy);
-    r2.zw = (float2)(-r2.zw < r2.zw);
-    r2.zw = r5.xz * r2.zw + r3.zw;
+    r2.zw = trunc(fWindNum.xy);
     r3.z = 0.0;
     r3.w = r2.z;
     [loop] for (int i1 = 0; i1 < 255; i1++) {
@@ -87,9 +74,6 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
         r4.w = rsqrt(r4.w);
         r5.z = 1.0 / r4.w;
         r5.w = r5.z * fWindParams[a0.x].y + fWindParams[a0.x].z;
-        r5.w = r5.w * 0.15915494 + 0.5;
-        r5.w = frac(r5.w);
-        r5.w = r5.w * 6.2831855 + -3.1415927;
         r8.y = sin(r5.w);
         r5.w = 1.0 / fWinds[a0.x].w;
         r5.z = saturate(r5.z * -r5.w + 1.0);
@@ -109,8 +93,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
         r5.xzw = r7.xyz + -fWinds[a0.x].xyz;
         r3.w = dot(fWinds2[a0.x].xyz, fWinds2[a0.x].xyz);
         r4.w = dot(fWinds2[a0.x].xyz, r5.xzw);
-        r3.w = 1.0 / r3.w;
-        r3.w = saturate(r3.w * r4.w);
+        r3.w = saturate(r4.w / r3.w);
         r8 = fWinds2[a0.x];
         r8 = r8 * r3.wwww + fWinds[a0.x];
         r5.xzw = r7.xyz + -r8.xyz;
@@ -118,9 +101,6 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
         r3.w = rsqrt(r3.w);
         r4.w = 1.0 / r3.w;
         r5.z = r4.w * fWindParams[a0.x].y + fWindParams[a0.x].z;
-        r5.z = r5.z * 0.15915494 + 0.5;
-        r5.z = frac(r5.z);
-        r5.z = r5.z * 6.2831855 + -3.1415927;
         r9.y = sin(r5.z);
         r5.z = 1.0 / r8.w;
         r4.w = saturate(r4.w * -r5.z + 1.0);
@@ -152,8 +132,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r1.xyz = r1.zzz * -CBViewProjection__packed5.xyz + r4.xyz;
     r4.xyz = r7.xyz + r3.xyz;
     r2.w = dot(r3.xyz, r3.xyz);
-    r2.w = rsqrt(r2.w);
-    r2.w = 1.0 / r2.w;
+    r2.w = sqrt(r2.w);
     r3.xyz = r2.zzz * fSwingConstraint + r4.xyz;
     r3.xyz = -r7.xyz + r3.xyz;
     r4.xyz = normalize(r3.xyz).xyz;
@@ -165,18 +144,14 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r5 = r3.xxxx * fViewProj[0] + r5;
     r3 = r3.zzzz * fViewProj[2] + r5;
     r3 = r3 + fViewProj[3];
-    r1.w = dot(r0.xyz, r0.xyz);
-    r1.w = rsqrt(r1.w);
-    o2.xyz = r0.xyz * r1.www;
-    r0.x = dot(r1.xyz, r1.xyz);
-    r0.x = rsqrt(r0.x);
-    o3.xyz = r0.xxx * r1.xyz;
-    r0.x = dot(r4.xyz, r4.xyz);
-    r0.x = rsqrt(r0.x);
-    o4.xyz = r0.xxx * r4.xyz;
+    o2.xyz = normalize(r0.xyz);
+    o3.xyz = normalize(r1.xyz);
+    o4.xyz = normalize(r4.xyz);
     r0.x = log2(r0.w);
     r0.y = log2(r2.x);
     r0.z = log2(r2.y);
+    o3.w = 0.0;
+    o4.w = 0.0;
     r0.xyz = r0.xyz * float3(2.2, 2.2, 2.2);
     r1.x = exp2(r0.x);
     r1.y = exp2(r0.y);
@@ -187,7 +162,5 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     o0.y = fScreenHalfPixelOffset.y * r3.w + r3.y;
     o0.zw = r3.zw;
     o2.w = v1.w;
-    o3.w = 0.0;
-    o4.w = 0.0;
     o5 = v3.xyxy;
 }

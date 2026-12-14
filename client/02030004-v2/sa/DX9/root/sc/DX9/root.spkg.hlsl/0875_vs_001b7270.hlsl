@@ -44,12 +44,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : BINORMAL0, in float4 v2 : TEX
     r0.x = dot(r0, r4);
     r0.y = dot(r2, r4);
     r0.z = dot(r3, r4);
-    r0.w = r1.z * fWindNum.x;
-    r1.x = frac(r0.w);
-    r1.y = r0.w + -r1.x;
-    r0.w = (float)(r0.w < -r0.w);
-    r1.x = (float)(-r1.x < r1.x);
-    r0.w = r0.w * r1.x + r1.y;
+    r0.w = trunc(r1.z * fWindNum.x);
     r1.x = 0.0;
     r1.y = r0.w;
     [loop] for (int i0 = 0; i0 < 255; i0++) {
@@ -57,18 +52,11 @@ void main(in float4 v0 : POSITION0, in float4 v1 : BINORMAL0, in float4 v2 : TEX
         a0.x = r1.y;
         r1.z = dot(r0.xyz, fWinds[a0.x].xyz);
         r1.z = r1.z * fWindParams[a0.x].y + fWindParams[a0.x].z;
-        r1.z = r1.z * 0.15915494 + 0.5;
-        r1.z = frac(r1.z);
-        r1.z = r1.z * 6.2831855 + -3.1415927;
         r2.y = sin(r1.z);
         r1.x = r2.y * fWindParams[a0.x].x + r1.x;
         r1.y = r1.y + 1.0;
     }
-    r1.yz = frac(fWindNum.xy);
-    r2.xy = -r1.yz + fWindNum.xy;
-    r2.zw = (float2)(fWindNum.xy < -fWindNum.xy);
-    r1.yz = (float2)(-r1.yz < r1.yz);
-    r1.yz = r2.zw * r1.yz + r2.xy;
+    r1.yz = trunc(fWindNum.xy);
     r2.x = 0.0;
     r2.y = r1.y;
     [loop] for (int i1 = 0; i1 < 255; i1++) {
@@ -79,9 +67,6 @@ void main(in float4 v0 : POSITION0, in float4 v1 : BINORMAL0, in float4 v2 : TEX
         r0.w = rsqrt(r0.w);
         r1.w = 1.0 / r0.w;
         r2.z = r1.w * fWindParams[a0.x].y + fWindParams[a0.x].z;
-        r2.z = r2.z * 0.15915494 + 0.5;
-        r2.z = frac(r2.z);
-        r2.z = r2.z * 6.2831855 + -3.1415927;
         r4.y = sin(r2.z);
         r2.z = 1.0 / fWinds[a0.x].w;
         r1.w = saturate(r1.w * -r2.z + 1.0);
@@ -101,8 +86,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : BINORMAL0, in float4 v2 : TEX
         r2.xyz = r0.xyz + -fWinds[a0.x].xyz;
         r1.w = dot(fWinds2[a0.x].xyz, fWinds2[a0.x].xyz);
         r2.x = dot(fWinds2[a0.x].xyz, r2.xyz);
-        r1.w = 1.0 / r1.w;
-        r1.w = saturate(r1.w * r2.x);
+        r1.w = saturate(r2.x / r1.w);
         r2 = fWinds2[a0.x];
         r2 = r2 * r1.wwww + fWinds[a0.x];
         r2.xyz = r0.xyz + -r2.xyz;
@@ -110,9 +94,6 @@ void main(in float4 v0 : POSITION0, in float4 v1 : BINORMAL0, in float4 v2 : TEX
         r1.w = rsqrt(r1.w);
         r2.y = 1.0 / r1.w;
         r2.z = r2.y * fWindParams[a0.x].y + fWindParams[a0.x].z;
-        r2.z = r2.z * 0.15915494 + 0.5;
-        r2.z = frac(r2.z);
-        r2.z = r2.z * 6.2831855 + -3.1415927;
         r3.y = sin(r2.z);
         r2.z = 1.0 / r2.w;
         r2.y = saturate(r2.y * -r2.z + 1.0);
@@ -128,8 +109,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : BINORMAL0, in float4 v2 : TEX
     r0.w = r0.w * v6.w;
     r1.xyz = -r0.xyz + r5.xyz;
     r1.x = dot(r1.xyz, r1.xyz);
-    r1.x = rsqrt(r1.x);
-    r1.x = 1.0 / r1.x;
+    r1.x = sqrt(r1.x);
     r1.yzw = r0.www * fSwingConstraint + r5.xyz;
     r1.yzw = -r0.xyz + r1.yzw;
     r2.xyz = normalize(r1.yzw).xyz;

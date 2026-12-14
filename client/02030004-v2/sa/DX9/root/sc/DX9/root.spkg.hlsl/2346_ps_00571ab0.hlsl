@@ -73,12 +73,12 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r0.z = r0.z * sLightParam0.__packed0.w;
     r0.w = r0.w * sLightParam0.__packed1.w;
     r5.x = max(r0.z, r0.w);
+    r4.xyz = (-r3.www >= 0 ? r4.xyz : float3(0.0, 0.0, 0.0));
     r0.z = -r5.x + 1.0;
     r0.w = r4.w * r6.x;
     r0.z = r0.z * r0.w;
     r5.xyz = r0.zzz * sLightParam0.__packed2.xyz;
     r5.xyz = r5.xyz * sLightParam0.__packed2.www;
-    r4.xyz = (-r3.www >= 0 ? r4.xyz : float3(0.0, 0.0, 0.0));
     r0.z = dot(r3.xyz, r4.xyz);
     r0.w = r0.z * -CBGrassMaterial__packed0.x;
     r0.z = (r0.z >= 0 ? r0.z : r0.w);
@@ -125,11 +125,6 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r0.z = CBDissolve__packed0.z;
     r0.w = saturate(r1.w * fGlobalTransparency + r0.z);
     r1.xyz = r1.xyz * CBHDRFactor__packed0.xxx;
-    r1.x = rsqrt(r1.x);
-    r1.y = rsqrt(r1.y);
-    r1.z = rsqrt(r1.z);
-    r0.x = 1.0 / r1.x;
-    r0.y = 1.0 / r1.y;
-    r0.z = 1.0 / r1.z;
+    r0.xyz = sqrt(r1.xyz);
     oC0 = r0;
 }

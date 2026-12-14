@@ -88,6 +88,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r4.x = dot(sLightParam1.fLightRangeMat[0], r3);
     r4.y = dot(sLightParam1.fLightRangeMat[1], r3);
     r4.z = dot(sLightParam1.fLightRangeMat[2], r3);
+    r6.w = 1.0;
     r4.xyz = abs(r4.xyz) + float3(-1.0, -1.0, -1.0);
     r4.xyz = (r4.xyz >= 0 ? float3(1.0, 1.0, 1.0) : float3(0.0, 0.0, 0.0));
     r0.w = dot(r4.xyz, r4.xyz);
@@ -111,6 +112,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r6.x = dot(sLightParam0.fLightRangeMat[0], r3);
     r6.y = dot(sLightParam0.fLightRangeMat[1], r3);
     r6.z = dot(sLightParam0.fLightRangeMat[2], r3);
+    r1.xyz = (-r0.www >= 0 ? r1.xyz : float3(0.0, 0.0, 0.0));
     r6.xyz = abs(r6.xyz) + float3(-1.0, -1.0, -1.0);
     r6.xyz = (r6.xyz >= 0 ? float3(1.0, 1.0, 1.0) : float3(0.0, 0.0, 0.0));
     r1.w = dot(r6.xyz, r6.xyz);
@@ -120,7 +122,6 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r4.x = max(r2.w, 0.0);
     r4.xyz = r4.xxx * r5.xyz;
     r4.xyz = (-r1.www >= 0 ? r4.xyz : float3(0.0, 0.0, 0.0));
-    r1.xyz = (-r0.www >= 0 ? r1.xyz : float3(0.0, 0.0, 0.0));
     r1.x = dot(r6.xyz, r1.xyz);
     r2.w = max(r1.x, 0.0);
     r1.xyz = r2.xyz * r2.www + r4.xyz;
@@ -181,7 +182,6 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r2.xyz = (-r0.www >= 0 ? r2.xyz : float3(0.0, 0.0, 0.0));
     r2.xyz = r2.xyz * r3.xxx + r1.xyz;
     r1.xyz = (-r0.www >= 0 ? r2.xyz : r1.xyz);
-    r6.w = 1.0;
     r2.x = dot(fSHCoef[0], r6);
     r2.y = dot(fSHCoef[1], r6);
     r2.z = dot(fSHCoef[2], r6);
@@ -215,10 +215,5 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r2.xyz = min(r1.xyz, float3(1.0, 1.0, 1.0));
     r0.xyz = r0.xyz * r2.xyz + r3.xyz;
     r0.xyz = r0.xyz * CBHDRFactor__packed0.xxx;
-    r0.x = rsqrt(r0.x);
-    oC0.x = 1.0 / r0.x;
-    r0.x = rsqrt(r0.y);
-    r0.y = rsqrt(r0.z);
-    oC0.z = 1.0 / r0.y;
-    oC0.y = 1.0 / r0.x;
+    oC0.xyz = sqrt(r0.xyz);
 }

@@ -27,17 +27,17 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : BINOR
     float4 r11;
     r0.xyz = v1.xyz * float3(2.0, 2.0, 2.0) + float3(-1.0, -1.0, -1.0);
     r1 = v2 * CBSkinning__packed0.xxxx + CBSkinning__packed0.yyyy;
+    r4.xzw = float3(2.0, 1.0, 0.0);
     r2.xzw = r1.xxx * float3(1.0, 0.0, 0.0);
     r2.y = CBSkinning__packed0.z;
     r3 = tex2Dlod(SSPoint__tMatrixMap, r2.xyww);
-    r4.xzw = float3(2.0, 1.0, 0.0);
     r5.xy = __tMatrixMap__invsize.xy * r4.zw + r2.xy;
+    r7.xzw = r1.yxx * float3(1.0, 0.0, 0.0);
     r5.zw = float2(0.0, 0.0);
     r5 = tex2Dlod(SSPoint__tMatrixMap, r5);
     r6.xy = __tMatrixMap__invsize.xy * r4.xw + r2.xy;
     r6.zw = float2(0.0, 0.0);
     r6 = tex2Dlod(SSPoint__tMatrixMap, r6);
-    r7.xzw = r1.yxx * float3(1.0, 0.0, 0.0);
     r7.y = CBSkinning__packed0.z;
     r8 = tex2Dlod(SSPoint__tMatrixMap, r7.xyww);
     r9.xy = __tMatrixMap__invsize.xy * r4.zw + r7.xy;
@@ -56,6 +56,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : BINOR
     r8.y = CBSkinning__packed0.z;
     r9 = tex2Dlod(SSPoint__tMatrixMap, r8.xyww);
     r10.xy = __tMatrixMap__invsize.xy * r4.zw + r8.xy;
+    r1.xzw = r1.wxx * float3(1.0, 0.0, 0.0);
     r10.zw = float2(0.0, 0.0);
     r10 = tex2Dlod(SSPoint__tMatrixMap, r10);
     r11.xy = __tMatrixMap__invsize.xy * r4.xw + r8.xy;
@@ -64,7 +65,6 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : BINOR
     r3 = r9 * v3.wwww + r3;
     r5 = r10 * v3.wwww + r5;
     r6 = r11 * v3.wwww + r6;
-    r1.xzw = r1.wxx * float3(1.0, 0.0, 0.0);
     r1.y = CBSkinning__packed0.z;
     r9 = tex2Dlod(SSPoint__tMatrixMap, r1);
     r10.xy = __tMatrixMap__invsize.xy * r4.zw + r1.xy;
@@ -146,8 +146,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : BINOR
     r4.xyz = r1.zzz * fProjPF[2].xyw + r4.xyz;
     r4.xyz = r4.xyz + fProjPF[3].xyw;
     r0.x = 1.0 / r3.w;
-    r1.w = 1.0 / r4.z;
-    r4.xy = r1.ww * r4.xy;
+    r4.xy = r4.xy / r4.z;
     r4.xy = r3.xy * r0.xx + -r4.xy;
     r4.xy = r4.xy * r4.xy;
     r1.w = r4.y + r4.x;
@@ -168,7 +167,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : BINOR
     r0.y = dot(r4.xyz, r2.xyz);
     r0.y = (float)(0.0 < r0.y);
     r2 = lerp(r1, r3, r0.yyyy);
-    o0.z = r0.x * -100.0 + r2.z;
+    o0.z = r2.z - r0.x * 100.0;
     o0.x = fScreenHalfPixelOffset.x * -r2.w + r2.x;
     o0.y = fScreenHalfPixelOffset.y * r2.w + r2.y;
     o0.w = r2.w;

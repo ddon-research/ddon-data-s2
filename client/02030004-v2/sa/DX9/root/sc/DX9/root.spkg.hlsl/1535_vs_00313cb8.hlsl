@@ -11,13 +11,13 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, out float4 o0 : POSI
     float4 r2;
     float4 r3;
     float4 r4;
+    r2.xyz = float3(1.0, 0.0, 2.0);
+    r3 = v0.xyzx * float4(1.0, 1.0, 1.0, 0.0) + float4(0.0, 0.0, 0.0, 1.0);
     r0.zw = float2(0.0, 0.0);
     r1.x = v1.x * CBSkinning__packed0.x + CBSkinning__packed0.y;
-    r2.xyz = float3(1.0, 0.0, 2.0);
     r1.yzw = r2.xyy * CBSkinning__packed0.zzz;
     r0.xy = __tMatrixMap__invsize.xy * r2.xy + r1.xy;
     r0 = tex2Dlod(SSPoint__tMatrixMap, r0);
-    r3 = v0.xyzx * float4(1.0, 1.0, 1.0, 0.0) + float4(0.0, 0.0, 0.0, 1.0);
     r0.x = dot(r0, r3);
     r0 = r0.xxxx * fViewProj[1];
     r4 = tex2Dlod(SSPoint__tMatrixMap, r1);

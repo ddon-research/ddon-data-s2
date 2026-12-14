@@ -23,11 +23,13 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r0.x = CBVertexDisplacement2__packed0.x + v3.y;
     r0.x = frac(r0.x);
     r0.x = r0.x * CBVertexDisplacement2__packed0.z;
+    r3.xyw = float3(2.0, -1.0, -0.0);
+    r1 = float4(1.0, 1.0, 0.0, 0.0) * v3.xyxx;
+    o2.w = 0.0;
     r0.yzw = float3(0.125, 0.0, 3.0);
     r0.xy = __tVtxDisplacement__invsize.xy * r0.zw + r0.xy;
     r0.zw = float2(1.0, 0.0);
     r0 = tex2Dlod(SSClampLinear__tVtxDisplacement, r0);
-    r1 = float4(1.0, 1.0, 0.0, 0.0) * v3.xyxx;
     r1 = tex2Dlod(SSWrapLinear__tVtxDispMask, r1);
     r0.y = r1.x * r1.x;
     r0.z = r0.y * CBVertexDisplacement2__packed0.y;
@@ -39,12 +41,9 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r1.yzw = float3(0.125, 1.0, 0.0);
     r1 = tex2Dlod(SSClampLinear__tVtxDisplacement, r1);
     r0.x = r1.x * r0.y + r0.x;
+    r0.y = floor(32768.0 * v0.w);
     r1.zw = float2(0.0, 0.0);
-    r0.y = 32768.0 * v0.w;
-    r0.z = frac(r0.y);
-    r0.y = -r0.z + r0.y;
     r2.x = r0.y * CBSkinning__packed0.x + CBSkinning__packed0.y;
-    r3.xyw = float3(2.0, -1.0, -0.0);
     r2.yzw = -r3.yww * CBSkinning__packed0.zzz;
     r1.xy = __tMatrixMap__invsize.xy * -r3.yw + r2.xy;
     r1 = tex2Dlod(SSPoint__tMatrixMap, r1);
@@ -83,6 +82,5 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     o0.z = r0.z + CBROPTest__packed0.z;
     o0.w = r0.w;
     o1 = r0.zw;
-    o2.w = 0.0;
     o3 = v3.xyxy;
 }

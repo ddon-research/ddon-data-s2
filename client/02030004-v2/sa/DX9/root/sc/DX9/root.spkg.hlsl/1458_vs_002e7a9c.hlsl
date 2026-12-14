@@ -39,11 +39,11 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     o3.xy = fPrimInvTextureSize.xy * v2.xy;
     r0.w = 32768.0 + v3.y;
     r0.w = r0.w * CBPrimitiveEx__packed2.z;
+    o2.xyz = float3(1.0, 0.0, 0.0);
     o2.w = r0.w * 3.90625e-5;
     o0.x = fScreenHalfPixelOffset.x * -r0.z + r0.x;
     o0.y = fScreenHalfPixelOffset.y * r0.z + r0.y;
     o0.w = r0.z;
     o1 = v1;
-    o2.xyz = float3(1.0, 0.0, 0.0);
     o3.zw = float2(0.0, 0.0);
 }

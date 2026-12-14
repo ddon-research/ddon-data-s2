@@ -60,23 +60,22 @@ void main(in float3 v0 : TEXCOORD0, in float2 vPos : VPOS, out float4 oC0 : COLO
     r4.x = dot(sLightParam0.fLightRangeMat[0], r3);
     r4.y = dot(sLightParam0.fLightRangeMat[1], r3);
     r4.z = dot(sLightParam0.fLightRangeMat[2], r3);
-    r4.xyz = abs(r4.xyz) + float3(-1.0, -1.0, -1.0);
+    r4.xyz = abs(r4.xyz) - float3(1.0, 1.0, 1.0);
     r4.xyz = (r4.xyz >= 0 ? float3(1.0, 1.0, 1.0) : float3(0.0, 0.0, 0.0));
     r0.y = dot(r4.xyz, r4.xyz);
     [branch] if (-r0.y >= 0.0) {
         r0.z = r1.z * 11.54156;
         r1.xy = r1.xy * float2(4.0, 4.0) + float2(-2.0, -2.0);
         r1.z = dot(r1.xy, r1.xy) + 0.0;
-        r4.xy = r1.zz * float2(-0.25, -0.5) + float2(1.0, 1.0);
-        r1.z = rsqrt(r4.x);
-        r1.z = 1.0 / r1.z;
+        r4.xy = float2(1.0, 1.0) - r1.zz * float2(0.25, 0.5);
+        r1.z = sqrt(r4.x);
         r1.xy = r1.zz * r1.xy;
         r4.xzw = r1.yyy * fViewI[1].xyz;
         r1.xyz = r1.xxx * fViewI[0].xyz + r4.xzw;
         r1.xyz = r4.yyy * fViewI[2].xyz + r1.xyz;
         r4.xyz = normalize(r1.xyz).xyz;
         r0.z = exp2(r0.z);
-        r1.x = r1.w + -0.5;
+        r1.x = r1.w - 0.5;
         r1.y = dot(r2.yzw, r2.yzw);
         r1.y = rsqrt(r1.y);
         r5.xyz = r2.xxx * sLightParam0.__packed2.xyz;

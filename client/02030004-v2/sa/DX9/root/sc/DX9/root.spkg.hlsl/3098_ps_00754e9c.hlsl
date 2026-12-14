@@ -36,7 +36,7 @@ void main(in float3 v0 : TEXCOORD0, in float2 vPos : VPOS, out float4 oC0 : COLO
     r0.x = dot(r0.xy, float2(1.0, 0.003921569)) + 0.0;
     r0.x = r0.x * CBViewProjection__packed6.x;
     r0.x = exp2(r0.x);
-    r0.x = r0.x + -1.0;
+    r0.x = r0.x - 1.0;
     r2.x = r0.x + -CBLightVolume__packed0.y;
     r2.yzw = -r0.xxx + CBLightVolume__packed0.zzz;
     clip(r2.xyzw);
@@ -50,23 +50,21 @@ void main(in float3 v0 : TEXCOORD0, in float2 vPos : VPOS, out float4 oC0 : COLO
     r2 = (r0.yyyy >= 0 ? float4(-1.0, -1.0, -1.0, -1.0) : float4(-0.0, -0.0, -0.0, -0.0));
     clip(r2.xyzw);
     r0.z = dot(CBViewProjection__packed5.xyz, v0);
-    r0.z = 1.0 / r0.z;
-    r2.xyz = r0.zzz * v0;
+    r2.xyz = v0 / r0.z;
     r4.xyz = r0.xxx * r2.xyz + CBViewProjection__packed4.xyz;
     r4.w = 1.0;
     r3.x = dot(sLightParam0.fLightRangeMat[0], r4);
     r3.y = dot(sLightParam0.fLightRangeMat[1], r4);
     r3.z = dot(sLightParam0.fLightRangeMat[2], r4);
-    r0.xzw = abs(r3.xyz) + float3(-1.0, -1.0, -1.0);
+    r0.xzw = abs(r3.xyz) - float3(1.0, 1.0, 1.0);
     r0.xzw = (r0.xzw >= 0 ? float3(1.0, 1.0, 1.0) : float3(0.0, 0.0, 0.0));
     r0.x = dot(r0.xzw, r0.xzw);
     [branch] if (-r0.x >= 0.0) {
-        r0.z = r1.z * 11.54156;
         r1.xy = r1.xy * float2(4.0, 4.0) + float2(-2.0, -2.0);
         r0.w = dot(r1.xy, r1.xy) + 0.0;
-        r1.zw = r0.ww * float2(-0.25, -0.5) + float2(1.0, 1.0);
-        r0.w = rsqrt(r1.z);
-        r0.w = 1.0 / r0.w;
+        r0.z = r1.z * 11.54156;
+        r1.zw = float2(1.0, 1.0) - r0.ww * float2(0.25, 0.5);
+        r0.w = sqrt(r1.z);
         r1.xy = r0.ww * r1.xy;
         r3.xyz = r1.yyy * fViewI[1].xyz;
         r1.xyz = r1.xxx * fViewI[0].xyz + r3.xyz;

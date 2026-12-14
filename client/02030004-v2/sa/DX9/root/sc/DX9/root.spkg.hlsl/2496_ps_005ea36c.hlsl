@@ -59,6 +59,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r1.xyz = sLightParamDL0.__packed1.xyz + -v6;
     r3.xyz = normalize(r1.xyz).xyz;
     r0.w = dot(r2.xyz, r3.xyz);
+    r3.xy = float2(0.5, 0.5) + vPos;
     r1.x = r0.w + -1e-5;
     r0.w = log2(r0.w);
     r0.w = (r1.x >= 0 ? r0.w : -16.60964);
@@ -68,7 +69,6 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r1.x = -r1.w + 2.0;
     r1.xyz = r1.xxx * sLightParamDL0.__packed2.xyz;
     r1.xyz = r0.www * r1.xyz;
-    r3.xy = float2(0.5, 0.5) + vPos;
     r3.xy = r3.xy * CBScreen__packed1.zw;
     r3 = tex2D(SSPoint__tLightAccumulationTexture0, r3.xy);
     r4.x = log2(r3.x);
@@ -79,8 +79,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r4 = r3 * CBAmbient__packed9.xxxx;
     r0.w = dot(r4.xyz, float3(0.298912, 0.58661, 0.114478));
     r1.w = max(CBAmbient__packed1.w, r0.w);
-    r0.w = 1.0 / r1.w;
-    r0.w = r0.w * r4.w;
+    r0.w = r4.w / r1.w;
     r1.xyz = r4.xyz * r0.www + r1.xyz;
     r0.w = dot(v6, r2.xyz);
     r0.w = r0.w + r0.w;
@@ -130,10 +129,5 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r2.xyz = min(r1.xyz, float3(1.0, 1.0, 1.0));
     r0.xyz = r0.xyz * r2.xyz + r3.xyz;
     r0.xyz = r0.xyz * CBHDRFactor__packed0.xxx;
-    r0.x = rsqrt(r0.x);
-    oC0.x = 1.0 / r0.x;
-    r0.x = rsqrt(r0.y);
-    r0.y = rsqrt(r0.z);
-    oC0.z = 1.0 / r0.y;
-    oC0.y = 1.0 / r0.x;
+    oC0.xyz = sqrt(r0.xyz);
 }

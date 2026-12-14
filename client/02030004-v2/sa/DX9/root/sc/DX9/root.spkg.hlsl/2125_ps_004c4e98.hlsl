@@ -92,8 +92,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r1.w = r0.z * -r0.z + 1.0;
     r1.w = r0.w * -r0.w + r1.w;
     r3.w = -r1.w + 0.0001;
-    r1.w = rsqrt(r1.w);
-    r1.w = 1.0 / r1.w;
+    r1.w = sqrt(r1.w);
     r1.w = (r3.w >= 0 ? 0.01 : r1.w);
     r4.xyz = r0.www * v5;
     r4.xyz = v4 * r0.zzz + r4.xyz;
@@ -129,14 +128,15 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     }
     r5.xz = v6 * fDDMaterialUV.zz + fDDMaterialUV.xy;
     r13 = tex2D(SSNormalMap__tDDMaterialNormalMapEx, r5.xz);
+    r14.xy = float2(0.5, 0.5) + vPos;
     r5.xz = r13.wy + float2(-0.49803922, -0.49803922);
     r5.xz = r5.xz * fDDMaterialFactor.yy;
+    r13.w = 1.0;
     r0.zw = r5.xz * float2(2.0, 2.0) + r0.zw;
     r2.z = r0.z * -r0.z + 1.0;
     r2.z = r0.w * -r0.w + r2.z;
     r3.w = max(r2.z, 0.0);
-    r2.z = rsqrt(r3.w);
-    r2.z = 1.0 / r2.z;
+    r2.z = sqrt(r3.w);
     r13.xyz = r0.www * v5;
     r13.xyz = v4 * r0.zzz + r13.xyz;
     r4.xyz = r4.xyz * r2.zzz + r13.xyz;
@@ -144,11 +144,9 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r0.z = dot(r3.xyz, r13.xyz);
     r0.z = r0.z + r0.z;
     r4.xyz = r13.xyz * -r0.zzz + r3.xyz;
-    r14.xy = float2(0.5, 0.5) + vPos;
     r14.z = v0.y;
     r14.w = v3.y;
     r7 = (-r1.xxxx >= 0 ? r7 : r14);
-    r13.w = 1.0;
     r8 = (-r1.xxxx >= 0 ? r8 : r13);
     r13.xyz = v3.xzx * float3(1.0, 1.0, 0.0) + float3(0.0, 0.0, 1.0);
     r9.xyz = (-r1.xxx >= 0 ? r9.xyz : r13.xyz);
@@ -181,12 +179,12 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     clip(r11.xyzw);
     r0.z = abs(CBBurnCommon__packed1.y);
     r0.w = r12.y + -CBBurnCommon__packed1.x;
+    r10.xyz = r1.xzw - float3(1.0, 1.0, 1.0);
+    r5.z = 1.0;
     r2.w = (r0.w >= 0 ? 1.0 : 0.0);
     r3.w = 1.0 / CBBurnCommon__packed1.y;
     r0.w = saturate(r0.w * r3.w);
     r0.z = (-r0.z >= 0 ? r2.w : r0.w);
-    r10.xyz = r1.xzw + float3(-1.0, -1.0, -1.0);
-    r5.z = 1.0;
     r10.xyz = CBBurnCommon__packed1.www * r10.xyz + r5.zzz;
     r10.xyz = r1.xzw * r10.xyz;
     r11.xyz = r10.xyz * CBBurnCommon__packed0.xyz;
@@ -261,8 +259,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r2.x = exp2(r2.x);
     r2.x = r2.x * CBAppReflect__packed0.y;
     r4 = texCUBE(SSEnvMap__tEnvMap, r4.xyz);
-    r2.y = 1.0 / r4.w;
-    r2.yzw = r2.yyy * r4.xyz;
+    r2.yzw = r4.xyz / r4.w;
     r2.yzw = r2.yzw * CBMaterial__packed1.xyz;
     r0.w = CBAmbient__packed1.x * -r0.w + r5.z;
     r2.x = r2.x * 7.0 + r0.w;
@@ -385,11 +382,6 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     clip(r1.xyzw);
     r1.w = saturate(r0.w * r10.z + CBDissolve__packed0.z);
     r0.xyz = r0.xyz * CBHDRFactor__packed0.xxx;
-    r0.x = rsqrt(r0.x);
-    r0.y = rsqrt(r0.y);
-    r0.z = rsqrt(r0.z);
-    r1.x = 1.0 / r0.x;
-    r1.y = 1.0 / r0.y;
-    r1.z = 1.0 / r0.z;
+    r1.xyz = sqrt(r0.xyz);
     oC0 = r1;
 }

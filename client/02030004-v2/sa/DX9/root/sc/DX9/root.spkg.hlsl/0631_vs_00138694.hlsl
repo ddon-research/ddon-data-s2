@@ -38,8 +38,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r1.x = 1.0 / r0.w;
     r1.x = r0.x * r1.x + fProj[2].z;
     o0.zw = r0.xw;
-    r0.x = 1.0 / r1.x;
-    o5.z = r0.x * fProj[3].z;
+    o5.z = fProj[3].z / r1.x;
     r1.x = -fView[0].z;
     r1.y = -fView[1].z;
     r1.z = -fView[2].z;
@@ -50,12 +49,14 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r0.x = saturate(r0.x * fPrimDepthBlend.y);
     o1.w = r0.x * v1.w;
     r0.x = 32768.0 + v3.y;
+    o5.xyw = r0.yzy * float3(1.0, 1.0, 0.0);
+    o4.xyz = float3(0.0, 0.0, 1.0);
+    o2.w = 0.0;
     r0.x = r0.x * 0.00390625;
     o1.xyz = r0.xxx * v1.xyz;
     r1.xyz = -CBViewProjection__packed4.xyz + v0.xyz;
     r0.x = dot(r1.xyz, r1.xyz);
-    r0.x = rsqrt(r0.x);
-    r0.x = 1.0 / r0.x;
+    r0.x = sqrt(r0.x);
     r1.x = lerp(r0.x, r0.w, CBFog__packed5.x);
     r0.x = r1.x + -CBFog__packed1.z;
     r0.x = saturate(r0.x * CBFog__packed1.w);
@@ -76,8 +77,5 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     o4.w = 1.0 / r0.x;
     o0.x = fScreenHalfPixelOffset.x * -r0.w + r0.y;
     o0.y = fScreenHalfPixelOffset.y * r0.w + r0.z;
-    o5.xyw = r0.yzy * float3(1.0, 1.0, 0.0);
-    o2.w = 0.0;
-    o4.xyz = float3(0.0, 0.0, 1.0);
     o6 = float4(0.00024414063, 0.00024414063, 0.0, 0.0) * v2.xyxx;
 }

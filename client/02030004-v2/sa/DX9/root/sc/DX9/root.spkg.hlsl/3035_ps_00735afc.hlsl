@@ -41,7 +41,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float3 v2 : TEXCOO
     r0.z = r0.z * CBViewProjection__packed6.y;
     r0.zw = r0.zz * float2(1.0, 255.0);
     r0.zw = frac(r0.zw);
-    oC1.xy = r0.ww * float2(-0.003921569, -0.0) + r0.zw;
+    oC1.xy = r0.zw - r0.ww * float2(0.003921569, 0.0);
     oC0.w = fLightGroup;
     oC0.xy = r0.xy;
     oC1.zw = r0.xy;

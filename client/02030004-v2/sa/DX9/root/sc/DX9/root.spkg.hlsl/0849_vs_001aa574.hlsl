@@ -23,8 +23,8 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, out float4 o0 : POSI
     r1.x = v0.w;
     r1.yz = v1.xy;
     o1.xyz = r0.xxx * r1.xyz;
-    r0.xy = float2(1.0, 1.0) + v1.zw;
     r1.xyz = float3(5000000.0, 5000000.0, 5000000.0) * v0.xyz;
+    r0.xy = float2(1.0, 1.0) + v1.zw;
     r2.xyz = r1.yyy * fSkyStarMatrix[1].xyw;
     r1.xyw = r1.xxx * fSkyStarMatrix[0].xyw + r2.xyz;
     r1.xyz = r1.zzz * fSkyStarMatrix[2].xyw + r1.xyw;

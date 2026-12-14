@@ -14,10 +14,5 @@ void main(in float4 v0 : TEXCOORD0, in float4 v1 : TEXCOORD1, out float4 oC0 : C
     r0.y = dot(r1.xyz, float3(0.2989, 0.5866, 0.1145));
     r2 = lerp(r1, r0.yyyy, fGUISaturationParam);
     oC0.w = r0.x * r2.w;
-    r0.x = rsqrt(r2.x);
-    oC0.x = 1.0 / r0.x;
-    r0.x = rsqrt(r2.y);
-    r0.y = rsqrt(r2.z);
-    oC0.z = 1.0 / r0.y;
-    oC0.y = 1.0 / r0.x;
+    oC0.xyz = sqrt(r2.xyz);
 }

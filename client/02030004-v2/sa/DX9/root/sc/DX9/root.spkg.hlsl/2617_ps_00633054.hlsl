@@ -48,6 +48,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r2.zw = r1.xw * float2(2.0, 2.0) + float2(-0.5, -0.5);
     r1.xw = r1.xw + r1.xw;
     r2.zw = r2.zw * fPrimModelRange.xx;
+    r0.w = r1.x * -r1.x + 1.0;
     r3 = r2.zwzw * float4(0.14285715, 0.14285715, 0.2857143, 0.2857143) + r2.xyxy;
     r4 = tex2D(SSLinear__tPrimSceneMap, r3.xy);
     r3 = tex2D(SSLinear__tPrimSceneMap, r3.zw);
@@ -68,7 +69,6 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r3.xyz = r4.xyz * r4.xyz + r3.xyz;
     r3.xyz = r5.xyz * r5.xyz + r3.xyz;
     r2.xyz = r2.xyz * r2.xyz + r3.xyz;
-    r0.w = r1.x * -r1.x + 1.0;
     r0.w = r1.w * -r1.w + r0.w;
     r1.y = rsqrt(r0.w);
     r0.w = -r0.w + 0.0001;
@@ -92,12 +92,12 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r1.w = v1.y + v1.x;
     r1.w = r1.w + v1.z;
     r1.w = r1.w * v2.w;
+    r3.z = 1.0;
     r1.w = r1.w * 0.33333334;
     r1.xyz = r1.www * r1.xyz;
     r1.w = r0.w * r0.w;
     r1.w = r1.w * r1.w;
     r0.w = r0.w * r1.w;
-    r3.z = 1.0;
     r1.w = lerp(Globals__packed9.x, r3.z, r0.w);
     r1.xyz = r1.www * r1.xyz;
     r3.xyw = CBMaterial__packed0.xyz * v1.xyz;
@@ -121,10 +121,5 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r0.xyz = r0.xyz * r4.xyz + r1.xyz;
     r0.xyz = r0.xyz * r2.xyz;
     r0.xyz = r0.xyz * float3(0.125, 0.125, 0.125);
-    r0.x = rsqrt(r0.x);
-    oC0.x = 1.0 / r0.x;
-    r0.x = rsqrt(r0.y);
-    r0.y = rsqrt(r0.z);
-    oC0.z = 1.0 / r0.y;
-    oC0.y = 1.0 / r0.x;
+    oC0.xyz = sqrt(r0.xyz);
 }

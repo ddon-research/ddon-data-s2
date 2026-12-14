@@ -15,8 +15,7 @@ void main(in float4 v0 : TEXCOORD0, in float2 v1 : TEXCOORD1, out float4 oC0 : C
     r1.x = dot(fPrimLvCorrColorConst, r0.xyz);
     r1.x = r1.x + -fPrimLvCorrValue.x;
     r1.y = -fPrimLvCorrValue.x + fPrimLvCorrValue.y;
-    r1.y = 1.0 / r1.y;
-    r1.x = saturate(r1.y * r1.x);
+    r1.x = saturate(r1.x / r1.y);
     r1.x = r1.x * fPrimLvCorrValue.z;
     r1.x = r1.x * -5.77078;
     r1.x = exp2(r1.x);
@@ -26,11 +25,6 @@ void main(in float4 v0 : TEXCOORD0, in float2 v1 : TEXCOORD1, out float4 oC0 : C
     r2 = (r0.wwww >= 0 ? float4(-1.0, -1.0, -1.0, -1.0) : float4(-0.0, -0.0, -0.0, -0.0));
     clip(r2.xyzw);
     r0.xyz = r0.xyz * CBHDRFactor__packed0.xxx;
-    r0.x = rsqrt(r0.x);
-    r0.y = rsqrt(r0.y);
-    r0.z = rsqrt(r0.z);
-    oC0.x = 1.0 / r0.x;
-    oC0.y = 1.0 / r0.y;
-    oC0.z = 1.0 / r0.z;
+    oC0.xyz = sqrt(r0.xyz);
     oC0.w = r1.y;
 }

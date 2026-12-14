@@ -13,15 +13,18 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r0.xyz = v2.xyx * float3(1.0, 1.0, 0.0) + float3(0.0, 0.0, 1.0);
     o7.x = dot(r0.xyz, fUVTransform[0].xyw);
     o7.y = dot(r0.xyz, fUVTransform[1].xyw);
+    o3.w = 1.0;
     r0.xyz = float3(1.001, 1.001, 1.001) + -v3.xyz;
-    r0.x = 1.0 / r0.x;
-    r0.x = r0.x * v3.x;
+    r0.x = v3.x / r0.x;
     r1.x = log2(r0.x);
     r0.x = 1.0 / r0.y;
     r0.y = 1.0 / r0.z;
     r0.xy = r0.xy * v3.yz;
     r1.z = log2(r0.y);
     r1.y = log2(r0.x);
+    o4.w = 0.0;
+    o5.w = 0.0;
+    o6.w = 0.0;
     r0.xyz = r1.xyz * float3(2.2, 2.2, 2.2);
     o2.x = exp2(r0.x);
     o2.y = exp2(r0.y);
@@ -52,9 +55,5 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     o0.zw = r0.zw;
     o1 = r0.zw;
     o2.w = v3.w;
-    o3.w = 1.0;
-    o4.w = 0.0;
-    o5.w = 0.0;
-    o6.w = 0.0;
     o7.zw = v2.xy;
 }

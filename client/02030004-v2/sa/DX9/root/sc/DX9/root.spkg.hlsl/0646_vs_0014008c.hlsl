@@ -48,8 +48,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     o2.xy = fPrimInvTextureSize.xy * v2.xy;
     r1.xyz = -CBViewProjection__packed4.xyz + v0.xyz;
     r0.w = dot(r1.xyz, r1.xyz);
-    r0.w = rsqrt(r0.w);
-    r0.w = 1.0 / r0.w;
+    r0.w = sqrt(r0.w);
     r1.x = lerp(r0.w, r0.z, CBFog__packed5.x);
     r0.w = r1.x + -CBFog__packed1.z;
     r0.w = saturate(r0.w * CBFog__packed1.w);

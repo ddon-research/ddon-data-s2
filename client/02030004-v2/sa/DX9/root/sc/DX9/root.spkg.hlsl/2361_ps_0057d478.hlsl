@@ -50,18 +50,16 @@ void main(in float2 v0 : TEXCOORD0, out float4 oC0 : COLOR0, out float4 oC1 : CO
     r4.z = dot(r6.xyz, fSbGravity.xyz);
     r7.xyz = float3(1.0, 0.0, 0.5);
     [branch] if (r7.z < CBSoftBodyRtParam2__packed0.w) {
+        r8.zw = float2(0.0, 0.0);
         r1.w = r1.x * 0.0001 + r2.x;
         r1.w = r1.w + 0.272727;
-        r3.w = frac(r2.x);
-        r3.w = r2.x + -r3.w;
+        r3.w = floor(r2.x);
         r1.w = r1.w + -r3.w;
         r1.w = r1.w * r1.w + r2.z;
-        r3.w = frac(r1.w);
-        r3.w = r1.w + -r3.w;
+        r3.w = floor(r1.w);
         r1.w = r1.w + -r3.w;
         r1.w = r1.w + r1.x;
-        r3.w = frac(r1.w);
-        r3.w = r1.w + -r3.w;
+        r3.w = floor(r1.w);
         r1.w = r1.w + -r3.w;
         r3.w = frac(CBSoftBodyRtParam2__packed1.x);
         r4.w = -r3.w + CBSoftBodyRtParam2__packed1.x;
@@ -69,16 +67,13 @@ void main(in float2 v0 : TEXCOORD0, out float4 oC0 : COLOR0, out float4 oC1 : CO
         r3.w = (CBSoftBodyRtParam2__packed1.x >= 0 ? r7.y : r3.w);
         r3.w = r3.w + r4.w;
         r4.w = 1.0 / CBSoftBodyQuad__packed0.y;
-        r5.w = r3.w * r4.w;
-        r6.w = frac(r5.w);
-        r5.w = r5.w + -r6.w;
+        r5.w = floor(r3.w * r4.w);
         r3.w = CBSoftBodyQuad__packed0.y * -r5.w + r3.w;
         r3.w = r3.w + CBSoftBodyQuad__packed0.x;
         r8.x = r4.w * r3.w;
         r3.w = r5.w + CBSoftBodyQuad__packed0.x;
         r4.w = 1.0 / CBSoftBodyQuad__packed0.z;
         r8.y = r3.w * r4.w;
-        r8.zw = float2(0.0, 0.0);
         r8 = tex2Dlod(SSPoint__tSoftBodySrcTex2, r8);
         r8 = r8.xyzx * float4(1.0, 1.0, 1.0, 0.0) + float4(0.0, 0.0, 0.0, 1.0);
         r9.x = dot(fSbLWMatrixInv[0], r8);
@@ -115,9 +110,6 @@ void main(in float2 v0 : TEXCOORD0, out float4 oC0 : COLOR0, out float4 oC1 : CO
             r10.xyz = (-abs(r11.zzz) >= 0 ? fWindParams[6].yzx : r10.xyz);
             r10.xyz = (-abs(r11.www) >= 0 ? fWindParams[7].yzx : r10.xyz);
             r6.w = r6.w * r10.x + r10.y;
-            r6.w = r6.w * 0.15915494 + 0.5;
-            r6.w = frac(r6.w);
-            r6.w = r6.w * 6.2831855 + -3.1415927;
             r11.x = cos(r6.w);
             r11.y = sin(r6.w);
             r8.xyz = r11.yxy * r10.zzz + r8.xyz;
@@ -154,9 +146,6 @@ void main(in float2 v0 : TEXCOORD0, out float4 oC0 : COLOR0, out float4 oC1 : CO
             r12.xyz = (-abs(r13.zzz) >= 0 ? fWindParams[6].yzx : r12.xyz);
             r12.xyz = (-abs(r13.www) >= 0 ? fWindParams[7].yzx : r12.xyz);
             r7.w = r6.w * r12.x + r12.y;
-            r7.w = r7.w * 0.15915494 + 0.5;
-            r7.w = frac(r7.w);
-            r7.w = r7.w * 6.2831855 + -3.1415927;
             r13.x = cos(r7.w);
             r13.y = sin(r7.w);
             r7.w = 1.0 / r14.w;
@@ -197,8 +186,7 @@ void main(in float2 v0 : TEXCOORD0, out float4 oC0 : COLOR0, out float4 oC1 : CO
             r15.xyz = r9.xyz + -r13.xyz;
             r5.w = dot(r14.xyz, r14.xyz);
             r6.w = dot(r14.xyz, r15.xyz);
-            r5.w = 1.0 / r5.w;
-            r5.w = saturate(r5.w * r6.w);
+            r5.w = saturate(r6.w / r5.w);
             r13 = r14 * r5.wwww + r13;
             r13.xyz = r9.xyz + -r13.xyz;
             r5.w = dot(r13.xyz, r13.xyz);
@@ -213,9 +201,6 @@ void main(in float2 v0 : TEXCOORD0, out float4 oC0 : COLOR0, out float4 oC1 : CO
             r11.xyz = (-abs(r12.zzz) >= 0 ? fWindParams[6].yzx : r11.xyz);
             r11.xyz = (-abs(r12.www) >= 0 ? fWindParams[7].yzx : r11.xyz);
             r7.w = r6.w * r11.x + r11.y;
-            r7.w = r7.w * 0.15915494 + 0.5;
-            r7.w = frac(r7.w);
-            r7.w = r7.w * 6.2831855 + -3.1415927;
             r12.x = cos(r7.w);
             r12.y = sin(r7.w);
             r7.w = 1.0 / r13.w;
@@ -235,15 +220,12 @@ void main(in float2 v0 : TEXCOORD0, out float4 oC0 : COLOR0, out float4 oC1 : CO
     r0 = tex2Dlod(SSPoint__tSoftBodySrcTex3, r0);
     [branch] if (r7.z < CBSoftBodyRtParam2__packed1.z) {
         r1.w = 1.0 / CBSoftBodyQuad__packed0.y;
-        r8.xyz = r0.xyz * r1.www;
-        r9.xyz = frac(r8.xyz);
-        r8.xyz = r8.xyz + -r9.xyz;
+        r8.xyz = floor(r0.xyz * r1.www);
         r0.xyz = CBSoftBodyQuad__packed0.yyy * -r8.xyz + r0.xyz;
         r0.xyz = r0.xyz + CBSoftBodyQuad__packed0.xxx;
         r0.xyz = r1.www * r0.xyz;
         r8.xyz = r8.xyz + CBSoftBodyQuad__packed0.xxx;
-        r1.w = 1.0 / CBSoftBodyQuad__packed0.z;
-        r8.xyz = r1.www * r8.xzy;
+        r8.xyz = r8.xzy / CBSoftBodyQuad__packed0.z;
         r9.xzw = r0.xxx * float3(1.0, 0.0, 0.0);
         r9.y = r8.x;
         r9 = tex2Dlod(SSPoint__tSoftBodySrcTex2, r9);
@@ -484,8 +466,7 @@ void main(in float2 v0 : TEXCOORD0, out float4 oC0 : COLOR0, out float4 oC1 : CO
     r0.xyz = r1.xyz * CBSoftBodySim__packed0.xxx + r0.xyz;
     r1.xyz = -r2.xyz + r0.xyz;
     r1.x = dot(r1.xyz, r1.xyz);
-    r1.x = rsqrt(r1.x);
-    oC1.x = 1.0 / r1.x;
+    oC1.x = sqrt(r1.x);
     oC0.w = r2.w;
     oC0.xyz = r0.xyz;
     oC1.yzw = r0.www * float3(1.0, 0.0, 0.0) + float3(0.0, 0.0, 1.0);

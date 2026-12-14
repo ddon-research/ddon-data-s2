@@ -16,7 +16,7 @@ void main(in float4 v0 : TEXCOORD0, in float3 v1 : TEXCOORD1, in float3 v2 : TEX
     r0.x = fProj[3].z * r0.x + -v4.z;
     r0.xy = abs(r0.xx) * v3.ww + float2(-1.0, -0.5);
     r0.x = (r0.x >= 0 ? 0.5 : abs(r0.y));
-    r0.x = r0.x * -2.0 + 1.0;
+    r0.x = 1.0 - r0.x * 2.0;
     r0.y = r0.x * v0.w;
     r0.x = v0.w * -r0.x + CBROPTest__packed0.x;
     r1 = (r0.xxxx >= 0 ? float4(-1.0, -1.0, -1.0, -1.0) : float4(-0.0, -0.0, -0.0, -0.0));
@@ -24,11 +24,6 @@ void main(in float4 v0 : TEXCOORD0, in float3 v1 : TEXCOORD1, in float3 v2 : TEX
     r0.xzw = min(v2, float3(1.0, 1.0, 1.0));
     r1.xyz = v0.xyz;
     r0.xzw = r1.xyz * r0.xzw + v1;
-    r0.x = rsqrt(r0.x);
-    r0.z = rsqrt(r0.z);
-    r0.w = rsqrt(r0.w);
-    oC0.x = 1.0 / r0.x;
-    oC0.y = 1.0 / r0.z;
-    oC0.z = 1.0 / r0.w;
+    oC0.xyz = sqrt(r0.xzw);
     oC0.w = r0.y;
 }

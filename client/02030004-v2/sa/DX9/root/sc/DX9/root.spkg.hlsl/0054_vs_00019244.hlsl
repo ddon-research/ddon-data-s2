@@ -12,13 +12,13 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r0.z = fGUIMatrix[3].z;
     r1.zw = fProj[2].zw;
     r0.xy = -r0.zz * r1.zw + fProj[3].zw;
-    r0.y = 1.0 / r0.y;
-    r0.x = r0.y * r0.x;
+    r0.x = r0.x / r0.y;
     o0.z = min(r0.x, 1.0);
     o2.xy = fGUIInvTextureSize * v2.xy;
     r0.x = log2(v1.x);
     r0.y = log2(v1.y);
     r0.z = log2(v1.z);
+    o0.w = 1.0;
     r0.xyz = r0.xyz * float3(2.2, 2.2, 2.2);
     o1.x = exp2(r0.x);
     o1.y = exp2(r0.y);
@@ -30,12 +30,11 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r0.xy = r0.xy * fGUIWMatrix[0].xy + fGUIWMatrix[0].zw;
     r0.zw = r0.xy + float2(1.0, 1.0);
     r0.z = r0.z * fGUIAlphaMaskRect.z;
-    r0.w = r0.w * -0.5 + 1.0;
+    r0.w = 1.0 - r0.w * 0.5;
     r1.w = r0.w * fGUIAlphaMaskRect.w;
     r1.z = r0.z * 0.5;
     o2.zw = r1.zw + fGUIAlphaMaskRect.xy;
     o0.x = r0.x + -fScreenHalfPixelOffset.x;
     o0.y = r0.y + fScreenHalfPixelOffset.y;
-    o0.w = 1.0;
     o1.w = v1.w;
 }

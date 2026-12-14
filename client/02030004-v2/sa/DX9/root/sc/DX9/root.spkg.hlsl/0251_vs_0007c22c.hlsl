@@ -30,6 +30,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r0.x = CBVertexDisplacement2__packed0.x + v2.y;
     r0.x = frac(r0.x);
     r0.x = r0.x * CBVertexDisplacement2__packed0.z;
+    o2.w = 0.0;
     r0.yzw = float3(0.125, 0.0, 3.0);
     r0.xy = __tVtxDisplacement__invsize.xy * r0.zw + r0.xy;
     r0.zw = float2(1.0, 0.0);
@@ -55,5 +56,4 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     o0.y = fScreenHalfPixelOffset.y * r0.w + r0.y;
     o0.zw = r0.zw;
     o1 = r0.zw;
-    o2.w = 0.0;
 }

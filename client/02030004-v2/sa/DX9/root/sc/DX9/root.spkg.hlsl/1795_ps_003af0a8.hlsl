@@ -30,6 +30,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r0.w = r0.w * -r1.w + CBROPTest__packed0.x;
     r2 = (r0.wwww >= 0 ? float4(-1.0, -1.0, -1.0, -1.0) : float4(-0.0, -0.0, -0.0, -0.0));
     clip(r2.xyzw);
+    r2.w = 1.0;
     r1.yz = float2(0.5, 0.5) + vPos;
     r2.xyz = (vFace.xxx >= 0 ? -v2.xyz : v2.xyz);
     r3.xy = r1.yz * CBScreen__packed1.zw;
@@ -40,7 +41,6 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r4.y = log2(r3.y);
     r4.z = log2(r3.z);
     r3.xyz = min(-r4.xyz, float3(8.0, 8.0, 8.0));
-    r2.w = 1.0;
     r4.x = dot(fSHCoef[0], r2);
     r4.y = dot(fSHCoef[1], r2);
     r4.z = dot(fSHCoef[2], r2);
@@ -82,11 +82,6 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     clip(r1.xyzw);
     r1.w = saturate(r0.w * v1.w + CBDissolve__packed0.z);
     r0.xyz = r0.xyz * CBHDRFactor__packed0.xxx;
-    r0.x = rsqrt(r0.x);
-    r0.y = rsqrt(r0.y);
-    r0.z = rsqrt(r0.z);
-    r1.x = 1.0 / r0.x;
-    r1.y = 1.0 / r0.y;
-    r1.z = 1.0 / r0.z;
+    r1.xyz = sqrt(r0.xyz);
     oC0 = r1;
 }

@@ -105,15 +105,13 @@ void main(in float4 v0 : TEXCOORD0, in float3 v1 : TEXCOORD1, out float4 oC0 : C
     r0.yzw = r0.yzw * r1.xxx;
     r1.xz = -sShadowReceiveParam.__packed15.yw + sShadowReceiveParam.__packed15.xz;
     r1.y = r1.y + -sShadowReceiveParam.__packed15.y;
-    r1.x = 1.0 / r1.x;
-    r1.x = saturate(r1.x * r1.y);
+    r1.x = saturate(r1.y / r1.x);
     r1.y = r1.x * -2.0 + 3.0;
     r1.x = r1.x * r1.x;
     r1.x = r1.x * r1.y;
     r0.y = dot(r0.yzw, sShadowReceiveParam.__packed1.yzw);
     r0.y = r0.y + -sShadowReceiveParam.__packed15.w;
-    r0.z = 1.0 / r1.z;
-    r0.y = saturate(r0.z * r0.y);
+    r0.y = saturate(r0.y / r1.z);
     r0.z = r0.y * -2.0 + 3.0;
     r0.y = r0.y * r0.y;
     r0.y = r0.y * r0.z;

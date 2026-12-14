@@ -27,8 +27,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float3 v2 : TEXCOO
     r1 = r0.yyyy + float4(1.0, 1.0, 1.0, 1.0);
     clip(r1.xyzw);
     r0.x = saturate(r0.x * v1.w + CBDissolve__packed0.z);
-    r0.y = 1.0 / v0.y;
-    r0.y = r0.y * v0.x;
+    r0.y = v0.x / v0.y;
     r1 = r0.xxxx + -CBShadowCast__packed0.zzzz;
     clip(r1.xyzw);
     r0.x = ddx(r0.y);
@@ -37,8 +36,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float3 v2 : TEXCOO
     r0.x = r0.x * CBShadowCast__packed0.y + r0.y;
     r0.yzw = CBShadowLight__packed0.xyz + -v2;
     r0.y = dot(r0.yzw, r0.yzw);
-    r0.y = rsqrt(r0.y);
-    r0.y = 1.0 / r0.y;
+    r0.y = sqrt(r0.y);
     r0.y = r0.y * CBShadowLight__packed0.w;
     r0.y = r0.y * CBShadowLight__packed2.y;
     r0.x = r0.x * CBShadowLight__packed2.x + r0.y;

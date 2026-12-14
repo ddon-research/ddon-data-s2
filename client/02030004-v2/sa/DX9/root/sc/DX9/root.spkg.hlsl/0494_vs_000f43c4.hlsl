@@ -20,8 +20,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r0.xyz = v1.xyz * float3(2.0, 2.0, 2.0) + float3(-1.0, -1.0, -1.0);
     r1 = v2 * float4(2.0, 2.0, 2.0, 2.0) + float4(-1.0, -1.0, -1.0, -1.0);
     r2.xyz = float3(1.001, 1.001, 1.001) + -v4.xyz;
-    r0.w = 1.0 / r2.x;
-    r0.w = r0.w * v4.x;
+    r0.w = v4.x / r2.x;
     r2.x = 1.0 / r2.y;
     r2.y = 1.0 / r2.z;
     r2.xy = r2.xy * v4.yz;
@@ -37,11 +36,10 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
         r1.y = dot(fWorld[1], r4);
         r1.z = dot(fWorld[2], r4);
     } else {
+        r8.w = 1.0;
         r2.zw = float2(2000.0, 2000.0) + v5.xz;
         r3.w = 1.0 / CBLatticeDeform__packed3.y;
-        r4.xy = r2.zw * r3.ww;
-        r4.zw = frac(r4.xy);
-        r4.xy = -r4.zw + r4.xy;
+        r4.xy = floor(r2.zw * r3.ww);
         r2.zw = CBLatticeDeform__packed3.yy * -r4.xy + r2.zw;
         r2.zw = r2.zw + float2(0.25, 0.25);
         r5.xy = r3.ww * r2.zw;
@@ -52,16 +50,14 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
         r7 = tex2Dlod(SSPoint__tWcVtfPos, r5.xzww);
         r6.zw = r5.yw;
         r5 = tex2Dlod(SSPoint__tWcVtfPos, r6.zyww);
+        r6.zw = float2(0.0, 0.0);
         r2.z = 2000.0 + v6.x;
-        r2.w = r3.w * r2.z;
-        r4.y = frac(r2.w);
-        r2.w = r2.w + -r4.y;
+        r2.w = floor(r3.w * r2.z);
         r2.z = CBLatticeDeform__packed3.y * -r2.w + r2.z;
         r2.z = r2.z + 0.25;
         r6.x = r3.w * r2.z;
         r2.z = r2.w + 0.25;
         r6.y = r4.x * r2.z;
-        r6.zw = float2(0.0, 0.0);
         r4 = tex2Dlod(SSPoint__tWcVtfPos, r6);
         r6.xyz = -r7.zxy + r4.zxy;
         r8.xyz = -r7.yzx + r5.yzx;
@@ -70,6 +66,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
         r8.xyz = normalize(r6.xyz).xyz;
         r6.xyz = r5.xyz + r7.xyz;
         r6.xyz = r4.xyz + r6.xyz;
+        r4.w = 1.0;
         r8.xyz = r8.xyz * float3(5.0, 5.0, 5.0);
         r6.xyz = r6.xyz * float3(0.33333334, 0.33333334, 0.33333334) + r8.xyz;
         r2.z = v5.w + v5.y;
@@ -86,11 +83,9 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
         r5.xyz = r7.xyz * v6.www + r5.xyz;
         r4.xyz = r4.xyz * v7.www + r5.xyz;
         r4.xyz = r6.xyz * r2.www + r4.xyz;
-        r8.w = 1.0;
         r1.x = dot(fSbNullWorldMatrix[0], r8);
         r1.y = dot(fSbNullWorldMatrix[1], r8);
         r1.z = dot(fSbNullWorldMatrix[2], r8);
-        r4.w = 1.0;
         r5.x = dot(fSbNullWorldMatrix[0], r4);
         r5.y = dot(fSbNullWorldMatrix[1], r4);
         r5.z = dot(fSbNullWorldMatrix[2], r4);
@@ -108,18 +103,14 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r5 = r1.xxxx * fViewProj[0] + r5;
     r1 = r1.zzzz * fViewProj[2] + r5;
     r1 = r1 + fViewProj[3];
-    r2.z = dot(r3.xyz, r3.xyz);
-    r2.z = rsqrt(r2.z);
-    o2.xyz = r2.zzz * r3.xyz;
-    r2.z = dot(r0.xyz, r0.xyz);
-    r2.z = rsqrt(r2.z);
-    o3.xyz = r0.xyz * r2.zzz;
-    r0.x = dot(r4.xyz, r4.xyz);
-    r0.x = rsqrt(r0.x);
-    o4.xyz = r0.xxx * r4.xyz;
+    o2.xyz = normalize(r3.xyz);
+    o3.xyz = normalize(r0.xyz);
+    o4.xyz = normalize(r4.xyz);
     r0.x = log2(r0.w);
     r0.y = log2(r2.x);
     r0.z = log2(r2.y);
+    o3.w = 0.0;
+    o4.w = 0.0;
     r0.xyz = r0.xyz * float3(2.2, 2.2, 2.2);
     o1.x = exp2(r0.x);
     o1.y = exp2(r0.y);
@@ -129,7 +120,5 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     o0.zw = r1.zw;
     o1.w = v4.w;
     o2.w = v1.w;
-    o3.w = 0.0;
-    o4.w = 0.0;
     o5 = v3.xyxy;
 }

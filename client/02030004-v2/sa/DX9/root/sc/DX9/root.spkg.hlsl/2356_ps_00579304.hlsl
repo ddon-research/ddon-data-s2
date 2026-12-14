@@ -25,8 +25,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float2 v2 : TEXCOO
     r1 = r0.yyyy + float4(1.0, 1.0, 1.0, 1.0);
     clip(r1.xyzw);
     r0.x = saturate(r0.x * v1.w + CBDissolve__packed0.z);
-    r0.y = 1.0 / v0.y;
-    r0.y = r0.y * v0.x;
+    r0.y = v0.x / v0.y;
     r1 = r0.xxxx + -CBShadowCast__packed0.zzzz;
     clip(r1.xyzw);
     r0.x = ddx(r0.y);

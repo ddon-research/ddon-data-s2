@@ -51,11 +51,11 @@ void main(in float4 v0 : TEXCOORD0, in float2 v1 : TEXCOORD1, out float4 oC0 : C
         r0 = r1.xxxx * float4(1.0, 1.0, 1.0, 0.0) + float4(0.0, 0.0, 0.0, 1.0);
     } else {
         r2.x = CBDevelopFlags__packed0.x;
+        r1.z = 1.0;
+        r1.w = r1.x * 0.5 + 0.5;
         r3 = r2.xxxx + float4(-3.0, -4.0, -5.0, -1.0);
         r2 = r2.xxxx + float4(-6.0, -7.0, -8.0, -10.0);
-        r1.z = 1.0;
         r4 = (-abs(r2.wwww) >= 0 ? r1.zzzx : r1.xxxy);
-        r1.w = r1.x * 0.5 + 0.5;
         r4 = (-abs(r2.zzzz) >= 0 ? r1.wwwz : r4);
         r4 = (-abs(r2.yyyy) >= 0 ? r1.xxxz : r4);
         r2 = (-abs(r2.xxxx) >= 0 ? r1.xxxz : r4);
@@ -65,11 +65,6 @@ void main(in float4 v0 : TEXCOORD0, in float2 v1 : TEXCOORD1, out float4 oC0 : C
         r0 = (-abs(r3.xxxx) >= 0 ? r1.xxxz : r2);
     }
     r0 = r0 * v0;
-    r0.x = rsqrt(r0.x);
-    r0.y = rsqrt(r0.y);
-    r0.z = rsqrt(r0.z);
-    oC0.x = 1.0 / r0.x;
-    oC0.y = 1.0 / r0.y;
-    oC0.z = 1.0 / r0.z;
+    oC0.xyz = sqrt(r0.xyz);
     oC0.w = r0.w;
 }

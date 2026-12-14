@@ -88,8 +88,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r1.w = r2.x * -r2.x + 1.0;
     r1.w = r2.y * -r2.y + r1.w;
     r2.z = -r1.w + 0.0001;
-    r1.w = rsqrt(r1.w);
-    r1.w = 1.0 / r1.w;
+    r1.w = sqrt(r1.w);
     r1.w = (r2.z >= 0 ? 0.01 : r1.w);
     r4.xyz = r2.yyy * v5;
     r4.xyz = v4 * r2.xxx + r4.xyz;
@@ -118,12 +117,12 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r11 = tex2D(SSNormalMap__tDDMaterialNormalMapEx, r0.zw);
     r0.zw = r11.wy + float2(-0.49803922, -0.49803922);
     r0.zw = r0.zw * fDDMaterialFactor.yy;
+    r4.w = 1.0;
     r0.zw = r0.zw * float2(2.0, 2.0) + r2.xy;
     r1.z = r0.z * -r0.z + 1.0;
     r1.z = r0.w * -r0.w + r1.z;
     r2.x = max(r1.z, 0.0);
-    r1.z = rsqrt(r2.x);
-    r1.z = 1.0 / r1.z;
+    r1.z = sqrt(r2.x);
     r2.xyz = r0.www * v5;
     r2.xyz = v4 * r0.zzz + r2.xyz;
     r2.xyz = r4.xyz * r1.zzz + r2.xyz;
@@ -131,7 +130,6 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r2.x = v0.y;
     r2.yzw = v3;
     r2 = (-r1.xxxx >= 0 ? r6 : r2);
-    r4.w = 1.0;
     r4 = (-r1.xxxx >= 0 ? r7 : r4);
     r0.xyw = r0.xyx * float3(1.0, 1.0, 0.0) + float3(0.0, 0.0, 1.0);
     r0.z = v1.w;
@@ -165,7 +163,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r7.x = 1.0 / CBBurnCommon__packed1.y;
     r5.x = saturate(r5.x * r7.x);
     r3.w = (-r3.w >= 0 ? r5.z : r5.x);
-    r7.xyz = r6.xyz + float3(-1.0, -1.0, -1.0);
+    r7.xyz = r6.xyz - float3(1.0, 1.0, 1.0);
     r5.z = 1.0;
     r7.xyz = CBBurnCommon__packed1.www * r7.xyz + r5.zzz;
     r7.xyz = r6.xyz * r7.xyz;
@@ -189,8 +187,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r9 = r9 * CBAmbient__packed9.xxxx;
     r0.w = dot(r9.xyz, float3(0.298912, 0.58661, 0.114478));
     r3.w = max(CBAmbient__packed1.w, r0.w);
-    r0.w = 1.0 / r3.w;
-    r0.w = r0.w * r9.w;
+    r0.w = r9.w / r3.w;
     r3.w = r5.w + -sLightParamDL0.__packed2.w;
     r10.xyz = r3.www * sLightParamDL0.__packed2.xyz;
     r11.xyz = sLightParamDL0.__packed2.www * sLightParamDL0.__packed2.xyz;
@@ -349,10 +346,5 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r2.xyz = min(r0.xyz, float3(1.0, 1.0, 1.0));
     r0.xyz = r1.xyz * r2.xyz + r3.xyz;
     r0.xyz = r0.xyz * CBHDRFactor__packed0.xxx;
-    r0.x = rsqrt(r0.x);
-    r0.y = rsqrt(r0.y);
-    r0.z = rsqrt(r0.z);
-    oC0.x = 1.0 / r0.x;
-    oC0.y = 1.0 / r0.y;
-    oC0.z = 1.0 / r0.z;
+    oC0.xyz = sqrt(r0.xyz);
 }

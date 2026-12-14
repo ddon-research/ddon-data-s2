@@ -11,8 +11,7 @@ void main(in float2 v0 : TEXCOORD0, out float4 oC0 : COLOR0)
     float4 r2;
     r0 = tex2D(SSBorderLinear__tBaseMap, v0);
     r0.xyz = r0.xyz * r0.xyz;
-    r0.w = 1.0 / r0.w;
-    r0.xyz = r0.www * r0.xyz;
+    r0.xyz = r0.xyz / r0.w;
     r0.xyz = r0.xyz * CBHDRFactor__packed0.www;
     r0.w = dot(r0.xyz, float3(0.299, 0.587, 0.114));
     r1.x = -r0.w + CBGodRaysFilter__packed4.x;
@@ -44,14 +43,8 @@ void main(in float2 v0 : TEXCOORD0, out float4 oC0 : COLOR0)
     r1.yz = (r0.ww >= 0 ? r1.yz : r2.zw);
     r1.yz = r1.yz + -v0;
     r0.w = dot(r1.yz, r1.yz) + 0.0;
-    r0.w = rsqrt(r0.w);
-    r0.w = 1.0 / r0.w;
+    r0.w = sqrt(r0.w);
     r0.w = r1.x * r0.w;
     r0.xyz = r0.www * r0.xyz;
-    r0.x = rsqrt(r0.x);
-    oC0.x = 1.0 / r0.x;
-    r0.x = rsqrt(r0.y);
-    r0.y = rsqrt(r0.z);
-    oC0.z = 1.0 / r0.y;
-    oC0.y = 1.0 / r0.x;
+    oC0.xyz = sqrt(r0.xyz);
 }

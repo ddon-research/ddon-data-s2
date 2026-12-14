@@ -57,12 +57,7 @@
  {
   "index": 8,
   "file": "0008_vs_00000c6c.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 9,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 9,
@@ -77,12 +72,7 @@
  {
   "index": 10,
   "file": "0010_vs_00001124.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 11,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 11,
@@ -107,19 +97,14 @@
  {
   "index": 14,
   "file": "0014_ps_00001c08.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 7,
-    "class": "the operands of rsq"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 15,
   "file": "0015_ps_00001d30.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 4,
+    "instruction": 11,
     "class": "the operands of add"
    }
   }
@@ -147,22 +132,12 @@
  {
   "index": 18,
   "file": "0018_ps_00002440.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 9,
-    "class": "the operands of rsq"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 19,
   "file": "0019_ps_000025c8.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 7,
-    "class": "the operands of mul"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 20,
@@ -177,12 +152,7 @@
  {
   "index": 21,
   "file": "0021_ps_00002c68.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 7,
-    "class": "the operands of rsq"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 22,
@@ -192,12 +162,7 @@
  {
   "index": 23,
   "file": "0023_ps_00002e78.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 17,
-    "class": "the operands of rsq"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 24,
@@ -207,22 +172,12 @@
  {
   "index": 25,
   "file": "0025_ps_00003248.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 8,
-    "class": "the operands of rsq"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 26,
   "file": "0026_ps_000033bc.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 14,
-    "class": "the operands of rsq"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 27,
@@ -254,8 +209,8 @@
   "file": "0030_ps_00003cd0.hlsl",
   "verdict": {
    "differs": {
-    "instruction": 0,
-    "class": "the operands of def"
+    "instruction": 6,
+    "class": "mad where the original has add"
    }
   }
  },
@@ -267,12 +222,7 @@
  {
   "index": 32,
   "file": "0032_ps_00003fa0.hlsl",
-  "verdict": {
-   "differs": {
-    "instruction": 8,
-    "class": "the operands of pow"
-   }
-  }
+  "verdict": "instruction_identical"
  },
  {
   "index": 33,

@@ -74,8 +74,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r2 = r1 * CBAmbient__packed9.xxxx;
     r0.z = dot(r2.xyz, float3(0.298912, 0.58661, 0.114478));
     r1.w = max(CBAmbient__packed1.w, r0.z);
-    r0.z = 1.0 / r1.w;
-    r0.z = r0.z * r2.w;
+    r0.z = r2.w / r1.w;
     r0.w = r0.x * sLightParamDL0.__packed0.w;
     r1.w = r0.y * sLightParamDL0.__packed1.w;
     r2.w = max(r0.x, r0.y);
@@ -138,6 +137,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r5.xyz = r0.www * r5.xyz;
     r8.xyz = normalize(r7.xyz).xyz;
     r0.w = dot(r6.xyz, r8.xyz);
+    r6.w = 1.0;
     r1.w = r0.w + -1e-5;
     r0.w = log2(r0.w);
     r0.w = (r1.w >= 0 ? r0.w : -16.60964);
@@ -165,7 +165,6 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r0.y = r0.y * r0.z;
     r1.w = lerp(Globals__packed9.x, r0.x, r0.y);
     r0.yzw = r1.www * r2.xyz;
-    r6.w = 1.0;
     r2.x = dot(fSHCoef[0], r6);
     r2.y = dot(fSHCoef[1], r6);
     r2.z = dot(fSHCoef[2], r6);
@@ -208,10 +207,5 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r2.xyz = min(r1.xyz, float3(1.0, 1.0, 1.0));
     r0.xyz = r0.yzw * r2.xyz + r3.xyz;
     r0.xyz = r0.xyz * CBHDRFactor__packed0.xxx;
-    r0.x = rsqrt(r0.x);
-    oC0.x = 1.0 / r0.x;
-    r0.x = rsqrt(r0.y);
-    r0.y = rsqrt(r0.z);
-    oC0.z = 1.0 / r0.y;
-    oC0.y = 1.0 / r0.x;
+    oC0.xyz = sqrt(r0.xyz);
 }

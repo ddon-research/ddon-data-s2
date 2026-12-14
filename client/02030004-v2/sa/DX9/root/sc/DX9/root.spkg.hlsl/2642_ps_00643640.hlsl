@@ -32,8 +32,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r0.z = r0.z + fProj[2].z;
     r0.z = 1.0 / r0.z;
     r0.z = fProj[3].z * r0.z + -v0.y;
-    r0.w = 1.0 / CBMaterial__packed1.w;
-    r0.z = r0.w * abs(r0.z);
+    r0.z = abs(r0.z) / CBMaterial__packed1.w;
     r1.x = min(r0.z, 1.0);
     r2 = tex2D(SSAlbedoMap__tAlbedoMap, v7.xy);
     r0.z = r2.w * v1.w;
@@ -73,12 +72,12 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r1.x = v1.y + v1.x;
     r1.x = r1.x + v1.z;
     r1.x = r1.x * v2.w;
+    r3.z = 1.0;
     r1.x = r1.x * 0.33333334;
     r2.xyz = r1.xxx * r2.xyz;
     r1.x = r0.w * r0.w;
     r1.x = r1.x * r1.x;
     r0.w = r0.w * r1.x;
-    r3.z = 1.0;
     r1.x = lerp(Globals__packed9.x, r3.z, r0.w);
     r2.xyz = r1.xxx * r2.xyz;
     r3.xyw = CBMaterial__packed0.xyz * v1.xyz;
@@ -101,10 +100,5 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r5.xyz = lerp(r3.xyw, CBFog__packed2.xyz, r2.www);
     r1.xyz = r1.xyz * r4.xyz + r5.xyz;
     r0.xyz = r0.xyz * r1.xyz;
-    r0.x = rsqrt(r0.x);
-    oC0.x = 1.0 / r0.x;
-    r0.x = rsqrt(r0.y);
-    r0.y = rsqrt(r0.z);
-    oC0.z = 1.0 / r0.y;
-    oC0.y = 1.0 / r0.x;
+    oC0.xyz = sqrt(r0.xyz);
 }

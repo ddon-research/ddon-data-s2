@@ -31,8 +31,7 @@ void main(in float4 v0 : TEXCOORD0, in float3 v1 : TEXCOORD1, in float2 v2 : TEX
     clip(r0.xyzw);
     r0.xyz = CBShadowLight__packed0.xyz + -v1;
     r0.x = dot(r0.xyz, r0.xyz);
-    r0.x = rsqrt(r0.x);
-    r0.x = 1.0 / r0.x;
+    r0.x = sqrt(r0.x);
     r0.x = r0.x * CBShadowLight__packed0.w;
     r0.y = r0.x * r0.x;
     oC0.xy = r0.xy;

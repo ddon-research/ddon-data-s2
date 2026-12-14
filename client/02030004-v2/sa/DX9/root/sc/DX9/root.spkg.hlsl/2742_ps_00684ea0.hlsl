@@ -32,9 +32,9 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r1 = tex2D(SSNormalMap__tNormalMap, v7.zw);
     r1.xy = r1.wy + float2(-0.49803922, -0.49803922);
     r1.zw = r1.xy + r1.xy;
+    r0.w = r1.z * -r1.z + 1.0;
     r1.xy = r1.xy * float2(2.0, 2.0) + float2(-0.5, -0.5);
     r1.xy = r1.xy * fPrimModelRange.xx;
-    r0.w = r1.z * -r1.z + 1.0;
     r0.w = r1.w * -r1.w + r0.w;
     r2.x = rsqrt(r0.w);
     r0.w = -r0.w + 0.0001;
@@ -82,18 +82,13 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r2.w = r1.w * CBFog__packed4.z;
     r1.z = r1.w * -CBFog__packed4.z + r1.z;
     r2.xyz = r0.www * r1.zzz + r2.xyz;
+    r1.zw = float2(0.5, 0.5) + vPos;
     r4.xyz = min(r2.xyz, float3(1.0, 1.0, 1.0));
     r5.xyz = lerp(r3.xyz, CBFog__packed2.xyz, r2.www);
     r0.xyz = r0.xyz * r4.xyz + r5.xyz;
-    r1.zw = float2(0.5, 0.5) + vPos;
     r1.xy = r1.zw * CBScreen__packed1.zw + r1.xy;
     r1 = tex2D(SSLinear__tPrimSceneMap, r1.xy);
     r1.xyz = r1.xyz * r1.xyz;
     r0.xyz = r0.xyz * r1.xyz;
-    r0.x = rsqrt(r0.x);
-    oC0.x = 1.0 / r0.x;
-    r0.x = rsqrt(r0.y);
-    r0.y = rsqrt(r0.z);
-    oC0.z = 1.0 / r0.y;
-    oC0.y = 1.0 / r0.x;
+    oC0.xyz = sqrt(r0.xyz);
 }

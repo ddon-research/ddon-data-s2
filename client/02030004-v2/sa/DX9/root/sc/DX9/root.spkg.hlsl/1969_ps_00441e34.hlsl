@@ -72,6 +72,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r3.x = log2(r2.x);
     r3.y = log2(r2.y);
     r3.z = log2(r2.z);
+    r5.w = 1.0;
     r2.xyz = min(-r3.xyz, float3(8.0, 8.0, 8.0));
     r0.z = r0.x * sLightParamDL0.__packed0.w;
     r0.w = r0.y * sLightParamDL0.__packed1.w;
@@ -107,7 +108,6 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r0.xyz = r0.www * r0.xyz;
     r0.xyz = (r0.www >= 0 ? r0.xyz : float3(0.0, 0.0, 0.0));
     r0.xyz = r0.xyz + r2.xyz;
-    r5.w = 1.0;
     r2.x = dot(fSHCoef[0], r5);
     r2.y = dot(fSHCoef[1], r5);
     r2.z = dot(fSHCoef[2], r5);
@@ -140,10 +140,5 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r2.xyz = min(r0.xyz, float3(1.0, 1.0, 1.0));
     r0.xyz = r1.xyz * r2.xyz + r3.xyz;
     r0.xyz = r0.xyz * CBHDRFactor__packed0.xxx;
-    r0.x = rsqrt(r0.x);
-    oC0.x = 1.0 / r0.x;
-    r0.x = rsqrt(r0.y);
-    r0.y = rsqrt(r0.z);
-    oC0.z = 1.0 / r0.y;
-    oC0.y = 1.0 / r0.x;
+    oC0.xyz = sqrt(r0.xyz);
 }

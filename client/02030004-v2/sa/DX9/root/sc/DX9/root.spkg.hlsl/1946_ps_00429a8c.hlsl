@@ -40,9 +40,9 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r0 = tex2D(SSNormalMap__tNormalMap, v7.zw);
     r0.xy = r0.wy + float2(-0.49803922, -0.49803922);
     r0.zw = r0.xy + r0.xy;
+    r1.w = r0.z * -r0.z + 1.0;
     r0.xy = r0.xy * float2(2.0, 2.0) + float2(-0.5, -0.5);
     r0.xy = r0.xy * fPrimModelRange.xx;
-    r1.w = r0.z * -r0.z + 1.0;
     r1.w = r0.w * -r0.w + r1.w;
     r2.x = rsqrt(r1.w);
     r1.w = -r1.w + 0.0001;
@@ -66,12 +66,12 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r0.w = v1.y + v1.x;
     r0.w = r0.w + v1.z;
     r0.w = r0.w * v2.w;
+    r3.z = 1.0;
     r0.w = r0.w * 0.33333334;
     r2.xyz = r0.www * r2.xyz;
     r0.w = r0.z * r0.z;
     r0.w = r0.w * r0.w;
     r0.z = r0.w * r0.z;
-    r3.z = 1.0;
     r1.w = lerp(Globals__packed9.x, r3.z, r0.z);
     r2.xyz = r1.www * r2.xyz;
     r3.xyw = CBMaterial__packed0.xyz * v1.xyz;
@@ -90,18 +90,13 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r1.w = r0.w * CBFog__packed4.z;
     r0.w = r0.w * -CBFog__packed4.z + r3.z;
     r2.xyz = r0.zzz * r0.www + r2.xyz;
+    r0.zw = float2(0.5, 0.5) + vPos;
     r4.xyz = min(r2.xyz, float3(1.0, 1.0, 1.0));
     r2.xyz = lerp(r3.xyw, CBFog__packed2.xyz, r1.www);
     r1.xyz = r1.xyz * r4.xyz + r2.xyz;
-    r0.zw = float2(0.5, 0.5) + vPos;
     r0.xy = r0.zw * CBScreen__packed1.zw + r0.xy;
     r0 = tex2D(SSLinear__tPrimSceneMap, r0.xy);
     r0.xyz = r0.xyz * r0.xyz;
     r0.xyz = r1.xyz * r0.xyz;
-    r0.x = rsqrt(r0.x);
-    oC0.x = 1.0 / r0.x;
-    r0.x = rsqrt(r0.y);
-    r0.y = rsqrt(r0.z);
-    oC0.z = 1.0 / r0.y;
-    oC0.y = 1.0 / r0.x;
+    oC0.xyz = sqrt(r0.xyz);
 }

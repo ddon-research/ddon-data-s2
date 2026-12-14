@@ -11,18 +11,19 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : BINOR
     r1.x = dot(fWorld[0].xyz, r0.xyz);
     r1.y = dot(fWorld[1].xyz, r0.xyz);
     r1.z = dot(fWorld[2].xyz, r0.xyz);
-    r0.x = dot(r1.xyz, r1.xyz);
-    r0.x = rsqrt(r0.x);
-    o3.xyz = r0.xxx * r1.xyz;
+    o3.xyz = normalize(r1.xyz);
+    o5 = float4(0.0, 1.0, 0.0, 0.0);
+    o6 = float4(1.0, 0.0, 0.0, 0.0);
     r0.xyz = float3(1.001, 1.001, 1.001) + -v3.xyz;
-    r0.x = 1.0 / r0.x;
-    r0.x = r0.x * v3.x;
+    r0.x = v3.x / r0.x;
     r1.x = log2(r0.x);
     r0.x = 1.0 / r0.y;
     r0.y = 1.0 / r0.z;
     r0.xy = r0.xy * v3.yz;
     r1.z = log2(r0.y);
     r1.y = log2(r0.x);
+    o4.w = 0.0;
+    o7.w = 0.0;
     r0.xyz = r1.xyz * float3(2.2, 2.2, 2.2);
     o2.x = exp2(r0.x);
     o2.y = exp2(r0.y);
@@ -32,9 +33,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : BINOR
     r1.y = dot(fWorld[1], r0);
     r1.z = dot(fWorld[2], r0);
     r0.xyz = r1.xyz + -CBViewProjection__packed4.xyz;
-    r0.w = dot(r0.xyz, r0.xyz);
-    r0.w = rsqrt(r0.w);
-    o7.xyz = r0.www * r0.xyz;
+    o7.xyz = normalize(r0.xyz);
     r0 = r1.yyyy * fViewProj[1];
     o4.xyz = r1.xyz;
     r0 = r1.xxxx * fViewProj[0] + r0;
@@ -46,9 +45,5 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : BINOR
     o1 = r0.zw;
     o2.w = v3.w;
     o3.w = v1.w;
-    o4.w = 0.0;
-    o5 = float4(0.0, 1.0, 0.0, 0.0);
-    o6 = float4(1.0, 0.0, 0.0, 0.0);
-    o7.w = 0.0;
     o8 = v2.xyxy;
 }

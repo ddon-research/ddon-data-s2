@@ -14,14 +14,15 @@ void main(in float4 v0 : POSITION0, in float4 v1 : TANGENT0, in float4 v2 : BINO
     o4.x = dot(r0.xyz, fUVTransform[0].xyw);
     o4.y = dot(r0.xyz, fUVTransform[1].xyw);
     r0.xyz = float3(1.001, 1.001, 1.001) + -v2.xyz;
-    r0.x = 1.0 / r0.x;
-    r0.x = r0.x * v2.x;
+    r0.x = v2.x / r0.x;
     r1.x = log2(r0.x);
     r0.x = 1.0 / r0.y;
     r0.y = 1.0 / r0.z;
     r0.xy = r0.xy * v2.yz;
     r1.z = log2(r0.y);
     r1.y = log2(r0.x);
+    r2 = v0.xyzx * float4(1.0, 1.0, 1.0, 0.0) + float4(0.0, 0.0, 0.0, 1.0);
+    o3.w = 0.0;
     r0.xyz = r1.xyz * float3(2.2, 2.2, 2.2);
     o2.x = exp2(r0.x);
     o2.y = exp2(r0.y);
@@ -31,7 +32,6 @@ void main(in float4 v0 : POSITION0, in float4 v1 : TANGENT0, in float4 v2 : BINO
     r0 = fWorld[1].zzzz * v5 + r0;
     r1.yz = float2(0.0, 1.0);
     r0 = fWorld[1].wwww * r1.yyyz + r0;
-    r2 = v0.xyzx * float4(1.0, 1.0, 1.0, 0.0) + float4(0.0, 0.0, 0.0, 1.0);
     r0.y = dot(r0, r2);
     r3 = r0.yyyy * fViewProj[1];
     r4 = fWorld[0].yyyy * v4;
@@ -53,6 +53,5 @@ void main(in float4 v0 : POSITION0, in float4 v1 : TANGENT0, in float4 v2 : BINO
     o0.zw = r0.zw;
     o1 = r0.zw;
     o2.w = v2.w;
-    o3.w = 0.0;
     o4.zw = v1.xy;
 }

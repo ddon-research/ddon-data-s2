@@ -19,8 +19,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : BINOR
     float4 r8;
     r0.xyz = v1.xyz * float3(2.0, 2.0, 2.0) + float3(-1.0, -1.0, -1.0);
     r1.xyz = float3(1.001, 1.001, 1.001) + -v3.xyz;
-    r0.w = 1.0 / r1.x;
-    r0.w = r0.w * v3.x;
+    r0.w = v3.x / r1.x;
     r1.x = 1.0 / r1.y;
     r1.y = 1.0 / r1.z;
     r1.xy = r1.xy * v3.yz;
@@ -33,11 +32,10 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : BINOR
         r0.y = dot(fWorld[1], r3);
         r0.z = dot(fWorld[2], r3);
     } else {
+        r7.w = 1.0;
         r1.zw = float2(2000.0, 2000.0) + v4.xz;
         r2.w = 1.0 / CBLatticeDeform__packed3.y;
-        r3.xy = r1.zw * r2.ww;
-        r3.zw = frac(r3.xy);
-        r3.xy = -r3.zw + r3.xy;
+        r3.xy = floor(r1.zw * r2.ww);
         r1.zw = CBLatticeDeform__packed3.yy * -r3.xy + r1.zw;
         r1.zw = r1.zw + float2(0.25, 0.25);
         r4.xy = r2.ww * r1.zw;
@@ -48,16 +46,14 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : BINOR
         r6 = tex2Dlod(SSPoint__tWcVtfPos, r4.xzww);
         r5.zw = r4.yw;
         r4 = tex2Dlod(SSPoint__tWcVtfPos, r5.zyww);
+        r5.zw = float2(0.0, 0.0);
         r1.z = 2000.0 + v5.x;
-        r1.w = r2.w * r1.z;
-        r3.y = frac(r1.w);
-        r1.w = r1.w + -r3.y;
+        r1.w = floor(r2.w * r1.z);
         r1.z = CBLatticeDeform__packed3.y * -r1.w + r1.z;
         r1.z = r1.z + 0.25;
         r5.x = r2.w * r1.z;
         r1.z = r1.w + 0.25;
         r5.y = r3.x * r1.z;
-        r5.zw = float2(0.0, 0.0);
         r3 = tex2Dlod(SSPoint__tWcVtfPos, r5);
         r5.xyz = -r6.zxy + r3.zxy;
         r7.xyz = -r6.yzx + r4.yzx;
@@ -66,6 +62,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : BINOR
         r7.xyz = normalize(r5.xyz).xyz;
         r5.xyz = r4.xyz + r6.xyz;
         r5.xyz = r3.xyz + r5.xyz;
+        r3.w = 1.0;
         r7.xyz = r7.xyz * float3(5.0, 5.0, 5.0);
         r5.xyz = r5.xyz * float3(0.33333334, 0.33333334, 0.33333334) + r7.xyz;
         r1.z = v4.w + v4.y;
@@ -82,11 +79,9 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : BINOR
         r4.xyz = r6.xyz * v5.www + r4.xyz;
         r3.xyz = r3.xyz * v6.www + r4.xyz;
         r3.xyz = r5.xyz * r1.www + r3.xyz;
-        r7.w = 1.0;
         r0.x = dot(fSbNullWorldMatrix[0], r7);
         r0.y = dot(fSbNullWorldMatrix[1], r7);
         r0.z = dot(fSbNullWorldMatrix[2], r7);
-        r3.w = 1.0;
         r4.x = dot(fSbNullWorldMatrix[0], r3);
         r4.y = dot(fSbNullWorldMatrix[1], r3);
         r4.z = dot(fSbNullWorldMatrix[2], r3);
@@ -101,9 +96,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : BINOR
     r3 = r0.xxxx * fViewProj[0] + r3;
     r3 = r0.zzzz * fViewProj[2] + r3;
     r3 = r3 + fViewProj[3];
-    r0.x = dot(r2.xyz, r2.xyz);
-    r0.x = rsqrt(r0.x);
-    o2.xyz = r0.xxx * r2.xyz;
+    o2.xyz = normalize(r2.xyz);
     r0.xyz = v2.xyx * float3(1.0, 1.0, 0.0) + float3(0.0, 0.0, 1.0);
     o3.x = dot(r0.xyz, fUVTransform[0].xyw);
     o3.y = dot(r0.xyz, fUVTransform[1].xyw);

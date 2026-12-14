@@ -10,14 +10,14 @@ void main(in float4 v0 : POSITION0, in float4 v1 : BINORMAL0, in float4 v2 : TEX
     float4 r2;
     float4 r3;
     r0.xyz = float3(1.001, 1.001, 1.001) + -v1.xyz;
-    r0.x = 1.0 / r0.x;
-    r0.x = r0.x * v1.x;
+    r0.x = v1.x / r0.x;
     r1.x = log2(r0.x);
     r0.x = 1.0 / r0.y;
     r0.y = 1.0 / r0.z;
     r0.xy = r0.xy * v1.yz;
     r1.z = log2(r0.y);
     r1.y = log2(r0.x);
+    r2 = v0.xyzx * float4(1.0, 1.0, 1.0, 0.0) + float4(0.0, 0.0, 0.0, 1.0);
     r0.xyz = r1.xyz * float3(2.2, 2.2, 2.2);
     r1.x = exp2(r0.x);
     r1.y = exp2(r0.y);
@@ -29,7 +29,6 @@ void main(in float4 v0 : POSITION0, in float4 v1 : BINORMAL0, in float4 v2 : TEX
     r0 = fWorld[1].zzzz * v4 + r0;
     r1.yz = float2(0.0, 1.0);
     r0 = fWorld[1].wwww * r1.yyyz + r0;
-    r2 = v0.xyzx * float4(1.0, 1.0, 1.0, 0.0) + float4(0.0, 0.0, 0.0, 1.0);
     r0.x = dot(r0, r2);
     r0 = r0.xxxx * fViewProj[1];
     r3 = fWorld[0].yyyy * v3;

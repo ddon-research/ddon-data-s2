@@ -40,9 +40,10 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r1.x = 1.0 / r0.z;
     r1.x = r0.w * r1.x + fProj[2].z;
     o0.zw = r0.wz;
-    r0.w = 1.0 / r1.x;
-    o3.z = r0.w * fProj[3].z;
+    o3.z = fProj[3].z / r1.x;
     r0.w = 32768.0 + v3.y;
+    o3.xyw = r0.xyx * float3(1.0, 1.0, 0.0);
+    o2.xyz = float3(0.0, 0.0, 1.0);
     r0.w = r0.w * 0.00390625;
     o1.xyz = r0.www * v1.xyz;
     o4.xy = fPrimInvTextureSize.xy * v2.xy;
@@ -51,8 +52,6 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     o2.w = 1.0 / r0.w;
     o0.x = fScreenHalfPixelOffset.x * -r0.z + r0.x;
     o0.y = fScreenHalfPixelOffset.y * r0.z + r0.y;
-    o3.xyw = r0.xyx * float3(1.0, 1.0, 0.0);
     o1.w = v1.w;
-    o2.xyz = float3(0.0, 0.0, 1.0);
     o4.zw = float2(0.0, 0.0);
 }

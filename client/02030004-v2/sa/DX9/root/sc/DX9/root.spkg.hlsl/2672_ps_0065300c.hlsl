@@ -72,8 +72,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r5 = r4 * CBAmbient__packed9.xxxx;
     r0.w = dot(r5.xyz, float3(0.298912, 0.58661, 0.114478));
     r1.w = max(CBAmbient__packed1.w, r0.w);
-    r0.w = 1.0 / r1.w;
-    r0.w = r0.w * r5.w;
+    r0.w = r5.w / r1.w;
     r1.w = r3.z * sLightParamDL0.__packed0.w;
     r2.w = r3.w * sLightParamDL0.__packed1.w;
     r3.x = max(r1.w, r2.w);
@@ -106,12 +105,11 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r1.w = v1.y + v1.x;
     r1.w = r1.w + v1.z;
     r1.w = r1.w * v2.w;
+    r6.x = -1.0;
     r1.w = r1.w * 0.33333334;
     r4 = texCUBE(SSEnvMap__tEnvMap, v5);
-    r2.w = 1.0 / r4.w;
-    r4.xyz = r2.www * r4.xyz;
+    r4.xyz = r4.xyz / r4.w;
     r4.xyz = r4.xyz * CBMaterial__packed1.xyz;
-    r6.x = -1.0;
     r0.w = CBAmbient__packed1.x * -r0.w + -r6.x;
     r4.xyz = r0.www * r4.xyz;
     r4.xyz = r5.xyz * Globals__packed10.xyz + r4.xyz;
@@ -153,11 +151,6 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r1.z = CBDissolve__packed0.z;
     r1.w = saturate(r1.x * fGlobalTransparency + r1.z);
     r0.xyz = r0.xyz * CBHDRFactor__packed0.xxx;
-    r0.x = rsqrt(r0.x);
-    r0.y = rsqrt(r0.y);
-    r0.z = rsqrt(r0.z);
-    r1.x = 1.0 / r0.x;
-    r1.y = 1.0 / r0.y;
-    r1.z = 1.0 / r0.z;
+    r1.xyz = sqrt(r0.xyz);
     oC0 = r1;
 }

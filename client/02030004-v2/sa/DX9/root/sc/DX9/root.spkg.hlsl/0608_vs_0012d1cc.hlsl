@@ -12,6 +12,8 @@ void main(in float4 v0 : POSITION0, out float4 o0 : POSITION0, out float4 o1 : T
     r0.xy = max(r0.xy, CBFilter__packed0.xy);
     o1.xy = min(r0.xy, CBFilter__packed0.zw);
     r0.zw = CBRadialBlurFilter__packed0.zw;
+    o3.zw = float2(0.0, 0.0);
+    o4.yzw = float3(0.0, 0.0, 0.0);
     r0.xyz = r0.www * float3(0.25, 0.5, 0.75) + r0.zzz;
     r1 = lerp(CBRadialBlurFilter__packed0.xyxy, v0.zwzw, r0.xxyy);
     r2.xy = lerp(CBRadialBlurFilter__packed0.xy, v0.zw, r0.zz);
@@ -26,9 +28,7 @@ void main(in float4 v0 : POSITION0, out float4 o0 : POSITION0, out float4 o1 : T
     o3.xy = min(r0.xy, CBFilter__packed0.zw);
     o0.x = -fScreenHalfPixelOffset.x + v0.x;
     o0.y = fScreenHalfPixelOffset.y + v0.y;
-    o0.zw = float2(0.0, 1.0);
-    o3.zw = float2(0.0, 0.0);
     r0 = tex2Dlod(SSPoint__tOcclusionMap, float4(0.0, 0.0, 0.0, 0.0));
+    o0.zw = float2(0.0, 1.0);
     o4.x = r0.x;
-    o4.yzw = float3(0.0, 0.0, 0.0);
 }

@@ -48,11 +48,11 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r0.w = r0.w + r0.w;
     r1.xyz = r2.xyz * -r0.www + v6;
     r0.w = dot(r2.xyz, -v6);
+    r2.xy = float2(0.5, 0.5) + vPos;
     r0.w = -r0.w + 1.0;
     r1 = texCUBE(SSEnvMap__tEnvMap, r1.xyz);
     r1.xyz = r1.xyz * r1.xyz;
     r1.xyz = r1.xyz * CBMaterial__packed1.xyz;
-    r2.xy = float2(0.5, 0.5) + vPos;
     r2.xy = r2.xy * CBScreen__packed1.zw;
     r2 = tex2D(SSPoint__tLightAccumulationTexture0, r2.xy);
     r3.x = log2(r2.x);
@@ -66,8 +66,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r2.xyz = r2.xyz * v2.www;
     r1.w = dot(r3.xyz, float3(0.298912, 0.58661, 0.114478));
     r2.w = max(CBAmbient__packed1.w, r1.w);
-    r1.w = 1.0 / r2.w;
-    r1.w = r1.w * r3.w;
+    r1.w = r3.w / r2.w;
     r3.xyz = r1.www * r3.xyz;
     r1.xyz = r3.xyz * Globals__packed10.xyz + r1.xyz;
     r3 = tex2D(SSSpecularMap__tSpecularMap, v7.xy);
@@ -75,12 +74,12 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r1.w = v1.y + v1.x;
     r1.w = r1.w + v1.z;
     r1.w = r1.w * v2.w;
+    r3.z = 1.0;
     r1.w = r1.w * 0.33333334;
     r1.xyz = r1.www * r1.xyz;
     r1.w = r0.w * r0.w;
     r1.w = r1.w * r1.w;
     r0.w = r0.w * r1.w;
-    r3.z = 1.0;
     r1.w = lerp(Globals__packed9.x, r3.z, r0.w);
     r1.xyz = r1.www * r1.xyz;
     r0.xyz = r0.xyz * r2.xyz + r1.xyz;
@@ -101,10 +100,5 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r2.xyz = min(r1.xyz, float3(1.0, 1.0, 1.0));
     r0.xyz = r0.xyz * r2.xyz + r3.xyz;
     r0.xyz = r0.xyz * CBHDRFactor__packed0.xxx;
-    r0.x = rsqrt(r0.x);
-    oC0.x = 1.0 / r0.x;
-    r0.x = rsqrt(r0.y);
-    r0.y = rsqrt(r0.z);
-    oC0.z = 1.0 / r0.y;
-    oC0.y = 1.0 / r0.x;
+    oC0.xyz = sqrt(r0.xyz);
 }

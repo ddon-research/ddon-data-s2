@@ -30,15 +30,14 @@ void main(in float4 v0 : TEXCOORD0, in float3 v1 : TEXCOORD1, in float3 v2 : TEX
     r0.xz = r0.xz + r0.xz;
     r0.w = r0.x * -r0.x + 1.0;
     r0.w = r0.z * -r0.z + r0.w;
+    r3.w = 1.0;
     r2.w = -r0.w + 0.0001;
-    r0.w = rsqrt(r0.w);
-    r0.w = 1.0 / r0.w;
+    r0.w = sqrt(r0.w);
     r0.w = (r2.w >= 0 ? 0.01 : r0.w);
     r3.xyz = r0.zzz * v4.xyz;
     r3.xyz = r0.xxx * v3 + r3.xyz;
     r0.xzw = r0.www * v5 + r3.xyz;
     r3.xyz = normalize(r0.xzw).xyz;
-    r3.w = 1.0;
     r4.x = dot(fSHCoef[0], r3);
     r4.y = dot(fSHCoef[1], r3);
     r4.z = dot(fSHCoef[2], r3);
@@ -62,11 +61,6 @@ void main(in float4 v0 : TEXCOORD0, in float3 v1 : TEXCOORD1, in float3 v2 : TEX
     r1.xyz = min(v2, float3(1.0, 1.0, 1.0));
     r0.xyz = r0.xyz * r1.xyz + v1;
     r0.xyz = r0.xyz * CBHDRFactor__packed0.xxx;
-    r0.x = rsqrt(r0.x);
-    r0.y = rsqrt(r0.y);
-    r0.z = rsqrt(r0.z);
-    oC0.x = 1.0 / r0.x;
-    oC0.y = 1.0 / r0.y;
-    oC0.z = 1.0 / r0.z;
+    oC0.xyz = sqrt(r0.xyz);
     oC0.w = r1.w;
 }

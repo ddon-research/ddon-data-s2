@@ -26,10 +26,5 @@ void main(in float4 v0 : TEXCOORD0, in float4 v1 : TEXCOORD1, out float4 oC0 : C
     r2 = lerp(r0, r1.xxxx, fGUISaturationParam);
     r0 = tex2D(SSGUI__tGUIAlphaMap, v1.zw);
     oC0.w = r0.x * r2.w;
-    r0.x = rsqrt(r2.x);
-    oC0.x = 1.0 / r0.x;
-    r0.x = rsqrt(r2.y);
-    r0.y = rsqrt(r2.z);
-    oC0.z = 1.0 / r0.y;
-    oC0.y = 1.0 / r0.x;
+    oC0.xyz = sqrt(r2.xyz);
 }

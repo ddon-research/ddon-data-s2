@@ -17,9 +17,7 @@ void main(in float2 v0 : TEXCOORD0, out float4 oC0 : COLOR0)
     [branch] if (r1.x >= 0.0) {
         r0 = tex2Dlod(SSPoint__tSoftBodySrcTex4, r0);
         r0.w = 1.0 / CBSoftBodyQuad__packed0.y;
-        r1.y = r0.w * r1.x;
-        r3.x = frac(r1.y);
-        r1.y = r1.y + -r3.x;
+        r1.y = floor(r0.w * r1.x);
         r1.x = CBSoftBodyQuad__packed0.y * -r1.y + r1.x;
         r1.x = r1.x + CBSoftBodyQuad__packed0.x;
         r3.x = r0.w * r1.x;
@@ -40,8 +38,7 @@ void main(in float2 v0 : TEXCOORD0, out float4 oC0 : COLOR0)
         r1.y = r0.x + r0.w;
         r0.z = r0.z * r1.y;
         r0.y = r0.y * r1.y + r0.z;
-        r0.y = 1.0 / r0.y;
-        r0.y = r0.y * r1.x;
+        r0.y = r1.x / r0.y;
         r1.xyz = r0.yyy * r4.xyz;
         oC0.xyz = -r1.xyz * CBSoftBodyRtParam__packed0.xxx + r2.xyz;
         r0.x = r0.x * 20.0 + -r0.w;

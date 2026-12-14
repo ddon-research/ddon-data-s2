@@ -22,8 +22,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, out float4 o0 : POSI
     r0.w = 1.0 / r0.w;
     r0.xyz = r0.xyz * -r0.www + v0.xyz;
     r0.x = dot(r0.xyz, r0.xyz);
-    r0.x = rsqrt(r0.x);
-    r0.x = 1.0 / r0.x;
+    r0.x = sqrt(r0.x);
     r1.x = v0.w;
     r1.y = v1.x;
     r0.yz = r1.xy * float2(2.0, 2.0) + float2(-1.0, -1.0);

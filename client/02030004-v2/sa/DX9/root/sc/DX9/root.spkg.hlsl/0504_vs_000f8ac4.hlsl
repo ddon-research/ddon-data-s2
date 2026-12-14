@@ -16,6 +16,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r0.x = CBVertexDisplacement2__packed0.x + v3.y;
     r0.x = frac(r0.x);
     r0.x = r0.x * CBVertexDisplacement2__packed0.z;
+    o2.w = 0.0;
     r0.yzw = float3(0.125, 0.0, 3.0);
     r0.xy = __tVtxDisplacement__invsize.xy * r0.zw + r0.xy;
     r0.zw = float2(1.0, 0.0);
@@ -24,10 +25,10 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r0.y = CBVertexDisplacement__packed0.x + v3.x;
     r0.y = frac(r0.y);
     r1.x = r0.y * CBVertexDisplacement__packed0.z;
+    r0.yzw = v1.xyz * float3(2.0, 2.0, 2.0) + float3(-1.0, -1.0, -1.0);
     r1.yzw = float3(0.125, 1.0, 0.0);
     r1 = tex2Dlod(SSClampLinear__tVtxDisplacement, r1);
     r0.x = r1.x * CBVertexDisplacement__packed0.y + r0.x;
-    r0.yzw = v1.xyz * float3(2.0, 2.0, 2.0) + float3(-1.0, -1.0, -1.0);
     r1.x = dot(fWorld[0].xyz, r0.yzw);
     r1.y = dot(fWorld[1].xyz, r0.yzw);
     r1.z = dot(fWorld[2].xyz, r0.yzw);
@@ -54,5 +55,4 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     o0.y = fScreenHalfPixelOffset.y * r0.w + r0.y;
     o0.zw = r0.zw;
     o1 = r0.zw;
-    o2.w = 0.0;
 }

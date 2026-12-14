@@ -30,9 +30,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : BINORMAL0, in float4 v2 : TEX
     } else {
         r1.xy = float2(2000.0, 2000.0) + v3.xz;
         r0.w = 1.0 / CBLatticeDeform__packed3.y;
-        r1.zw = r0.ww * r1.xy;
-        r3.xy = frac(r1.zw);
-        r1.zw = r1.zw + -r3.xy;
+        r1.zw = floor(r0.ww * r1.xy);
         r1.xy = CBLatticeDeform__packed3.yy * -r1.zw + r1.xy;
         r1.xy = r1.xy + float2(0.25, 0.25);
         r3.xy = r0.ww * r1.xy;
@@ -43,16 +41,14 @@ void main(in float4 v0 : POSITION0, in float4 v1 : BINORMAL0, in float4 v2 : TEX
         r5 = tex2Dlod(SSPoint__tWcVtfPos, r3.xzww);
         r4.zw = r3.yw;
         r3 = tex2Dlod(SSPoint__tWcVtfPos, r4.zyww);
+        r4.zw = float2(0.0, 0.0);
         r1.x = 2000.0 + v4.x;
-        r1.y = r0.w * r1.x;
-        r1.w = frac(r1.y);
-        r1.y = -r1.w + r1.y;
+        r1.y = floor(r0.w * r1.x);
         r1.x = CBLatticeDeform__packed3.y * -r1.y + r1.x;
         r1.x = r1.x + 0.25;
         r4.x = r0.w * r1.x;
         r0.w = r1.y + 0.25;
         r4.y = r1.z * r0.w;
-        r4.zw = float2(0.0, 0.0);
         r1 = tex2Dlod(SSPoint__tWcVtfPos, r4);
         r4.xyz = -r5.zxy + r1.zxy;
         r6.xyz = -r5.yzx + r3.yzx;
@@ -61,6 +57,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : BINORMAL0, in float4 v2 : TEX
         r6.xyz = normalize(r4.xyz).xyz;
         r4.xyz = r3.xyz + r5.xyz;
         r4.xyz = r1.xyz + r4.xyz;
+        r1.w = 1.0;
         r6.xyz = r6.xyz * float3(5.0, 5.0, 5.0);
         r4.xyz = r4.xyz * float3(0.33333334, 0.33333334, 0.33333334) + r6.xyz;
         r0.w = v3.w + v3.y;
@@ -70,7 +67,6 @@ void main(in float4 v0 : POSITION0, in float4 v1 : BINORMAL0, in float4 v2 : TEX
         r3.xyz = r5.xyz * v3.yyy + r3.xyz;
         r1.xyz = r1.xyz * v4.yyy + r3.xyz;
         r1.xyz = r4.xyz * r0.www + r1.xyz;
-        r1.w = 1.0;
         r2.x = dot(fSbNullWorldMatrix[0], r1);
         r2.y = dot(fSbNullWorldMatrix[1], r1);
         r2.z = dot(fSbNullWorldMatrix[2], r1);
@@ -84,6 +80,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : BINORMAL0, in float4 v2 : TEX
     r3.x = log2(r0.x);
     r3.y = log2(r0.y);
     r3.z = log2(r0.z);
+    o3.w = 0.0;
     r0.xyz = r3.xyz * float3(2.2, 2.2, 2.2);
     o2.x = exp2(r0.x);
     o2.y = exp2(r0.y);
@@ -94,6 +91,5 @@ void main(in float4 v0 : POSITION0, in float4 v1 : BINORMAL0, in float4 v2 : TEX
     o1 = r2.zw;
     o2.w = v2.w;
     o3.xyz = r1.xyz;
-    o3.w = 0.0;
     o4 = v1.xyxy;
 }

@@ -17,13 +17,14 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TEXCO
     r0.xyz = v2.xyx * float3(1.0, 1.0, 0.0) + float3(0.0, 0.0, 1.0);
     o4.x = dot(r0.xyz, fUVTransform[0].xyw);
     o4.y = dot(r0.xyz, fUVTransform[1].xyw);
+    r2.xyz = float3(1.0, 0.0, 2.0);
+    r3 = v0.xyzx * float4(1.0, 1.0, 1.0, 0.0) + float4(0.0, 0.0, 0.0, 1.0);
+    o2 = float4(0.0, 0.0, 0.0, 1.0);
     r0.zw = float2(0.0, 0.0);
     r1.x = v1.x * CBSkinning__packed0.x + CBSkinning__packed0.y;
-    r2.xyz = float3(1.0, 0.0, 2.0);
     r1.yzw = r2.xyy * CBSkinning__packed0.zzz;
     r0.xy = __tMatrixMap__invsize.xy * r2.xy + r1.xy;
     r0 = tex2Dlod(SSPoint__tMatrixMap, r0);
-    r3 = v0.xyzx * float4(1.0, 1.0, 1.0, 0.0) + float4(0.0, 0.0, 0.0, 1.0);
     r0.y = dot(r0, r3);
     r4 = r0.yyyy * fViewProj[1];
     r5 = tex2Dlod(SSPoint__tMatrixMap, r1);
@@ -41,7 +42,6 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TEXCO
     o0.z = r0.z + CBROPTest__packed0.z;
     o0.w = r0.w;
     o1 = r0.zw;
-    o2 = float4(0.0, 0.0, 0.0, 1.0);
     o3.w = 0.0;
     o4.zw = v2.xy;
 }

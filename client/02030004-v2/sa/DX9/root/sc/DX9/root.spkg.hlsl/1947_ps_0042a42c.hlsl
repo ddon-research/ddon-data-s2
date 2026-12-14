@@ -71,8 +71,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r0.w = r4.x * -r4.x + 1.0;
     r0.w = r4.y * -r4.y + r0.w;
     r1.w = -r0.w + 0.0001;
-    r0.w = rsqrt(r0.w);
-    r0.w = 1.0 / r0.w;
+    r0.w = sqrt(r0.w);
     r0.w = (r1.w >= 0 ? 0.01 : r0.w);
     r4.yzw = r4.yyy * v5;
     r4.xyz = v4 * r4.xxx + r4.yzw;
@@ -84,6 +83,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r5.x = log2(r2.x);
     r5.y = log2(r2.y);
     r5.z = log2(r2.z);
+    r4.w = 1.0;
     r2.xyz = min(-r5.xyz, float3(8.0, 8.0, 8.0));
     r0.w = r3.z * sLightParamDL0.__packed0.w;
     r1.w = r3.w * sLightParamDL0.__packed1.w;
@@ -105,7 +105,6 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r3.xyz = r0.www * r3.xyz;
     r3.xyz = (r0.www >= 0 ? r3.xyz : float3(0.0, 0.0, 0.0));
     r2.xyz = r2.xyz + r3.xyz;
-    r4.w = 1.0;
     r3.x = dot(fSHCoef[0], r4);
     r3.y = dot(fSHCoef[1], r4);
     r3.z = dot(fSHCoef[2], r4);
@@ -147,11 +146,6 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r1.z = CBDissolve__packed0.z;
     r1.w = saturate(r1.x * fGlobalTransparency + r1.z);
     r0.xyz = r0.xyz * CBHDRFactor__packed0.xxx;
-    r0.x = rsqrt(r0.x);
-    r0.y = rsqrt(r0.y);
-    r0.z = rsqrt(r0.z);
-    r1.x = 1.0 / r0.x;
-    r1.y = 1.0 / r0.y;
-    r1.z = 1.0 / r0.z;
+    r1.xyz = sqrt(r0.xyz);
     oC0 = r1;
 }

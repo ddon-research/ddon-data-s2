@@ -39,12 +39,12 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r1.x = r1.x * CBFog__packed2.w;
     r1.yzw = r0.xzw + -CBViewProjection__packed4.xyz;
     r1.y = dot(r1.yzw, r1.yzw);
-    r1.y = rsqrt(r1.y);
-    r1.y = 1.0 / r1.y;
+    r1.y = sqrt(r1.y);
     r2 = r0.zzzz * fViewProj[1];
     r2 = r0.xxxx * fViewProj[0] + r2;
     r2 = r0.wwww * fViewProj[2] + r2;
     r2 = r2 + fViewProj[3];
+    r1.z = 0.5;
     r0.x = (float)(v1.w < 1e-6);
     r0.x = r0.x * -r2.w + r2.w;
     r2.w = lerp(r1.y, r0.x, CBFog__packed5.x);
@@ -57,7 +57,6 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r1.xy = r0.zz * CBGPUParticleTex__packed0.zw;
     r0.zw = float2(1.0, 1.0) + v3.xy;
     r3.x = r1.x * r0.z;
-    r1.z = 0.5;
     r3.z = r0.w * -r1.z + 1.0;
     r0.zw = r1.zy * r3.xz;
     r1.x = 1.0 / CBGPUParticleTex__packed1.w;
@@ -67,8 +66,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r2.w = lerp(-r1.x, r1.x, r1.y);
     r1.x = r2.w * CBGPUParticleTex__packed1.w;
     r1.x = CBGPUParticleTex__packed1.z * r1.x + CBGPUParticleTex__packed1.x;
-    r1.z = frac(r0.y);
-    r0.y = r0.y + -r1.z;
+    r0.y = floor(r0.y);
     r1.y = CBGPUParticleTex__packed1.z * r0.y + CBGPUParticleTex__packed1.y;
     o2.xy = r1.xy * CBGPUParticleTex__packed0.zw + r0.zw;
     o0.x = fScreenHalfPixelOffset.x * -r0.x + r2.x;

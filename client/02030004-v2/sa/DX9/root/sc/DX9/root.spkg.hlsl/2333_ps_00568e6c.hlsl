@@ -27,8 +27,7 @@ void main(in float4 v0 : TEXCOORD0, in float3 v1 : TEXCOORD1, in float3 v2 : TEX
     r2.x = min(r0.x, 1.0);
     r0.x = r1.w * r2.x + -fPrimLvCorrValue.x;
     r0.y = -fPrimLvCorrValue.x + fPrimLvCorrValue.y;
-    r0.y = 1.0 / r0.y;
-    r0.x = saturate(r0.y * r0.x);
+    r0.x = saturate(r0.x / r0.y);
     r0.x = r0.x * fPrimLvCorrValue.z;
     r0.x = r0.x * -5.77078;
     r0.x = exp2(r0.x);
@@ -38,8 +37,7 @@ void main(in float4 v0 : TEXCOORD0, in float3 v1 : TEXCOORD1, in float3 v2 : TEX
     clip(r2.xyzw);
     r0.yzw = fPrimLightEntity.xyz + -v4;
     r0.y = dot(r0.yzw, r0.yzw);
-    r0.y = rsqrt(r0.y);
-    r0.y = 1.0 / r0.y;
+    r0.y = sqrt(r0.y);
     r0.y = r0.y + -fPrimLightEntity.w;
     r0.z = r0.y * fPrimLightColor.w;
     r0.z = r0.z * -1.442695;
@@ -49,11 +47,6 @@ void main(in float4 v0 : TEXCOORD0, in float3 v1 : TEXCOORD1, in float3 v2 : TEX
     r0.yzw = min(v2, float3(1.0, 1.0, 1.0));
     r0.yzw = r2.xyz * r0.yzw + v1;
     r0.yzw = r0.yzw * CBHDRFactor__packed0.xxx;
-    r0.y = rsqrt(r0.y);
-    r0.z = rsqrt(r0.z);
-    r0.w = rsqrt(r0.w);
-    oC0.x = 1.0 / r0.y;
-    oC0.y = 1.0 / r0.z;
-    oC0.z = 1.0 / r0.w;
+    oC0.xyz = sqrt(r0.yzw);
     oC0.w = r0.x;
 }

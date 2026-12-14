@@ -27,8 +27,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r3.xyz = r1.xyz * r2.yzx;
     r1.xyz = r1.zxy * r2.zxy + -r3.xyz;
     r1.w = dot(r2.xyz, r2.xyz);
-    r1.w = rsqrt(r1.w);
-    r1.w = 1.0 / r1.w;
+    r1.w = sqrt(r1.w);
     r2.xyz = normalize(r1.xyz).xyz;
     r1.x = 0.03125 * v4.x;
     r1.xyz = r2.xyz * r1.xxx + v0.xyz;
@@ -49,8 +48,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r1.x = 1.0 / r0.w;
     r1.x = r0.x * r1.x + fProj[2].z;
     o0.zw = r0.xw;
-    r0.x = 1.0 / r1.x;
-    o4.z = r0.x * fProj[3].z;
+    o4.z = fProj[3].z / r1.x;
     r2.x = lerp(r1.w, r0.w, CBFog__packed5.x);
     r0.x = r2.x + -CBFog__packed1.z;
     r0.x = saturate(r0.x * CBFog__packed1.w);
@@ -62,6 +60,9 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     o1.w = r0.x * -v1.w + v1.w;
     o5.xy = fPrimInvTextureSize.xy * v2.xy;
     r0.x = CBPrimitiveEx__packed1.x * v5.w;
+    o4.xyw = r0.yzy * float3(1.0, 1.0, 0.0);
+    o2.xyz = float3(1.0, 0.0, 0.0);
+    o3.xyz = float3(0.0, 0.0, 1.0);
     r0.x = max(r0.x, 1e-6);
     o3.w = 1.0 / r0.x;
     r0.x = 32768.0 + v3.y;
@@ -69,9 +70,6 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     o2.w = r0.x * 3.90625e-5;
     o0.x = fScreenHalfPixelOffset.x * -r0.w + r0.y;
     o0.y = fScreenHalfPixelOffset.y * r0.w + r0.z;
-    o4.xyw = r0.yzy * float3(1.0, 1.0, 0.0);
     o1.xyz = v1.xyz;
-    o2.xyz = float3(1.0, 0.0, 0.0);
-    o3.xyz = float3(0.0, 0.0, 1.0);
     o5.zw = float2(0.0, 0.0);
 }

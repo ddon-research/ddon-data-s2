@@ -61,8 +61,8 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r1.yzw = fSHCoef[6].xyz * r0.www + r2.xyz;
     r2.xyz = sLightParamDL0.__packed2.www * sLightParamDL0.__packed2.xyz;
     r2.xyz = r1.xxx * r2.xyz;
-    r2.xyz = (r1.xxx >= 0 ? r2.xyz : float3(0.0, 0.0, 0.0));
     r3.xy = float2(0.5, 0.5) + vPos;
+    r2.xyz = (r1.xxx >= 0 ? r2.xyz : float3(0.0, 0.0, 0.0));
     r3.xy = r3.xy * CBScreen__packed1.zw;
     r3 = tex2D(SSPoint__tLightAccumulationTexture0, r3.xy);
     r4.x = log2(r3.x);
@@ -75,10 +75,5 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r1.xyz = r1.xyz * v2.www;
     r0.xyz = r0.xyz * r1.xyz;
     r0.xyz = r0.xyz * CBHDRFactor__packed0.xxx;
-    r0.x = rsqrt(r0.x);
-    oC0.x = 1.0 / r0.x;
-    r0.x = rsqrt(r0.y);
-    r0.y = rsqrt(r0.z);
-    oC0.z = 1.0 / r0.y;
-    oC0.y = 1.0 / r0.x;
+    oC0.xyz = sqrt(r0.xyz);
 }

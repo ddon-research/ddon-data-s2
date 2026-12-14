@@ -35,10 +35,5 @@ void main(in float4 v0 : TEXCOORD0, in float4 v1 : TEXCOORD1, in float4 v2 : TEX
     r1.xyz = (r1.xyz >= 0 ? r2.xyz : float3(0.0, 0.0, 0.0));
     r0.xyz = r0.xyz + r1.xyz;
     r0.xyz = r0.xyz * fRadialBlurColor.xyz;
-    r0.x = rsqrt(r0.x);
-    oC0.x = 1.0 / r0.x;
-    r0.x = rsqrt(r0.y);
-    r0.y = rsqrt(r0.z);
-    oC0.z = 1.0 / r0.y;
-    oC0.y = 1.0 / r0.x;
+    oC0.xyz = sqrt(r0.xyz);
 }

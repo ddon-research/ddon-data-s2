@@ -21,12 +21,16 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     float4 r4;
     float4 r5;
     float4 r6;
+    r3.xyw = float3(2.0, -1.0, -0.0);
     r0.xyz = v3.xyx * float3(1.0, 1.0, 0.0) + float3(0.0, 0.0, 1.0);
     o4.x = dot(r0.xyz, fUVTransform[0].xyw);
     o4.y = dot(r0.xyz, fUVTransform[1].xyw);
     r0.x = CBVertexDisplacement2__packed0.x + v3.y;
     r0.x = frac(r0.x);
     r0.x = r0.x * CBVertexDisplacement2__packed0.z;
+    o2 = float4(0.0, 0.0, 0.0, 1.0);
+    r1.w = 0.0;
+    o3.w = 0.0;
     r0.yzw = float3(0.125, 0.0, 3.0);
     r0.xy = __tVtxDisplacement__invsize.xy * r0.zw + r0.xy;
     r0.zw = float2(1.0, 0.0);
@@ -35,16 +39,12 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r0.y = CBVertexDisplacement__packed0.x + v3.x;
     r0.y = frac(r0.y);
     r1.x = r0.y * CBVertexDisplacement__packed0.z;
+    r0.y = floor(32768.0 * v0.w);
     r1.yz = float2(0.125, 1.0);
-    r1.w = 0.0;
     r1 = tex2Dlod(SSClampLinear__tVtxDisplacement, r1);
     r0.x = r1.x * CBVertexDisplacement__packed0.y + r0.x;
     r1.zw = float2(0.0, 0.0);
-    r0.y = 32768.0 * v0.w;
-    r0.z = frac(r0.y);
-    r0.y = -r0.z + r0.y;
     r2.x = r0.y * CBSkinning__packed0.x + CBSkinning__packed0.y;
-    r3.xyw = float3(2.0, -1.0, -0.0);
     r2.yzw = -r3.yww * CBSkinning__packed0.zzz;
     r1.xy = __tMatrixMap__invsize.xy * -r3.yw + r2.xy;
     r1 = tex2Dlod(SSPoint__tMatrixMap, r1);
@@ -84,7 +84,5 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     o0.y = fScreenHalfPixelOffset.y * r0.w + r0.y;
     o0.zw = r0.zw;
     o1 = r0.zw;
-    o2 = float4(0.0, 0.0, 0.0, 1.0);
-    o3.w = 0.0;
     o4.zw = v3.xy;
 }

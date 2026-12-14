@@ -23,10 +23,5 @@ void main(in float2 v0 : TEXCOORD0, out float4 oC0 : COLOR0)
     r2.z = r1.z * r1.z;
     r2.y = r3.y * r3.y;
     r1.xyz = lerp(r0.xyz, r2.xyz, fColorCorrectColor.www);
-    r0.x = rsqrt(r1.x);
-    oC0.x = 1.0 / r0.x;
-    r0.x = rsqrt(r1.y);
-    r0.y = rsqrt(r1.z);
-    oC0.z = 1.0 / r0.y;
-    oC0.y = 1.0 / r0.x;
+    oC0.xyz = sqrt(r1.xyz);
 }

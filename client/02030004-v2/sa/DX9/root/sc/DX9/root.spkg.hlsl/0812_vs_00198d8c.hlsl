@@ -24,12 +24,12 @@ void main(in float4 v0 : POSITION0, in float4 v1 : BINORMAL0, in float4 v2 : TEX
         r2 = tex2Dlod(SSPoint__tMatrixMap, r1);
         r3.yzw = float3(1.0, 0.0, 2.0);
         r4.xy = __tMatrixMap__invsize.xy * r3.yz + r1.xy;
+        r5.xzw = r0.yxx * float3(1.0, 0.0, 0.0);
         r4.zw = float2(0.0, 0.0);
         r4 = tex2Dlod(SSPoint__tMatrixMap, r4);
         r1.xy = __tMatrixMap__invsize.xy * r3.wz + r1.xy;
         r1.zw = float2(0.0, 0.0);
         r1 = tex2Dlod(SSPoint__tMatrixMap, r1);
-        r5.xzw = r0.yxx * float3(1.0, 0.0, 0.0);
         r5.y = CBSkinning__packed0.z;
         r6 = tex2Dlod(SSPoint__tMatrixMap, r5);
         r7.xy = __tMatrixMap__invsize.xy * r3.yz + r5.xy;
@@ -48,6 +48,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : BINORMAL0, in float4 v2 : TEX
         r5.y = CBSkinning__packed0.z;
         r6 = tex2Dlod(SSPoint__tMatrixMap, r5);
         r7.xy = __tMatrixMap__invsize.xy * r3.yz + r5.xy;
+        r0.xzw = r0.wxx * float3(1.0, 0.0, 0.0);
         r7.zw = float2(0.0, 0.0);
         r7 = tex2Dlod(SSPoint__tMatrixMap, r7);
         r5.xy = __tMatrixMap__invsize.xy * r3.wz + r5.xy;
@@ -56,7 +57,6 @@ void main(in float4 v0 : POSITION0, in float4 v1 : BINORMAL0, in float4 v2 : TEX
         r2 = r6 * v2.wwww + r2;
         r4 = r7 * v2.wwww + r4;
         r1 = r5 * v2.wwww + r1;
-        r0.xzw = r0.wxx * float3(1.0, 0.0, 0.0);
         r0.y = CBSkinning__packed0.z;
         r5 = tex2Dlod(SSPoint__tMatrixMap, r0);
         r6.xy = __tMatrixMap__invsize.xy * r3.yz + r0.xy;
@@ -79,9 +79,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : BINORMAL0, in float4 v2 : TEX
     } else {
         r0.yz = float2(2000.0, 2000.0) + v3.xz;
         r0.w = 1.0 / CBLatticeDeform__packed3.y;
-        r1.xy = r0.ww * r0.yz;
-        r1.zw = frac(r1.xy);
-        r1.xy = -r1.zw + r1.xy;
+        r1.xy = floor(r0.ww * r0.yz);
         r0.yz = CBLatticeDeform__packed3.yy * -r1.xy + r0.yz;
         r0.yz = r0.yz + float2(0.25, 0.25);
         r3.xy = r0.ww * r0.yz;
@@ -92,16 +90,14 @@ void main(in float4 v0 : POSITION0, in float4 v1 : BINORMAL0, in float4 v2 : TEX
         r5 = tex2Dlod(SSPoint__tWcVtfPos, r3.xzww);
         r4.zw = r3.yw;
         r3 = tex2Dlod(SSPoint__tWcVtfPos, r4.zyww);
+        r4.zw = float2(0.0, 0.0);
         r0.y = 2000.0 + v4.x;
-        r0.z = r0.w * r0.y;
-        r1.y = frac(r0.z);
-        r0.z = r0.z + -r1.y;
+        r0.z = floor(r0.w * r0.y);
         r0.y = CBLatticeDeform__packed3.y * -r0.z + r0.y;
         r0.y = r0.y + 0.25;
         r4.x = r0.w * r0.y;
         r0.y = r0.z + 0.25;
         r4.y = r1.x * r0.y;
-        r4.zw = float2(0.0, 0.0);
         r1 = tex2Dlod(SSPoint__tWcVtfPos, r4);
         r0.yzw = -r5.zxy + r1.zxy;
         r4.xyz = -r5.yzx + r3.yzx;

@@ -28,8 +28,7 @@ void main(in float4 v0 : TEXCOORD0, in float3 v1 : TEXCOORD1, in float2 v2 : TEX
     float4 r5;
     float4 r6;
     float4 r7;
-    r0.x = 1.0 / v0.w;
-    r0.xy = r0.xx * v0.xy;
+    r0.xy = v0.xy / v0.w;
     r1 = fViewProjI[0];
     r2 = r0.xxxx * r1 + fViewProjI[1];
     r2 = r2 + fViewProjI[3];
@@ -47,8 +46,9 @@ void main(in float4 v0 : TEXCOORD0, in float3 v1 : TEXCOORD1, in float2 v2 : TEX
     r0.w = r0.w * r1.y;
     r1.x = max(r0.z, r0.w);
     r1.y = min(r0.w, r0.z);
-    r0.z = max(-0.01, r1.y);
     r0.w = max(r1.x, 0.0);
+    r3.zw = float2(0.0, 0.0);
+    r0.z = max(-0.01, r1.y);
     r0.w = -r0.z + r0.w;
     r1.x = r0.w + -1e-6;
     r0.w = 1.0 / r0.w;
@@ -67,8 +67,8 @@ void main(in float4 v0 : TEXCOORD0, in float3 v1 : TEXCOORD1, in float2 v2 : TEX
     r0.zw = r1.xx * fViewProj[0].yw + r0.zw;
     r0.zw = r1.zz * fViewProj[2].yw + r0.zw;
     r0.zw = r0.zw + fViewProj[3].yw;
-    r0.w = 1.0 / r0.w;
-    r0.z = r0.w * r0.z;
+    r0.z = r0.z / r0.w;
+    r2.z = 0.0;
     r0.w = abs(r0.y) + -0.99;
     r0.y = (r0.w >= 0 ? r0.y : r0.z);
     r1 = r0.xxxx * fViewProjI[0];
@@ -85,13 +85,11 @@ void main(in float4 v0 : TEXCOORD0, in float3 v1 : TEXCOORD1, in float2 v2 : TEX
     r0.yzw = r0.yzw * CBSky__packed7.www;
     r1.x = r0.x * r0.x + 1.0;
     r0.x = CBSky__packed8.w * r0.x + CBSky__packed8.z;
+    r1.zw = float2(1.0, 0.0);
     r1.y = pow(r0.x, -1.5);
     r3.xy = r2.xy + __tMieScatterMap__invsize.xy;
-    r3.zw = float2(0.0, 0.0);
     r3 = tex2Dlod(SSPoint__tMieScatterMap, r3);
-    r1.zw = float2(1.0, 0.0);
     r4.y = __tMieScatterMap__invsize.y * r1.z + r2.y;
-    r2.z = 0.0;
     r4.zw = r2.xz;
     r4 = tex2Dlod(SSPoint__tMieScatterMap, r4.zyww);
     r5.xy = r2.xy * CBSky__packed8.xy;
@@ -121,8 +119,7 @@ void main(in float4 v0 : TEXCOORD0, in float3 v1 : TEXCOORD1, in float2 v2 : TEX
     r1.xy = v2 * float2(2.0, 2.0) + float2(-1.0, -1.0);
     r0.w = r1.x * -r1.x + 1.0;
     r0.w = r1.y * -r1.y + r0.w;
-    r0.w = rsqrt(r0.w);
-    r0.w = 1.0 / r0.w;
+    r0.w = sqrt(r0.w);
     r1.yzw = -r1.yyy * fAstralBodyAxisY;
     r1.xyz = fAstralBodyAxisX * r1.xxx + r1.yzw;
     r1.xyz = CBSkyAstralBody__packed7.xyz * r0.www + r1.xyz;
@@ -135,10 +132,5 @@ void main(in float4 v0 : TEXCOORD0, in float3 v1 : TEXCOORD1, in float2 v2 : TEX
     oC0.w = r2.w;
     r0.xyz = r1.xyz * r2.xyz + r0.xyz;
     r0.xyz = r0.xyz * CBHDRFactor__packed0.xxx;
-    r0.x = rsqrt(r0.x);
-    oC0.x = 1.0 / r0.x;
-    r0.x = rsqrt(r0.y);
-    r0.y = rsqrt(r0.z);
-    oC0.z = 1.0 / r0.y;
-    oC0.y = 1.0 / r0.x;
+    oC0.xyz = sqrt(r0.xyz);
 }

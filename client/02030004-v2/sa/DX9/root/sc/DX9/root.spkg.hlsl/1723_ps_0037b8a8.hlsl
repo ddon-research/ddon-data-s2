@@ -31,7 +31,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float3 v2 : TEXCOO
     r0.x = r0.x * CBViewProjection__packed6.y;
     r0.xy = r0.xx * float2(1.0, 255.0);
     r0.xy = frac(r0.xy);
-    oC1.xy = r0.yy * float2(-0.003921569, -0.0) + r0.xy;
+    oC1.xy = r0.xy - r0.yy * float2(0.003921569, 0.0);
     oC0.w = fLightGroup;
     r0 = tex2D(SSNormalMap__tNormalMap, v5);
     r0.xy = r0.wy + float2(-0.49803922, -0.49803922);

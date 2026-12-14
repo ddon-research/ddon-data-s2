@@ -32,8 +32,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r1.x = 1.0 / r0.w;
     r1.x = r0.x * r1.x + fProj[2].z;
     o0.zw = r0.xw;
-    r0.x = 1.0 / r1.x;
-    o4.z = r0.x * fProj[3].z;
+    o4.z = fProj[3].z / r1.x;
     r0.x = CBPrimitiveEx__packed1.x * v4.w;
     r0.x = max(r0.x, 1e-6);
     o3.w = 1.0 / r0.x;

@@ -20,23 +20,24 @@ void main(in float4 v0 : POSITION0, in float4 v1 : BINORMAL0, in float4 v2 : TEX
     r0.xyz = v2.xyx * float3(1.0, 1.0, 0.0) + float3(0.0, 0.0, 1.0);
     o3.x = dot(r0.xyz, fUVTransform[0].xyw);
     o3.y = dot(r0.xyz, fUVTransform[1].xyw);
+    r3.xyz = float3(1.0, 0.0, 2.0);
+    o1 = float4(0.0, 0.0, 0.0, 1.0);
     r0.zw = float2(0.0, 0.0);
     r1.y = CBSkinning__packed0.z;
     r2 = v1 * CBSkinning__packed0.xxxx + CBSkinning__packed0.yyyy;
     r1.xzw = r2.yxx * float3(1.0, 0.0, 0.0);
-    r3.xyz = float3(1.0, 0.0, 2.0);
     r0.xy = __tMatrixMap__invsize.xy * r3.xy + r1.xy;
     r0 = tex2Dlod(SSPoint__tMatrixMap, r0);
     r0 = r0 * v2.zzzz;
-    r4.zw = float2(0.0, 0.0);
     r5.xzw = r2.xxx * float3(1.0, 0.0, 0.0);
+    r6.xzw = r2.zxx * float3(1.0, 0.0, 0.0);
+    r2.xzw = r2.wxx * float3(1.0, 0.0, 0.0);
+    r4.zw = float2(0.0, 0.0);
     r5.y = CBSkinning__packed0.z;
     r4.xy = __tMatrixMap__invsize.xy * r3.xy + r5.xy;
     r4 = tex2Dlod(SSPoint__tMatrixMap, r4);
     r0 = r4 * v0.wwww + r0;
     r4.zw = float2(0.0, 0.0);
-    r6.xzw = r2.zxx * float3(1.0, 0.0, 0.0);
-    r2.xzw = r2.wxx * float3(1.0, 0.0, 0.0);
     r6.y = CBSkinning__packed0.z;
     r4.xy = __tMatrixMap__invsize.xy * r3.xy + r6.xy;
     r4 = tex2Dlod(SSPoint__tMatrixMap, r4);
@@ -86,7 +87,6 @@ void main(in float4 v0 : POSITION0, in float4 v1 : BINORMAL0, in float4 v2 : TEX
     o0.x = fScreenHalfPixelOffset.x * -r0.w + r0.x;
     o0.y = fScreenHalfPixelOffset.y * r0.w + r0.y;
     o0.zw = r0.zw;
-    o1 = float4(0.0, 0.0, 0.0, 1.0);
     o2.w = 0.0;
     o3.zw = v2.xy;
 }

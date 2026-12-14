@@ -27,12 +27,12 @@ void main(in float4 v0 : POSITION0, in float4 v1 : TANGENT0, in float4 v2 : BINO
         r2 = tex2Dlod(SSPoint__tMatrixMap, r1);
         r3.yzw = float3(1.0, 0.0, 2.0);
         r4.xy = __tMatrixMap__invsize.xy * r3.yz + r1.xy;
+        r5.xzw = r0.yxx * float3(1.0, 0.0, 0.0);
         r4.zw = float2(0.0, 0.0);
         r4 = tex2Dlod(SSPoint__tMatrixMap, r4);
         r1.xy = __tMatrixMap__invsize.xy * r3.wz + r1.xy;
         r1.zw = float2(0.0, 0.0);
         r1 = tex2Dlod(SSPoint__tMatrixMap, r1);
-        r5.xzw = r0.yxx * float3(1.0, 0.0, 0.0);
         r5.y = CBSkinning__packed0.z;
         r6 = tex2Dlod(SSPoint__tMatrixMap, r5);
         r7.xy = __tMatrixMap__invsize.xy * r3.yz + r5.xy;
@@ -51,6 +51,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : TANGENT0, in float4 v2 : BINO
         r5.y = CBSkinning__packed0.z;
         r6 = tex2Dlod(SSPoint__tMatrixMap, r5);
         r7.xy = __tMatrixMap__invsize.xy * r3.yz + r5.xy;
+        r0.xz = r0.wx * float2(1.0, 0.0);
         r7.zw = float2(0.0, 0.0);
         r7 = tex2Dlod(SSPoint__tMatrixMap, r7);
         r5.xy = __tMatrixMap__invsize.xy * r3.wz + r5.xy;
@@ -59,7 +60,6 @@ void main(in float4 v0 : POSITION0, in float4 v1 : TANGENT0, in float4 v2 : BINO
         r2 = r6 * v1.yyyy + r2;
         r4 = r7 * v1.yyyy + r4;
         r1 = r5 * v1.yyyy + r1;
-        r0.xz = r0.wx * float2(1.0, 0.0);
         r0.y = CBSkinning__packed0.z;
         r5 = tex2Dlod(SSPoint__tMatrixMap, r0.xyzz);
         r6.xy = __tMatrixMap__invsize.xy * r3.yz + r0.xy;
@@ -130,9 +130,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : TANGENT0, in float4 v2 : BINO
     } else {
         r1.xy = float2(2000.0, 2000.0) + v5.xz;
         r0.w = 1.0 / CBLatticeDeform__packed3.y;
-        r1.zw = r0.ww * r1.xy;
-        r2.xy = frac(r1.zw);
-        r1.zw = r1.zw + -r2.xy;
+        r1.zw = floor(r0.ww * r1.xy);
         r1.xy = CBLatticeDeform__packed3.yy * -r1.zw + r1.xy;
         r1.xy = r1.xy + float2(0.25, 0.25);
         r2.xy = r0.ww * r1.xy;
@@ -143,16 +141,14 @@ void main(in float4 v0 : POSITION0, in float4 v1 : TANGENT0, in float4 v2 : BINO
         r4 = tex2Dlod(SSPoint__tWcVtfPos, r2.xzww);
         r3.zw = r2.yw;
         r2 = tex2Dlod(SSPoint__tWcVtfPos, r3.zyww);
+        r3.zw = float2(0.0, 0.0);
         r1.x = 2000.0 + v6.x;
-        r1.y = r0.w * r1.x;
-        r1.w = frac(r1.y);
-        r1.y = -r1.w + r1.y;
+        r1.y = floor(r0.w * r1.x);
         r1.x = CBLatticeDeform__packed3.y * -r1.y + r1.x;
         r1.x = r1.x + 0.25;
         r3.x = r0.w * r1.x;
         r0.w = r1.y + 0.25;
         r3.y = r1.z * r0.w;
-        r3.zw = float2(0.0, 0.0);
         r1 = tex2Dlod(SSPoint__tWcVtfPos, r3);
         r3.xyz = -r4.zxy + r1.zxy;
         r5.xyz = -r4.yzx + r2.yzx;
@@ -161,6 +157,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : TANGENT0, in float4 v2 : BINO
         r5.xyz = normalize(r3.xyz).xyz;
         r3.xyz = r2.xyz + r4.xyz;
         r3.xyz = r1.xyz + r3.xyz;
+        r1.w = 1.0;
         r5.xyz = r5.xyz * float3(5.0, 5.0, 5.0);
         r3.xyz = r3.xyz * float3(0.33333334, 0.33333334, 0.33333334) + r5.xyz;
         r0.w = v5.w + v5.y;
@@ -170,7 +167,6 @@ void main(in float4 v0 : POSITION0, in float4 v1 : TANGENT0, in float4 v2 : BINO
         r2.xyz = r4.xyz * v5.yyy + r2.xyz;
         r1.xyz = r1.xyz * v6.yyy + r2.xyz;
         r1.xyz = r3.xyz * r0.www + r1.xyz;
-        r1.w = 1.0;
         r0.x = dot(fSbNullWorldMatrix[0], r1);
         r0.y = dot(fSbNullWorldMatrix[1], r1);
         r0.z = dot(fSbNullWorldMatrix[2], r1);

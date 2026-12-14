@@ -120,8 +120,7 @@ void main(in float4 v0 : TEXCOORD0, in float3 v1 : TEXCOORD1, in float3 v2 : TEX
     r2.w = -r0.x;
     r2.w = r2.w + 0.0001;
     r0.x = (r2.w >= 0 ? 0.0001 : r0.x);
-    r0.x = rsqrt(r0.x);
-    r6.z = 1.0 / r0.x;
+    r6.z = sqrt(r0.x);
     r6.x = r6.x;
     r6.y = r6.y;
     r6.xyz = r6.xyz;
@@ -238,8 +237,7 @@ void main(in float4 v0 : TEXCOORD0, in float3 v1 : TEXCOORD1, in float3 v2 : TEX
     r0.xyz = r0.xyz + float3(0.0, 0.0, 0.0);
     r0.z = r0.z * 8.0;
     r0.z = r0.z + 8.0;
-    r0.z = rsqrt(r0.z);
-    r0.z = 1.0 / r0.z;
+    r0.z = sqrt(r0.z);
     r1.x = 1.0 / r0.z;
     r1.y = 1.0 / r0.z;
     r0.xy = r0.xy * r1.xy;

@@ -103,8 +103,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float3 v2 : TEXCOO
     r1.w = r4.x * -r4.x + 1.0;
     r1.w = r4.y * -r4.y + r1.w;
     r3.w = -r1.w + 0.0001;
-    r1.w = rsqrt(r1.w);
-    r1.w = 1.0 / r1.w;
+    r1.w = sqrt(r1.w);
     r1.w = (r3.w >= 0 ? 0.01 : r1.w);
     r5.xyz = r4.yyy * v4;
     r5.xyz = v3 * r4.xxx + r5.xyz;
@@ -137,12 +136,13 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float3 v2 : TEXCOO
     r13 = tex2D(SSNormalMap__tDDMaterialNormalMapEx, r1.zw);
     r1.zw = r13.wy + float2(-0.49803922, -0.49803922);
     r1.zw = r1.zw * fDDMaterialFactor.yy;
+    r5.w = 1.0;
+    r0.w = 1.0;
     r1.zw = r1.zw * float2(2.0, 2.0) + r4.xy;
     r0.z = r1.z * -r1.z + 1.0;
     r0.z = r1.w * -r1.w + r0.z;
     r2.z = max(r0.z, 0.0);
-    r0.z = rsqrt(r2.z);
-    r0.z = 1.0 / r0.z;
+    r0.z = sqrt(r2.z);
     r4.xyz = r1.www * v4;
     r4.xyz = v3 * r1.zzz + r4.xyz;
     r4.xyz = r5.xyz * r0.zzz + r4.xyz;
@@ -154,10 +154,8 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float3 v2 : TEXCOO
     r7.xy = v2.xz;
     r7.zw = v5;
     r7 = (-r1.xxxx >= 0 ? r8 : r7);
-    r5.w = 1.0;
     r5 = (-r1.xxxx >= 0 ? r9 : r5);
     r3.xyz = (-r1.xxx >= 0 ? r10.xyz : r3.xyz);
-    r0.w = 1.0;
     r0.xyz = (-r1.xxx >= 0 ? r11.xyz : r0.xyw);
     r2.w = v1.w;
     r1.xzw = (-r1.xxx >= 0 ? r12.xyz : r2.xyw);
@@ -179,8 +177,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float3 v2 : TEXCOO
     r8 = r8 * CBAmbient__packed9.xxxx;
     r0.x = dot(r8.xyz, float3(0.298912, 0.58661, 0.114478));
     r2.w = max(CBAmbient__packed1.w, r0.x);
-    r0.x = 1.0 / r2.w;
-    r0.x = r0.x * r8.w;
+    r0.x = r8.w / r2.w;
     r0.y = r1.x * sLightParamDL0.__packed0.w;
     r2.w = r1.z * sLightParamDL0.__packed1.w;
     r3.w = max(r0.y, r2.w);
@@ -383,10 +380,5 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float3 v2 : TEXCOO
     clip(r2.xyzw);
     oC0.w = saturate(r0.x * r0.z + CBDissolve__packed0.z);
     r0.xyz = r1.xyz * CBHDRFactor__packed0.xxx;
-    r0.x = rsqrt(r0.x);
-    r0.y = rsqrt(r0.y);
-    r0.z = rsqrt(r0.z);
-    oC0.x = 1.0 / r0.x;
-    oC0.y = 1.0 / r0.y;
-    oC0.z = 1.0 / r0.z;
+    oC0.xyz = sqrt(r0.xyz);
 }

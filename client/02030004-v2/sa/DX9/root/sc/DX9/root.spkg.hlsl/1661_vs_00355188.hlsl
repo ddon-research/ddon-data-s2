@@ -9,14 +9,14 @@ void main(in float4 v0 : POSITION0, in float4 v1 : BINORMAL0, in float4 v2 : TEX
     float4 r0;
     float4 r1;
     r0.xyz = float3(1.001, 1.001, 1.001) + -v2.xyz;
-    r0.x = 1.0 / r0.x;
-    r0.x = r0.x * v2.x;
+    r0.x = v2.x / r0.x;
     r1.x = log2(r0.x);
     r0.x = 1.0 / r0.y;
     r0.y = 1.0 / r0.z;
     r0.xy = r0.xy * v2.yz;
     r1.z = log2(r0.y);
     r1.y = log2(r0.x);
+    o3.w = 0.0;
     r0.xyz = r1.xyz * float3(2.2, 2.2, 2.2);
     o2.x = exp2(r0.x);
     o2.y = exp2(r0.y);
@@ -37,7 +37,6 @@ void main(in float4 v0 : POSITION0, in float4 v1 : BINORMAL0, in float4 v2 : TEX
     o0.zw = r0.zw;
     o1 = r0.zw;
     o2.w = v2.w;
-    o3.w = 0.0;
     o4.xy = v1.xy;
     o4.zw = v3.xy;
 }

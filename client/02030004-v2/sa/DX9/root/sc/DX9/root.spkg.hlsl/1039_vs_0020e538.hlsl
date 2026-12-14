@@ -13,9 +13,9 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TEXCO
     r0 = fWorld[0].yyyy * v4;
     r0 = fWorld[0].xxxx * v3 + r0;
     r0 = fWorld[0].zzzz * v5 + r0;
+    r2.xyz = v1.xyz * float3(2.0, 2.0, 2.0) + float3(-1.0, -1.0, -1.0);
     r1.yw = float2(-1.0, -0.0);
     r0 = fWorld[0].wwww * -r1.wwwy + r0;
-    r2.xyz = v1.xyz * float3(2.0, 2.0, 2.0) + float3(-1.0, -1.0, -1.0);
     r3.x = dot(r0.xyz, r2.xyz);
     r4 = fWorld[1].yyyy * v4;
     r4 = fWorld[1].xxxx * v3 + r4;
@@ -27,12 +27,9 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TEXCO
     r5 = fWorld[2].zzzz * v5 + r5;
     r1 = fWorld[2].wwww * -r1.wwwy + r5;
     r3.z = dot(r1.xyz, r2.xyz);
-    r2.x = dot(r3.xyz, r3.xyz);
-    r2.x = rsqrt(r2.x);
-    o2.xyz = r2.xxx * r3.xyz;
+    o2.xyz = normalize(r3.xyz);
     r2.xyz = float3(1.001, 1.001, 1.001) + -v2.xyz;
-    r2.x = 1.0 / r2.x;
-    r2.x = r2.x * v2.x;
+    r2.x = v2.x / r2.x;
     r3.x = log2(r2.x);
     r2.x = 1.0 / r2.y;
     r2.y = 1.0 / r2.z;

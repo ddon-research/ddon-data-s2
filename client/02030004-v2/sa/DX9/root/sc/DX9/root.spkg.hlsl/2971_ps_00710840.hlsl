@@ -62,8 +62,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r1 = r0.yyyy + float4(1.0, 1.0, 1.0, 1.0);
     clip(r1.xyzw);
     r0.y = -fPrimLvCorrValue.x + fPrimLvCorrValue.y;
-    r0.y = 1.0 / r0.y;
-    r0.x = saturate(r0.y * r0.x);
+    r0.x = saturate(r0.x / r0.y);
     r0.x = r0.x * fPrimLvCorrValue.z;
     r0.x = r0.x * -5.77078;
     r0.x = exp2(r0.x);

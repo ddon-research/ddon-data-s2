@@ -43,8 +43,7 @@ void main(in float4 v0 : POSITION0, out float4 o0 : POSITION0, out float4 o1 : T
     r0 = r0 * r1.xxxx;
     r0.xy = r0.xy * fPointMapHalfSize.xy;
     o0.zw = r0.zw;
-    r0.zw = frac(r0.xy);
-    r0.xy = -r0.zw + r0.xy;
+    r0.xy = floor(r0.xy);
     r0.zw = fPointMapHalfSize.zw;
     o0.x = r0.x * r0.z + -fScreenHalfPixelOffset.x;
     o0.y = r0.y * r0.w + fScreenHalfPixelOffset.y;

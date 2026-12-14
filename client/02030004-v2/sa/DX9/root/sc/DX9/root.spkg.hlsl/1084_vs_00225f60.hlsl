@@ -8,11 +8,11 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     float4 r0;
     float4 r1;
     float4 r2;
-    r0.xy = v4.zz * float2(1.0, 0.0) + float2(-128.0, 4.0);
-    r0.zw = float2(-128.0, -128.0) + v4.xy;
     r1.xyz = float3(32768.0, 32768.0, 32768.0) + v3.zwy;
+    r0.zw = float2(-128.0, -128.0) + v4.xy;
     r1.xz = r1.xz * float2(0.00390625, 0.00390625);
     r1.y = r1.y * 0.00024414065 + 0.5;
+    r0.xy = v4.zz * float2(1.0, 0.0) + float2(-128.0, 4.0);
     r1.y = frac(r1.y);
     r1.y = r1.y * 6.2831855 + -3.1415927;
     r2.x = cos(r1.y);
@@ -46,11 +46,11 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r2 = r0.wwww * r2;
     o0.z = dot(r1, r2);
     o2.xy = fPrimInvTextureSize.xy * v2.xy;
+    o2.zw = float2(0.0, 0.0);
     r0.w = (float)(v1.w < 1e-6);
     r0.z = r0.w * -r0.z + r0.z;
     o0.x = fScreenHalfPixelOffset.x * -r0.z + r0.x;
     o0.y = fScreenHalfPixelOffset.y * r0.z + r0.y;
     o0.w = r0.z;
     o1.w = v1.w;
-    o2.zw = float2(0.0, 0.0);
 }

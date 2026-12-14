@@ -37,8 +37,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float3 v2 : TEXCOO
     r0.x = r0.y * CBShadowCast__packed0.y + r0.x;
     r0.yzw = CBShadowLight__packed0.xyz + -v2;
     r0.y = dot(r0.yzw, r0.yzw);
-    r0.y = rsqrt(r0.y);
-    r0.y = 1.0 / r0.y;
+    r0.y = sqrt(r0.y);
     r0.y = r0.y * CBShadowLight__packed0.w;
     r0.y = r0.y * CBShadowLight__packed2.y;
     r0.x = r0.x * CBShadowLight__packed2.x + r0.y;

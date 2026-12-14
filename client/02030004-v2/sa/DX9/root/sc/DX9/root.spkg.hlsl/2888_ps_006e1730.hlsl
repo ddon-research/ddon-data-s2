@@ -77,8 +77,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float3 v2 : TEXCOO
     r0.w = r3.y * -r3.y + 1.0;
     r0.w = r3.w * -r3.w + r0.w;
     r2.w = -r0.w + 0.0001;
-    r0.w = rsqrt(r0.w);
-    r0.w = 1.0 / r0.w;
+    r0.w = sqrt(r0.w);
     r0.w = (r2.w >= 0 ? 0.01 : r0.w);
     r4.xyz = r3.www * v4;
     r4.xyz = v3 * r3.yyy + r4.xyz;
@@ -107,14 +106,14 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float3 v2 : TEXCOO
     }
     r10.xy = v5 * fDDMaterialUV.zz + fDDMaterialUV.xy;
     r10 = tex2D(SSNormalMap__tDDMaterialNormalMapEx, r10.xy);
+    r11.z = 2.0;
     r10.xy = r10.wy + float2(-0.49803922, -0.49803922);
     r10.xy = r10.xy * fDDMaterialFactor.yy;
     r3.yw = r10.xy * float2(2.0, 2.0) + r3.yw;
     r0.w = r3.y * -r3.y + 1.0;
     r0.w = r3.w * -r3.w + r0.w;
     r1.z = max(r0.w, 0.0);
-    r0.w = rsqrt(r1.z);
-    r0.w = 1.0 / r0.w;
+    r0.w = sqrt(r1.z);
     r10.xyz = r3.www * v4;
     r10.xyz = v3 * r3.yyy + r10.xyz;
     r4.xyz = r4.xyz * r0.www + r10.xyz;
@@ -146,7 +145,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float3 v2 : TEXCOO
     r10.x = dot(sLightParam0.fLightRangeMat[0], r8);
     r10.y = dot(sLightParam0.fLightRangeMat[1], r8);
     r10.z = dot(sLightParam0.fLightRangeMat[2], r8);
-    r10.xyz = abs(r10.xyz) + float3(-1.0, -1.0, -1.0);
+    r10.xyz = abs(r10.xyz) - float3(1.0, 1.0, 1.0);
     r10.xyz = (r10.xyz >= 0 ? float3(1.0, 1.0, 1.0) : float3(0.0, 0.0, 0.0));
     r1.w = dot(r10.xyz, r10.xyz);
     r8.xyz = -r8.xyz + sLightParam0.__packed0.xyz;
@@ -165,15 +164,14 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float3 v2 : TEXCOO
     r3.y = r0.x * sLightParam0.__packed0.w;
     r3.w = r0.z * sLightParam0.__packed1.w;
     r9.w = max(r3.y, r3.w);
+    r8.xyz = (-r1.www >= 0 ? r8.xyz : float3(0.0, 0.0, 0.0));
     r3.y = -r9.w + 1.0;
     r2.w = r2.w * r8.w;
     r2.w = r3.y * r2.w;
     r10.xyz = r2.www * sLightParam0.__packed2.xyz;
-    r11.z = 2.0;
     r2.w = r11.z + -sLightParam0.__packed2.w;
     r11.xyz = r2.www * r10.xyz;
     r10.xyz = r10.xyz * sLightParam0.__packed2.www;
-    r8.xyz = (-r1.www >= 0 ? r8.xyz : float3(0.0, 0.0, 0.0));
     r2.w = dot(r6.xyz, r8.xyz);
     r3.y = max(r2.w, 0.0);
     r2.w = r2.w * 0.5 + 0.5;
@@ -234,6 +232,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float3 v2 : TEXCOO
     r18.xyz = -r2.xyz + float3(0.0, 1.0, 0.0);
     r19.xyz = normalize(r18.xyz).xyz;
     r0.x = dot(r6.xyz, r19.xyz);
+    r7.w = 1.0;
     r0.z = r0.x + -1e-5;
     r0.x = log2(r0.x);
     r0.x = (r0.z >= 0 ? r0.x : -16.60964);
@@ -257,7 +256,6 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float3 v2 : TEXCOO
     r4 = (-r0.yyyy >= 0 ? r12 : r4);
     r3.xyw = (-r0.yyy >= 0 ? r3.xyw : r6.xyz);
     r2.xyz = (-r0.yyy >= 0 ? r13.xyz : r2.xyz);
-    r7.w = 1.0;
     r6.xyz = (-r0.yyy >= 0 ? r14.xyz : r7.wxy);
     r1.xyz = (-r0.yyy >= 0 ? r15.xyz : r1.xyz);
     r7.xyz = (-r0.yyy >= 0 ? r16.xyz : r8.xyz);

@@ -13,16 +13,15 @@ void main(in float4 v0 : POSITION0, in float4 v1 : BINORMAL0, out float4 o0 : PO
     float4 r3;
     float4 r4;
     float4 r5;
-    r0.zw = float2(0.0, 0.0);
-    r1.x = 32768.0 * v0.w;
-    r1.y = frac(r1.x);
-    r1.x = -r1.y + r1.x;
-    r1.x = r1.x * CBSkinning__packed0.x + CBSkinning__packed0.y;
+    r1.x = floor(32768.0 * v0.w);
     r2.yzw = float3(1.0, 0.0, 2.0);
+    r3 = v0.xyzx * float4(1.0, 1.0, 1.0, 0.0) + float4(0.0, 0.0, 0.0, 1.0);
+    o2 = float4(0.0, 0.0, 0.0, 1.0);
+    r0.zw = float2(0.0, 0.0);
+    r1.x = r1.x * CBSkinning__packed0.x + CBSkinning__packed0.y;
     r1.yzw = r2.yzz * CBSkinning__packed0.zzz;
     r0.xy = __tMatrixMap__invsize.xy * r2.yz + r1.xy;
     r0 = tex2Dlod(SSPoint__tMatrixMap, r0);
-    r3 = v0.xyzx * float4(1.0, 1.0, 1.0, 0.0) + float4(0.0, 0.0, 0.0, 1.0);
     r0.y = dot(r0, r3);
     r4 = r0.yyyy * fViewProj[1];
     r5 = tex2Dlod(SSPoint__tMatrixMap, r1);
@@ -40,7 +39,6 @@ void main(in float4 v0 : POSITION0, in float4 v1 : BINORMAL0, out float4 o0 : PO
     o0.z = r0.z + CBROPTest__packed0.z;
     o0.w = r0.w;
     o1 = r0.zw;
-    o2 = float4(0.0, 0.0, 0.0, 1.0);
     o3.w = 0.0;
     o4 = v1.xyxy;
 }

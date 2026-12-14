@@ -1,26 +1,26 @@
 // structure 119
 struct IA_SYSTEM_COPY
 {
-    float2 position : Position;
-    float2 texcoord : Texcoord;
+    float2 position : POSITION;
+    float2 texcoord : TEXCOORD;
 };
 
 // structure 120
 struct IA_SYSTEM_CLEAR
 {
-    float3 position : Position;
-    float4 color : Color;
+    float3 position : POSITION;
+    float4 color : COLOR;
 };
 
 // structure 121
 struct SYSTEM_OUTPUT
 {
     float4 position : POSITION;
-    float2 texcoord : TexCoord;
-    float4 color : Color;
-    float2 texcoord1 : TexCoord1;
-    float2 texcoord2 : TexCoord2;
-    float2 texcoord3 : TexCoord3;
+    float2 texcoord : TEXCOORD;
+    float4 color : COLOR;
+    float2 texcoord1 : TEXCOORD1;
+    float2 texcoord2 : TEXCOORD2;
+    float2 texcoord3 : TEXCOORD3;
 };
 
 // structure 122
@@ -58,45 +58,45 @@ struct SYSTEM_MRT4
 struct PROCEDURAL_TEXTURE_OUT
 {
     float4 position : POSITION;
-    float2 texcoord : TexCoord;
+    float2 texcoord : TEXCOORD;
 };
 
 // structure 127
 struct IA_DEVELOP_PRIM2D
 {
-    float2 position : Position;
-    float4 color : Color;
-    float2 texcoord : TexCoord;
+    float2 position : POSITION;
+    float4 color : COLOR;
+    float2 texcoord : TEXCOORD;
 };
 
 // structure 128
 struct IA_DEVELOP_PRIM3D
 {
-    float3 position : Position;
-    float4 color : Color;
-    float2 texcoord : TexCoord;
+    float3 position : POSITION;
+    float4 color : COLOR;
+    float2 texcoord : TEXCOORD;
 };
 
 // structure 129
 struct DEVELOP_OUTPUT
 {
     float4 Pos : POSITION;
-    float4 Color : Color;
-    float2 TexCoord : TexCoord;
+    float4 Color : COLOR;
+    float2 TexCoord : TEXCOORD;
 };
 
 // structure 130
 struct IA_COLLISION_VS_INPUT
 {
-    float3 position : Position;
-    float4 color : Color;
+    float3 position : POSITION;
+    float4 color : COLOR;
 };
 
 // structure 131
 struct COLLISION_OUT
 {
     float4 position : POSITION;
-    float4 color : Color;
+    float4 color : COLOR;
 };
 
 // structure 132
@@ -137,71 +137,71 @@ struct MATERIAL_CONTEXT
 // structure 133
 struct IA_FILTER
 {
-    float2 position : Position;
-    float2 texcoord0 : Texcoord;
-    float2 texcoord1 : Texcoord1;
-    float4 color : Color;
+    float2 position : POSITION;
+    float2 texcoord0 : TEXCOORD;
+    float2 texcoord1 : TEXCOORD1;
+    float4 color : COLOR;
 };
 
 // structure 134
 struct IA_FILTER0
 {
-    float2 position : Position;
-    float4 color : Color;
+    float2 position : POSITION;
+    float4 color : COLOR;
 };
 
 // structure 135
 struct IA_FILTER1
 {
-    float2 position : Position;
-    float2 texcoord0 : Texcoord;
-    float4 color : Color;
+    float2 position : POSITION;
+    float2 texcoord0 : TEXCOORD;
+    float4 color : COLOR;
 };
 
 // structure 136
 struct IA_FILTER2
 {
-    float2 position : Position;
-    float2 texcoord0 : Texcoord;
+    float2 position : POSITION;
+    float2 texcoord0 : TEXCOORD;
 };
 
 // structure 137
 struct FILTER_OUT
 {
     float4 svposition : POSITION;
-    float2 texcoord : TexCoord;
-    float2 texcoord1 : TexCoord1;
-    float2 sposition : ScreenPosition;
-    float4 color : Color;
+    float2 texcoord : TEXCOORD;
+    float2 texcoord1 : TEXCOORD1;
+    float2 sposition : TEXCOORD2;
+    float4 color : COLOR;
 };
 
 // structure 138
 struct FILTER_INPUT
 {
     float4 svposition : POSITION;
-    float2 texcoord : TexCoord;
-    float2 texcoord1 : TexCoord1;
-    float2 sposition : ScreenPosition;
-    float viewdepth : ViewDepth;
-    float screendepth : ScreenDepth;
-    float4 color : Color;
-    float3 wposition : WorldPosition;
-    float3 viewdir : ViewDirection;
-    float viewdist : ViewDistance;
+    float2 texcoord : TEXCOORD;
+    float2 texcoord1 : TEXCOORD1;
+    float2 sposition : TEXCOORD2;
+    float viewdepth : TEXCOORD3;
+    float screendepth : TEXCOORD4;
+    float4 color : COLOR;
+    float3 wposition : TEXCOORD5;
+    float3 viewdir : TEXCOORD6;
+    float viewdist : TEXCOORD7;
 };
 
 // structure 139
 struct FILTER_OUTPUT_16
 {
     float4 position : POSITION;
-    float4 texcoord0 : TexCoord;
-    float4 texcoord1 : TexCoord1;
-    float4 texcoord2 : TexCoord2;
-    float4 texcoord3 : TexCoord3;
-    float4 texcoord4 : TexCoord4;
-    float4 texcoord5 : TexCoord5;
-    float4 texcoord6 : TexCoord6;
-    float4 texcoord7 : TexCoord7;
+    float4 texcoord0 : TEXCOORD;
+    float4 texcoord1 : TEXCOORD1;
+    float4 texcoord2 : TEXCOORD2;
+    float4 texcoord3 : TEXCOORD3;
+    float4 texcoord4 : TEXCOORD4;
+    float4 texcoord5 : TEXCOORD5;
+    float4 texcoord6 : TEXCOORD6;
+    float4 texcoord7 : TEXCOORD7;
 };
 
 // structure 140
@@ -257,176 +257,176 @@ struct DEFERRED_LIGHTING_RESULT
 // structure 145
 struct MATERIAL_INPUT
 {
-    float3 position : Position;
-    float3 normal : Normal;
-    float4 tangent : Tangent;
-    float2 uv_primary : UV_Primary;
-    float2 uv_secondary : UV_Secondary;
-    float2 uv_unique : UV_Unique;
-    float2 uv_extend : UV_Extend;
-    float weights[8] : Weight;
-    float joints[8] : Joint;
-    float3 vcolor : VertexColor;
-    float valpha : VertexAlpha;
-    float occlusion : Occlusion;
+    float3 position : POSITION;
+    float3 normal : NORMAL;
+    float4 tangent : TANGENT;
+    float2 uv_primary : TEXCOORD;
+    float2 uv_secondary : TEXCOORD1;
+    float2 uv_unique : TEXCOORD2;
+    float2 uv_extend : TEXCOORD3;
+    float weights[8] : BLENDWEIGHT;
+    float joints[8] : BLENDINDICES;
+    float3 vcolor : COLOR;
+    float valpha : COLOR1;
+    float occlusion : TEXCOORD4;
 };
 
 // structure 146
 struct MORPH_INPUT
 {
-    float3 morphpos0 : MorphPosition;
-    float3 morphpos1 : MorphPosition1;
-    float3 morphpos2 : MorphPosition2;
-    float3 morphpos3 : MorphPosition3;
-    float3 morphn0 : MorphNormal;
-    float3 morphn1 : MorphNormal1;
-    float3 morphn2 : MorphNormal2;
-    float3 morphn3 : MorphNormal3;
+    float3 morphpos0 : TEXCOORD;
+    float3 morphpos1 : TEXCOORD1;
+    float3 morphpos2 : TEXCOORD2;
+    float3 morphpos3 : TEXCOORD3;
+    float3 morphn0 : TEXCOORD4;
+    float3 morphn1 : TEXCOORD5;
+    float3 morphn2 : TEXCOORD6;
+    float3 morphn3 : TEXCOORD7;
 };
 
 // structure 147
 struct SOFTBODY_INPUT
 {
-    float2 texcoord0 : SbTexCoord;
-    float2 texcoord1 : SbTexCoord1;
-    float2 texcoord2 : SbTexCoord2;
-    float3 pos0 : SbPos;
-    float3 pos1 : SbPos1;
-    float3 pos2 : SbPos2;
-    float4 quat0 : SbQuat;
-    float4 quat1 : SbQuat1;
-    float4 quat2 : SbQuat2;
-    float3 weight : SbWeight;
-    float3 offset : SbOffset;
+    float2 texcoord0 : TEXCOORD;
+    float2 texcoord1 : TEXCOORD1;
+    float2 texcoord2 : TEXCOORD2;
+    float3 pos0 : TEXCOORD3;
+    float3 pos1 : TEXCOORD4;
+    float3 pos2 : TEXCOORD5;
+    float4 quat0 : TEXCOORD6;
+    float4 quat1 : TEXCOORD7;
+    float4 quat2 : TEXCOORD8;
+    float3 weight : TEXCOORD9;
+    float3 offset : TEXCOORD10;
 };
 
 // structure 148
 struct LATTICE_DEFORM_INPUT
 {
-    float2 vtx0 : LdVtx;
-    float2 vtx1 : LdVtx1;
-    float2 vtx2 : LdVtx2;
-    float2 vtx3 : LdVtx3;
-    float2 vtx4 : LdVtx4;
-    float2 vtx5 : LdVtx5;
-    float2 vtx6 : LdVtx6;
-    float2 vtx7 : LdVtx7;
+    float2 vtx0 : TEXCOORD;
+    float2 vtx1 : TEXCOORD1;
+    float2 vtx2 : TEXCOORD2;
+    float2 vtx3 : TEXCOORD3;
+    float2 vtx4 : TEXCOORD4;
+    float2 vtx5 : TEXCOORD5;
+    float2 vtx6 : TEXCOORD6;
+    float2 vtx7 : TEXCOORD7;
 };
 
 // structure 149
 struct SWING_INPUT
 {
-    float weight : SWING_WEIGHT;
-    float3 origin : SWING_ORIGIN;
-    float weight2 : SWING_WEIGHT2;
-    float3 origin2 : SWING_ORIGIN2;
+    float weight : TEXCOORD;
+    float3 origin : TEXCOORD1;
+    float weight2 : TEXCOORD2;
+    float3 origin2 : TEXCOORD3;
 };
 
 // structure 150
 struct INSTANCING_INPUT
 {
-    float3x4 instance_wmat : INSTANCE_MATRIX;
-    float4 instance_color : INSTANCE_COLOR;
+    float3x4 instance_wmat : TEXCOORD;
+    float4 instance_color : TEXCOORD3;
 };
 
 // structure 151
 struct PROJECTION_INPUT
 {
-    float2 proj_idx : PROJECTION_INDEX;
+    float2 proj_idx : TEXCOORD;
 };
 
 // structure 152
 struct MATERIAL_OUTPUT
 {
     float4 position : POSITION;
-    float3 wnormal : WorldNormal;
-    float3 wposition : WorldPosition;
-    float3 wtangent : WorldTangent;
-    float3 wbinormal : WorldBiNormal;
-    float2 uv_primary : UV_Primary;
-    float2 uv_secondary : UV_Secondary;
-    float2 uv_unique : UV_Unique;
-    float2 uv_extend : UV_Extend;
-    float4 vcolor : VertexColor;
-    float occlusion : Occlusion;
-    float4 attributes : Attributes;
+    float3 wnormal : TEXCOORD;
+    float3 wposition : TEXCOORD1;
+    float3 wtangent : TEXCOORD2;
+    float3 wbinormal : TEXCOORD3;
+    float2 uv_primary : TEXCOORD4;
+    float2 uv_secondary : TEXCOORD5;
+    float2 uv_unique : TEXCOORD6;
+    float2 uv_extend : TEXCOORD7;
+    float4 vcolor : COLOR;
+    float occlusion : TEXCOORD8;
+    float4 attributes : TEXCOORD9;
 };
 
 // structure 153
 struct MATERIAL_HS_INPUT
 {
-    float4 position : SVPosition;
-    float3 wnormal : WorldNormal;
-    float3 wposition : WorldPosition;
-    float3 wtangent : WorldTangent;
-    float3 wbinormal : WorldBiNormal;
-    float2 uv_primary : UV_Primary;
-    float2 uv_secondary : UV_Secondary;
-    float2 uv_unique : UV_Unique;
-    float2 uv_extend : UV_Extend;
-    float4 vcolor : VertexColor;
-    float occlusion : Occlusion;
+    float4 position : POSITION;
+    float3 wnormal : TEXCOORD;
+    float3 wposition : TEXCOORD1;
+    float3 wtangent : TEXCOORD2;
+    float3 wbinormal : TEXCOORD3;
+    float2 uv_primary : TEXCOORD4;
+    float2 uv_secondary : TEXCOORD5;
+    float2 uv_unique : TEXCOORD6;
+    float2 uv_extend : TEXCOORD7;
+    float4 vcolor : COLOR;
+    float occlusion : TEXCOORD8;
 };
 
 // structure 154
 struct MATERIAL_HS_OUTPUT
 {
-    float3 wnormal : WorldNormal;
-    float3 wposition : WorldPosition;
-    float3 wtangent : WorldTangent;
-    float3 wbinormal : WorldBiNormal;
-    float2 uv_primary : UV_Primary;
-    float2 uv_secondary : UV_Secondary;
-    float2 uv_unique : UV_Unique;
-    float2 uv_extend : UV_Extend;
-    float4 vcolor : VertexColor;
-    float occlusion : Occlusion;
+    float3 wnormal : TEXCOORD;
+    float3 wposition : TEXCOORD1;
+    float3 wtangent : TEXCOORD2;
+    float3 wbinormal : TEXCOORD3;
+    float2 uv_primary : TEXCOORD4;
+    float2 uv_secondary : TEXCOORD5;
+    float2 uv_unique : TEXCOORD6;
+    float2 uv_extend : TEXCOORD7;
+    float4 vcolor : COLOR;
+    float occlusion : TEXCOORD8;
 };
 
 // structure 155
 struct MATERIAL_OUTPUT_EX
 {
     float4 position : POSITION;
-    float3 wnormal : WorldNormal;
-    float3 wposition : WorldPosition;
-    float3 wtangent : WorldTangent;
-    float3 wbinormal : WorldBiNormal;
-    float2 uv_primary : UV_Primary;
-    float2 uv_secondary : UV_Secondary;
-    float2 uv_unique : UV_Unique;
-    float2 uv_extend : UV_Extend;
-    float4 vcolor : VertexColor;
-    float occlusion : Occlusion;
-    float3 eye_dir : EyeDir;
-    float3 reflect_dir : ReflectDir;
+    float3 wnormal : TEXCOORD;
+    float3 wposition : TEXCOORD1;
+    float3 wtangent : TEXCOORD2;
+    float3 wbinormal : TEXCOORD3;
+    float2 uv_primary : TEXCOORD4;
+    float2 uv_secondary : TEXCOORD5;
+    float2 uv_unique : TEXCOORD6;
+    float2 uv_extend : TEXCOORD7;
+    float4 vcolor : COLOR;
+    float occlusion : TEXCOORD8;
+    float3 eye_dir : TEXCOORD9;
+    float3 reflect_dir : TEXCOORD10;
 };
 
 // structure 156
 struct IA_SWING
 {
-    float3 origin : SWING_ORIGIN;
-    float weight : SWING_WEIGHT;
+    float3 origin : TEXCOORD;
+    float weight : TEXCOORD1;
 };
 
 // structure 157
 struct IA_SWING2
 {
-    float3 origin : SWING_ORIGIN2;
-    float weight : SWING_WEIGHT2;
+    float3 origin : TEXCOORD;
+    float weight : TEXCOORD1;
 };
 
 // structure 158
 struct IA_SWING_HIGH_PRECISION
 {
-    float3 origin : SWING_ORIGIN;
-    float weight : SWING_WEIGHT;
+    float3 origin : TEXCOORD;
+    float weight : TEXCOORD1;
 };
 
 // structure 159
 struct IA_SWING2_HIGH_PRECISION
 {
-    float3 origin : SWING_ORIGIN2;
-    float weight : SWING_WEIGHT2;
+    float3 origin : TEXCOORD;
+    float weight : TEXCOORD1;
 };
 
 // structure 160
@@ -439,47 +439,47 @@ struct SWING_INFO
 // structure 161
 struct IA_INSTANCING
 {
-    float3x4 INSTANCE_MATRIX : INSTANCE_MATRIX;
+    float3x4 INSTANCE_MATRIX : TEXCOORD;
 };
 
 // structure 162
 struct IA_INSTANCING_COLOR
 {
-    float3x4 INSTANCE_MATRIX : INSTANCE_MATRIX;
-    float4 INSTANCE_COLOR : INSTANCE_COLOR;
+    float3x4 INSTANCE_MATRIX : TEXCOORD;
+    float4 INSTANCE_COLOR : TEXCOORD3;
 };
 
 // structure 163
 struct IA_LATTICE_DEFORM
 {
-    float2 vtx0 : LdVtx;
-    float2 vtx1 : LdVtx1;
-    float2 vtx2 : LdVtx2;
-    float2 vtx3 : LdVtx3;
-    float2 vtx4 : LdVtx4;
-    float2 vtx5 : LdVtx5;
-    float2 vtx6 : LdVtx6;
-    float2 vtx7 : LdVtx7;
+    float2 vtx0 : TEXCOORD;
+    float2 vtx1 : TEXCOORD1;
+    float2 vtx2 : TEXCOORD2;
+    float2 vtx3 : TEXCOORD3;
+    float2 vtx4 : TEXCOORD4;
+    float2 vtx5 : TEXCOORD5;
+    float2 vtx6 : TEXCOORD6;
+    float2 vtx7 : TEXCOORD7;
 };
 
 // structure 164
 struct IA_TETRA_DEFORM
 {
-    float2 vtx0 : LdVtx;
-    float2 vtx1 : LdVtx1;
-    float2 vtx2 : LdVtx2;
-    float2 vtx3 : LdVtx3;
+    float2 vtx0 : TEXCOORD;
+    float2 vtx1 : TEXCOORD1;
+    float2 vtx2 : TEXCOORD2;
+    float2 vtx3 : TEXCOORD3;
 };
 
 // structure 165
 struct IA_TETRA_DEFORM2
 {
-    float2 vtx0 : LdVtx;
-    float2 vtx1 : LdVtx1;
-    float2 vtx2 : LdVtx2;
-    float2 vtx3 : LdVtx3;
-    float2 vtx4 : LdVtx4;
-    float2 vtx5 : LdVtx5;
+    float2 vtx0 : TEXCOORD;
+    float2 vtx1 : TEXCOORD1;
+    float2 vtx2 : TEXCOORD2;
+    float2 vtx3 : TEXCOORD3;
+    float2 vtx4 : TEXCOORD4;
+    float2 vtx5 : TEXCOORD5;
 };
 
 // structure 166
@@ -502,828 +502,828 @@ struct WORLD_COORDINATE_INPUT
 // structure 167
 struct IA_SKIN_BRIDGE_1WT
 {
-    float3 qposition : Position;
-    float joint : Joint;
-    float3 normal : Normal;
+    float3 qposition : POSITION;
+    float joint : BLENDINDICES;
+    float3 normal : NORMAL;
 };
 
 // structure 168
 struct IA_SKIN_BRIDGE_2WT
 {
-    float3 qposition : Position;
-    float weights0 : Weight;
-    float3 normal : Normal;
-    float joints[2] : Joint;
+    float3 qposition : POSITION;
+    float weights0 : BLENDWEIGHT;
+    float3 normal : NORMAL;
+    float joints[2] : BLENDINDICES;
 };
 
 // structure 169
 struct IA_SKIN_BRIDGE_4WT
 {
-    float3 qposition : Position;
-    float joints[4] : Joint;
-    float weights[4] : Weight;
-    float3 normal : Normal;
+    float3 qposition : POSITION;
+    float joints[4] : BLENDINDICES;
+    float weights[4] : BLENDWEIGHT;
+    float3 normal : NORMAL;
 };
 
 // structure 170
 struct IA_SKIN_BRIDGE_8WT
 {
-    float3 qposition : Position;
-    float joints[8] : Joint;
-    float weights[8] : Weight;
-    float3 normal : Normal;
+    float3 qposition : POSITION;
+    float joints[8] : BLENDINDICES;
+    float weights[8] : BLENDWEIGHT;
+    float3 normal : NORMAL;
 };
 
 // structure 171
 struct IA_SKIN_BRIDGE_4WT_4M
 {
-    float3 qposition : Position;
-    float joints[4] : Joint;
-    float weights[4] : Weight;
-    float3 normal : Normal;
-    float3 morphpos0 : MorphPosition;
-    float3 morphpos1 : MorphPosition1;
-    float3 morphpos2 : MorphPosition2;
-    float3 morphpos3 : MorphPosition3;
-    float3 morphn0 : MorphNormal;
-    float3 morphn1 : MorphNormal1;
-    float3 morphn2 : MorphNormal2;
-    float3 morphn3 : MorphNormal3;
+    float3 qposition : POSITION;
+    float joints[4] : BLENDINDICES;
+    float weights[4] : BLENDWEIGHT;
+    float3 normal : NORMAL;
+    float3 morphpos0 : TEXCOORD;
+    float3 morphpos1 : TEXCOORD1;
+    float3 morphpos2 : TEXCOORD2;
+    float3 morphpos3 : TEXCOORD3;
+    float3 morphn0 : TEXCOORD4;
+    float3 morphn1 : TEXCOORD5;
+    float3 morphn2 : TEXCOORD6;
+    float3 morphn3 : TEXCOORD7;
 };
 
 // structure 172
 struct IA_SKIN_TB_1WT
 {
-    float3 qposition : Position;
-    float joints : Joint;
-    float3 normal : Normal;
-    float occlusion : Occlusion;
-    float4 tangent : Tangent;
-    float2 texcoord : TexCoord;
-    float2 uv_basemap : UV_Primary;
-    float2 uv_normalmap : UV_Secondary;
-    float2 uv_lightmap : UV_Unique;
-    float2 uv_alphamap : UV_Extend;
+    float3 qposition : POSITION;
+    float joints : BLENDINDICES;
+    float3 normal : NORMAL;
+    float occlusion : TEXCOORD;
+    float4 tangent : TANGENT;
+    float2 texcoord : TEXCOORD1;
+    float2 uv_basemap : TEXCOORD2;
+    float2 uv_normalmap : TEXCOORD3;
+    float2 uv_lightmap : TEXCOORD4;
+    float2 uv_alphamap : TEXCOORD5;
 };
 
 // structure 173
 struct IA_SKIN_TBN_1WT
 {
-    float3 qposition : Position;
-    float joints : Joint;
-    float3 normal : Normal;
-    float occlusion : Occlusion;
-    float4 tangent : Tangent;
-    float2 texcoord0 : TexCoord;
-    float2 texcoord2 : TexCoord2;
-    float2 uv_basemap : UV_Primary;
-    float2 uv_normalmap : UV_Secondary;
-    float2 uv_lightmap : UV_Unique;
-    float2 uv_alphamap : UV_Extend;
+    float3 qposition : POSITION;
+    float joints : BLENDINDICES;
+    float3 normal : NORMAL;
+    float occlusion : TEXCOORD;
+    float4 tangent : TANGENT;
+    float2 texcoord0 : TEXCOORD1;
+    float2 texcoord2 : TEXCOORD2;
+    float2 uv_basemap : TEXCOORD3;
+    float2 uv_normalmap : TEXCOORD4;
+    float2 uv_lightmap : TEXCOORD5;
+    float2 uv_alphamap : TEXCOORD6;
 };
 
 // structure 174
 struct IA_SKIN_TBC_1WT
 {
-    float3 qposition : Position;
-    float joints : Joint;
-    float3 normal : Normal;
-    float occlusion : Occlusion;
-    float4 tangent : Tangent;
-    float2 texcoord0 : TexCoord;
-    float3 vcolor : VertexColor;
-    float valpha : VertexAlpha;
-    float2 uv_basemap : UV_Primary;
-    float2 uv_normalmap : UV_Secondary;
-    float2 uv_lightmap : UV_Unique;
-    float2 uv_alphamap : UV_Extend;
+    float3 qposition : POSITION;
+    float joints : BLENDINDICES;
+    float3 normal : NORMAL;
+    float occlusion : TEXCOORD;
+    float4 tangent : TANGENT;
+    float2 texcoord0 : TEXCOORD1;
+    float3 vcolor : COLOR;
+    float valpha : COLOR1;
+    float2 uv_basemap : TEXCOORD2;
+    float2 uv_normalmap : TEXCOORD3;
+    float2 uv_lightmap : TEXCOORD4;
+    float2 uv_alphamap : TEXCOORD5;
 };
 
 // structure 175
 struct IA_SKIN_TBNLA_1WT
 {
-    float3 qposition : Position;
-    float joints : Joint;
-    float3 normal : Normal;
-    float occlusion : Occlusion;
-    float4 tangent : Tangent;
-    float2 texcoord0 : TexCoord;
-    float2 texcoord2 : TexCoord2;
-    float2 texcoord1 : TexCoord1;
-    float2 texcoord3 : TexCoord3;
-    float2 uv_basemap : UV_Primary;
-    float2 uv_normalmap : UV_Secondary;
-    float2 uv_lightmap : UV_Unique;
-    float2 uv_alphamap : UV_Extend;
+    float3 qposition : POSITION;
+    float joints : BLENDINDICES;
+    float3 normal : NORMAL;
+    float occlusion : TEXCOORD;
+    float4 tangent : TANGENT;
+    float2 texcoord0 : TEXCOORD1;
+    float2 texcoord2 : TEXCOORD2;
+    float2 texcoord1 : TEXCOORD3;
+    float2 texcoord3 : TEXCOORD4;
+    float2 uv_basemap : TEXCOORD5;
+    float2 uv_normalmap : TEXCOORD6;
+    float2 uv_lightmap : TEXCOORD7;
+    float2 uv_alphamap : TEXCOORD8;
 };
 
 // structure 176
 struct IA_SKIN_TB_2WT
 {
-    float3 qposition : Position;
-    float weight : Weight;
-    float3 normal : Normal;
-    float occlusion : Occlusion;
-    float4 tangent : Tangent;
-    float2 texcoord : TexCoord;
-    float2 joint : Joint;
-    float2 uv_basemap : UV_Primary;
-    float2 uv_normalmap : UV_Secondary;
-    float2 uv_lightmap : UV_Unique;
-    float2 uv_alphamap : UV_Extend;
+    float3 qposition : POSITION;
+    float weight : BLENDWEIGHT;
+    float3 normal : NORMAL;
+    float occlusion : TEXCOORD;
+    float4 tangent : TANGENT;
+    float2 texcoord : TEXCOORD1;
+    float2 joint : BLENDINDICES;
+    float2 uv_basemap : TEXCOORD2;
+    float2 uv_normalmap : TEXCOORD3;
+    float2 uv_lightmap : TEXCOORD4;
+    float2 uv_alphamap : TEXCOORD5;
 };
 
 // structure 177
 struct IA_SKIN_TBN_2WT
 {
-    float3 qposition : Position;
-    float weight : Weight;
-    float3 normal : Normal;
-    float occlusion : Occlusion;
-    float4 tangent : Tangent;
-    float2 texcoord0 : TexCoord;
-    float2 joint : Joint;
-    float2 texcoord2 : TexCoord2;
-    float2 uv_basemap : UV_Primary;
-    float2 uv_normalmap : UV_Secondary;
-    float2 uv_lightmap : UV_Unique;
-    float2 uv_alphamap : UV_Extend;
+    float3 qposition : POSITION;
+    float weight : BLENDWEIGHT;
+    float3 normal : NORMAL;
+    float occlusion : TEXCOORD;
+    float4 tangent : TANGENT;
+    float2 texcoord0 : TEXCOORD1;
+    float2 joint : BLENDINDICES;
+    float2 texcoord2 : TEXCOORD2;
+    float2 uv_basemap : TEXCOORD3;
+    float2 uv_normalmap : TEXCOORD4;
+    float2 uv_lightmap : TEXCOORD5;
+    float2 uv_alphamap : TEXCOORD6;
 };
 
 // structure 178
 struct IA_SKIN_TBC_2WT
 {
-    float3 qposition : Position;
-    float weight : Weight;
-    float3 normal : Normal;
-    float occlusion : Occlusion;
-    float4 tangent : Tangent;
-    float2 texcoord0 : TexCoord;
-    float2 joint : Joint;
-    float3 vcolor : VertexColor;
-    float valpha : VertexAlpha;
-    float2 uv_basemap : UV_Primary;
-    float2 uv_normalmap : UV_Secondary;
-    float2 uv_lightmap : UV_Unique;
-    float2 uv_alphamap : UV_Extend;
+    float3 qposition : POSITION;
+    float weight : BLENDWEIGHT;
+    float3 normal : NORMAL;
+    float occlusion : TEXCOORD;
+    float4 tangent : TANGENT;
+    float2 texcoord0 : TEXCOORD1;
+    float2 joint : BLENDINDICES;
+    float3 vcolor : COLOR;
+    float valpha : COLOR1;
+    float2 uv_basemap : TEXCOORD2;
+    float2 uv_normalmap : TEXCOORD3;
+    float2 uv_lightmap : TEXCOORD4;
+    float2 uv_alphamap : TEXCOORD5;
 };
 
 // structure 179
 struct IA_SKIN_TBNLA_2WT
 {
-    float3 qposition : Position;
-    float weight : Weight;
-    float3 normal : Normal;
-    float occlusion : Occlusion;
-    float4 tangent : Tangent;
-    float2 joint : Joint;
-    float2 texcoord0 : TexCoord;
-    float2 texcoord1 : TexCoord1;
-    float2 texcoord2 : TexCoord2;
-    float2 texcoord3 : TexCoord3;
-    float2 uv_basemap : UV_Primary;
-    float2 uv_normalmap : UV_Secondary;
-    float2 uv_lightmap : UV_Unique;
-    float2 uv_alphamap : UV_Extend;
+    float3 qposition : POSITION;
+    float weight : BLENDWEIGHT;
+    float3 normal : NORMAL;
+    float occlusion : TEXCOORD;
+    float4 tangent : TANGENT;
+    float2 joint : BLENDINDICES;
+    float2 texcoord0 : TEXCOORD1;
+    float2 texcoord1 : TEXCOORD2;
+    float2 texcoord2 : TEXCOORD3;
+    float2 texcoord3 : TEXCOORD4;
+    float2 uv_basemap : TEXCOORD5;
+    float2 uv_normalmap : TEXCOORD6;
+    float2 uv_lightmap : TEXCOORD7;
+    float2 uv_alphamap : TEXCOORD8;
 };
 
 // structure 180
 struct IA_SKIN_TB_4WT
 {
-    float3 qposition : Position;
-    float weight0 : Weight;
-    float3 normal : Normal;
-    float occlusion : Occlusion;
-    float4 tangent : Tangent;
-    float joint[4] : Joint;
-    float2 texcoord : TexCoord;
-    float weights[2] : Weight;
-    float2 uv_basemap : UV_Primary;
-    float2 uv_normalmap : UV_Secondary;
-    float2 uv_lightmap : UV_Unique;
-    float2 uv_alphamap : UV_Extend;
+    float3 qposition : POSITION;
+    float weight0 : BLENDWEIGHT;
+    float3 normal : NORMAL;
+    float occlusion : TEXCOORD;
+    float4 tangent : TANGENT;
+    float joint[4] : BLENDINDICES;
+    float2 texcoord : TEXCOORD1;
+    float weights[2] : TEXCOORD2;
+    float2 uv_basemap : TEXCOORD4;
+    float2 uv_normalmap : TEXCOORD5;
+    float2 uv_lightmap : TEXCOORD6;
+    float2 uv_alphamap : TEXCOORD7;
 };
 
 // structure 181
 struct IA_SKIN_TBN_4WT
 {
-    float3 qposition : Position;
-    float weight0 : Weight;
-    float3 normal : Normal;
-    float occlusion : Occlusion;
-    float4 tangent : Tangent;
-    float joint[4] : Joint;
-    float2 texcoord0 : TexCoord;
-    float weights[2] : Weight;
-    float2 texcoord2 : TexCoord2;
-    float2 uv_basemap : UV_Primary;
-    float2 uv_normalmap : UV_Secondary;
-    float2 uv_lightmap : UV_Unique;
-    float2 uv_alphamap : UV_Extend;
+    float3 qposition : POSITION;
+    float weight0 : BLENDWEIGHT;
+    float3 normal : NORMAL;
+    float occlusion : TEXCOORD;
+    float4 tangent : TANGENT;
+    float joint[4] : BLENDINDICES;
+    float2 texcoord0 : TEXCOORD1;
+    float weights[2] : TEXCOORD2;
+    float2 texcoord2 : TEXCOORD4;
+    float2 uv_basemap : TEXCOORD5;
+    float2 uv_normalmap : TEXCOORD6;
+    float2 uv_lightmap : TEXCOORD7;
+    float2 uv_alphamap : TEXCOORD8;
 };
 
 // structure 182
 struct IA_SKIN_TBC_4WT
 {
-    float3 qposition : Position;
-    float weight0 : Weight;
-    float3 normal : Normal;
-    float occlusion : Occlusion;
-    float4 tangent : Tangent;
-    float joint[4] : Joint;
-    float2 texcoord0 : TexCoord;
-    float weights[2] : Weight;
-    float3 vcolor : VertexColor;
-    float valpha : VertexAlpha;
-    float2 uv_basemap : UV_Primary;
-    float2 uv_normalmap : UV_Secondary;
-    float2 uv_lightmap : UV_Unique;
-    float2 uv_alphamap : UV_Extend;
+    float3 qposition : POSITION;
+    float weight0 : BLENDWEIGHT;
+    float3 normal : NORMAL;
+    float occlusion : TEXCOORD;
+    float4 tangent : TANGENT;
+    float joint[4] : BLENDINDICES;
+    float2 texcoord0 : TEXCOORD1;
+    float weights[2] : TEXCOORD2;
+    float3 vcolor : COLOR;
+    float valpha : COLOR1;
+    float2 uv_basemap : TEXCOORD4;
+    float2 uv_normalmap : TEXCOORD5;
+    float2 uv_lightmap : TEXCOORD6;
+    float2 uv_alphamap : TEXCOORD7;
 };
 
 // structure 183
 struct IA_SKIN_TBNLA_4WT
 {
-    float3 qposition : Position;
-    float weight0 : Weight;
-    float3 normal : Normal;
-    float occlusion : Occlusion;
-    float4 tangent : Tangent;
-    float joint[4] : Joint;
-    float2 texcoord0 : TexCoord;
-    float weights[2] : Weight;
-    float2 texcoord2 : TexCoord2;
-    float2 texcoord1 : TexCoord1;
-    float2 texcoord3 : TexCoord3;
-    float2 uv_basemap : UV_Primary;
-    float2 uv_normalmap : UV_Secondary;
-    float2 uv_lightmap : UV_Unique;
-    float2 uv_alphamap : UV_Extend;
+    float3 qposition : POSITION;
+    float weight0 : BLENDWEIGHT;
+    float3 normal : NORMAL;
+    float occlusion : TEXCOORD;
+    float4 tangent : TANGENT;
+    float joint[4] : BLENDINDICES;
+    float2 texcoord0 : TEXCOORD1;
+    float weights[2] : TEXCOORD2;
+    float2 texcoord2 : TEXCOORD4;
+    float2 texcoord1 : TEXCOORD5;
+    float2 texcoord3 : TEXCOORD6;
+    float2 uv_basemap : TEXCOORD7;
+    float2 uv_normalmap : TEXCOORD8;
+    float2 uv_lightmap : TEXCOORD9;
+    float2 uv_alphamap : TEXCOORD10;
 };
 
 // structure 184
 struct IA_SKIN_TB_8WT
 {
-    float3 qposition : Position;
-    float weight0 : Weight;
-    float3 normal : Normal;
-    float occlusion : Occlusion;
-    float weights[4] : Weight;
-    float joints[8] : Joint;
-    float2 texcoord : TexCoord;
-    float weights2[2] : Weight;
-    float4 tangent : Tangent;
-    float2 uv_basemap : UV_Primary;
-    float2 uv_normalmap : UV_Secondary;
-    float2 uv_lightmap : UV_Unique;
-    float2 uv_alphamap : UV_Extend;
+    float3 qposition : POSITION;
+    float weight0 : BLENDWEIGHT;
+    float3 normal : NORMAL;
+    float occlusion : TEXCOORD;
+    float weights[4] : TEXCOORD1;
+    float joints[8] : BLENDINDICES;
+    float2 texcoord : TEXCOORD5;
+    float weights2[2] : TEXCOORD6;
+    float4 tangent : TANGENT;
+    float2 uv_basemap : TEXCOORD8;
+    float2 uv_normalmap : TEXCOORD9;
+    float2 uv_lightmap : TEXCOORD10;
+    float2 uv_alphamap : TEXCOORD11;
 };
 
 // structure 185
 struct IA_SKIN_TBN_8WT
 {
-    float3 qposition : Position;
-    float weight0 : Weight;
-    float3 normal : Normal;
-    float occlusion : Occlusion;
-    float weights[4] : Weight;
-    float joints[8] : Joint;
-    float2 texcoord0 : TexCoord;
-    float weights2[2] : Weight;
-    float4 tangent : Tangent;
-    float2 texcoord2 : TexCoord2;
-    float2 uv_basemap : UV_Primary;
-    float2 uv_normalmap : UV_Secondary;
-    float2 uv_lightmap : UV_Unique;
-    float2 uv_alphamap : UV_Extend;
+    float3 qposition : POSITION;
+    float weight0 : BLENDWEIGHT;
+    float3 normal : NORMAL;
+    float occlusion : TEXCOORD;
+    float weights[4] : TEXCOORD1;
+    float joints[8] : BLENDINDICES;
+    float2 texcoord0 : TEXCOORD5;
+    float weights2[2] : TEXCOORD6;
+    float4 tangent : TANGENT;
+    float2 texcoord2 : TEXCOORD8;
+    float2 uv_basemap : TEXCOORD9;
+    float2 uv_normalmap : TEXCOORD10;
+    float2 uv_lightmap : TEXCOORD11;
+    float2 uv_alphamap : TEXCOORD12;
 };
 
 // structure 186
 struct IA_SKIN_TBC_8WT
 {
-    float3 qposition : Position;
-    float weight0 : Weight;
-    float3 normal : Normal;
-    float occlusion : Occlusion;
-    float weights[4] : Weight;
-    float joints[8] : Joint;
-    float2 texcoord0 : TexCoord;
-    float weights2[2] : Weight;
-    float4 tangent : Tangent;
-    float3 vcolor : VertexColor;
-    float valpha : VertexAlpha;
-    float2 uv_basemap : UV_Primary;
-    float2 uv_normalmap : UV_Secondary;
-    float2 uv_lightmap : UV_Unique;
-    float2 uv_alphamap : UV_Extend;
+    float3 qposition : POSITION;
+    float weight0 : BLENDWEIGHT;
+    float3 normal : NORMAL;
+    float occlusion : TEXCOORD;
+    float weights[4] : TEXCOORD1;
+    float joints[8] : BLENDINDICES;
+    float2 texcoord0 : TEXCOORD5;
+    float weights2[2] : TEXCOORD6;
+    float4 tangent : TANGENT;
+    float3 vcolor : COLOR;
+    float valpha : COLOR1;
+    float2 uv_basemap : TEXCOORD8;
+    float2 uv_normalmap : TEXCOORD9;
+    float2 uv_lightmap : TEXCOORD10;
+    float2 uv_alphamap : TEXCOORD11;
 };
 
 // structure 187
 struct IA_SKIN_TBNLA_8WT
 {
-    float3 qposition : Position;
-    float weight0 : Weight;
-    float3 normal : Normal;
-    float occlusion : Occlusion;
-    float weights[4] : Weight;
-    float joints[8] : Joint;
-    float2 texcoord0 : TexCoord;
-    float weights2[2] : Weight;
-    float4 tangent : Tangent;
-    float2 texcoord2 : TexCoord2;
-    float2 texcoord1 : TexCoord1;
-    float2 texcoord3 : TexCoord3;
-    float2 uv_basemap : UV_Primary;
-    float2 uv_normalmap : UV_Secondary;
-    float2 uv_lightmap : UV_Unique;
-    float2 uv_alphamap : UV_Extend;
+    float3 qposition : POSITION;
+    float weight0 : BLENDWEIGHT;
+    float3 normal : NORMAL;
+    float occlusion : TEXCOORD;
+    float weights[4] : TEXCOORD1;
+    float joints[8] : BLENDINDICES;
+    float2 texcoord0 : TEXCOORD5;
+    float weights2[2] : TEXCOORD6;
+    float4 tangent : TANGENT;
+    float2 texcoord2 : TEXCOORD8;
+    float2 texcoord1 : TEXCOORD9;
+    float2 texcoord3 : TEXCOORD10;
+    float2 uv_basemap : TEXCOORD11;
+    float2 uv_normalmap : TEXCOORD12;
+    float2 uv_lightmap : TEXCOORD13;
+    float2 uv_alphamap : TEXCOORD14;
 };
 
 // structure 188
 struct IA_NONSKIN_TB
 {
-    float3 position : Position;
-    float3 normal : Normal;
-    float occlusion : Occlusion;
-    float4 tangent : Tangent;
-    float2 texcoord0 : TexCoord;
-    float2 uv_basemap : UV_Primary;
-    float2 uv_normalmap : UV_Secondary;
-    float2 uv_lightmapu : UV_Unique;
-    float2 uv_alphamap : UV_Extend;
+    float3 position : POSITION;
+    float3 normal : NORMAL;
+    float occlusion : TEXCOORD;
+    float4 tangent : TANGENT;
+    float2 texcoord0 : TEXCOORD1;
+    float2 uv_basemap : TEXCOORD2;
+    float2 uv_normalmap : TEXCOORD3;
+    float2 uv_lightmapu : TEXCOORD4;
+    float2 uv_alphamap : TEXCOORD5;
 };
 
 // structure 189
 struct IA_NONSKIN_TBC
 {
-    float3 position : Position;
-    float3 normal : Normal;
-    float occlusion : Occlusion;
-    float4 tangent : Tangent;
-    float2 texcoord0 : TexCoord;
-    float3 vcolor : VertexColor;
-    float valpha : VertexAlpha;
-    float2 uv_basemap : UV_Primary;
-    float2 uv_normalmap : UV_Secondary;
-    float2 uv_lightmapu : UV_Unique;
-    float2 uv_alphamap : UV_Extend;
+    float3 position : POSITION;
+    float3 normal : NORMAL;
+    float occlusion : TEXCOORD;
+    float4 tangent : TANGENT;
+    float2 texcoord0 : TEXCOORD1;
+    float3 vcolor : COLOR;
+    float valpha : COLOR1;
+    float2 uv_basemap : TEXCOORD2;
+    float2 uv_normalmap : TEXCOORD3;
+    float2 uv_lightmapu : TEXCOORD4;
+    float2 uv_alphamap : TEXCOORD5;
 };
 
 // structure 190
 struct IA_NONSKIN_TBL
 {
-    float3 position : Position;
-    float3 normal : Normal;
-    float valpha : VertexAlpha;
-    float4 tangent : Tangent;
-    float2 texcoord0 : TexCoord;
-    float2 texcoord2 : TexCoord2;
-    float occlusion : Occlusion;
-    float2 uv_basemap : UV_Primary;
-    float2 uv_normalmap : UV_Secondary;
-    float2 uv_lightmapu : UV_Unique;
-    float2 uv_alphamap : UV_Extend;
+    float3 position : POSITION;
+    float3 normal : NORMAL;
+    float valpha : COLOR1;
+    float4 tangent : TANGENT;
+    float2 texcoord0 : TEXCOORD;
+    float2 texcoord2 : TEXCOORD2;
+    float occlusion : TEXCOORD1;
+    float2 uv_basemap : TEXCOORD3;
+    float2 uv_normalmap : TEXCOORD4;
+    float2 uv_lightmapu : TEXCOORD5;
+    float2 uv_alphamap : TEXCOORD6;
 };
 
 // structure 191
 struct IA_NONSKIN_TBL_LA
 {
-    float3 position : Position;
-    float3 normal : Normal;
-    float valpha : VertexAlpha;
-    float4 tangent : Tangent;
-    float2 texcoord0 : TexCoord;
-    float2 texcoord2 : TexCoord2;
-    float occlusion : Occlusion;
-    float2 uv_basemap : UV_Primary;
-    float2 uv_normalmap : UV_Secondary;
-    float2 uv_lightmapu : UV_Unique;
-    float2 uv_alphamap : UV_Extend;
+    float3 position : POSITION;
+    float3 normal : NORMAL;
+    float valpha : COLOR1;
+    float4 tangent : TANGENT;
+    float2 texcoord0 : TEXCOORD;
+    float2 texcoord2 : TEXCOORD2;
+    float occlusion : TEXCOORD1;
+    float2 uv_basemap : TEXCOORD3;
+    float2 uv_normalmap : TEXCOORD4;
+    float2 uv_lightmapu : TEXCOORD5;
+    float2 uv_alphamap : TEXCOORD6;
 };
 
 // structure 192
 struct IA_NONSKIN_TBN
 {
-    float3 position : Position;
-    float3 normal : Normal;
-    float occlusion : Occlusion;
-    float4 tangent : Tangent;
-    float2 texcoord0 : TexCoord;
-    float2 texcoord1 : TexCoord1;
-    float2 uv_basemap : UV_Primary;
-    float2 uv_normalmap : UV_Secondary;
-    float2 uv_lightmapu : UV_Unique;
-    float2 uv_alphamap : UV_Extend;
+    float3 position : POSITION;
+    float3 normal : NORMAL;
+    float occlusion : TEXCOORD;
+    float4 tangent : TANGENT;
+    float2 texcoord0 : TEXCOORD1;
+    float2 texcoord1 : TEXCOORD2;
+    float2 uv_basemap : TEXCOORD3;
+    float2 uv_normalmap : TEXCOORD4;
+    float2 uv_lightmapu : TEXCOORD5;
+    float2 uv_alphamap : TEXCOORD6;
 };
 
 // structure 193
 struct IA_NONSKIN_TBA
 {
-    float3 position : Position;
-    float3 normal : Normal;
-    float occlusion : Occlusion;
-    float4 tangent : Tangent;
-    float2 texcoord0 : TexCoord;
-    float2 texcoord3 : TexCoord3;
-    float2 uv_basemap : UV_Primary;
-    float2 uv_normalmap : UV_Secondary;
-    float2 uv_lightmapu : UV_Unique;
-    float2 uv_alphamap : UV_Extend;
+    float3 position : POSITION;
+    float3 normal : NORMAL;
+    float occlusion : TEXCOORD;
+    float4 tangent : TANGENT;
+    float2 texcoord0 : TEXCOORD1;
+    float2 texcoord3 : TEXCOORD3;
+    float2 uv_basemap : TEXCOORD2;
+    float2 uv_normalmap : TEXCOORD4;
+    float2 uv_lightmapu : TEXCOORD5;
+    float2 uv_alphamap : TEXCOORD6;
 };
 
 // structure 194
 struct IA_NONSKIN_TBNL
 {
-    float3 position : Position;
-    float3 normal : Normal;
-    float valpha : VertexAlpha;
-    float4 tangent : Tangent;
-    float2 texcoord0 : TexCoord;
-    float2 texcoord1 : TexCoord1;
-    float2 texcoord2 : TexCoord2;
-    float occlusion : Occlusion;
-    float2 uv_basemap : UV_Primary;
-    float2 uv_normalmap : UV_Secondary;
-    float2 uv_lightmapu : UV_Unique;
-    float2 uv_alphamap : UV_Extend;
+    float3 position : POSITION;
+    float3 normal : NORMAL;
+    float valpha : COLOR1;
+    float4 tangent : TANGENT;
+    float2 texcoord0 : TEXCOORD;
+    float2 texcoord1 : TEXCOORD1;
+    float2 texcoord2 : TEXCOORD2;
+    float occlusion : TEXCOORD3;
+    float2 uv_basemap : TEXCOORD4;
+    float2 uv_normalmap : TEXCOORD5;
+    float2 uv_lightmapu : TEXCOORD6;
+    float2 uv_alphamap : TEXCOORD7;
 };
 
 // structure 195
 struct IA_NONSKIN_TBNL_LA
 {
-    float3 position : Position;
-    float3 normal : Normal;
-    float valpha : VertexAlpha;
-    float4 tangent : Tangent;
-    float2 texcoord0 : TexCoord;
-    float2 texcoord1 : TexCoord1;
-    float2 texcoord2 : TexCoord2;
-    float occlusion : Occlusion;
-    float2 uv_basemap : UV_Primary;
-    float2 uv_normalmap : UV_Secondary;
-    float2 uv_lightmapu : UV_Unique;
-    float2 uv_alphamap : UV_Extend;
+    float3 position : POSITION;
+    float3 normal : NORMAL;
+    float valpha : COLOR1;
+    float4 tangent : TANGENT;
+    float2 texcoord0 : TEXCOORD;
+    float2 texcoord1 : TEXCOORD1;
+    float2 texcoord2 : TEXCOORD2;
+    float occlusion : TEXCOORD3;
+    float2 uv_basemap : TEXCOORD4;
+    float2 uv_normalmap : TEXCOORD5;
+    float2 uv_lightmapu : TEXCOORD6;
+    float2 uv_alphamap : TEXCOORD7;
 };
 
 // structure 196
 struct IA_NONSKIN_TBNC
 {
-    float3 position : Position;
-    float3 normal : Normal;
-    float occlusion : Occlusion;
-    float4 tangent : Tangent;
-    float2 texcoord0 : TexCoord;
-    float2 texcoord1 : TexCoord1;
-    float3 vcolor : VertexColor;
-    float valpha : VertexAlpha;
-    float2 uv_basemap : UV_Primary;
-    float2 uv_normalmap : UV_Secondary;
-    float2 uv_lightmapu : UV_Unique;
-    float2 uv_alphamap : UV_Extend;
+    float3 position : POSITION;
+    float3 normal : NORMAL;
+    float occlusion : TEXCOORD;
+    float4 tangent : TANGENT;
+    float2 texcoord0 : TEXCOORD1;
+    float2 texcoord1 : TEXCOORD2;
+    float3 vcolor : COLOR;
+    float valpha : COLOR1;
+    float2 uv_basemap : TEXCOORD3;
+    float2 uv_normalmap : TEXCOORD4;
+    float2 uv_lightmapu : TEXCOORD5;
+    float2 uv_alphamap : TEXCOORD6;
 };
 
 // structure 197
 struct IA_NONSKIN_TBNA
 {
-    float3 position : Position;
-    float3 normal : Normal;
-    float occlusion : Occlusion;
-    float4 tangent : Tangent;
-    float2 texcoord0 : TexCoord;
-    float2 texcoord1 : TexCoord1;
-    float2 texcoord3 : TexCoord3;
-    float2 uv_basemap : UV_Primary;
-    float2 uv_normalmap : UV_Secondary;
-    float2 uv_lightmapu : UV_Unique;
-    float2 uv_alphamap : UV_Extend;
+    float3 position : POSITION;
+    float3 normal : NORMAL;
+    float occlusion : TEXCOORD;
+    float4 tangent : TANGENT;
+    float2 texcoord0 : TEXCOORD1;
+    float2 texcoord1 : TEXCOORD2;
+    float2 texcoord3 : TEXCOORD3;
+    float2 uv_basemap : TEXCOORD4;
+    float2 uv_normalmap : TEXCOORD5;
+    float2 uv_lightmapu : TEXCOORD6;
+    float2 uv_alphamap : TEXCOORD7;
 };
 
 // structure 198
 struct IA_NONSKIN_TBLA
 {
-    float3 position : Position;
-    float3 normal : Normal;
-    float occlusion : Occlusion;
-    float4 tangent : Tangent;
-    float2 texcoord0 : TexCoord;
-    float2 texcoord3 : TexCoord3;
-    float2 texcoord2 : TexCoord2;
-    float2 uv_basemap : UV_Primary;
-    float2 uv_normalmap : UV_Secondary;
-    float2 uv_lightmapu : UV_Unique;
-    float2 uv_alphamap : UV_Extend;
+    float3 position : POSITION;
+    float3 normal : NORMAL;
+    float occlusion : TEXCOORD;
+    float4 tangent : TANGENT;
+    float2 texcoord0 : TEXCOORD1;
+    float2 texcoord3 : TEXCOORD3;
+    float2 texcoord2 : TEXCOORD2;
+    float2 uv_basemap : TEXCOORD4;
+    float2 uv_normalmap : TEXCOORD5;
+    float2 uv_lightmapu : TEXCOORD6;
+    float2 uv_alphamap : TEXCOORD7;
 };
 
 // structure 199
 struct IA_NONSKIN_TBCA
 {
-    float3 position : Position;
-    float3 normal : Normal;
-    float occlusion : Occlusion;
-    float4 tangent : Tangent;
-    float2 texcoord0 : TexCoord;
-    float2 texcoord3 : TexCoord3;
-    float3 vcolor : VertexColor;
-    float valpha : VertexAlpha;
-    float2 uv_basemap : UV_Primary;
-    float2 uv_normalmap : UV_Secondary;
-    float2 uv_lightmapu : UV_Unique;
-    float2 uv_alphamap : UV_Extend;
+    float3 position : POSITION;
+    float3 normal : NORMAL;
+    float occlusion : TEXCOORD;
+    float4 tangent : TANGENT;
+    float2 texcoord0 : TEXCOORD1;
+    float2 texcoord3 : TEXCOORD3;
+    float3 vcolor : COLOR;
+    float valpha : COLOR1;
+    float2 uv_basemap : TEXCOORD2;
+    float2 uv_normalmap : TEXCOORD4;
+    float2 uv_lightmapu : TEXCOORD5;
+    float2 uv_alphamap : TEXCOORD6;
 };
 
 // structure 200
 struct IA_NONSKIN_TBNCA
 {
-    float3 position : Position;
-    float3 normal : Normal;
-    float occlusion : Occlusion;
-    float4 tangent : Tangent;
-    float2 texcoord0 : TexCoord;
-    float2 texcoord3 : TexCoord3;
-    float3 vcolor : VertexColor;
-    float valpha : VertexAlpha;
-    float2 texcoord1 : TexCoord1;
-    float2 uv_basemap : UV_Primary;
-    float2 uv_normalmap : UV_Secondary;
-    float2 uv_lightmap : UV_Unique;
-    float2 uv_alphamap : UV_Extend;
+    float3 position : POSITION;
+    float3 normal : NORMAL;
+    float occlusion : TEXCOORD;
+    float4 tangent : TANGENT;
+    float2 texcoord0 : TEXCOORD1;
+    float2 texcoord3 : TEXCOORD3;
+    float3 vcolor : COLOR;
+    float valpha : COLOR1;
+    float2 texcoord1 : TEXCOORD2;
+    float2 uv_basemap : TEXCOORD4;
+    float2 uv_normalmap : TEXCOORD5;
+    float2 uv_lightmap : TEXCOORD6;
+    float2 uv_alphamap : TEXCOORD7;
 };
 
 // structure 201
 struct IA_NONSKIN_TBNLA
 {
-    float3 position : Position;
-    float3 normal : Normal;
-    float occlusion : Occlusion;
-    float4 tangent : Tangent;
-    float2 texcoord0 : TexCoord;
-    float2 texcoord3 : TexCoord3;
-    float2 texcoord1 : TexCoord1;
-    float2 texcoord2 : TexCoord2;
-    float2 uv_basemap : UV_Primary;
-    float2 uv_normalmap : UV_Secondary;
-    float2 uv_lightmap : UV_Unique;
-    float2 uv_alphamap : UV_Extend;
+    float3 position : POSITION;
+    float3 normal : NORMAL;
+    float occlusion : TEXCOORD;
+    float4 tangent : TANGENT;
+    float2 texcoord0 : TEXCOORD1;
+    float2 texcoord3 : TEXCOORD3;
+    float2 texcoord1 : TEXCOORD2;
+    float2 texcoord2 : TEXCOORD4;
+    float2 uv_basemap : TEXCOORD5;
+    float2 uv_normalmap : TEXCOORD6;
+    float2 uv_lightmap : TEXCOORD7;
+    float2 uv_alphamap : TEXCOORD8;
 };
 
 // structure 202
 struct IA_NONSKIN_B
 {
-    float3 position : Position;
-    float3 normal : Normal;
-    float2 texcoord0 : TexCoord;
-    float2 uv_basemap : UV_Primary;
-    float2 uv_normalmap : UV_Secondary;
-    float2 uv_lightmapu : UV_Unique;
-    float2 uv_alphamap : UV_Extend;
+    float3 position : POSITION;
+    float3 normal : NORMAL;
+    float2 texcoord0 : TEXCOORD;
+    float2 uv_basemap : TEXCOORD1;
+    float2 uv_normalmap : TEXCOORD2;
+    float2 uv_lightmapu : TEXCOORD3;
+    float2 uv_alphamap : TEXCOORD4;
 };
 
 // structure 203
 struct IA_NONSKIN_BC
 {
-    float3 position : Position;
-    float3 normal : Normal;
-    float2 texcoord0 : TexCoord;
-    float3 vcolor : VertexColor;
-    float valpha : VertexAlpha;
-    float2 uv_basemap : UV_Primary;
-    float2 uv_normalmap : UV_Secondary;
-    float2 uv_lightmapu : UV_Unique;
-    float2 uv_alphamap : UV_Extend;
+    float3 position : POSITION;
+    float3 normal : NORMAL;
+    float2 texcoord0 : TEXCOORD;
+    float3 vcolor : COLOR;
+    float valpha : COLOR1;
+    float2 uv_basemap : TEXCOORD1;
+    float2 uv_normalmap : TEXCOORD2;
+    float2 uv_lightmapu : TEXCOORD3;
+    float2 uv_alphamap : TEXCOORD4;
 };
 
 // structure 204
 struct IA_NONSKIN_BL
 {
-    float3 position : Position;
-    float3 normal : Normal;
-    float2 texcoord0 : TexCoord;
-    float2 texcoord2 : TexCoord2;
-    float2 uv_basemap : UV_Primary;
-    float2 uv_normalmap : UV_Secondary;
-    float2 uv_lightmapu : UV_Unique;
-    float2 uv_alphamap : UV_Extend;
+    float3 position : POSITION;
+    float3 normal : NORMAL;
+    float2 texcoord0 : TEXCOORD;
+    float2 texcoord2 : TEXCOORD2;
+    float2 uv_basemap : TEXCOORD1;
+    float2 uv_normalmap : TEXCOORD3;
+    float2 uv_lightmapu : TEXCOORD4;
+    float2 uv_alphamap : TEXCOORD5;
 };
 
 // structure 205
 struct IA_NONSKIN_BL_LA
 {
-    float3 position : Position;
-    float3 normal : Normal;
-    float2 texcoord0 : TexCoord;
-    float2 texcoord2 : TexCoord2;
-    float2 uv_basemap : UV_Primary;
-    float2 uv_normalmap : UV_Secondary;
-    float2 uv_lightmapu : UV_Unique;
-    float2 uv_alphamap : UV_Extend;
+    float3 position : POSITION;
+    float3 normal : NORMAL;
+    float2 texcoord0 : TEXCOORD;
+    float2 texcoord2 : TEXCOORD2;
+    float2 uv_basemap : TEXCOORD1;
+    float2 uv_normalmap : TEXCOORD3;
+    float2 uv_lightmapu : TEXCOORD4;
+    float2 uv_alphamap : TEXCOORD5;
 };
 
 // structure 206
 struct IA_NONSKIN_BA
 {
-    float3 position : Position;
-    float3 normal : Normal;
-    float2 texcoord0 : TexCoord;
-    float2 texcoord3 : TexCoord3;
-    float2 uv_basemap : UV_Primary;
-    float2 uv_normalmap : UV_Secondary;
-    float2 uv_lightmapu : UV_Unique;
-    float2 uv_alphamap : UV_Extend;
+    float3 position : POSITION;
+    float3 normal : NORMAL;
+    float2 texcoord0 : TEXCOORD;
+    float2 texcoord3 : TEXCOORD3;
+    float2 uv_basemap : TEXCOORD1;
+    float2 uv_normalmap : TEXCOORD2;
+    float2 uv_lightmapu : TEXCOORD4;
+    float2 uv_alphamap : TEXCOORD5;
 };
 
 // structure 207
 struct IA_NONSKIN_BLA
 {
-    float3 position : Position;
-    float3 normal : Normal;
-    float2 texcoord0 : TexCoord;
-    float2 texcoord3 : TexCoord3;
-    float2 texcoord2 : TexCoord2;
-    float2 uv_basemap : UV_Primary;
-    float2 uv_normalmap : UV_Secondary;
-    float2 uv_lightmapu : UV_Unique;
-    float2 uv_alphamap : UV_Extend;
+    float3 position : POSITION;
+    float3 normal : NORMAL;
+    float2 texcoord0 : TEXCOORD;
+    float2 texcoord3 : TEXCOORD3;
+    float2 texcoord2 : TEXCOORD2;
+    float2 uv_basemap : TEXCOORD1;
+    float2 uv_normalmap : TEXCOORD4;
+    float2 uv_lightmapu : TEXCOORD5;
+    float2 uv_alphamap : TEXCOORD6;
 };
 
 // structure 208
 struct IA_NONSKIN_BCA
 {
-    float3 position : Position;
-    float3 normal : Normal;
-    float2 texcoord0 : TexCoord;
-    float2 texcoord3 : TexCoord3;
-    float3 vcolor : VertexColor;
-    float valpha : VertexAlpha;
-    float2 uv_basemap : UV_Primary;
-    float2 uv_normalmap : UV_Secondary;
-    float2 uv_lightmapu : UV_Unique;
-    float2 uv_alphamap : UV_Extend;
+    float3 position : POSITION;
+    float3 normal : NORMAL;
+    float2 texcoord0 : TEXCOORD;
+    float2 texcoord3 : TEXCOORD3;
+    float3 vcolor : COLOR;
+    float valpha : COLOR1;
+    float2 uv_basemap : TEXCOORD1;
+    float2 uv_normalmap : TEXCOORD2;
+    float2 uv_lightmapu : TEXCOORD4;
+    float2 uv_alphamap : TEXCOORD5;
 };
 
 // structure 209
 struct IA_SKIN_OTB_4WT_4M
 {
-    float3 qposition : Position;
-    float weight0 : Weight;
-    float3 normal : Normal;
-    float occlusion : Occlusion;
-    float4 tangent : Tangent;
-    float joint[4] : Joint;
-    float2 texcoord0 : TexCoord;
-    float weights[2] : Weight;
-    float3 morphpos0 : MorphPosition;
-    float3 morphpos1 : MorphPosition1;
-    float3 morphpos2 : MorphPosition2;
-    float3 morphpos3 : MorphPosition3;
-    float3 morphn0 : MorphNormal;
-    float3 morphn1 : MorphNormal1;
-    float3 morphn2 : MorphNormal2;
-    float3 morphn3 : MorphNormal3;
-    float2 uv_basemap : UV_Primary;
-    float2 uv_normalmap : UV_Secondary;
-    float2 uv_lightmap : UV_Unique;
-    float2 uv_alphamap : UV_Extend;
+    float3 qposition : POSITION;
+    float weight0 : BLENDWEIGHT;
+    float3 normal : NORMAL;
+    float occlusion : TEXCOORD;
+    float4 tangent : TANGENT;
+    float joint[4] : BLENDINDICES;
+    float2 texcoord0 : TEXCOORD1;
+    float weights[2] : TEXCOORD2;
+    float3 morphpos0 : TEXCOORD4;
+    float3 morphpos1 : TEXCOORD5;
+    float3 morphpos2 : TEXCOORD6;
+    float3 morphpos3 : TEXCOORD7;
+    float3 morphn0 : TEXCOORD8;
+    float3 morphn1 : TEXCOORD9;
+    float3 morphn2 : TEXCOORD10;
+    float3 morphn3 : TEXCOORD11;
+    float2 uv_basemap : TEXCOORD12;
+    float2 uv_normalmap : TEXCOORD13;
+    float2 uv_lightmap : TEXCOORD14;
+    float2 uv_alphamap : TEXCOORD15;
 };
 
 // structure 210
 struct IA_NONSKIN_TBN_4M
 {
-    float3 position : Position;
-    float3 normal : Normal;
-    float occlusion : Occlusion;
-    float4 tangent : Tangent;
-    float2 texcoord0 : TexCoord;
-    float2 texcoord1 : TexCoord1;
-    float3 morphpos0 : MorphPosition;
-    float3 morphpos1 : MorphPosition1;
-    float3 morphpos2 : MorphPosition2;
-    float3 morphpos3 : MorphPosition3;
-    float3 morphn0 : MorphNormal;
-    float3 morphn1 : MorphNormal1;
-    float3 morphn2 : MorphNormal2;
-    float3 morphn3 : MorphNormal3;
-    float2 uv_basemap : UV_Primary;
-    float2 uv_normalmap : UV_Secondary;
-    float2 uv_lightmapu : UV_Unique;
-    float2 uv_alphamap : UV_Extend;
+    float3 position : POSITION;
+    float3 normal : NORMAL;
+    float occlusion : TEXCOORD;
+    float4 tangent : TANGENT;
+    float2 texcoord0 : TEXCOORD1;
+    float2 texcoord1 : TEXCOORD2;
+    float3 morphpos0 : TEXCOORD3;
+    float3 morphpos1 : TEXCOORD4;
+    float3 morphpos2 : TEXCOORD5;
+    float3 morphpos3 : TEXCOORD6;
+    float3 morphn0 : TEXCOORD7;
+    float3 morphn1 : TEXCOORD8;
+    float3 morphn2 : TEXCOORD9;
+    float3 morphn3 : TEXCOORD10;
+    float2 uv_basemap : TEXCOORD11;
+    float2 uv_normalmap : TEXCOORD12;
+    float2 uv_lightmapu : TEXCOORD13;
+    float2 uv_alphamap : TEXCOORD14;
 };
 
 // structure 211
 struct IA_SKIN_BRIDGE_1WT_F
 {
-    float3 qposition : Position;
-    float joint : Joint;
-    float3 normal : Normal;
+    float3 qposition : POSITION;
+    float joint : BLENDINDICES;
+    float3 normal : NORMAL;
 };
 
 // structure 212
 struct IA_SKIN_BRIDGE_2WT_F
 {
-    float3 qposition : Position;
-    float weights0 : Weight;
-    float3 normal : Normal;
-    float joints[2] : Joint;
+    float3 qposition : POSITION;
+    float weights0 : BLENDWEIGHT;
+    float3 normal : NORMAL;
+    float joints[2] : BLENDINDICES;
 };
 
 // structure 213
 struct IA_SKIN_BRIDGE_4WT_F
 {
-    float3 qposition : Position;
-    float joints[4] : Joint;
-    float weights[4] : Weight;
-    float3 normal : Normal;
+    float3 qposition : POSITION;
+    float joints[4] : BLENDINDICES;
+    float weights[4] : BLENDWEIGHT;
+    float3 normal : NORMAL;
 };
 
 // structure 214
 struct IA_SKIN_BRIDGE_8WT_F
 {
-    float3 qposition : Position;
-    float joints[8] : Joint;
-    float weights[8] : Weight;
-    float3 normal : Normal;
+    float3 qposition : POSITION;
+    float joints[8] : BLENDINDICES;
+    float weights[8] : BLENDWEIGHT;
+    float3 normal : NORMAL;
 };
 
 // structure 215
 struct IA_SKIN_TB_1WT_F
 {
-    float3 qposition : Position;
-    float joints : Joint;
-    float3 normal : Normal;
-    float occlusion : Occlusion;
-    float4 tangent : Tangent;
-    float2 texcoord : TexCoord;
-    float2 uv_basemap : UV_Primary;
-    float2 uv_normalmap : UV_Secondary;
-    float2 uv_lightmap : UV_Unique;
-    float2 uv_alphamap : UV_Extend;
+    float3 qposition : POSITION;
+    float joints : BLENDINDICES;
+    float3 normal : NORMAL;
+    float occlusion : TEXCOORD;
+    float4 tangent : TANGENT;
+    float2 texcoord : TEXCOORD1;
+    float2 uv_basemap : TEXCOORD2;
+    float2 uv_normalmap : TEXCOORD3;
+    float2 uv_lightmap : TEXCOORD4;
+    float2 uv_alphamap : TEXCOORD5;
 };
 
 // structure 216
 struct IA_SKIN_TB_2WT_F
 {
-    float3 qposition : Position;
-    float weight : Weight;
-    float3 normal : Normal;
-    float occlusion : Occlusion;
-    float4 tangent : Tangent;
-    float2 texcoord : TexCoord;
-    float2 joint : Joint;
-    float2 uv_basemap : UV_Primary;
-    float2 uv_normalmap : UV_Secondary;
-    float2 uv_lightmap : UV_Unique;
-    float2 uv_alphamap : UV_Extend;
+    float3 qposition : POSITION;
+    float weight : BLENDWEIGHT;
+    float3 normal : NORMAL;
+    float occlusion : TEXCOORD;
+    float4 tangent : TANGENT;
+    float2 texcoord : TEXCOORD1;
+    float2 joint : BLENDINDICES;
+    float2 uv_basemap : TEXCOORD2;
+    float2 uv_normalmap : TEXCOORD3;
+    float2 uv_lightmap : TEXCOORD4;
+    float2 uv_alphamap : TEXCOORD5;
 };
 
 // structure 217
 struct IA_SKIN_TB_4WT_F
 {
-    float3 qposition : Position;
-    float weight0 : Weight;
-    float3 normal : Normal;
-    float occlusion : Occlusion;
-    float4 tangent : Tangent;
-    float joint[4] : Joint;
-    float2 texcoord : TexCoord;
-    float weights[2] : Weight;
-    float2 uv_basemap : UV_Primary;
-    float2 uv_normalmap : UV_Secondary;
-    float2 uv_lightmap : UV_Unique;
-    float2 uv_alphamap : UV_Extend;
+    float3 qposition : POSITION;
+    float weight0 : BLENDWEIGHT;
+    float3 normal : NORMAL;
+    float occlusion : TEXCOORD;
+    float4 tangent : TANGENT;
+    float joint[4] : BLENDINDICES;
+    float2 texcoord : TEXCOORD1;
+    float weights[2] : TEXCOORD2;
+    float2 uv_basemap : TEXCOORD4;
+    float2 uv_normalmap : TEXCOORD5;
+    float2 uv_lightmap : TEXCOORD6;
+    float2 uv_alphamap : TEXCOORD7;
 };
 
 // structure 218
 struct IA_SKIN_TB_8WT_F
 {
-    float3 qposition : Position;
-    float weight0 : Weight;
-    float3 normal : Normal;
-    float occlusion : Occlusion;
-    float weights[4] : Weight;
-    float joints[8] : Joint;
-    float2 texcoord : TexCoord;
-    float weights2[2] : Weight;
-    float4 tangent : Tangent;
-    float2 uv_basemap : UV_Primary;
-    float2 uv_normalmap : UV_Secondary;
-    float2 uv_lightmap : UV_Unique;
-    float2 uv_alphamap : UV_Extend;
+    float3 qposition : POSITION;
+    float weight0 : BLENDWEIGHT;
+    float3 normal : NORMAL;
+    float occlusion : TEXCOORD;
+    float weights[4] : TEXCOORD1;
+    float joints[8] : BLENDINDICES;
+    float2 texcoord : TEXCOORD5;
+    float weights2[2] : TEXCOORD6;
+    float4 tangent : TANGENT;
+    float2 uv_basemap : TEXCOORD8;
+    float2 uv_normalmap : TEXCOORD9;
+    float2 uv_lightmap : TEXCOORD10;
+    float2 uv_alphamap : TEXCOORD11;
 };
 
 // structure 219
 struct MATERIAL_VELOCITY_OUTPUT
 {
     float4 position : POSITION;
-    float4 velocity0 : Velocity;
-    float4 velocity1 : Velocity1;
+    float4 velocity0 : TEXCOORD;
+    float4 velocity1 : TEXCOORD1;
 };
 
 // structure 220
 struct IA_SKIN_VELOCITY_EDGE
 {
-    float3 qposition : Position;
-    float joints : Joint;
-    float3 normal : Normal;
-    float3 tangent : Tangent;
+    float3 qposition : POSITION;
+    float joints : BLENDINDICES;
+    float3 normal : NORMAL;
+    float3 tangent : TANGENT;
 };
 
 // structure 221
@@ -1339,9 +1339,9 @@ struct OUTLINE_DETECTOR
 struct MATERIAL_OUTLINE_OUTPUT
 {
     float4 position : POSITION;
-    float2 texcoord : TexCoord;
-    float4 color : Color;
-    float viewdepth : ViewDepth;
+    float2 texcoord : TEXCOORD;
+    float4 color : COLOR;
+    float viewdepth : TEXCOORD1;
 };
 
 // structure 223
@@ -1380,39 +1380,39 @@ struct ShadowReceiveContext
 struct SHADOWRECEIVE_OUTPUT
 {
     float4 position : POSITION;
-    float3 wposition : WorldPosition;
-    float4 t_near : TexcoordNear;
-    float4 t_middle : TexcoordMiddle;
-    float4 t_far : TexcoordFar;
-    float2 uv_primary : UV_Primary;
-    float2 uv_secondary : UV_Secondary;
-    float2 uv_unique : UV_Unique;
-    float2 uv_extend : UV_Extend;
-    float4 vcolor : VertexColor;
-    float3 wnormal : WorldNormal;
-    float viewz : ViewZ;
+    float3 wposition : TEXCOORD;
+    float4 t_near : TEXCOORD1;
+    float4 t_middle : TEXCOORD2;
+    float4 t_far : TEXCOORD3;
+    float2 uv_primary : TEXCOORD4;
+    float2 uv_secondary : TEXCOORD5;
+    float2 uv_unique : TEXCOORD6;
+    float2 uv_extend : TEXCOORD7;
+    float4 vcolor : COLOR;
+    float3 wnormal : TEXCOORD8;
+    float viewz : TEXCOORD9;
 };
 
 // structure 226
 struct SHADOWRECEIVE_DEFERRED_OUTPUT
 {
     float4 position : POSITION;
-    float4 sposition : ScreenPosition;
-    float3 eye_ray : EyeRay;
+    float4 sposition : TEXCOORD;
+    float3 eye_ray : TEXCOORD1;
 };
 
 // structure 227
 struct IA_DUAL_PARABOLOID
 {
-    float2 position : Position;
-    float3 view : Direction;
+    float2 position : POSITION;
+    float3 view : TEXCOORD;
 };
 
 // structure 228
 struct DUAL_PARABOLOID_OUTPUT
 {
     float4 svposition : POSITION;
-    float3 view : Direction;
+    float3 view : TEXCOORD;
 };
 
 // structure 229
@@ -1435,28 +1435,28 @@ struct DIFERRED_LIGHTING_MRT
 struct DEFERRED_LIGHTING_GBUFFER_PASS_VS_OUTPUT
 {
     float4 position : POSITION;
-    float3 normal : Normal;
-    float3 tangent : Tangent;
-    float3 binormal : BiNormal;
-    float3 wposition : WorldPosition;
-    float2 uv_basemap : UV_BaseMap;
-    float2 uv_normalmap : UV_NormalMap;
-    float2 uv_alphamap : UV_AlphaMap;
-    float4 vertex_color : VertexColor;
+    float3 normal : NORMAL;
+    float3 tangent : TANGENT;
+    float3 binormal : BINORMAL;
+    float3 wposition : TEXCOORD;
+    float2 uv_basemap : TEXCOORD1;
+    float2 uv_normalmap : TEXCOORD2;
+    float2 uv_alphamap : TEXCOORD3;
+    float4 vertex_color : COLOR;
 };
 
 // structure 232
 struct IA_DEFERRED_LIGHTING_LIGHT_VOLUME
 {
-    float3 position : Position;
+    float3 position : POSITION;
 };
 
 // structure 233
 struct DEFERRED_LIGHTING_LIGHT_VOLUME_VS_OUTPUT
 {
     float4 position : POSITION;
-    float4 sposition : ScreenPosition;
-    float3 eye_ray : EyeRay;
+    float4 sposition : TEXCOORD;
+    float3 eye_ray : TEXCOORD1;
 };
 
 // structure 234
@@ -1484,44 +1484,44 @@ struct RSM_OUTPUT
 // structure 237
 struct ADHESION_INPUT
 {
-    float3 position : Position;
-    float3 normal : Normal;
-    float joints[8] : Joint;
-    float weights[8] : Weight;
+    float3 position : POSITION;
+    float3 normal : NORMAL;
+    float joints[8] : BLENDINDICES;
+    float weights[8] : BLENDWEIGHT;
 };
 
 // structure 238
 struct ADHESION_OUTPUT
 {
     float4 position : POSITION;
-    float3 wposition : WorldPosition;
-    float3 normal : Normal;
-    float direction : Direction;
-    float4 texcoord : Texcoord;
+    float3 wposition : TEXCOORD;
+    float3 normal : NORMAL;
+    float direction : TEXCOORD1;
+    float4 texcoord : TEXCOORD2;
 };
 
 // structure 239
 struct ADHESION_OUTPUT_PV
 {
     float4 position : POSITION;
-    float4 texcoord : Texcoord;
-    float3 diffuse : Diffuse;
-    float3 specular : Specular;
-    FOG_OUT fog : Fog;
+    float4 texcoord : TEXCOORD;
+    float3 diffuse : TEXCOORD1;
+    float3 specular : TEXCOORD2;
+    FOG_OUT fog : TEXCOORD3;
 };
 
 // structure 240
 struct HS_PN_CONSTANT
 {
-    float fTessFactor[3] : SV_TessFactor;
-    float fInsideTessFactor : SV_InsideTessFactor;
+    float fTessFactor[3] : TEXCOORD;
+    float fInsideTessFactor : TEXCOORD3;
     float3 f3B210 : POSITION3;
     float3 f3B120 : POSITION4;
     float3 f3B021 : POSITION5;
     float3 f3B012 : POSITION6;
     float3 f3B102 : POSITION7;
     float3 f3B201 : POSITION8;
-    float3 f3B111 : CENTER;
+    float3 f3B111 : TEXCOORD4;
     float3 f3N110 : NORMAL3;
     float3 f3N011 : NORMAL4;
     float3 f3N101 : NORMAL5;
@@ -1530,264 +1530,264 @@ struct HS_PN_CONSTANT
 // structure 241
 struct HS_PH_CONSTANT
 {
-    float fTessFactor[3] : SV_TessFactor;
-    float fInsideTessFactor : SV_InsideTessFactor;
+    float fTessFactor[3] : TEXCOORD;
+    float fInsideTessFactor : TEXCOORD3;
 };
 
 // structure 242
 struct MATERIAL_PH_OUTPUT
 {
-    float3 wnormal : WorldNormal;
-    float3 wposition : WorldPosition;
-    float3 wtangent : WorldTangent;
-    float3 wbinormal : WorldBiNormal;
-    float2 uv_primary : UV_Primary;
-    float2 uv_secondary : UV_Secondary;
-    float2 uv_unique : UV_Unique;
-    float2 uv_extend : UV_Extend;
-    float4 vcolor : VertexColor;
-    float occlusion : Occlusion;
-    float3 gnormal : GeomNormal;
-    float gflags : GeomFlags;
+    float3 wnormal : TEXCOORD;
+    float3 wposition : TEXCOORD1;
+    float3 wtangent : TEXCOORD2;
+    float3 wbinormal : TEXCOORD3;
+    float2 uv_primary : TEXCOORD4;
+    float2 uv_secondary : TEXCOORD5;
+    float2 uv_unique : TEXCOORD6;
+    float2 uv_extend : TEXCOORD7;
+    float4 vcolor : COLOR;
+    float occlusion : TEXCOORD8;
+    float3 gnormal : TEXCOORD9;
+    float gflags : TEXCOORD10;
 };
 
 // structure 243
 struct HS_DM_CONSTANT
 {
-    float fTessFactor[3] : SV_TessFactor;
-    float fInsideTessFactor : SV_InsideTessFactor;
+    float fTessFactor[3] : TEXCOORD;
+    float fInsideTessFactor : TEXCOORD3;
 };
 
 // structure 244
 struct SHADOWCAST_INPUT
 {
-    float3 position : Position;
-    float joints[8] : Joint;
-    float weights[8] : Weight;
-    float2 texcoord : UV_Primary;
-    float3 morphpos0 : MorphPosition;
-    float3 morphpos1 : MorphPosition1;
-    float3 morphpos2 : MorphPosition2;
-    float3 morphpos3 : MorphPosition3;
-    float3 morphn0 : MorphNormal;
-    float3 morphn1 : MorphNormal1;
-    float3 morphn2 : MorphNormal2;
-    float3 morphn3 : MorphNormal3;
+    float3 position : POSITION;
+    float joints[8] : BLENDINDICES;
+    float weights[8] : BLENDWEIGHT;
+    float2 texcoord : TEXCOORD;
+    float3 morphpos0 : TEXCOORD1;
+    float3 morphpos1 : TEXCOORD2;
+    float3 morphpos2 : TEXCOORD3;
+    float3 morphpos3 : TEXCOORD4;
+    float3 morphn0 : TEXCOORD5;
+    float3 morphn1 : TEXCOORD6;
+    float3 morphn2 : TEXCOORD7;
+    float3 morphn3 : TEXCOORD8;
 };
 
 // structure 245
 struct SHADOWCAST_OUTPUT
 {
     float4 position : POSITION;
-    float3 wposition : WorldPosition;
-    float2 uv_primary : UV_Primary;
-    float2 uv_secondary : UV_Secondary;
-    float2 uv_unique : UV_Unique;
-    float2 uv_extend : UV_Extend;
-    float4 vcolor : VertexColor;
+    float3 wposition : TEXCOORD;
+    float2 uv_primary : TEXCOORD1;
+    float2 uv_secondary : TEXCOORD2;
+    float2 uv_unique : TEXCOORD3;
+    float2 uv_extend : TEXCOORD4;
+    float4 vcolor : COLOR;
 };
 
 // structure 246
 struct IA_PRIMITIVE_CLOUD_BILLBOARD
 {
-    float3 position : Position;
-    float cloud_asp : CldAspectRatio;
-    float cloud_alpha : CldAlpha;
-    float2 texcoord : TexCoord;
-    float cloud_size : CldSize;
-    float3 cloud_pos : CldPosition;
-    float cloud_scale : CldScale;
+    float3 position : POSITION;
+    float cloud_asp : TEXCOORD;
+    float cloud_alpha : TEXCOORD1;
+    float2 texcoord : TEXCOORD2;
+    float cloud_size : TEXCOORD3;
+    float3 cloud_pos : TEXCOORD4;
+    float cloud_scale : TEXCOORD5;
 };
 
 // structure 247
 struct IA_PRIMITIVE_CLOUD
 {
-    float3 position : Position;
-    float3 cloud_pos : CldPosition;
-    float cloud_alpha : CldAlpha;
-    float2 texcoord : TexCoord;
+    float3 position : POSITION;
+    float3 cloud_pos : TEXCOORD;
+    float cloud_alpha : TEXCOORD1;
+    float2 texcoord : TEXCOORD2;
 };
 
 // structure 248
 struct IA_PRIMITIVE_SPRITE
 {
-    float3 position : Position;
-    float4 color : VertexColor;
-    float2 texcoord : TexCoord;
-    float zoffset : ZOffset;
-    float intensity : Intensity;
-    float spr_scale : SprScale;
-    float spr_rot : SprRot;
-    float spr_w : SprWidth;
-    float spr_h : SprHeight;
-    float spr_ratio : SprRatio;
-    float spr_volume : SprVolume;
-    float prim_rot : PrimRot;
-    float prim_vol : PrimVol;
-    float prim_prscale : PrimPrScale;
+    float3 position : POSITION;
+    float4 color : COLOR;
+    float2 texcoord : TEXCOORD;
+    float zoffset : TEXCOORD1;
+    float intensity : TEXCOORD2;
+    float spr_scale : TEXCOORD3;
+    float spr_rot : TEXCOORD4;
+    float spr_w : TEXCOORD5;
+    float spr_h : TEXCOORD6;
+    float spr_ratio : TEXCOORD7;
+    float spr_volume : TEXCOORD8;
+    float prim_rot : TEXCOORD9;
+    float prim_vol : TEXCOORD10;
+    float prim_prscale : TEXCOORD11;
 };
 
 // structure 249
 struct IA_PRIMITIVE_NT
 {
-    float3 position : Position;
-    float4 color : VertexColor;
-    float2 texcoord : TexCoord;
-    float zoffset : ZOffset;
-    float intensity : Intensity;
-    float nt_rot : NTRot;
-    float2 nt_size : NTSize;
-    float nt_volume : NTVolume;
-    float prim_rot : PrimRot;
-    float prim_vol : PrimVol;
-    float prim_prscale : PrimPrScale;
+    float3 position : POSITION;
+    float4 color : COLOR;
+    float2 texcoord : TEXCOORD;
+    float zoffset : TEXCOORD1;
+    float intensity : TEXCOORD2;
+    float nt_rot : TEXCOORD3;
+    float2 nt_size : TEXCOORD4;
+    float nt_volume : TEXCOORD5;
+    float prim_rot : TEXCOORD6;
+    float prim_vol : TEXCOORD7;
+    float prim_prscale : TEXCOORD8;
 };
 
 // structure 250
 struct IA_PRIMITIVE_POLYLINE
 {
-    float3 position : Position;
-    float4 color : VertexColor;
-    float2 texcoord : TexCoord;
-    float zoffset : ZOffset;
-    float intensity : Intensity;
-    float pln_w : PlnWidth;
-    float pln_reserved : PlnReserved;
-    float3 pln_tangent : PlnTangent;
-    float pln_volume : PlnVolume;
-    float prim_vol : PrimVol;
-    float prim_prscale : PrimPrScale;
+    float3 position : POSITION;
+    float4 color : COLOR;
+    float2 texcoord : TEXCOORD;
+    float zoffset : TEXCOORD1;
+    float intensity : TEXCOORD2;
+    float pln_w : TEXCOORD3;
+    float pln_reserved : TEXCOORD4;
+    float3 pln_tangent : TEXCOORD5;
+    float pln_volume : TEXCOORD6;
+    float prim_vol : TEXCOORD7;
+    float prim_prscale : TEXCOORD8;
 };
 
 // structure 251
 struct IA_PRIMITIVE_POLYGON
 {
-    float3 position : Position;
-    float4 color : VertexColor;
-    float2 texcoord : TexCoord;
-    float zoffset : ZOffset;
-    float intensity : Intensity;
-    float3 ply_normal : PlyNormal;
-    float ply_binormal : PlyBinormal;
-    float3 ply_tangent : PlyTangent;
-    float ply_volume : PlyVolume;
-    float prim_vol : PrimVol;
-    float prim_prscale : PrimPrScale;
+    float3 position : POSITION;
+    float4 color : COLOR;
+    float2 texcoord : TEXCOORD;
+    float zoffset : TEXCOORD1;
+    float intensity : TEXCOORD2;
+    float3 ply_normal : TEXCOORD3;
+    float ply_binormal : TEXCOORD4;
+    float3 ply_tangent : TEXCOORD5;
+    float ply_volume : TEXCOORD6;
+    float prim_vol : TEXCOORD7;
+    float prim_prscale : TEXCOORD8;
 };
 
 // structure 252
 struct PRIMITIVE_VS_INPUT
 {
-    float3 position : Position;
-    float4 color : VertexColor;
-    float2 tex_coord : TexCoord;
-    float zoffset : ZOffset;
-    float intensity : Intensity;
-    float spr_scale : SprScale;
-    float spr_rot : SprRot;
-    float spr_w : SprWidth;
-    float spr_h : SprHeight;
-    float spr_ratio : SprRatio;
-    float spr_volume : SprVolume;
-    float nt_rot : NTRot;
-    float2 nt_size : NTSize;
-    float nt_volume : NTVolume;
-    float pln_w : PlnWidth;
-    float3 pln_tangent : PlnTangent;
-    float pln_volume : PlnVolume;
-    float3 ply_normal : PlyNormal;
-    float ply_binormal : PlyBinormal;
-    float3 ply_tangent : PlyTangent;
-    float ply_volume : PlyVolume;
-    float prim_rot : PrimRot;
-    float prim_vol : PrimVol;
-    float prim_prscale : PrimPrScale;
-    float cloud_aspect : CldAspectRatio;
-    float cloud_alpha : CldAlpha;
-    float cloud_size : CldSize;
-    float cloud_scale : CldScale;
-    float3 cloud_pos : CldPosition;
+    float3 position : POSITION;
+    float4 color : COLOR;
+    float2 tex_coord : TEXCOORD;
+    float zoffset : TEXCOORD1;
+    float intensity : TEXCOORD2;
+    float spr_scale : TEXCOORD3;
+    float spr_rot : TEXCOORD4;
+    float spr_w : TEXCOORD5;
+    float spr_h : TEXCOORD6;
+    float spr_ratio : TEXCOORD7;
+    float spr_volume : TEXCOORD8;
+    float nt_rot : TEXCOORD9;
+    float2 nt_size : TEXCOORD10;
+    float nt_volume : TEXCOORD11;
+    float pln_w : TEXCOORD12;
+    float3 pln_tangent : TEXCOORD13;
+    float pln_volume : TEXCOORD14;
+    float3 ply_normal : TEXCOORD15;
+    float ply_binormal : COLOR1;
+    float3 ply_tangent : COLOR2;
+    float ply_volume : COLOR3;
+    float prim_rot : COLOR4;
+    float prim_vol : COLOR5;
+    float prim_prscale : COLOR6;
+    float cloud_aspect : COLOR7;
+    float cloud_alpha : COLOR8;
+    float cloud_size : COLOR9;
+    float cloud_scale : COLOR10;
+    float3 cloud_pos : COLOR11;
 };
 
 // structure 253
 struct PRIMITIVE_VS_OUTPUT
 {
     float4 position : POSITION;
-    float4 color : VertexColor;
-    float2 tex_coord : UV_BASEMAP;
-    float intensity : Intensity;
-    float fresnel : Fresnel;
-    float depth_vol : DepthVol;
-    float3 tangent : Tangent;
-    float3 binormal : Binormal;
-    float3 normal : Normal;
-    float3 w_pos : WrlPosition;
-    float3 s_pos : ScrPosition;
-    float parallax_scale : ParaScale;
-    float2 ouv : OccUV;
-    float2 ouvx : OccUVX;
-    float2 ouvy : OccUVY;
-    float2 od : OccDist;
-    float oz : OccZ;
-    float3 cac : CldAmb;
-    float3 cdc : CldDir;
-    FOG_OUT fog : Fog;
+    float4 color : COLOR;
+    float2 tex_coord : TEXCOORD;
+    float intensity : TEXCOORD1;
+    float fresnel : TEXCOORD2;
+    float depth_vol : TEXCOORD3;
+    float3 tangent : TANGENT;
+    float3 binormal : BINORMAL;
+    float3 normal : NORMAL;
+    float3 w_pos : TEXCOORD4;
+    float3 s_pos : TEXCOORD5;
+    float parallax_scale : TEXCOORD6;
+    float2 ouv : TEXCOORD7;
+    float2 ouvx : TEXCOORD8;
+    float2 ouvy : TEXCOORD9;
+    float2 od : TEXCOORD10;
+    float oz : TEXCOORD11;
+    float3 cac : TEXCOORD12;
+    float3 cdc : TEXCOORD13;
+    FOG_OUT fog : COLOR1;
 };
 
 // structure 254
 struct PRIMITIVE_HS_INPUT
 {
-    float3 position : Position;
-    float4 color : Color;
-    float2 tex_coord : TexCoord;
-    float3 normal : Normal;
-    float3 tangent : Tangent;
-    float3 binormal : Binormal;
-    float depth_vol : DepthVol;
-    float intensity : Intensity;
-    float fresnel : Fresnel;
+    float3 position : POSITION;
+    float4 color : COLOR;
+    float2 tex_coord : TEXCOORD;
+    float3 normal : NORMAL;
+    float3 tangent : TANGENT;
+    float3 binormal : BINORMAL;
+    float depth_vol : TEXCOORD1;
+    float intensity : TEXCOORD2;
+    float fresnel : TEXCOORD3;
 };
 
 // structure 255
 struct PRIMITIVE_HS_CONST_DATA
 {
-    float edges[3] : SV_TessFactor;
-    float inside : SV_InsideTessFactor;
-    float2 uv_min : UVMin;
-    float2 uv_max : UVMax;
-    float2 uv_center : UVCenter;
-    float2 uv_invdiff : UVInvDiff;
+    float edges[3] : TEXCOORD;
+    float inside : TEXCOORD3;
+    float2 uv_min : TEXCOORD4;
+    float2 uv_max : TEXCOORD5;
+    float2 uv_center : TEXCOORD6;
+    float2 uv_invdiff : TEXCOORD7;
 };
 
 // structure 256
 struct PRIMITIVE_HS_CONTROL_POINT
 {
-    float3 position : Position;
-    float4 color : Color;
-    float2 tex_coord : TexCoord;
-    float3 normal : Normal;
-    float3 tangent : Tangent;
-    float3 binormal : Binormal;
-    float depth_vol : DepthVol;
-    float intensity : Intensity;
-    float fresnel : Fresnel;
+    float3 position : POSITION;
+    float4 color : COLOR;
+    float2 tex_coord : TEXCOORD;
+    float3 normal : NORMAL;
+    float3 tangent : TANGENT;
+    float3 binormal : BINORMAL;
+    float depth_vol : TEXCOORD1;
+    float intensity : TEXCOORD2;
+    float fresnel : TEXCOORD3;
 };
 
 // structure 257
 struct PRIMITIVE_DS_OUTPUT
 {
     float4 position : POSITION;
-    float3 w_pos : WorldPosition;
-    float4 color : Color;
-    float2 tex_coord : TexCoord;
-    float3 normal : Normal;
-    float3 tangent : Tangent;
-    float3 binormal : Binormal;
-    float3 s_pos : ScrPosition;
-    float depth_vol : DepthVol;
-    float intensity : Intensity;
-    float fresnel : Fresnel;
-    FOG_OUT fog : Fog;
+    float3 w_pos : TEXCOORD;
+    float4 color : COLOR;
+    float2 tex_coord : TEXCOORD1;
+    float3 normal : NORMAL;
+    float3 tangent : TANGENT;
+    float3 binormal : BINORMAL;
+    float3 s_pos : TEXCOORD2;
+    float depth_vol : TEXCOORD3;
+    float intensity : TEXCOORD4;
+    float fresnel : TEXCOORD5;
+    FOG_OUT fog : TEXCOORD6;
 };
 
 // structure 258
@@ -1800,109 +1800,109 @@ struct PRIMITIVE_DC_OUTPUT
 struct RADIAL_BLUR_OUTPUT
 {
     float4 position : POSITION;
-    float4 texcoord[8] : TexCoord;
-    float occlusion : OCCLUSION;
+    float4 texcoord[8] : TEXCOORD;
+    float occlusion : TEXCOORD8;
 };
 
 // structure 260
 struct TVNOISE_FILTER_OUTPUT
 {
     float4 position : POSITION;
-    float2 texcoord0 : PositionNoise;
-    float2 texcoord1 : ColorNoise;
+    float2 texcoord0 : TEXCOORD;
+    float2 texcoord1 : TEXCOORD1;
 };
 
 // structure 261
 struct VARIANCE_FILTER_OUTPUT
 {
     float4 svposition : POSITION;
-    float2 texcoord : TexCoord;
+    float2 texcoord : TEXCOORD;
 };
 
 // structure 262
 struct CUBEMAP_VARIANCE_FILTER_OUTPUT
 {
     float4 svposition : POSITION;
-    float3 dir0 : Direction;
-    float3 dir1 : Direction1;
+    float3 dir0 : TEXCOORD;
+    float3 dir1 : TEXCOORD1;
 };
 
 // structure 263
 struct BLOOM_FILTER_OUTPUT
 {
     float4 position : POSITION;
-    float4 texcoord0 : TexCoord;
-    float4 texcoord1 : TexCoord1;
-    float4 texcoord2 : TexCoord2;
-    float4 texcoord3 : TexCoord3;
-    float4 texcoord4 : TexCoord4;
-    float4 texcoord5 : TexCoord5;
-    float4 texcoord6 : TexCoord6;
-    float4 texcoord7 : TexCoord7;
+    float4 texcoord0 : TEXCOORD;
+    float4 texcoord1 : TEXCOORD1;
+    float4 texcoord2 : TEXCOORD2;
+    float4 texcoord3 : TEXCOORD3;
+    float4 texcoord4 : TEXCOORD4;
+    float4 texcoord5 : TEXCOORD5;
+    float4 texcoord6 : TEXCOORD6;
+    float4 texcoord7 : TEXCOORD7;
 };
 
 // structure 264
 struct IMAGE_PLANE_FILTER_OUT
 {
     float4 svposition : POSITION;
-    float2 texcoord1 : TexCoord1;
-    float2 texcoord2 : TexCoord2;
-    float3 texcoord3 : TexCoord3;
+    float2 texcoord1 : TEXCOORD1;
+    float2 texcoord2 : TEXCOORD2;
+    float3 texcoord3 : TEXCOORD3;
 };
 
 // structure 265
 struct IA_CUBEMAP_FILTER
 {
-    float2 position : Position;
-    float3 view : View;
+    float2 position : POSITION;
+    float3 view : TEXCOORD;
 };
 
 // structure 266
 struct CUBEMAP_FILTER_OUTPUT
 {
     float4 position : POSITION;
-    float3 view : TexCoord;
+    float3 view : TEXCOORD;
 };
 
 // structure 267
 struct IA_GSDOFFILTER
 {
-    uint col : SV_VertexID;
-    uint row : SV_InstanceID;
+    uint col : TEXCOORD;
+    uint row : TEXCOORD1;
 };
 
 // structure 268
 struct VS_DOF_INPUT
 {
-    uint co : SV_VertexID;
-    uint ro : SV_InstanceID;
+    uint co : TEXCOORD;
+    uint ro : TEXCOORD1;
 };
 
 // structure 269
 struct GS_DOF_INPUT
 {
     float4 position : POSITION;
-    float4 position2 : TexCoord;
-    float4 position3 : TexCoord1;
-    float4 color : Color;
-    uint btri : TexCoord2;
+    float4 position2 : TEXCOORD;
+    float4 position3 : TEXCOORD1;
+    float4 color : COLOR;
+    uint btri : TEXCOORD2;
 };
 
 // structure 270
 struct PS_DOF_INPUT
 {
     float4 position : POSITION;
-    float4 color : Color;
-    float2 texuv : TexCoord;
+    float4 color : COLOR;
+    float2 texuv : TEXCOORD;
 };
 
 // structure 271
 struct GS_DOF_OUTPUT
 {
     float4 position : POSITION;
-    float4 color : Color;
-    float2 texuv : TexCoord;
-    uint VPIndex : SV_ViewportArrayIndex;
+    float4 color : COLOR;
+    float2 texuv : TEXCOORD;
+    uint VPIndex : TEXCOORD1;
 };
 
 // structure 272
@@ -1915,7 +1915,7 @@ struct IA_BOKEH
 struct TANGENT_FILTER_OUT
 {
     float4 position : POSITION;
-    float2 texcoord1 : TexCoord1;
+    float2 texcoord1 : TEXCOORD1;
 };
 
 // structure 274
@@ -1944,50 +1944,50 @@ struct PRIM_NTB_OUT
 // structure 277
 struct IA_WATER
 {
-    float3 position : Position;
-    float2 texcoord : TexCoord;
+    float3 position : POSITION;
+    float2 texcoord : TEXCOORD;
 };
 
 // structure 278
 struct IA_WATER_VCOLOR
 {
-    float3 position : Position;
-    float2 texcoord : TexCoord;
-    float3 vcolor : VertexColor;
-    float valpha : VertexAlpha;
+    float3 position : POSITION;
+    float2 texcoord : TEXCOORD;
+    float3 vcolor : COLOR;
+    float valpha : COLOR1;
 };
 
 // structure 279
 struct IA_WATER_RIPPLE
 {
-    float3 position : Position;
-    float height : Height;
-    float2 texcoord : TexCoord;
+    float3 position : POSITION;
+    float height : TEXCOORD;
+    float2 texcoord : TEXCOORD1;
 };
 
 // structure 280
 struct WATER_OUTPUT
 {
     float4 svposition : POSITION;
-    float4 vposition : ViewPosition;
-    float3 normal : WorldNormal;
-    float3 tangent : WorldTangent;
-    float3 binormal : WorldBiNormal;
-    float3 wposition : WorldPosition;
-    float height : WaveHeight;
-    float2 texcoord : TexCoord;
-    float3 vcolor : VertexColor;
-    float valpha : VertexAlpha;
-    float2 unit_texcoord : UnitTexcoord;
-    float bubble_mask : BubbleMask;
+    float4 vposition : TEXCOORD;
+    float3 normal : TEXCOORD1;
+    float3 tangent : TEXCOORD2;
+    float3 binormal : TEXCOORD3;
+    float3 wposition : TEXCOORD4;
+    float height : TEXCOORD5;
+    float2 texcoord : TEXCOORD6;
+    float3 vcolor : COLOR;
+    float valpha : COLOR1;
+    float2 unit_texcoord : TEXCOORD7;
+    float bubble_mask : TEXCOORD8;
 };
 
 // structure 281
 struct WATER_RIPPLE_OUTPUT
 {
     float4 svposition : POSITION;
-    float2 texcoord : Texcoord;
-    float height : Height;
+    float2 texcoord : TEXCOORD;
+    float height : TEXCOORD1;
 };
 
 // structure 282
@@ -1999,151 +1999,151 @@ struct WATER_POSITION_OUTPUT
 // structure 283
 struct IA_GUI
 {
-    float3 Position : Position;
-    float4 Color : Color;
-    float2 TexCoord : Texcoord;
+    float3 Position : POSITION;
+    float4 Color : COLOR;
+    float2 TexCoord : TEXCOORD;
 };
 
 // structure 284
 struct VS_OUT_GUI
 {
     float4 Position : POSITION;
-    float2 TexCoord0 : TexCoord;
-    float2 TexCoord1 : TexCoord1;
-    float4 Color0 : Color;
+    float2 TexCoord0 : TEXCOORD;
+    float2 TexCoord1 : TEXCOORD1;
+    float4 Color0 : COLOR;
 };
 
 // structure 285
 struct IA_TEXTURE_BLEND
 {
-    float2 position : Position;
-    float2 texcoord : Texcoord;
-    float3 view : Direction;
+    float2 position : POSITION;
+    float2 texcoord : TEXCOORD;
+    float3 view : TEXCOORD1;
 };
 
 // structure 286
 struct TEXTURE_BLEND_OUTPUT
 {
     float4 svposition : POSITION;
-    float2 texcoord : Texcoord;
-    float3 view : Direction;
+    float2 texcoord : TEXCOORD;
+    float3 view : TEXCOORD1;
 };
 
 // structure 287
 struct IA_GPU_PARTICLE
 {
-    float3 position : Position;
-    float4 color : VertexColor;
-    float scale : Scale;
-    float index : Index;
-    float intensity : Intensity;
-    float rotation : Rotation;
-    float2 uv_scale : TexCoordScl;
+    float3 position : POSITION;
+    float4 color : COLOR;
+    float scale : TEXCOORD;
+    float index : TEXCOORD1;
+    float intensity : TEXCOORD2;
+    float rotation : TEXCOORD3;
+    float2 uv_scale : TEXCOORD4;
 };
 
 // structure 288
 struct IA_GPU_LINE_PARTICLE
 {
-    float3 position : Position;
-    float4 color : VertexColor;
-    float3 dir : Direction;
-    float scale : Scale;
-    float intensity : Intensity;
+    float3 position : POSITION;
+    float4 color : COLOR;
+    float3 dir : TEXCOORD;
+    float scale : TEXCOORD1;
+    float intensity : TEXCOORD2;
 };
 
 // structure 289
 struct IA_GPU_POLYLINE_PARTICLE
 {
-    float3 position : Position;
-    float4 color : VertexColor;
-    float intensity : Intensity;
-    float width : Width;
-    float2 uv : TexCoord;
-    float4 tangent : Tangent;
-    float scale : Scale;
+    float3 position : POSITION;
+    float4 color : COLOR;
+    float intensity : TEXCOORD;
+    float width : TEXCOORD1;
+    float2 uv : TEXCOORD2;
+    float4 tangent : TANGENT;
+    float scale : TEXCOORD3;
 };
 
 // structure 290
 struct GPU_PARTICLE_VS_INPUT
 {
-    float3 position : Position;
-    float4 color : VertexColor;
-    float scale : Scale;
-    float index : Index;
-    float intensity : Intensity;
-    float rotation : Rotation;
-    float2 uv_scale : TexCoordScl;
-    float3 dir : Direction;
-    float width : Width;
-    float2 uv : TexCoord;
-    float4 tangent : Tangent;
+    float3 position : POSITION;
+    float4 color : COLOR;
+    float scale : TEXCOORD;
+    float index : TEXCOORD1;
+    float intensity : TEXCOORD2;
+    float rotation : TEXCOORD3;
+    float2 uv_scale : TEXCOORD4;
+    float3 dir : TEXCOORD5;
+    float width : TEXCOORD6;
+    float2 uv : TEXCOORD7;
+    float4 tangent : TANGENT;
 };
 
 // structure 291
 struct GPU_PARTICLE_PS_INPUT
 {
     float4 position : POSITION;
-    float4 color : VertexColor;
-    float2 texcoord : UV_BASEMAP;
-    FOG_OUT fog : Fog;
+    float4 color : COLOR;
+    float2 texcoord : TEXCOORD;
+    FOG_OUT fog : TEXCOORD1;
 };
 
 // structure 292
 struct IA_LIGHTSHAFT_INPUT
 {
-    float3 position : Position;
+    float3 position : POSITION;
 };
 
 // structure 293
 struct LIGHTSHAFT_OUTPUT
 {
     float4 position : POSITION;
-    float3 wposition : WorldPosition;
-    float4 vposition : ViewPosition;
-    float3 texcoord : Texcoord;
-    float3 plane_dist0 : PlaneDistance;
-    float3 plane_dist1 : PlaneDistance1;
+    float3 wposition : TEXCOORD;
+    float4 vposition : TEXCOORD1;
+    float3 texcoord : TEXCOORD2;
+    float3 plane_dist0 : TEXCOORD3;
+    float3 plane_dist1 : TEXCOORD4;
 };
 
 // structure 294
 struct IA_GRASS
 {
     float3 qposition : POSITION;
-    float color_blend : COLOR_BLEND;
-    float2 cos_sin : COS_SIN;
-    float lightmap : LIGHTMAP;
-    float vert_no : VERTEX_NO;
-    float2 width_height : WIDTH_HEIGHT;
-    float power : GRASS_POWER;
-    float ambient_occlusion : AMBOCC;
+    float color_blend : TEXCOORD;
+    float2 cos_sin : TEXCOORD1;
+    float lightmap : TEXCOORD2;
+    float vert_no : TEXCOORD3;
+    float2 width_height : TEXCOORD4;
+    float power : TEXCOORD5;
+    float ambient_occlusion : TEXCOORD6;
 };
 
 // structure 295
 struct IA_GRASS_HICOMP
 {
     float3 qposition : POSITION;
-    float vertex_no : VERTEX_NO;
-    float angle : ANGLE;
-    float lightmap : LIGHTMAP;
-    float color_blend : COLOR_BLEND;
-    float ambient_occlusion : AMBOCC;
+    float vertex_no : TEXCOORD;
+    float angle : TEXCOORD1;
+    float lightmap : TEXCOORD2;
+    float color_blend : TEXCOORD3;
+    float ambient_occlusion : TEXCOORD4;
 };
 
 // structure 296
 struct IA_GRASS_HICOMP2
 {
     float3 qposition : POSITION;
-    float vertex_no_color_blend : VNO_CB;
-    float angle : ANGLE;
-    float lightmap : LIGHTMAP;
-    float scaling : SCALING;
-    float ambient_occlusion : AMBOCC;
+    float vertex_no_color_blend : TEXCOORD;
+    float angle : TEXCOORD1;
+    float lightmap : TEXCOORD2;
+    float scaling : TEXCOORD3;
+    float ambient_occlusion : TEXCOORD4;
 };
 
 // structure 297
 struct IA_GRASS_LOWEST
 {
-    float vert_no : VERTEX_NO;
+    float vert_no : TEXCOORD;
 };
 
 // structure 298
@@ -2156,49 +2156,49 @@ struct IA_GRASS_POINT
 struct GRASS_INPUT
 {
     float3 position : POSITION;
-    float color_blend : COLOR_BLEND;
-    float lightmap : LIGHTMAP;
-    float2 cos_sin : COS_SIN;
-    float vert_no : VERTEX_NO;
-    float vno_cb : VNO_CB;
-    float2 width_height : WIDTH_HEIGHT;
-    float power : GRASS_POWER;
-    float ambient_occlusion : AMBOCC;
-    float angle : ANGLE;
-    float scaling : SCALING;
-    float color_tweak : COLOR_TWEAK;
+    float color_blend : TEXCOORD;
+    float lightmap : TEXCOORD1;
+    float2 cos_sin : TEXCOORD2;
+    float vert_no : TEXCOORD3;
+    float vno_cb : TEXCOORD4;
+    float2 width_height : TEXCOORD5;
+    float power : TEXCOORD6;
+    float ambient_occlusion : TEXCOORD7;
+    float angle : TEXCOORD8;
+    float scaling : TEXCOORD9;
+    float color_tweak : TEXCOORD10;
 };
 
 // structure 300
 struct GRASS_OUTPUT
 {
     float4 position : POSITION;
-    float4 color : GRASS_COLOR;
-    float2 uv_basemap : UV_BASEMAP;
-    float3 world_position : WORLD_POSITION;
-    float3 world_normal : WORLD_NORMAL;
-    float3 world_tangent : WORLD_TANGENT;
-    float3 world_binormal : WORLD_BINORMAL;
-    float2 origin : GRASS_ORIGIN;
-    float4 reflection : REFLECTION;
-    float3 diffuse : DIFFUSE;
-    float3 specular : SPECULAR;
-    float ambient_occlusion : AMBIENT_OCCLUSION;
-    float color_tweak : COLOR_TWEAK;
-    FOG_OUT fog : FOG;
+    float4 color : TEXCOORD;
+    float2 uv_basemap : TEXCOORD1;
+    float3 world_position : TEXCOORD2;
+    float3 world_normal : TEXCOORD3;
+    float3 world_tangent : TEXCOORD4;
+    float3 world_binormal : TEXCOORD5;
+    float2 origin : TEXCOORD6;
+    float4 reflection : TEXCOORD7;
+    float3 diffuse : TEXCOORD8;
+    float3 specular : TEXCOORD9;
+    float ambient_occlusion : TEXCOORD10;
+    float color_tweak : TEXCOORD11;
+    FOG_OUT fog : TEXCOORD12;
 };
 
 // structure 301
 struct GRASS_SHADOWRECEIVE_OUTPUT
 {
     float4 position : POSITION;
-    float3 wposition : WorldPosition;
-    float2 texcoord : Texcoord;
-    float4 t_near : TexcoordNear;
-    float4 t_middle : TexcoordMiddle;
-    float4 t_far : TexcoordFar;
-    float viewz : ViewZ;
-    float fade : FADE;
+    float3 wposition : TEXCOORD;
+    float2 texcoord : TEXCOORD1;
+    float4 t_near : TEXCOORD2;
+    float4 t_middle : TEXCOORD3;
+    float4 t_far : TEXCOORD4;
+    float viewz : TEXCOORD5;
+    float fade : TEXCOORD6;
 };
 
 // structure 302
@@ -2211,8 +2211,8 @@ struct DYNAMICEDIT_INPUT
 struct DYNAMICEDIT_OUTPUT
 {
     float4 position : POSITION;
-    float2 uv : ALPHA_MASK;
-    float power : POWER;
+    float2 uv : TEXCOORD;
+    float power : TEXCOORD1;
 };
 
 // structure 304
@@ -2243,76 +2243,76 @@ struct DEFERRED_MATERIAL_PS_OUTPUT
 struct IA_GRASS_SPU_INPUT
 {
     float4 position : POSITION;
-    float4 color : GRASS_COLOR;
-    float2 uv_basemap : UV_BASEMAP;
-    float3 world_position : WORLD_POSITION;
-    float3 world_normal : WORLD_NORMAL;
-    float3 world_tangent : WORLD_TANGENT;
-    float3 diffuse : DIFFUSE;
-    float3 specular : SPECULAR;
-    float ambient_occlusion : AMBIENT_OCCLUSION;
+    float4 color : TEXCOORD;
+    float2 uv_basemap : TEXCOORD1;
+    float3 world_position : TEXCOORD2;
+    float3 world_normal : TEXCOORD3;
+    float3 world_tangent : TEXCOORD4;
+    float3 diffuse : TEXCOORD5;
+    float3 specular : TEXCOORD6;
+    float ambient_occlusion : TEXCOORD7;
 };
 
 // structure 308
 struct IA_GRASS_OUTSOURCING
 {
-    float3 position : OS_POSITION;
+    float3 position : POSITION;
 };
 
 // structure 309
 struct IA_GRASS_OUTSOURCING_F32
 {
-    float3 position : OS_POSITION;
+    float3 position : POSITION;
 };
 
 // structure 310
 struct GRASS_SPU_INPUT
 {
     float4 position : POSITION;
-    float4 color : GRASS_COLOR;
-    float3 world_position : WORLD_POSITION;
-    float3 world_normal : WORLD_NORMAL;
-    float3 world_tangent : WORLD_TANGENT;
-    float2 uv_basemap : UV_BASEMAP;
-    float3 diffuse : DIFFUSE;
-    float3 specular : SPECULAR;
-    float ambient_occlusion : AMBIENT_OCCLUSION;
+    float4 color : TEXCOORD;
+    float3 world_position : TEXCOORD1;
+    float3 world_normal : TEXCOORD2;
+    float3 world_tangent : TEXCOORD3;
+    float2 uv_basemap : TEXCOORD4;
+    float3 diffuse : TEXCOORD5;
+    float3 specular : TEXCOORD6;
+    float ambient_occlusion : TEXCOORD7;
 };
 
 // structure 311
 struct GRASS_OUTSOURCING_INPUT
 {
-    float3 os_position : OS_POSITION;
+    float3 os_position : POSITION;
 };
 
 // structure 312
 struct IA_MIRAGEFILTER
 {
-    float3 position : Position;
-    float2 texcoord0 : Texcoord;
+    float3 position : POSITION;
+    float2 texcoord0 : TEXCOORD;
 };
 
 // structure 313
 struct MIRAGE_FILTER_VS_INPUT
 {
-    float3 position : Position;
-    float2 texcoord0 : TexCoord;
-    float2 decompress : Decompress;
+    float3 position : POSITION;
+    float2 texcoord0 : TEXCOORD;
+    float2 decompress : TEXCOORD1;
 };
 
 // structure 314
 struct MIRAGE_FILTER_PS_INPUT
 {
     float4 svposition : POSITION;
-    float3 position : VtxPosition;
-    float3 w_pos : WrlPosition;
-    float2 texcoord : TexCoord;
+    float3 position : TEXCOORD;
+    float3 w_pos : TEXCOORD1;
+    float2 texcoord : TEXCOORD2;
 };
 
 // structure 315
 struct MIRAGE_HEAT_VS_INPUT
 {
-    float3 position : Position;
+    float3 position : POSITION;
 };
 
 // structure 316
@@ -2324,25 +2324,25 @@ struct MIRAGE_HEAT_PS_INPUT
 // structure 317
 struct IA_SIMWATER_FOR_VIEW_VS_INPUT
 {
-    float4 position : Position;
-    float4 color : Color;
-    float2 texcoord2 : Texcoord;
+    float4 position : POSITION;
+    float4 color : COLOR;
+    float2 texcoord2 : TEXCOORD;
 };
 
 // structure 318
 struct SIMWATER_FOR_VIEW_VS_OUTPUT
 {
     float4 position : POSITION;
-    float4 color : VertexColor;
-    float2 texcoord2 : Texcoord;
+    float4 color : COLOR;
+    float2 texcoord2 : TEXCOORD;
 };
 
 // structure 319
 struct SIMWATER_FOR_VIEW_PS_INPUT
 {
     float4 svposition : POSITION;
-    float4 color : VertexColor;
-    float2 texcoord2 : UV_BASEMAP;
+    float4 color : COLOR;
+    float2 texcoord2 : TEXCOORD;
 };
 
 // structure 320
@@ -2354,52 +2354,52 @@ struct IA_SOFTBODY_QUAD
 // structure 321
 struct IA_SOFTBODY_VERTEX
 {
-    float2 texCoord0 : SbTexCoord;
+    float2 texCoord0 : TEXCOORD;
 };
 
 // structure 322
 struct IA_SOFTBODY_DECOUPLE
 {
-    float2 texCoord0 : SbTexCoord;
-    float2 texCoord1 : SbTexCoord1;
-    float2 texCoord2 : SbTexCoord2;
-    float3 weight : SbWeight;
-    float3 offset : SbOffset;
+    float2 texCoord0 : TEXCOORD;
+    float2 texCoord1 : TEXCOORD1;
+    float2 texCoord2 : TEXCOORD2;
+    float3 weight : TEXCOORD3;
+    float3 offset : TEXCOORD4;
 };
 
 // structure 323
 struct IA_SOFTBODY_VERTEX_NOVTF
 {
-    float3 pos0 : SbPos;
-    float4 quat0 : SbQuat;
+    float3 pos0 : TEXCOORD;
+    float4 quat0 : TEXCOORD1;
 };
 
 // structure 324
 struct IA_SOFTBODY_VERTEX_PS3
 {
-    float4 quat0 : SbQuat;
-    float4 quat1 : SbQuat1;
+    float4 quat0 : TEXCOORD;
+    float4 quat1 : TEXCOORD1;
 };
 
 // structure 325
 struct IA_SOFTBODY_DECOUPLE_NOVTF
 {
-    float3 pos0 : SbPos;
-    float3 pos1 : SbPos1;
-    float3 pos2 : SbPos2;
-    float4 quat0 : SbQuat;
-    float4 quat1 : SbQuat1;
-    float4 quat2 : SbQuat2;
-    float3 weight : SbWeight;
-    float3 offset : SbOffset;
+    float3 pos0 : TEXCOORD;
+    float3 pos1 : TEXCOORD1;
+    float3 pos2 : TEXCOORD2;
+    float4 quat0 : TEXCOORD3;
+    float4 quat1 : TEXCOORD4;
+    float4 quat2 : TEXCOORD5;
+    float3 weight : TEXCOORD6;
+    float3 offset : TEXCOORD7;
 };
 
 // structure 326
 struct SB_IC_OUTPUT
 {
     float4 position : POSITION;
-    float3 normal : Normal;
-    float depth : Depth;
+    float3 normal : NORMAL;
+    float depth : DEPTH;
 };
 
 // structure 327
@@ -2419,7 +2419,7 @@ struct SB_OUTPUT
 struct SB_OUTPUT2
 {
     float4 position : POSITION;
-    float4 diff : DIFF;
+    float4 diff : TEXCOORD;
 };
 
 // structure 330
@@ -2450,117 +2450,117 @@ struct SB_PSMRTOUT3
 struct TATTOO_OUTPUT
 {
     float4 position : POSITION;
-    float3 wnormal : WorldNormal;
-    float4 pcoord : ProjectionCoord;
+    float3 wnormal : TEXCOORD;
+    float4 pcoord : TEXCOORD1;
 };
 
 // structure 334
 struct IA_TATTOO_BLEND2D
 {
-    float2 position : Position;
-    float2 texcoord : Texcoord;
-    float3 view : Direction;
+    float2 position : POSITION;
+    float2 texcoord : TEXCOORD;
+    float3 view : TEXCOORD1;
 };
 
 // structure 335
 struct TATTOO_BLEND2D_OUTPUT
 {
     float4 svposition : POSITION;
-    float2 texcoord : Texcoord;
-    float3 view : Direction;
+    float2 texcoord : TEXCOORD;
+    float3 view : TEXCOORD1;
 };
 
 // structure 336
 struct IA_BUILDER
 {
-    float3 position : Position;
-    float4 color : VertexColor;
-    float2 texcoord : TexCoord;
-    float2 reserved : Reserved;
+    float3 position : POSITION;
+    float4 color : COLOR;
+    float2 texcoord : TEXCOORD;
+    float2 reserved : TEXCOORD1;
 };
 
 // structure 337
 struct BUILDER_VS_INPUT
 {
-    float3 position : Position;
-    float4 color : VertexColor;
-    float2 texcoord : TexCoord;
-    float2 reserved : Reserved;
+    float3 position : POSITION;
+    float4 color : COLOR;
+    float2 texcoord : TEXCOORD;
+    float2 reserved : TEXCOORD1;
 };
 
 // structure 338
 struct BUILDER_PS_INPUT
 {
     float4 position : POSITION;
-    float4 color : VertexColor;
-    float2 texcoord : UV_BASEMAP;
+    float4 color : COLOR;
+    float2 texcoord : TEXCOORD;
 };
 
 // structure 339
 struct IA_SKY
 {
-    float2 position : Position;
+    float2 position : POSITION;
 };
 
 // structure 340
 struct IA_ASTRAL_BODY
 {
-    float3 position : Position;
-    float2 texcoord : TexCoord;
+    float3 position : POSITION;
+    float2 texcoord : TEXCOORD;
 };
 
 // structure 341
 struct SKY_MAP_VS_OUT
 {
     float4 position : POSITION;
-    float3 wposition : WorldPosition;
-    float2 sposition : ScreenPosition;
+    float3 wposition : TEXCOORD;
+    float2 sposition : TEXCOORD1;
 };
 
 // structure 342
 struct SKY_OUT
 {
     float4 position : POSITION;
-    float3 dir : Dir;
-    float2 texcoord : Texcoord;
+    float3 dir : TEXCOORD;
+    float2 texcoord : TEXCOORD1;
 };
 
 // structure 343
 struct ASTRAL_BODY_VS_OUT
 {
     float4 position : POSITION;
-    float2 texcoord : TexCoord;
-    float3 dir : Direction;
-    float4 sposition : ScreenPosition;
+    float2 texcoord : TEXCOORD;
+    float3 dir : TEXCOORD1;
+    float4 sposition : TEXCOORD2;
 };
 
 // structure 344
 struct IA_SKY_STAR
 {
-    float3 position : Position;
-    float3 color : Color;
-    float2 offset : Offset;
+    float3 position : POSITION;
+    float3 color : COLOR;
+    float2 offset : TEXCOORD;
 };
 
 // structure 345
 struct SKY_STAR_OUT
 {
     float4 position : POSITION;
-    float4 color : Color;
-    float2 texcoord : TexCoord;
+    float4 color : COLOR;
+    float2 texcoord : TEXCOORD;
 };
 
 // structure 346
 struct SKY_STARRY_SKY_OUT
 {
     float4 position : POSITION;
-    float sposition : ScreenPosition;
+    float sposition : TEXCOORD;
 };
 
 // structure 347
 struct IA_AMBIENT_SHADOW
 {
-    float4 position : Position;
+    float4 position : POSITION;
 };
 
 // structure 348
@@ -2593,54 +2593,54 @@ struct MRTOutput3T
 // structure 352
 struct IA_VERTEX_INDEX_F32
 {
-    float2 proj_idx : PROJECTION_INDEX;
+    float2 proj_idx : TEXCOORD;
 };
 
 // structure 353
 struct IA_VERTEX_INDEX_F16
 {
-    float2 proj_idx : PROJECTION_INDEX;
+    float2 proj_idx : TEXCOORD;
 };
 
 // structure 354
 struct TRIANGLE_INPUT
 {
-    float2 idx0 : TRIANGLE_INDEX;
-    float2 idx1 : TRIANGLE_INDEX1;
-    float2 idx2 : TRIANGLE_INDEX2;
+    float2 idx0 : TEXCOORD;
+    float2 idx1 : TEXCOORD1;
+    float2 idx2 : TEXCOORD2;
 };
 
 // structure 355
 struct TRIANGLE_OUTPUT
 {
     float4 position : POSITION;
-    float2 idx0 : TRIANGLE_INDEX;
-    float2 idx1 : TRIANGLE_INDEX1;
-    float2 idx2 : TRIANGLE_INDEX2;
+    float2 idx0 : TEXCOORD;
+    float2 idx1 : TEXCOORD1;
+    float2 idx2 : TEXCOORD2;
 };
 
 // structure 356
 struct IA_TRIANGLE_INDEX_F32
 {
-    float2 idx0 : TRIANGLE_INDEX;
-    float2 idx1 : TRIANGLE_INDEX1;
-    float2 idx2 : TRIANGLE_INDEX2;
+    float2 idx0 : TEXCOORD;
+    float2 idx1 : TEXCOORD1;
+    float2 idx2 : TEXCOORD2;
 };
 
 // structure 357
 struct IA_TRIANGLE_INDEX_F16
 {
-    float2 idx0 : TRIANGLE_INDEX;
-    float2 idx1 : TRIANGLE_INDEX1;
-    float2 idx2 : TRIANGLE_INDEX2;
+    float2 idx0 : TEXCOORD;
+    float2 idx1 : TEXCOORD1;
+    float2 idx2 : TEXCOORD2;
 };
 
 // structure 358
 struct MIRROR_OUTPUT
 {
     float4 position : POSITION;
-    float4 projection : PROJECTION;
-    float2 texcoord : TEXCOORD;
+    float4 projection : TEXCOORD;
+    float2 texcoord : TEXCOORD1;
     float3 normal : NORMAL;
 };
 
@@ -2656,66 +2656,66 @@ struct MIRROR_FILTER
 // structure 360
 struct IA_INF_PARTICLE
 {
-    float4 position : Position;
-    float4 color : VertexColor;
-    float2 scale : Scale;
-    float2 life : Life;
-    float4 attr0 : Attribute;
-    float2 attr1 : Attribute1;
+    float4 position : POSITION;
+    float4 color : COLOR;
+    float2 scale : TEXCOORD;
+    float2 life : TEXCOORD1;
+    float4 attr0 : TEXCOORD2;
+    float2 attr1 : TEXCOORD3;
 };
 
 // structure 361
 struct INF_PARTICLE_VS_INPUT
 {
-    float4 position : Position;
-    float4 color : VertexColor;
-    float2 scale : Scale;
-    float2 life : Life;
-    float4 attr0 : Attribute;
-    float2 attr1 : Attribute1;
+    float4 position : POSITION;
+    float4 color : COLOR;
+    float2 scale : TEXCOORD;
+    float2 life : TEXCOORD1;
+    float4 attr0 : TEXCOORD2;
+    float2 attr1 : TEXCOORD3;
 };
 
 // structure 362
 struct INF_PARTICLE_PS_INPUT
 {
     float4 position : POSITION;
-    float4 color : VertexColor;
-    float2 texcoord : TexCoord;
-    FOG_OUT fog : Fog;
+    float4 color : COLOR;
+    float2 texcoord : TEXCOORD;
+    FOG_OUT fog : TEXCOORD1;
 };
 
 // structure 363
 struct DD_MATERIAL_OUTPUT
 {
     float4 position : POSITION;
-    float3 wnormal : WorldNormal;
-    float3 wposition : WorldPosition;
-    float3 wtangent : WorldTangent;
-    float3 wbinormal : WorldBiNormal;
-    float2 uv_primary : UV_Primary;
-    float2 uv_secondary : UV_Secondary;
-    float2 uv_unique : UV_Unique;
-    float2 uv_extend : UV_Extend;
-    float4 vcolor : VertexColor;
-    float occlusion : Occlusion;
-    float4 attributes : Attributes;
-    float3 lposition : LocalPosition;
+    float3 wnormal : TEXCOORD;
+    float3 wposition : TEXCOORD1;
+    float3 wtangent : TEXCOORD2;
+    float3 wbinormal : TEXCOORD3;
+    float2 uv_primary : TEXCOORD4;
+    float2 uv_secondary : TEXCOORD5;
+    float2 uv_unique : TEXCOORD6;
+    float2 uv_extend : TEXCOORD7;
+    float4 vcolor : COLOR;
+    float occlusion : TEXCOORD8;
+    float4 attributes : TEXCOORD9;
+    float3 lposition : TEXCOORD10;
 };
 
 // structure 364
 struct IA_BROWSER_FONT
 {
-    float3 Position : Position;
-    float4 Color : Color;
-    float2 TexCoord : Texcoord;
+    float3 Position : POSITION;
+    float4 Color : COLOR;
+    float2 TexCoord : TEXCOORD;
 };
 
 // structure 365
 struct BROWSER_FONT_OUTPUT
 {
     float4 position : POSITION;
-    float3 texcoord : TexCoord;
-    float4 color : Color;
+    float3 texcoord : TEXCOORD;
+    float4 color : COLOR;
 };
 
 // object 1020
@@ -3214,7 +3214,7 @@ SYSTEM_DEPTHOUT PS_SystemToneMapDepth(float4 svposition : POSITION, float2 texco
     color.xyz += blend.xyz;
     color.xyz *= reduction.w;
     color.xyz += reduction.xyz;
-    SYSTEM_DEPTHOUT O;
+    SYSTEM_DEPTHOUT O = (SYSTEM_DEPTHOUT)0;
     O.color = float4(saturate(FToneMap(color.xyz)), color.w);
     O.color.xyz = FDithering(O.color.xyz, svposition.xy);
     O.color.w = FLuminance(O.color);
@@ -3231,7 +3231,7 @@ float4 PS_SystemClear(float4 svposition : POSITION, float4 color : Color) : COLO
 // object 1060
 SYSTEM_MRT2 PS_SystemClearMRT2(float4 svposition : POSITION, float4 color : Color) : COLOR
 {
-    SYSTEM_MRT2 O;
+    SYSTEM_MRT2 O = (SYSTEM_MRT2)0;
     O.color0 = color;
     O.color1 = color;
     return O;
@@ -3240,7 +3240,7 @@ SYSTEM_MRT2 PS_SystemClearMRT2(float4 svposition : POSITION, float4 color : Colo
 // object 1061
 SYSTEM_MRT3 PS_SystemClearMRT3(float4 svposition : POSITION, float4 color : Color) : COLOR
 {
-    SYSTEM_MRT3 O;
+    SYSTEM_MRT3 O = (SYSTEM_MRT3)0;
     O.color0 = color;
     O.color1 = color;
     O.color2 = color;
@@ -3250,7 +3250,7 @@ SYSTEM_MRT3 PS_SystemClearMRT3(float4 svposition : POSITION, float4 color : Colo
 // object 1062
 SYSTEM_MRT4 PS_SystemClearMRT4(float4 svposition : POSITION, float4 color : Color) : COLOR
 {
-    SYSTEM_MRT4 O;
+    SYSTEM_MRT4 O = (SYSTEM_MRT4)0;
     O.color0 = color;
     O.color1 = color;
     O.color2 = color;
@@ -3446,7 +3446,7 @@ float4 PS_SystemFillStencilRouting(float4 svposition : POSITION) : COLOR
     float s = 1.0 / 255.0;
     s += b.x != 0.0 ? 1.0 / 255.0 : 0.0;
     s += b.y != 0.0 ? 2.0 / 255.0 : 0.0;
-    return float4(s.xxxx);
+    return (float4)s.xxxx;
 }
 
 // object 1075
@@ -3923,7 +3923,7 @@ float4 PS_ProceduralTextureUnorm(PROCEDURAL_TEXTURE_OUT I) : COLOR
     O += float4(FProcedural1E(I.texcoord), 0, 0, 0);
     O += float4(FProcedural2E(I.texcoord), 0, 0);
     O += float4(FProcedural3E(I.texcoord), 0);
-    O += float4(FProcedural4E(I.texcoord));
+    O += (float4)FProcedural4E(I.texcoord);
     return O;
 }
 
@@ -3934,7 +3934,7 @@ float4 PS_ProceduralTextureSnorm(PROCEDURAL_TEXTURE_OUT I) : COLOR
     O += float4(FProcedural1E(I.texcoord * 2 - 1), 0, 0, 0);
     O += float4(FProcedural2E(I.texcoord * 2 - 1), 0, 0);
     O += float4(FProcedural3E(I.texcoord * 2 - 1), 0);
-    O += float4(FProcedural4E(I.texcoord * 2 - 1));
+    O += (float4)FProcedural4E(I.texcoord * 2 - 1);
     return O;
 }
 
@@ -4248,35 +4248,42 @@ float4 getDevelopTexCubeFace(float2 uv)
     uv *= 2.0;
     uv -= 1.0;
     float3 vec = float3(0, 0, 0);
-    [branch] switch (CBDevelopFlags__packed0.y)
     {
-        case 0:
-        vec = float3(-uv.x, -uv.y, -1.0);
-        vec = normalize(vec);
-        break;
-        case 1:
-        vec = float3(uv.x, -uv.y, +1.0);
-        vec = normalize(vec);
-        break;
-        case 2:
-        vec = float3(uv.x, -1.0, -uv.y);
-        vec = normalize(vec);
-        break;
-        case 3:
-        vec = float3(uv.x, +1.0, uv.y);
-        vec = normalize(vec);
-        break;
-        case 4:
-        vec = float3(-1.0, -uv.y, uv.x);
-        vec = normalize(vec);
-        break;
-        case 5:
-        vec = float3(+1.0, -uv.y, -uv.x);
-        vec = normalize(vec);
-        break;
-        default:
-        vec = mul(fWorld, float4(uv.x, -uv.y, -1.0, 0.0));
-        break;
+        int __sw = (int)(CBDevelopFlags__packed0.y);
+        if (__sw == 0)
+        {
+            vec = float3(-uv.x, -uv.y, -1.0);
+            vec = normalize(vec);
+        }
+        else if (__sw == 1)
+        {
+            vec = float3(uv.x, -uv.y, +1.0);
+            vec = normalize(vec);
+        }
+        else if (__sw == 2)
+        {
+            vec = float3(uv.x, -1.0, -uv.y);
+            vec = normalize(vec);
+        }
+        else if (__sw == 3)
+        {
+            vec = float3(uv.x, +1.0, uv.y);
+            vec = normalize(vec);
+        }
+        else if (__sw == 4)
+        {
+            vec = float3(-1.0, -uv.y, uv.x);
+            vec = normalize(vec);
+        }
+        else if (__sw == 5)
+        {
+            vec = float3(+1.0, -uv.y, -uv.x);
+            vec = normalize(vec);
+        }
+        else
+        {
+            vec = mul(fWorld, float4(uv.x, -uv.y, -1.0, 0.0));
+        }
     }
     return texCUBE(SSDevelop__tCubeMap, vec);
 }
@@ -4333,20 +4340,24 @@ float4 FDevelopTexEdgeFont(float2 uv)
 float4 getDevelopTexture(float2 uv)
 {
     float4 pixel = float4(0, 0, 0, 0);
-    [branch] switch (CBDevelopFlags__packed0.z)
     {
-        case 1:
-        pixel = getDevelopTexCubeFace(uv);
-        break;
-        case 3:
-        pixel = getDevelopTexCubeRefrect(uv);
-        break;
-        case 2:
-        pixel = getDevelopTexEdgeFont(uv);
-        break;
-        default:
-        pixel = tex2D(SSDevelop__tBaseMap, uv);
-        break;
+        int __sw = (int)(CBDevelopFlags__packed0.z);
+        if (__sw == 1)
+        {
+            pixel = getDevelopTexCubeFace(uv);
+        }
+        else if (__sw == 3)
+        {
+            pixel = getDevelopTexCubeRefrect(uv);
+        }
+        else if (__sw == 2)
+        {
+            pixel = getDevelopTexEdgeFont(uv);
+        }
+        else
+        {
+            pixel = tex2D(SSDevelop__tBaseMap, uv);
+        }
     }
     return pixel;
 }
@@ -4420,39 +4431,46 @@ float4 FDevelopDecode_Font(float4 pixel)
 float4 PS_Develop(DEVELOP_OUTPUT Input) : COLOR
 {
     float4 pixel = getDevelopTexture(Input.TexCoord);
-    [branch] switch (CBDevelopFlags__packed0.x)
     {
-        case 2:
-        pixel = float4(pixel.x, pixel.x, pixel.x, 1.0);
-        break;
-        case 3:
-        pixel = float4(pixel.y, pixel.y, pixel.y, 1.0);
-        break;
-        case 4:
-        pixel = float4(pixel.z, pixel.z, pixel.z, 1.0);
-        break;
-        case 5:
-        pixel = float4(pixel.w, pixel.w, pixel.w, 1.0);
-        break;
-        case 1:
-        pixel.w = 1.0;
-        break;
-        case 6:
-        pixel.w = 1.0;
-        break;
-        case 7:
-        pixel.w = 1.0;
-        break;
-        case 8:
-        pixel.xyz += 1.0;
-        pixel.xyz *= 0.5;
-        pixel.w = 1.0;
-        break;
-        case 10:
-        pixel = float4(1, 1, 1, pixel.x);
-        break;
-        default:
-        break;
+        int __sw = (int)(CBDevelopFlags__packed0.x);
+        if (__sw == 2)
+        {
+            pixel = float4(pixel.x, pixel.x, pixel.x, 1.0);
+        }
+        else if (__sw == 3)
+        {
+            pixel = float4(pixel.y, pixel.y, pixel.y, 1.0);
+        }
+        else if (__sw == 4)
+        {
+            pixel = float4(pixel.z, pixel.z, pixel.z, 1.0);
+        }
+        else if (__sw == 5)
+        {
+            pixel = float4(pixel.w, pixel.w, pixel.w, 1.0);
+        }
+        else if (__sw == 1)
+        {
+            pixel.w = 1.0;
+        }
+        else if (__sw == 6)
+        {
+            pixel.w = 1.0;
+        }
+        else if (__sw == 7)
+        {
+            pixel.w = 1.0;
+        }
+        else if (__sw == 8)
+        {
+            pixel.xyz += 1.0;
+            pixel.xyz *= 0.5;
+            pixel.w = 1.0;
+        }
+        else if (__sw == 10)
+        {
+            pixel = float4(1, 1, 1, pixel.x);
+        }
     }
     return pixel * Input.Color;
 }
@@ -6139,7 +6157,7 @@ float2 FDeferredLightingEncodeNormal(float3 n)
 {
     n = mul(float4(n, 0), fView).xyz;
     float p = sqrt(n.z * 8 + 8);
-    return float2(n.xy / p + 0.5);
+    return (float2)(n.xy / p + 0.5);
 }
 
 // object 1321
@@ -6977,7 +6995,7 @@ MATERIAL_CONTEXT FLightingVS(MATERIAL_CONTEXT mc) : LightingVS
 // global texture 873 0 sampler2D SSPoint__tLightAccumulationTexture1;
 DEFERRED_LIGHTING_RESULT FDeferredLightingSamplingLight(MATERIAL_CONTEXT mc)
 {
-    DEFERRED_LIGHTING_RESULT o;
+    DEFERRED_LIGHTING_RESULT o = (DEFERRED_LIGHTING_RESULT)0;
     o.diffuseAndSpecular = tex2D(SSPoint__tLightAccumulationTexture0, mc.uv_screen).xyzw;
     o.diffuse = o.diffuseAndSpecular.xyz;
     o.specular = tex2D(SSPoint__tLightAccumulationTexture1, mc.uv_screen).xyz;
@@ -7033,7 +7051,7 @@ DEFERRED_LIGHTING_RESULT FDeferredLightingSamplingLightDiscontinuityFiltering(MA
     }
     samp0 /= weightTotal;
     samp1 /= weightTotal;
-    DEFERRED_LIGHTING_RESULT o;
+    DEFERRED_LIGHTING_RESULT o = (DEFERRED_LIGHTING_RESULT)0;
     o.diffuseAndSpecular = samp0;
     o.diffuse = samp0.xyz;
     o.specular = samp1.xyz;
@@ -7085,7 +7103,7 @@ DEFERRED_LIGHTING_RESULT FDeferredLightingSamplingLightDiscontinuityFilteringLay
     }
     samp0 /= weightTotal;
     samp1 /= weightTotal;
-    DEFERRED_LIGHTING_RESULT o;
+    DEFERRED_LIGHTING_RESULT o = (DEFERRED_LIGHTING_RESULT)0;
     o.diffuseAndSpecular = samp0;
     o.diffuse = samp0.xyz;
     o.specular = samp1.xyz;
@@ -7119,7 +7137,7 @@ DEFERRED_LIGHTING_RESULT FDeferredLightingSamplingLightComformanceFiltering(MATE
     weightTotal += weight;
     samp0 /= weightTotal;
     samp1 /= weightTotal;
-    DEFERRED_LIGHTING_RESULT o;
+    DEFERRED_LIGHTING_RESULT o = (DEFERRED_LIGHTING_RESULT)0;
     o.diffuseAndSpecular = samp0;
     o.diffuse = samp0.xyz;
     o.specular = samp1.xyz;
@@ -7812,7 +7830,7 @@ MATERIAL_CONTEXT FBumpParallaxOcclusion(MATERIAL_CONTEXT mc) : Bump
     mc.uv_extend += uvs;
     float2 nuv = FUVNormalMap(mc);
     float3 tv = tex2Dgrad(SSParallaxHeightMap__tNormalMap, nuv, ddx(nuv), ddy(nuv)).xyz;
-    float3 tN = float3(tv.xyz);
+    float3 tN = (float3)tv.xyz;
     mc.normal = normalize(mc.tangent * tN.x + mc.binormal * tN.y + mc.normal * tN.z);
     mc.reflect_dir = reflect(mc.eye_dir, mc.normal);
     mc.occlusion *= lerp(Globals__packed3.w, 1, tex2Dgrad(SSParallaxHeightMap__tHeightMap, nuv, ddx(nuv), ddy(nuv)).w);
@@ -9328,7 +9346,7 @@ void FWorldCoordinateSwing(out float3 wpos, out float3 wn, out float3 wt, out fl
         SWING_INPUT SWI = param.SWI;
         float3x4 wmat = FWorldMatrix(param);
         FInstancingMultiply(wmat, param.ISI);
-        SWING_INFO info;
+        SWING_INFO info = (SWING_INFO)0;
         FSwingBillboardDisable(wpos, wn, wt, param.position, param.normal, param.tangent.xyz, wmat, SWI, info);
         FSwingDisable(wpos, wn, wt, wmat, SWI, info);
         wb = cross(wt, wn) * param.tangent.w;
@@ -9466,14 +9484,14 @@ float4 FShaderAttributes(WORLD_COORDINATE_INPUT param)
 float4 FShaderAttributesVTF(WORLD_COORDINATE_INPUT param)
 {
     float4 attr;
-    attr = tex1Dlod(SSPoint__tShaderAttributes, float4(float1(param.joints[0] / 256.0), 0, 0, 0)) * param.weights[0];
-    attr += tex1Dlod(SSPoint__tShaderAttributes, float4(float1(param.joints[1] / 256.0), 0, 0, 0)) * param.weights[1];
-    attr += tex1Dlod(SSPoint__tShaderAttributes, float4(float1(param.joints[2] / 256.0), 0, 0, 0)) * param.weights[2];
-    attr += tex1Dlod(SSPoint__tShaderAttributes, float4(float1(param.joints[3] / 256.0), 0, 0, 0)) * param.weights[3];
-    attr += tex1Dlod(SSPoint__tShaderAttributes, float4(float1(param.joints[4] / 256.0), 0, 0, 0)) * param.weights[4];
-    attr += tex1Dlod(SSPoint__tShaderAttributes, float4(float1(param.joints[5] / 256.0), 0, 0, 0)) * param.weights[5];
-    attr += tex1Dlod(SSPoint__tShaderAttributes, float4(float1(param.joints[6] / 256.0), 0, 0, 0)) * param.weights[6];
-    attr += tex1Dlod(SSPoint__tShaderAttributes, float4(float1(param.joints[7] / 256.0), 0, 0, 0)) * param.weights[7];
+    attr = tex1Dlod(SSPoint__tShaderAttributes, float4((float1)(param.joints[0] / 256.0), 0, 0, 0)) * param.weights[0];
+    attr += tex1Dlod(SSPoint__tShaderAttributes, float4((float1)(param.joints[1] / 256.0), 0, 0, 0)) * param.weights[1];
+    attr += tex1Dlod(SSPoint__tShaderAttributes, float4((float1)(param.joints[2] / 256.0), 0, 0, 0)) * param.weights[2];
+    attr += tex1Dlod(SSPoint__tShaderAttributes, float4((float1)(param.joints[3] / 256.0), 0, 0, 0)) * param.weights[3];
+    attr += tex1Dlod(SSPoint__tShaderAttributes, float4((float1)(param.joints[4] / 256.0), 0, 0, 0)) * param.weights[4];
+    attr += tex1Dlod(SSPoint__tShaderAttributes, float4((float1)(param.joints[5] / 256.0), 0, 0, 0)) * param.weights[5];
+    attr += tex1Dlod(SSPoint__tShaderAttributes, float4((float1)(param.joints[6] / 256.0), 0, 0, 0)) * param.weights[6];
+    attr += tex1Dlod(SSPoint__tShaderAttributes, float4((float1)(param.joints[7] / 256.0), 0, 0, 0)) * param.weights[7];
     return attr;
 }
 
@@ -10407,86 +10425,88 @@ MATERIAL_OUTPUT VS_MaterialDebug(MATERIAL_INPUT I, SWING_INPUT SWI, MORPH_INPUT 
     O.uv_unique = I.uv_unique;
     O.uv_extend = I.uv_extend;
     float3 cb = float3(0, 0, 0);
-    switch (iDebugView)
     {
-        case 9:
+        int __sw = (int)(iDebugView);
+        if (__sw == 9)
         {
-            if (dot(float3(1, 1, 1), SWI.origin) > 0)
             {
-                cb = SWI.origin;
-            }
-            else
-            {
-                cb = hsv2rgb(float3(frac((float)I.joints[0] / 16.0), 0.8, 1.0)) * I.weights[0];
-                cb += hsv2rgb(float3(frac((float)I.joints[1] / 16.0), 0.8, 1.0)) * I.weights[1];
-                cb += hsv2rgb(float3(frac((float)I.joints[2] / 16.0), 0.8, 1.0)) * I.weights[2];
-                cb += hsv2rgb(float3(frac((float)I.joints[3] / 16.0), 0.8, 1.0)) * I.weights[3];
-                cb += hsv2rgb(float3(frac((float)I.joints[4] / 16.0), 0.8, 1.0)) * I.weights[4];
-                cb += hsv2rgb(float3(frac((float)I.joints[5] / 16.0), 0.8, 1.0)) * I.weights[5];
-                cb += hsv2rgb(float3(frac((float)I.joints[6] / 16.0), 0.8, 1.0)) * I.weights[6];
-                cb += hsv2rgb(float3(frac((float)I.joints[7] / 16.0), 0.8, 1.0)) * I.weights[7];
+                if (dot(float3(1, 1, 1), SWI.origin) > 0)
+                {
+                    cb = SWI.origin;
+                }
+                else
+                {
+                    cb = hsv2rgb(float3(frac((float)I.joints[0] / 16.0), 0.8, 1.0)) * I.weights[0];
+                    cb += hsv2rgb(float3(frac((float)I.joints[1] / 16.0), 0.8, 1.0)) * I.weights[1];
+                    cb += hsv2rgb(float3(frac((float)I.joints[2] / 16.0), 0.8, 1.0)) * I.weights[2];
+                    cb += hsv2rgb(float3(frac((float)I.joints[3] / 16.0), 0.8, 1.0)) * I.weights[3];
+                    cb += hsv2rgb(float3(frac((float)I.joints[4] / 16.0), 0.8, 1.0)) * I.weights[4];
+                    cb += hsv2rgb(float3(frac((float)I.joints[5] / 16.0), 0.8, 1.0)) * I.weights[5];
+                    cb += hsv2rgb(float3(frac((float)I.joints[6] / 16.0), 0.8, 1.0)) * I.weights[6];
+                    cb += hsv2rgb(float3(frac((float)I.joints[7] / 16.0), 0.8, 1.0)) * I.weights[7];
+                }
             }
         }
-        break;
-        case 10:
+        else if (__sw == 10)
         {
-            if (dot(float3(1, 1, 1), SWI.origin) > 0)
             {
-                if (SWI.weight > 0)
-                    cb = hsv2rgb(float3((1.0 - SWI.weight) * 0.8, 0.8, 1.0));
-            }
-            else
-            {
-                float v = 0;
-                if (I.joints[7] == CBTest__packed1.w)
-                    v = I.weights[7];
-                if (I.joints[6] == CBTest__packed1.w)
-                    v = I.weights[6];
-                if (I.joints[5] == CBTest__packed1.w)
-                    v = I.weights[5];
-                if (I.joints[4] == CBTest__packed1.w)
-                    v = I.weights[4];
-                if (I.joints[3] == CBTest__packed1.w)
-                    v = I.weights[3];
-                if (I.joints[2] == CBTest__packed1.w)
-                    v = I.weights[2];
-                if (I.joints[1] == CBTest__packed1.w)
-                    v = I.weights[1];
-                if (I.joints[0] == CBTest__packed1.w)
-                    v = I.weights[0];
-                if (v > 0)
-                    cb = hsv2rgb(float3((1.0 - v) * 0.8, 0.8, 1.0));
+                if (dot(float3(1, 1, 1), SWI.origin) > 0)
+                {
+                    if (SWI.weight > 0)
+                        cb = hsv2rgb(float3((1.0 - SWI.weight) * 0.8, 0.8, 1.0));
+                }
+                else
+                {
+                    float v = 0;
+                    if (I.joints[7] == CBTest__packed1.w)
+                        v = I.weights[7];
+                    if (I.joints[6] == CBTest__packed1.w)
+                        v = I.weights[6];
+                    if (I.joints[5] == CBTest__packed1.w)
+                        v = I.weights[5];
+                    if (I.joints[4] == CBTest__packed1.w)
+                        v = I.weights[4];
+                    if (I.joints[3] == CBTest__packed1.w)
+                        v = I.weights[3];
+                    if (I.joints[2] == CBTest__packed1.w)
+                        v = I.weights[2];
+                    if (I.joints[1] == CBTest__packed1.w)
+                        v = I.weights[1];
+                    if (I.joints[0] == CBTest__packed1.w)
+                        v = I.weights[0];
+                    if (v > 0)
+                        cb = hsv2rgb(float3((1.0 - v) * 0.8, 0.8, 1.0));
+                }
             }
         }
-        break;
-        case 11:
+        else if (__sw == 11)
         {
-            float n = 0;
-            if (I.weights[0] > 0.0)
-                n++;
-            if (I.weights[1] > 0.0)
-                n++;
-            if (I.weights[2] > 0.0)
-                n++;
-            if (I.weights[3] > 0.0)
-                n++;
-            if (I.weights[4] > 0.0)
-                n++;
-            if (I.weights[5] > 0.0)
-                n++;
-            if (I.weights[6] > 0.0)
-                n++;
-            if (I.weights[7] > 0.0)
-                n++;
-            if (n > 0.0)
-                cb = hsv2rgb(float3((n - 1.0) / 8.0, 0.8, 1.0));
+            {
+                float n = 0;
+                if (I.weights[0] > 0.0)
+                    n++;
+                if (I.weights[1] > 0.0)
+                    n++;
+                if (I.weights[2] > 0.0)
+                    n++;
+                if (I.weights[3] > 0.0)
+                    n++;
+                if (I.weights[4] > 0.0)
+                    n++;
+                if (I.weights[5] > 0.0)
+                    n++;
+                if (I.weights[6] > 0.0)
+                    n++;
+                if (I.weights[7] > 0.0)
+                    n++;
+                if (n > 0.0)
+                    cb = hsv2rgb(float3((n - 1.0) / 8.0, 0.8, 1.0));
+            }
         }
-        break;
-        case 13:
-        cb = FLinearColor(I.vcolor.xyz);
-        break;
-        default:
-        break;
+        else if (__sw == 13)
+        {
+            cb = FLinearColor(I.vcolor.xyz);
+        }
     }
     O.vcolor.xyz = cb;
     O.vcolor.w = I.valpha;
@@ -10591,49 +10611,62 @@ float4 PS_MaterialDebug(MATERIAL_OUTPUT I, bool isfrontface : VFACE = true) : CO
     float4 color = float4(0, 0, 0, 1);
     MATERIAL_CONTEXT mc = createMaterialContext(I, isfrontface);
     mc = FAlbedo(mc);
-    switch (iDebugView)
     {
-        case 0:
-        color.xyz = mc.albedo;
-        break;
-        case 1:
-        color.xyz = mc.albedo;
-        color.w = mc.transparency;
-        break;
-        case 2:
-        color.xyz = FTransparency(mc);
-        break;
-        case 6:
-        color.xyz = tex2D(SSNormalMap__tNormalMap, FUVNormalMap(mc)) * 0.5 + 0.5;
-        break;
-        case 7:
-        mc = FBump(mc);
-        color.xyz = mc.normal * 0.5 + 0.5;
-        break;
-        case 3:
-        color.xyz = mc.normal * 0.5 + 0.5;
-        break;
-        case 4:
-        color.xyz = mc.tangent * 0.5 + 0.5;
-        break;
-        case 5:
-        color.xyz = mc.binormal * 0.5 + 0.5;
-        break;
-        case 8:
-        color.xyz = tex2D(SSSpecularMap__tSpecularMap, FUVSpecularMap(mc));
-        break;
-        case 13:
-        color.xyz = tex2D(SSLightMap__tLightMap, FUVLightMap(mc)) + I.vcolor.xyz;
-        break;
-        case 12:
-        color.xyz = tex2D(SSOcclusionMap__tOcclusionMap, FUVOcclusionMap(mc)).x * I.occlusion;
-        break;
-        case 15:
-        color.xyz = float3(0.0, 0.2, 0.0);
-        break;
-        default:
-        color.xyz = I.vcolor.xyz;
-        break;
+        int __sw = (int)(iDebugView);
+        if (__sw == 0)
+        {
+            color.xyz = mc.albedo;
+        }
+        else if (__sw == 1)
+        {
+            color.xyz = mc.albedo;
+            color.w = mc.transparency;
+        }
+        else if (__sw == 2)
+        {
+            color.xyz = FTransparency(mc);
+        }
+        else if (__sw == 6)
+        {
+            color.xyz = tex2D(SSNormalMap__tNormalMap, FUVNormalMap(mc)) * 0.5 + 0.5;
+        }
+        else if (__sw == 7)
+        {
+            mc = FBump(mc);
+            color.xyz = mc.normal * 0.5 + 0.5;
+        }
+        else if (__sw == 3)
+        {
+            color.xyz = mc.normal * 0.5 + 0.5;
+        }
+        else if (__sw == 4)
+        {
+            color.xyz = mc.tangent * 0.5 + 0.5;
+        }
+        else if (__sw == 5)
+        {
+            color.xyz = mc.binormal * 0.5 + 0.5;
+        }
+        else if (__sw == 8)
+        {
+            color.xyz = tex2D(SSSpecularMap__tSpecularMap, FUVSpecularMap(mc));
+        }
+        else if (__sw == 13)
+        {
+            color.xyz = tex2D(SSLightMap__tLightMap, FUVLightMap(mc)) + I.vcolor.xyz;
+        }
+        else if (__sw == 12)
+        {
+            color.xyz = tex2D(SSOcclusionMap__tOcclusionMap, FUVOcclusionMap(mc)).x * I.occlusion;
+        }
+        else if (__sw == 15)
+        {
+            color.xyz = float3(0.0, 0.2, 0.0);
+        }
+        else
+        {
+            color.xyz = I.vcolor.xyz;
+        }
     }
     FAlphaTest(color.w);
     return color;
@@ -12674,7 +12707,7 @@ float4 PS_ShadowReceive(SHADOWRECEIVE_OUTPUT I, bool isfrontface : VFACE = true)
     MO.occlusion = 0;
     MATERIAL_CONTEXT mc = createMaterialContext(MO, isfrontface);
     ShadowReceiveParam param = sShadowReceiveParam;
-    ShadowReceiveContext context;
+    ShadowReceiveContext context = (ShadowReceiveContext)0;
     context.bShadowSelector.xyzw = 0;
     float it;
     if (FShadowIsOutOfRange(param, I.wposition))
@@ -12715,7 +12748,7 @@ float4 PS_ShadowReceiveTransparent(SHADOWRECEIVE_OUTPUT I, bool isfrontface : VF
     MO.occlusion = 0;
     MATERIAL_CONTEXT mc = createMaterialContext(MO, isfrontface);
     ShadowReceiveParam param = sShadowReceiveParam;
-    ShadowReceiveContext context;
+    ShadowReceiveContext context = (ShadowReceiveContext)0;
     context.bShadowSelector.xyzw = 0;
     mc = FAlbedo(mc);
     mc.transparency = FTransparency(mc);
@@ -12751,7 +12784,7 @@ float getMaterialShadowRT(float3 wpos, float3 wn, float dist)
     S.wnormal = wn;
     S.viewz = dist;
     ShadowReceiveParam param = sShadowReceiveParam;
-    ShadowReceiveContext context;
+    ShadowReceiveContext context = (ShadowReceiveContext)0;
     context.bShadowSelector.xyzw = 0;
     float it;
     if (FShadowIsOutOfRange(param, wpos))
@@ -12876,7 +12909,7 @@ float4 FParaboloidProjection(float3 wposition, float2 uv_unique = float2(0.0, 0.
 // global buffer 367 28 float4x4 fView;
 DUAL_PARABOLOID_OUTPUT VS_DualParaboloid(float2 position : Position, float3 view : Direction)
 {
-    DUAL_PARABOLOID_OUTPUT O;
+    DUAL_PARABOLOID_OUTPUT O = (DUAL_PARABOLOID_OUTPUT)0;
     O.svposition = float4(position, 0, 1);
     O.view = mul(float4(view, 0), fView);
     return O;
@@ -12941,7 +12974,7 @@ float4 FDeferredLightingEncodeParameterOverlap(MATERIAL_CONTEXT mc, float4 color
 // global buffer 539 0 float fLightGroup;
 DIFERRED_LIGHTING_MRT FDeferredLightingEncodeParameterMRT(MATERIAL_CONTEXT mc, float4 color)
 {
-    DIFERRED_LIGHTING_MRT o;
+    DIFERRED_LIGHTING_MRT o = (DIFERRED_LIGHTING_MRT)0;
     o.color0.xy = FDeferredLightingEncodeNormal(mc.normal.xyz);
     o.color0.z = saturate(log(mc.shininess) / 8.0);
     o.color0.w = fLightGroup;
@@ -12954,7 +12987,7 @@ DIFERRED_LIGHTING_MRT FDeferredLightingEncodeParameterMRT(MATERIAL_CONTEXT mc, f
 // global buffer 539 0 float fLightGroup;
 DIFERRED_LIGHTING_MRT FDeferredLightingEncodeParameterMRTHalfLambert(MATERIAL_CONTEXT mc, float4 color)
 {
-    DIFERRED_LIGHTING_MRT o;
+    DIFERRED_LIGHTING_MRT o = (DIFERRED_LIGHTING_MRT)0;
     o.color0.xy = FDeferredLightingEncodeNormal(mc.normal.xyz);
     o.color0.z = saturate(log(mc.shininess) / 8.0);
     o.color0.w = fLightGroup + 128.0 / 255.0;
@@ -12966,7 +12999,7 @@ DIFERRED_LIGHTING_MRT FDeferredLightingEncodeParameterMRTHalfLambert(MATERIAL_CO
 // object 1789
 DEFERRED_LIGHTING_GEOMETRY_PARAMETER FDeferredLightingDecodeParameter(float4 encoded)
 {
-    DEFERRED_LIGHTING_GEOMETRY_PARAMETER o;
+    DEFERRED_LIGHTING_GEOMETRY_PARAMETER o = (DEFERRED_LIGHTING_GEOMETRY_PARAMETER)0;
     o.normal.xyz = FDeferredLightingDecodeNormal(encoded.xy);
     o.specularPower = exp(encoded.z * 8.0);
     o.lightGroup = encoded.w;
@@ -12977,7 +13010,7 @@ DEFERRED_LIGHTING_GEOMETRY_PARAMETER FDeferredLightingDecodeParameter(float4 enc
 // object 1790
 DEFERRED_LIGHTING_GEOMETRY_PARAMETER FDeferredLightingDecodeParameterHalfLambert(float4 encoded)
 {
-    DEFERRED_LIGHTING_GEOMETRY_PARAMETER o;
+    DEFERRED_LIGHTING_GEOMETRY_PARAMETER o = (DEFERRED_LIGHTING_GEOMETRY_PARAMETER)0;
     o.normal.xyz = FDeferredLightingDecodeNormal(encoded.xy);
     o.specularPower = exp(encoded.z * 8.0);
     o.lightGroup = encoded.w;
@@ -13285,7 +13318,7 @@ float4 PS_DeferredLighting_LightVolume_NoLighting(float4 position : POSITION) : 
 // object 1820
 DEFERRED_LIGHTING_LIGHT_VOLUME_MRT_PS_OUTPUT PS_DeferredLighting_LightVolume_NoLighting_MRT(float4 position : POSITION)
 {
-    DEFERRED_LIGHTING_LIGHT_VOLUME_MRT_PS_OUTPUT o;
+    DEFERRED_LIGHTING_LIGHT_VOLUME_MRT_PS_OUTPUT o = (DEFERRED_LIGHTING_LIGHT_VOLUME_MRT_PS_OUTPUT)0;
     o.color0 = 0.0;
     o.color1 = 0.0;
     return o;
@@ -13295,7 +13328,7 @@ DEFERRED_LIGHTING_LIGHT_VOLUME_MRT_PS_OUTPUT PS_DeferredLighting_LightVolume_NoL
 // global buffer 539 0 float fLightGroup;
 float4 PS_DeferredLighting_LightVolume_NoLighting_LightGroup(float4 position : POSITION, float4 sposition : ScreenPosition) : COLOR
 {
-    DEFERRED_LIGHTING_GEOMETRY_PARAMETER p;
+    DEFERRED_LIGHTING_GEOMETRY_PARAMETER p = (DEFERRED_LIGHTING_GEOMETRY_PARAMETER)0;
     float2 suv;
     FDeferredLightingGetLightingParameter(p, suv, position, sposition);
     float4 color = FDeferredLightingCompareEqualLightGroup(fLightGroup, p.lightGroup, p.HalfLambert);
@@ -13307,12 +13340,12 @@ float4 PS_DeferredLighting_LightVolume_NoLighting_LightGroup(float4 position : P
 // global buffer 539 0 float fLightGroup;
 DEFERRED_LIGHTING_LIGHT_VOLUME_MRT_PS_OUTPUT PS_DeferredLighting_LightVolume_NoLighting_LightGroup_MRT(float4 position : POSITION, float4 sposition : ScreenPosition)
 {
-    DEFERRED_LIGHTING_GEOMETRY_PARAMETER p;
+    DEFERRED_LIGHTING_GEOMETRY_PARAMETER p = (DEFERRED_LIGHTING_GEOMETRY_PARAMETER)0;
     float2 suv;
     FDeferredLightingGetLightingParameter(p, suv, position, sposition);
     float4 color = FDeferredLightingCompareEqualLightGroup(fLightGroup, p.lightGroup, p.HalfLambert);
     FAlphaTest(color.w);
-    DEFERRED_LIGHTING_LIGHT_VOLUME_MRT_PS_OUTPUT o;
+    DEFERRED_LIGHTING_LIGHT_VOLUME_MRT_PS_OUTPUT o = (DEFERRED_LIGHTING_LIGHT_VOLUME_MRT_PS_OUTPUT)0;
     o.color0 = 0.0;
     o.color1 = 0.0;
     return o;
@@ -13322,7 +13355,7 @@ DEFERRED_LIGHTING_LIGHT_VOLUME_MRT_PS_OUTPUT PS_DeferredLighting_LightVolume_NoL
 // global buffer 539 0 float fLightGroup;
 float4 PS_DeferredLighting_LightVolume(float4 position : POSITION, float4 sposition : ScreenPosition, float3 eye_ray : EyeRay) : COLOR
 {
-    DEFERRED_LIGHTING_GEOMETRY_PARAMETER p;
+    DEFERRED_LIGHTING_GEOMETRY_PARAMETER p = (DEFERRED_LIGHTING_GEOMETRY_PARAMETER)0;
     float2 suv;
     FDeferredLightingGetLightingParameter(p, suv, position, sposition);
     FDepthBoundsTest(suv);
@@ -13349,11 +13382,11 @@ float4 PS_DeferredLighting_LightVolume(float4 position : POSITION, float4 sposit
 // global buffer 539 0 float fLightGroup;
 DEFERRED_LIGHTING_LIGHT_VOLUME_MRT_PS_OUTPUT PS_DeferredLighting_LightVolume_MRT(float4 position : POSITION, float4 sposition : ScreenPosition, float3 eye_ray : EyeRay)
 {
-    DEFERRED_LIGHTING_GEOMETRY_PARAMETER p;
+    DEFERRED_LIGHTING_GEOMETRY_PARAMETER p = (DEFERRED_LIGHTING_GEOMETRY_PARAMETER)0;
     float2 suv;
     FDeferredLightingGetLightingParameter(p, suv, position, sposition);
     FDepthBoundsTest(suv);
-    DEFERRED_LIGHTING_LIGHT_VOLUME_MRT_PS_OUTPUT o;
+    DEFERRED_LIGHTING_LIGHT_VOLUME_MRT_PS_OUTPUT o = (DEFERRED_LIGHTING_LIGHT_VOLUME_MRT_PS_OUTPUT)0;
     if (FDeferredLightingCompareEqualLightGroup(fLightGroup, p.lightGroup, p.HalfLambert) <= 0.5)
     {
         o.color0 = 0.0;
@@ -13400,7 +13433,7 @@ MATERIAL_CONTEXT FAmbientMaskEnable(MATERIAL_CONTEXT mc)
 // global buffer 601 4 float4 CBShadowLight__packed1;
 RSM_OUTPUT FEncodeRSMParameter(MATERIAL_CONTEXT mc, float4 color)
 {
-    RSM_OUTPUT o;
+    RSM_OUTPUT o = (RSM_OUTPUT)0;
     const float2 bitShift = float2(1.0, 255.0);
     const float2 bitMask = float2(1.0 / 255.0, 0.0);
     float2 depth = frac(bitShift * mc.svposition.z);
@@ -13418,7 +13451,7 @@ RSM_OUTPUT FEncodeRSMParameter(MATERIAL_CONTEXT mc, float4 color)
 // global texture 925 0 sampler2D SSClampPoint__tReflectiveShadowMap1;
 RSM_PARAM FDecodeRSMParameter(float2 uv)
 {
-    RSM_PARAM o;
+    RSM_PARAM o = (RSM_PARAM)0;
     float4 v0 = tex2Dlod(SSClampPoint__tReflectiveShadowMap0, float4(uv, 0, 0));
     float4 v1 = tex2Dlod(SSClampPoint__tReflectiveShadowMap1, float4(uv, 0, 0));
     o.normal.xyz = normalize(2.0 * v0.xyz - 1.0);
@@ -15672,7 +15705,7 @@ MATERIAL_CONTEXT FLightMaskShadowMultiRT0(MATERIAL_CONTEXT mc)
         S.wnormal = mc.normal;
         S.viewz = mc.svposition.w;
         ShadowReceiveParam param = sShadowReceiveParam0;
-        ShadowReceiveContext context;
+        ShadowReceiveContext context = (ShadowReceiveContext)0;
         context.bShadowSelector.xyzw = 0;
         context.bShadowSelector[0] = 1;
         float it;
@@ -15702,7 +15735,7 @@ MATERIAL_CONTEXT FLightMaskShadowMultiRT0(MATERIAL_CONTEXT mc)
         S.wnormal = mc.normal;
         S.viewz = mc.svposition.w;
         ShadowReceiveParam param = sShadowReceiveParam1;
-        ShadowReceiveContext context;
+        ShadowReceiveContext context = (ShadowReceiveContext)0;
         context.bShadowSelector.xyzw = 0;
         context.bShadowSelector[1] = 1;
         float it;
@@ -15744,7 +15777,7 @@ MATERIAL_CONTEXT FLightMaskShadowMultiRT1(MATERIAL_CONTEXT mc)
         S.wnormal = mc.normal;
         S.viewz = mc.svposition.w;
         ShadowReceiveParam param = sShadowReceiveParam2;
-        ShadowReceiveContext context;
+        ShadowReceiveContext context = (ShadowReceiveContext)0;
         context.bShadowSelector.xyzw = 0;
         context.bShadowSelector[2] = 1;
         float it;
@@ -15774,7 +15807,7 @@ MATERIAL_CONTEXT FLightMaskShadowMultiRT1(MATERIAL_CONTEXT mc)
         S.wnormal = mc.normal;
         S.viewz = mc.svposition.w;
         ShadowReceiveParam param = sShadowReceiveParam3;
-        ShadowReceiveContext context;
+        ShadowReceiveContext context = (ShadowReceiveContext)0;
         context.bShadowSelector.xyzw = 0;
         context.bShadowSelector[3] = 1;
         float it;
@@ -15818,7 +15851,7 @@ MATERIAL_CONTEXT FLightMaskShadowMultiRT01(MATERIAL_CONTEXT mc)
         S.wnormal = mc.normal;
         S.viewz = mc.svposition.w;
         ShadowReceiveParam param = sShadowReceiveParam0;
-        ShadowReceiveContext context;
+        ShadowReceiveContext context = (ShadowReceiveContext)0;
         context.bShadowSelector.xyzw = 0;
         context.bShadowSelector[0] = 1;
         float it;
@@ -15848,7 +15881,7 @@ MATERIAL_CONTEXT FLightMaskShadowMultiRT01(MATERIAL_CONTEXT mc)
         S.wnormal = mc.normal;
         S.viewz = mc.svposition.w;
         ShadowReceiveParam param = sShadowReceiveParam1;
-        ShadowReceiveContext context;
+        ShadowReceiveContext context = (ShadowReceiveContext)0;
         context.bShadowSelector.xyzw = 0;
         context.bShadowSelector[1] = 1;
         float it;
@@ -15878,7 +15911,7 @@ MATERIAL_CONTEXT FLightMaskShadowMultiRT01(MATERIAL_CONTEXT mc)
         S.wnormal = mc.normal;
         S.viewz = mc.svposition.w;
         ShadowReceiveParam param = sShadowReceiveParam2;
-        ShadowReceiveContext context;
+        ShadowReceiveContext context = (ShadowReceiveContext)0;
         context.bShadowSelector.xyzw = 0;
         context.bShadowSelector[2] = 1;
         float it;
@@ -15908,7 +15941,7 @@ MATERIAL_CONTEXT FLightMaskShadowMultiRT01(MATERIAL_CONTEXT mc)
         S.wnormal = mc.normal;
         S.viewz = mc.svposition.w;
         ShadowReceiveParam param = sShadowReceiveParam3;
-        ShadowReceiveContext context;
+        ShadowReceiveContext context = (ShadowReceiveContext)0;
         context.bShadowSelector.xyzw = 0;
         context.bShadowSelector[3] = 1;
         float it;
@@ -17765,7 +17798,7 @@ float4 FFilterLightScatteringAdd(FILTER_INPUT I)
     fex = lerp(1, fex, CBFog__packed0.w);
     float3 iex = 1.0 - fex;
     float3 lin = (br + bm) * iex;
-    FOG_OUT O;
+    FOG_OUT O = (FOG_OUT)0;
     O.effect = max(max(iex.x, iex.y), iex.z);
     O.addfactor = lin;
     O.mulfactor = 1.0;
@@ -17789,7 +17822,7 @@ float4 FFilterLightScattering(FILTER_INPUT I)
     fex = lerp(1, fex, CBFog__packed0.w);
     float3 iex = 1.0 - fex;
     float3 lin = (br + bm) * iex;
-    FOG_OUT O;
+    FOG_OUT O = (FOG_OUT)0;
     O.addfactor = lin;
     O.mulfactor = fex;
     O.effect = 1.0 - max(max(O.mulfactor.x, O.mulfactor.y), O.mulfactor.z);
@@ -18211,7 +18244,7 @@ float4 FFilterColorFogHeight(FILTER_INPUT I)
 // object 2121
 CUBEMAP_FILTER_OUTPUT VS_CubicBlur(IA_CUBEMAP_FILTER I)
 {
-    CUBEMAP_FILTER_OUTPUT O;
+    CUBEMAP_FILTER_OUTPUT O = (CUBEMAP_FILTER_OUTPUT)0;
     O.position = float4(I.position.x, I.position.y, 0, 1);
     O.view = I.view;
     return O;
@@ -18243,7 +18276,7 @@ float4 PS_CubicBlur(CUBEMAP_FILTER_OUTPUT I) : COLOR
 // object 2123
 CUBEMAP_FILTER_OUTPUT VS_CubicBlend(IA_CUBEMAP_FILTER I)
 {
-    CUBEMAP_FILTER_OUTPUT O;
+    CUBEMAP_FILTER_OUTPUT O = (CUBEMAP_FILTER_OUTPUT)0;
     O.position = float4(I.position.x, I.position.y, 0, 1);
     O.view = I.view;
     return O;
@@ -18460,7 +18493,7 @@ GS_DOF_INPUT VS_GSDOFFilter(VS_DOF_INPUT I)
 // object 2132
 void GS_GSDOFFilter(GS_DOF_INPUT I, inout sampler so)
 {
-    GS_DOF_OUTPUT O;
+    GS_DOF_OUTPUT O = (GS_DOF_OUTPUT)0;
     if (I[0].btri != 5)
     {
         O.VPIndex = I[0].btri;
@@ -19474,7 +19507,7 @@ MATERIAL_CONTEXT FBruteForceLighting(MATERIAL_CONTEXT mc) : Lighting
         {
             if (i >= CBBruteForceLightingParam__packed0.xy.x && i <= CBBruteForceLightingParam__packed0.xy.y)
             {
-                LIGHT_PARAM param;
+                LIGHT_PARAM param = (LIGHT_PARAM)0;
                 if (i == 0)
                     param = sLightParam0;
                 if (i == 1)
@@ -19502,7 +19535,7 @@ MATERIAL_CONTEXT FBruteForceLighting(MATERIAL_CONTEXT mc) : Lighting
         {
             if (i >= CBBruteForceLightingParam__packed0.zw.x && i <= CBBruteForceLightingParam__packed0.zw.y)
             {
-                LIGHT_PARAM param;
+                LIGHT_PARAM param = (LIGHT_PARAM)0;
                 if (i == 0)
                     param = sLightParam0;
                 if (i == 1)
@@ -19530,7 +19563,7 @@ MATERIAL_CONTEXT FBruteForceLighting(MATERIAL_CONTEXT mc) : Lighting
         {
             if (i >= CBBruteForceLightingParam__packed1.xy.x && i <= CBBruteForceLightingParam__packed1.xy.y)
             {
-                LIGHT_PARAM param;
+                LIGHT_PARAM param = (LIGHT_PARAM)0;
                 if (i == 0)
                     param = sLightParam0;
                 if (i == 1)
@@ -19558,7 +19591,7 @@ MATERIAL_CONTEXT FBruteForceLighting(MATERIAL_CONTEXT mc) : Lighting
         {
             if (i >= CBBruteForceLightingParam__packed1.zw.x && i <= CBBruteForceLightingParam__packed1.zw.y)
             {
-                LIGHT_PARAM param;
+                LIGHT_PARAM param = (LIGHT_PARAM)0;
                 if (i == 0)
                     param = sLightParam0;
                 if (i == 1)
@@ -19586,7 +19619,7 @@ MATERIAL_CONTEXT FBruteForceLighting(MATERIAL_CONTEXT mc) : Lighting
         {
             if (i >= iCuboidLightLoopRange.x && i <= iCuboidLightLoopRange.y)
             {
-                LIGHT_PARAM param;
+                LIGHT_PARAM param = (LIGHT_PARAM)0;
                 if (i == 0)
                     param = sLightParam0;
                 if (i == 1)
@@ -19631,7 +19664,7 @@ MATERIAL_CONTEXT FBruteForceLightingNullLightTexture(MATERIAL_CONTEXT mc) : Ligh
         {
             if (i >= CBBruteForceLightingParam__packed0.xy.x && i <= CBBruteForceLightingParam__packed0.xy.y)
             {
-                LIGHT_PARAM param;
+                LIGHT_PARAM param = (LIGHT_PARAM)0;
                 if (i == 0)
                     param = sLightParam0;
                 if (i == 1)
@@ -19659,7 +19692,7 @@ MATERIAL_CONTEXT FBruteForceLightingNullLightTexture(MATERIAL_CONTEXT mc) : Ligh
         {
             if (i >= CBBruteForceLightingParam__packed0.zw.x && i <= CBBruteForceLightingParam__packed0.zw.y)
             {
-                LIGHT_PARAM param;
+                LIGHT_PARAM param = (LIGHT_PARAM)0;
                 if (i == 0)
                     param = sLightParam0;
                 if (i == 1)
@@ -19687,7 +19720,7 @@ MATERIAL_CONTEXT FBruteForceLightingNullLightTexture(MATERIAL_CONTEXT mc) : Ligh
         {
             if (i >= CBBruteForceLightingParam__packed1.xy.x && i <= CBBruteForceLightingParam__packed1.xy.y)
             {
-                LIGHT_PARAM param;
+                LIGHT_PARAM param = (LIGHT_PARAM)0;
                 if (i == 0)
                     param = sLightParam0;
                 if (i == 1)
@@ -19715,7 +19748,7 @@ MATERIAL_CONTEXT FBruteForceLightingNullLightTexture(MATERIAL_CONTEXT mc) : Ligh
         {
             if (i >= CBBruteForceLightingParam__packed1.zw.x && i <= CBBruteForceLightingParam__packed1.zw.y)
             {
-                LIGHT_PARAM param;
+                LIGHT_PARAM param = (LIGHT_PARAM)0;
                 if (i == 0)
                     param = sLightParam0;
                 if (i == 1)
@@ -19743,7 +19776,7 @@ MATERIAL_CONTEXT FBruteForceLightingNullLightTexture(MATERIAL_CONTEXT mc) : Ligh
         {
             if (i >= iCuboidLightLoopRange.x && i <= iCuboidLightLoopRange.y)
             {
-                LIGHT_PARAM param;
+                LIGHT_PARAM param = (LIGHT_PARAM)0;
                 if (i == 0)
                     param = sLightParam0;
                 if (i == 1)
@@ -19787,7 +19820,7 @@ MATERIAL_CONTEXT FBruteForceApproximateLighting(MATERIAL_CONTEXT mc) : Lighting
         {
             if (i >= CBBruteForceLightingParam__packed1.xy.x && i <= CBBruteForceLightingParam__packed1.xy.y)
             {
-                LIGHT_PARAM param;
+                LIGHT_PARAM param = (LIGHT_PARAM)0;
                 if (i == 0)
                     param = sLightParam0;
                 if (i == 1)
@@ -19815,7 +19848,7 @@ MATERIAL_CONTEXT FBruteForceApproximateLighting(MATERIAL_CONTEXT mc) : Lighting
         {
             if (i >= CBBruteForceLightingParam__packed1.zw.x && i <= CBBruteForceLightingParam__packed1.zw.y)
             {
-                LIGHT_PARAM param;
+                LIGHT_PARAM param = (LIGHT_PARAM)0;
                 if (i == 0)
                     param = sLightParam0;
                 if (i == 1)
@@ -19843,7 +19876,7 @@ MATERIAL_CONTEXT FBruteForceApproximateLighting(MATERIAL_CONTEXT mc) : Lighting
         {
             if (i >= iCuboidLightLoopRange.x && i <= iCuboidLightLoopRange.y)
             {
-                LIGHT_PARAM param;
+                LIGHT_PARAM param = (LIGHT_PARAM)0;
                 if (i == 0)
                     param = sLightParam0;
                 if (i == 1)
@@ -20083,7 +20116,7 @@ PRIM_FOG_OUT FPrimitiveCalcFog(float3 w_pos, float4 color, float4 sv_pos)
 // object 2225
 PRIM_FOG_OUT FPrimitiveCalcFogColor(float3 w_pos, float4 color, float4 sv_pos)
 {
-    PRIM_FOG_OUT ret;
+    PRIM_FOG_OUT ret = (PRIM_FOG_OUT)0;
     ret.color = color;
     ret.fog = FFogVTF(w_pos, sv_pos);
     return ret;
@@ -20092,7 +20125,7 @@ PRIM_FOG_OUT FPrimitiveCalcFogColor(float3 w_pos, float4 color, float4 sv_pos)
 // object 2226
 PRIM_FOG_OUT FPrimitiveCalcFogAlpha(float3 w_pos, float4 color, float4 sv_pos)
 {
-    PRIM_FOG_OUT ret;
+    PRIM_FOG_OUT ret = (PRIM_FOG_OUT)0;
     ret.fog = FFogVTF(w_pos, sv_pos);
     ret.color = color;
     ret.color.w = lerp(color.w, 0.0, ret.fog.effect);
@@ -20102,7 +20135,7 @@ PRIM_FOG_OUT FPrimitiveCalcFogAlpha(float3 w_pos, float4 color, float4 sv_pos)
 // object 2227
 PRIM_FOG_OUT FPrimitiveCalcFogBlend(float3 w_pos, float4 color, float4 sv_pos)
 {
-    PRIM_FOG_OUT ret;
+    PRIM_FOG_OUT ret = (PRIM_FOG_OUT)0;
     ret.fog = FFogVTF(w_pos, sv_pos);
     ret.color = color * (1.0 - ret.fog.effect);
     return ret;
@@ -20161,7 +20194,7 @@ PRIM_EYE_OUT FPrimitiveCalcEye(float3 w_pos)
 // global buffer 367 16 float4 CBViewProjection__packed4;
 PRIM_EYE_OUT FPrimitiveCalcEyeDefault(float3 w_pos)
 {
-    PRIM_EYE_OUT O;
+    PRIM_EYE_OUT O = (PRIM_EYE_OUT)0;
     O.e_vector = w_pos - CBViewProjection__packed4.xyz;
     O.direction = normalize(O.e_vector);
     O.distance = length(O.e_vector);
@@ -20181,7 +20214,7 @@ PRIM_NTB_OUT FPrimitiveCalcNTB(PRIMITIVE_VS_INPUT I)
 // object 2236
 PRIM_NTB_OUT FPrimitiveCalcNTBPolygon(PRIMITIVE_VS_INPUT I)
 {
-    PRIM_NTB_OUT O;
+    PRIM_NTB_OUT O = (PRIM_NTB_OUT)0;
     O.normal = normalize(I.ply_normal / 127.5);
     O.tangent = I.ply_tangent / 127.5;
     O.binormal = normalize(cross(O.tangent, O.normal));
@@ -20194,7 +20227,7 @@ PRIM_NTB_OUT FPrimitiveCalcNTBPolygon(PRIMITIVE_VS_INPUT I)
 // global buffer 367 44 float4x4 fViewI;
 PRIM_NTB_OUT FPrimitiveCalcNTBParticle(PRIMITIVE_VS_INPUT I)
 {
-    PRIM_NTB_OUT O;
+    PRIM_NTB_OUT O = (PRIM_NTB_OUT)0;
     float irotz = -1.0 * convZValue(I.prim_rot);
     float sv = sin(irotz);
     float cv = cos(irotz);
@@ -20211,7 +20244,7 @@ PRIM_NTB_OUT FPrimitiveCalcNTBParticle(PRIMITIVE_VS_INPUT I)
 // global buffer 367 44 float4x4 fViewI;
 PRIM_NTB_OUT FPrimitiveCalcNTBPolyline(PRIMITIVE_VS_INPUT I)
 {
-    PRIM_NTB_OUT O;
+    PRIM_NTB_OUT O = (PRIM_NTB_OUT)0;
     O.normal = normalize(CBViewProjection__packed4.xyz - I.position.xyz);
     O.tangent.x = fViewI[0].x;
     O.tangent.y = fViewI[1].x;
@@ -20224,7 +20257,7 @@ PRIM_NTB_OUT FPrimitiveCalcNTBPolyline(PRIMITIVE_VS_INPUT I)
 // global buffer 367 28 float4x4 fView;
 PRIM_NTB_OUT FPrimitiveCalcNTBTessParticle(PRIMITIVE_VS_INPUT I)
 {
-    PRIM_NTB_OUT O;
+    PRIM_NTB_OUT O = (PRIM_NTB_OUT)0;
     O.normal.x = fView[0].z;
     O.normal.y = fView[1].z;
     O.normal.z = fView[2].z;
@@ -20900,7 +20933,7 @@ PRIMITIVE_VS_OUTPUT VS_Primitive2D(PRIMITIVE_VS_INPUT I)
 // global buffer 368 4 float4 CBScreen__packed1;
 float4 PS_Primitive2D(float4 position : POSITION, float4 color : VertexColor, float2 tex_coord : UV_BASEMAP, float intensity : Intensity, float fresnel : Fresnel, float3 tangent : Tangent, float3 binormal : Binormal, float3 normal : Normal, float3 w_pos : WrlPosition, float3 s_pos : ScrPosition, float2 ouv : OccUV, float2 ouvx : OccUVX, float2 ouvy : OccUVY, float2 od : OccDist, float oz : OccZ, float3 shade_pos : ShdPosition) : COLOR
 {
-    PRIM_EYE_OUT eye;
+    PRIM_EYE_OUT eye = (PRIM_EYE_OUT)0;
     float2 ddxy = position.xy * CBScreen__packed1.zw;
     float4 f_color = color;
     float2 uv = tex_coord;
@@ -21519,7 +21552,7 @@ WATER_OUTPUT VS_WaterMask(IA_WATER I)
 // object 2329
 float4 PS_WaterMask(float4 svposition : POSITION) : COLOR
 {
-    return {0, 0, 0, 0};
+    return float4(0, 0, 0, 0);
 }
 
 // object 2330
@@ -21650,10 +21683,10 @@ float decodeRippleHeight(float4 color)
 // global buffer 718 4 float4x4 fWaterRippleProjection;
 WATER_RIPPLE_OUTPUT VS_WaterRipple(IA_WATER_RIPPLE I)
 {
-    WATER_RIPPLE_OUTPUT O;
+    WATER_RIPPLE_OUTPUT O = (WATER_RIPPLE_OUTPUT)0;
     float4 vpos = mul(float4(I.position, 1), fWaterRippleProjection);
     O.svposition = vpos;
-    O.texcoord = float2(I.texcoord * CBWaterRipple__packed0.zw);
+    O.texcoord = (float2)(I.texcoord * CBWaterRipple__packed0.zw);
     O.height = I.height;
     return O;
 }
@@ -21716,7 +21749,7 @@ WATER_POSITION_OUTPUT PS_WaterWPosB(WATER_OUTPUT I) : COLOR
     I.texcoord = FWaterDetailCoodinate(wp, I.texcoord);
     col.xyz = wp;
     col.w = saturate(I.height * CBWaterBubble__packed1.xy.x + CBWaterBubble__packed1.xy.y);
-    WATER_POSITION_OUTPUT O;
+    WATER_POSITION_OUTPUT O = (WATER_POSITION_OUTPUT)0;
     col.w = min(1.0, tex2D(SSPoint__tWaterSurfaceMap, I.vposition.xy * float2(0.5, -0.5) + 0.5).w * CBWaterBubble__packed4.w + col.w);
     O.color0 = col;
     return O;
@@ -22098,7 +22131,7 @@ float4 FProjectionTexture(FILTER_INPUT I)
 // object 2384
 TEXTURE_BLEND_OUTPUT VS_TextureBlend(float2 position : Position, float2 texcoord : Texcoord, float3 view : Direction)
 {
-    TEXTURE_BLEND_OUTPUT O;
+    TEXTURE_BLEND_OUTPUT O = (TEXTURE_BLEND_OUTPUT)0;
     O.svposition = float4(position, 0, 1);
     O.texcoord = texcoord;
     O.view = view;
@@ -22501,7 +22534,7 @@ float4 PS_GpuParticle(GPU_PARTICLE_PS_INPUT I) : COLOR
 // global buffer 754 32 float4 fLightShaftPlane[6];
 LIGHTSHAFT_OUTPUT VS_LightShaft(IA_LIGHTSHAFT_INPUT I)
 {
-    LIGHTSHAFT_OUTPUT O;
+    LIGHTSHAFT_OUTPUT O = (LIGHTSHAFT_OUTPUT)0;
     O.position = FViewProj(I.position);
     O.wposition = I.position;
     O.vposition = O.position;
@@ -23224,7 +23257,7 @@ float3 FGrassConstraintBillboard(float3 movement)
 // object 2494
 GRASS_INFOMATION FGrassInfo(int no, float3 wpos, float2 mpos, GRASS_INPUT I)
 {
-    GRASS_INFOMATION info;
+    GRASS_INFOMATION info = (GRASS_INFOMATION)0;
     float4 pw = FGrassPosition(no);
     info.position = pw.xyz;
     info.weight = pw.w;
@@ -23247,7 +23280,7 @@ GRASS_INFOMATION FGrassInfo(int no, float3 wpos, float2 mpos, GRASS_INPUT I)
 // object 2495
 GRASS_INFOMATION FGrassInfoWithNormal(int no, float3 wpos, float2 mpos, GRASS_INPUT I)
 {
-    GRASS_INFOMATION info;
+    GRASS_INFOMATION info = (GRASS_INFOMATION)0;
     float4 pw = FGrassPosition(no);
     info.position = pw.xyz;
     info.weight = pw.w;
@@ -23486,7 +23519,7 @@ GRASS_SHADOWRECEIVE_OUTPUT VS_GrassPointMap(GRASS_INPUT I)
 // object 2504
 float4 PS_GrassPointMap(GRASS_SHADOWRECEIVE_OUTPUT I) : COLOR
 {
-    SHADOWRECEIVE_OUTPUT SO;
+    SHADOWRECEIVE_OUTPUT SO = (SHADOWRECEIVE_OUTPUT)0;
     SO.position = I.position;
     SO.wposition = I.wposition;
     SO.uv_primary = I.texcoord;
@@ -23817,7 +23850,7 @@ float FMirageClampNearFar(float val)
 // global buffer 367 92 float4x4 fViewProjI;
 MIRAGE_FILTER_PS_INPUT VS_Mirage(MIRAGE_FILTER_VS_INPUT I)
 {
-    MIRAGE_FILTER_PS_INPUT O;
+    MIRAGE_FILTER_PS_INPUT O = (MIRAGE_FILTER_PS_INPUT)0;
     float4 depth = float4(CBViewProjection__packed4.xyz + CBViewProjection__packed5.xyz * I.position.z, 1.0);
     depth = FViewProj(depth);
     depth.z /= depth.w;
@@ -23865,7 +23898,7 @@ float4 PS_Mirage(MIRAGE_FILTER_PS_INPUT I) : COLOR
 // global buffer 367 20 float4 CBViewProjection__packed5;
 MIRAGE_FILTER_PS_INPUT VS_MirageSect(MIRAGE_FILTER_VS_INPUT I)
 {
-    MIRAGE_FILTER_PS_INPUT O;
+    MIRAGE_FILTER_PS_INPUT O = (MIRAGE_FILTER_PS_INPUT)0;
     float4 depth = float4(CBViewProjection__packed4.xyz + CBViewProjection__packed5.xyz * I.position.z, 1.0);
     depth = FViewProj(depth);
     depth.z /= depth.w;
@@ -23885,7 +23918,7 @@ float4 PS_MirageSect(MIRAGE_FILTER_PS_INPUT I) : COLOR
 // global buffer 371 0 float3x4 fWorld;
 MIRAGE_HEAT_PS_INPUT VS_HeatDepth(MIRAGE_HEAT_VS_INPUT I)
 {
-    MIRAGE_HEAT_PS_INPUT O;
+    MIRAGE_HEAT_PS_INPUT O = (MIRAGE_HEAT_PS_INPUT)0;
     float3 wp = mul(fWorld, float4(I.position, 1.0)).xyz;
     O.svposition = FViewProj(float4(wp, 1.0));
     return O;
@@ -24099,7 +24132,7 @@ float4 SbApplyWorldOffsetPS(SB_OUTPUT IN) : COLOR
 // global texture 980 1 float4 __tSoftBodySrcTex2__invsize;
 SB_PSMRTOUT SbApplyWorldOffsetPS_XBOX(SB_OUTPUT IN) : COLOR
 {
-    SB_PSMRTOUT Output;
+    SB_PSMRTOUT Output = (SB_PSMRTOUT)0;
     float4 x = {0.0, 0.0, 0.0, 0.0};
     x = float4(tex2Dlod(SSPoint__tSoftBodySrcTex1, float4(IN.texCoord + int2(0, 0) * __tSoftBodySrcTex1__invsize.xy, 0, 0)).xy, tex2Dlod(SSPoint__tSoftBodySrcTex2, float4(IN.texCoord + int2(0, 0) * __tSoftBodySrcTex2__invsize.xy, 0, 0)).xy);
     x.x += CBSoftBodyWorldOffset__packed0.x;
@@ -24130,7 +24163,7 @@ float4 SbToLocalSpacePS(SB_OUTPUT IN) : COLOR
 // global texture 980 1 float4 __tSoftBodySrcTex2__invsize;
 SB_PSMRTOUT SbToLocalSpacePS_XBOX(SB_OUTPUT IN) : COLOR
 {
-    SB_PSMRTOUT Output;
+    SB_PSMRTOUT Output = (SB_PSMRTOUT)0;
     float4 x = {0.0, 0.0, 0.0, 0.0};
     x = float4(tex2Dlod(SSPoint__tSoftBodySrcTex1, float4(IN.texCoord + int2(0, 0) * __tSoftBodySrcTex1__invsize.xy, 0, 0)).xy, tex2Dlod(SSPoint__tSoftBodySrcTex2, float4(IN.texCoord + int2(0, 0) * __tSoftBodySrcTex2__invsize.xy, 0, 0)).xy);
     x.xyz = mul(fSbDiffMatrixInv, float4(x.xyz, 1));
@@ -24161,7 +24194,7 @@ float4 SbInitPS(SB_OUTPUT IN) : COLOR
 // global texture 980 1 float4 __tSoftBodySrcTex2__invsize;
 SB_PSMRTOUT SbInitPS_XBOX(SB_OUTPUT IN) : COLOR
 {
-    SB_PSMRTOUT Output;
+    SB_PSMRTOUT Output = (SB_PSMRTOUT)0;
     float4 x = {0.0, 0.0, 0.0, 0.0};
     x.xyz = float3(tex2Dlod(SSPoint__tSoftBodySrcTex1, float4(IN.texCoord + int2(0, 0) * __tSoftBodySrcTex1__invsize.xy, 0, 0)).xy, tex2Dlod(SSPoint__tSoftBodySrcTex3, float4(IN.texCoord + int2(0, 0) * __tSoftBodySrcTex3__invsize.xy, 0, 0)).x);
     x.w = tex2Dlod(SSPoint__tSoftBodySrcTex2, float4(IN.texCoord + int2(0, 0) * __tSoftBodySrcTex2__invsize.xy, 0, 0)).w;
@@ -24214,7 +24247,7 @@ float4 SbLodTransPS(SB_OUTPUT IN) : COLOR
 // global texture 982 1 float4 __tSoftBodySrcTex4__invsize;
 SB_PSMRTOUT SbLodTransPS_XBOX(SB_OUTPUT IN) : COLOR
 {
-    SB_PSMRTOUT Output;
+    SB_PSMRTOUT Output = (SB_PSMRTOUT)0;
     float4 transCrd = {0.0, 0.0, 0.0, 0.0};
     float4 transIdx = {0.0, 0.0, 0.0, 0.0};
     float4 x = {0.0, 0.0, 0.0, 0.0};
@@ -24246,7 +24279,7 @@ SB_PSMRTOUT SbLodTransPS_XBOX(SB_OUTPUT IN) : COLOR
 // global texture 982 1 float4 __tSoftBodySrcTex4__invsize;
 SB_PSMRTOUT SbPsSkinningPS(SB_OUTPUT IN) : COLOR
 {
-    SB_PSMRTOUT Output;
+    SB_PSMRTOUT Output = (SB_PSMRTOUT)0;
     float3 wpos = {0, 0, 0};
     float3 wn = {0, 0, 0};
     float4 position = tex2Dlod(SSPoint__tSoftBodySrcTex1, float4(IN.texCoord + int2(0, 0) * __tSoftBodySrcTex1__invsize.xy, 0, 0));
@@ -24345,7 +24378,7 @@ SB_PSMRTOUT SbPsSkinningPS(SB_OUTPUT IN) : COLOR
 // global texture 982 1 float4 __tSoftBodySrcTex4__invsize;
 SB_PSMRTOUT2 SbPsSkinningPS_XBOX(SB_OUTPUT IN) : COLOR
 {
-    SB_PSMRTOUT2 Output;
+    SB_PSMRTOUT2 Output = (SB_PSMRTOUT2)0;
     float3 wpos = {0, 0, 0};
     float3 wn = {0, 0, 0};
     float4 position = tex2Dlod(SSPoint__tSoftBodySrcTex1, float4(IN.texCoord + int2(0, 0) * __tSoftBodySrcTex1__invsize.xy, 0, 0));
@@ -24480,7 +24513,7 @@ float4 SbPsSkinningAddPosPS(SB_OUTPUT IN) : COLOR
 // global texture 984 1 float4 __tSoftBodySrcTex6__invsize;
 SB_PSMRTOUT SbPsSkinningAddPosPS_XBOX(SB_OUTPUT IN) : COLOR
 {
-    SB_PSMRTOUT Output;
+    SB_PSMRTOUT Output = (SB_PSMRTOUT)0;
     float4 x = float4(tex2Dlod(SSPoint__tSoftBodySrcTex1, float4(IN.texCoord + int2(0, 0) * __tSoftBodySrcTex1__invsize.xy, 0, 0)).xy, tex2Dlod(SSPoint__tSoftBodySrcTex4, float4(IN.texCoord + int2(0, 0) * __tSoftBodySrcTex4__invsize.xy, 0, 0)).xy);
     float3 xPrev = float3(tex2Dlod(SSPoint__tSoftBodySrcTex2, float4(IN.texCoord + int2(0, 0) * __tSoftBodySrcTex2__invsize.xy, 0, 0)).xy, tex2Dlod(SSPoint__tSoftBodySrcTex5, float4(IN.texCoord + int2(0, 0) * __tSoftBodySrcTex5__invsize.xy, 0, 0)).x);
     float3 skin = float3(tex2Dlod(SSPoint__tSoftBodySrcTex3, float4(IN.texCoord + int2(0, 0) * __tSoftBodySrcTex3__invsize.xy, 0, 0)).xy, tex2Dlod(SSPoint__tSoftBodySrcTex6, float4(IN.texCoord + int2(0, 0) * __tSoftBodySrcTex6__invsize.xy, 0, 0)).x);
@@ -24525,7 +24558,7 @@ SB_PSMRTOUT SbPsSkinningAddPosPS_XBOX(SB_OUTPUT IN) : COLOR
 // global texture 981 1 float4 __tSoftBodySrcTex3__invsize;
 SB_PSMRTOUT SbIntegratePS(SB_OUTPUT IN) : COLOR
 {
-    SB_PSMRTOUT Output;
+    SB_PSMRTOUT Output = (SB_PSMRTOUT)0;
     float3 xPrev = {0.0, 0.0, 0.0};
     float4 xCurr = {0.0, 0.0, 0.0, 0.0};
     float3 xNext = {0.0, 0.0, 0.0};
@@ -24656,7 +24689,7 @@ SB_PSMRTOUT SbIntegratePS(SB_OUTPUT IN) : COLOR
 // global texture 981 1 float4 __tSoftBodySrcTex3__invsize;
 SB_PSMRTOUT3 SbIntegratePS_XBOX(SB_OUTPUT IN) : COLOR
 {
-    SB_PSMRTOUT3 Output;
+    SB_PSMRTOUT3 Output = (SB_PSMRTOUT3)0;
     float3 xPrev = {0.0, 0.0, 0.0};
     float4 xCurr = {0.0, 0.0, 0.0, 0.0};
     float3 xNext = {0.0, 0.0, 0.0};
@@ -24949,7 +24982,7 @@ float3 SbPrimCollision(float3 xArg, float3 xRndSeed)
     for (i = 0; i < CBSoftBodyCollision__packed0.y && i < 8; ++i)
     {
         float4 sphere = float4(0, 0, 0, 0);
-        sphere = tex1Dlod(SSPoint__tSoftBodyTexSphere, float4(CBSoftBodyCollision__packed0.x * (i + 0.5) + 0 * __tSoftBodyTexSphere__invsize.xy, 0, 0, 0));
+        sphere = tex1Dlod(SSPoint__tSoftBodyTexSphere, float4(CBSoftBodyCollision__packed0.x * (i + 0.5) + 0 * __tSoftBodyTexSphere__invsize.x, 0, 0, 0));
         float3 center = sphere.xyz;
         float radius = sphere.w;
         xCurr.xyz += SbSphereConstraint(xCurr.xyz, center, radius, myr);
@@ -24962,9 +24995,9 @@ float3 SbPrimCollision(float3 xArg, float3 xRndSeed)
         float4 plane0 = float4(0, 0, 0, 0);
         float4 plane1 = float4(0, 0, 0, 0);
         float4 plane2 = float4(0, 0, 0, 0);
-        plane0 = tex1Dlod(SSPoint__tSoftBodyTexBox, float4(CBSoftBodyCollision__packed1.x * (3 * i + 0.5) + 0 * __tSoftBodyTexBox__invsize.xy, 0, 0, 0));
-        plane1 = tex1Dlod(SSPoint__tSoftBodyTexBox, float4(CBSoftBodyCollision__packed1.x * (3 * i + 0.5) + 1 * __tSoftBodyTexBox__invsize.xy, 0, 0, 0));
-        plane2 = tex1Dlod(SSPoint__tSoftBodyTexBox, float4(CBSoftBodyCollision__packed1.x * (3 * i + 0.5) + 2 * __tSoftBodyTexBox__invsize.xy, 0, 0, 0));
+        plane0 = tex1Dlod(SSPoint__tSoftBodyTexBox, float4(CBSoftBodyCollision__packed1.x * (3 * i + 0.5) + 0 * __tSoftBodyTexBox__invsize.x, 0, 0, 0));
+        plane1 = tex1Dlod(SSPoint__tSoftBodyTexBox, float4(CBSoftBodyCollision__packed1.x * (3 * i + 0.5) + 1 * __tSoftBodyTexBox__invsize.x, 0, 0, 0));
+        plane2 = tex1Dlod(SSPoint__tSoftBodyTexBox, float4(CBSoftBodyCollision__packed1.x * (3 * i + 0.5) + 2 * __tSoftBodyTexBox__invsize.x, 0, 0, 0));
         normals[0] = SbNormalUnpackF32(plane0.x);
         dist[0] = plane0.y;
         extent[0] = plane0.z;
@@ -24980,8 +25013,8 @@ float3 SbPrimCollision(float3 xArg, float3 xRndSeed)
     {
         float4 capsule0 = float4(0, 0, 0, 0);
         float4 capsule1 = float4(0, 0, 0, 0);
-        capsule0 = tex1Dlod(SSPoint__tSoftBodyTexCapsule, float4(CBSoftBodyCollision__packed2.x * (2 * i + 0.5) + 0 * __tSoftBodyTexCapsule__invsize.xy, 0, 0, 0));
-        capsule1 = tex1Dlod(SSPoint__tSoftBodyTexCapsule, float4(CBSoftBodyCollision__packed2.x * (2 * i + 0.5) + 1 * __tSoftBodyTexCapsule__invsize.xy, 0, 0, 0));
+        capsule0 = tex1Dlod(SSPoint__tSoftBodyTexCapsule, float4(CBSoftBodyCollision__packed2.x * (2 * i + 0.5) + 0 * __tSoftBodyTexCapsule__invsize.x, 0, 0, 0));
+        capsule1 = tex1Dlod(SSPoint__tSoftBodyTexCapsule, float4(CBSoftBodyCollision__packed2.x * (2 * i + 0.5) + 1 * __tSoftBodyTexCapsule__invsize.x, 0, 0, 0));
         xCurr.xyz += SbCapsuleConstraint(xCurr.xyz, capsule0.xyz, capsule1.xyz, capsule0.w, capsule1.w, myr);
     }
     if (CBSoftBodyCollision__packed2.w == 1)
@@ -25007,9 +25040,9 @@ float3 SbPrimCollision(float3 xArg, float3 xRndSeed)
         float3 p0 = float3(0, 0, 0);
         float3 p1 = float3(0, 0, 0);
         float3 p2 = float3(0, 0, 0);
-        p0 = tex1Dlod(SSPoint__tSoftBodyTexTriangle, float4(CBSoftBodyCollision__packed0.z * (3 * i + 0.5) + 0 * __tSoftBodyTexTriangle__invsize.xy, 0, 0, 0)).xyz;
-        p1 = tex1Dlod(SSPoint__tSoftBodyTexTriangle, float4(CBSoftBodyCollision__packed0.z * (3 * i + 0.5) + 1 * __tSoftBodyTexTriangle__invsize.xy, 0, 0, 0)).xyz;
-        p2 = tex1Dlod(SSPoint__tSoftBodyTexTriangle, float4(CBSoftBodyCollision__packed0.z * (3 * i + 0.5) + 2 * __tSoftBodyTexTriangle__invsize.xy, 0, 0, 0)).xyz;
+        p0 = tex1Dlod(SSPoint__tSoftBodyTexTriangle, float4(CBSoftBodyCollision__packed0.z * (3 * i + 0.5) + 0 * __tSoftBodyTexTriangle__invsize.x, 0, 0, 0)).xyz;
+        p1 = tex1Dlod(SSPoint__tSoftBodyTexTriangle, float4(CBSoftBodyCollision__packed0.z * (3 * i + 0.5) + 1 * __tSoftBodyTexTriangle__invsize.x, 0, 0, 0)).xyz;
+        p2 = tex1Dlod(SSPoint__tSoftBodyTexTriangle, float4(CBSoftBodyCollision__packed0.z * (3 * i + 0.5) + 2 * __tSoftBodyTexTriangle__invsize.x, 0, 0, 0)).xyz;
         float3 delta = SbTriangleConstraint(xCurr.xyz, p0, p1, p2, myr, xRndSeed);
         float deltaSq = length(delta);
         if (deltaSq > 0.01 && deltaSq < triDeltaSq)
@@ -25080,7 +25113,7 @@ float4 SbSolveConstPS(SB_OUTPUT IN) : COLOR
 // global texture 984 1 float4 __tSoftBodySrcTex6__invsize;
 SB_PSMRTOUT SbSolveConstPS_XBOX(SB_OUTPUT IN) : COLOR
 {
-    SB_PSMRTOUT Output;
+    SB_PSMRTOUT Output = (SB_PSMRTOUT)0;
     float4 xCurr = {0.0, 0.0, 0.0, 0.0};
     float4 xSkin = {0.0, 0.0, 0.0, 0.0};
     float4 xColN = {0.0, 0.0, 0.0, 0.0};
@@ -25168,7 +25201,7 @@ float4 SbSolveEdgeConst2PS(SB_OUTPUT IN) : COLOR
 // global texture 983 1 float4 __tSoftBodySrcTex5__invsize;
 SB_PSMRTOUT SbSolveEdgeConst2PS_XBOX(SB_OUTPUT IN) : COLOR
 {
-    SB_PSMRTOUT Output;
+    SB_PSMRTOUT Output = (SB_PSMRTOUT)0;
     float4 xCurr = {0.0, 0.0, 0.0, 0.0};
     float4 xNeighbor = {0.0, 0.0, 0.0, 0.0};
     float4 neighborConst = {0.0, 0.0, 0.0, 0.0};
@@ -25290,7 +25323,7 @@ float4 SbSolveConstIscPS(SB_OUTPUT IN) : COLOR
 // global texture 982 1 float4 __tSoftBodySrcTex4__invsize;
 SB_PSMRTOUT SbSolveConstIscPS_XBOX(SB_OUTPUT IN) : COLOR
 {
-    SB_PSMRTOUT Output;
+    SB_PSMRTOUT Output = (SB_PSMRTOUT)0;
     float4 xCurr = {0.0, 0.0, 0.0, 0.0};
     float iscBit = 0;
     xCurr = float4(tex2Dlod(SSPoint__tSoftBodySrcTex1, float4(IN.texCoord + int2(0, 0) * __tSoftBodySrcTex1__invsize.xy, 0, 0)).xy, tex2Dlod(SSPoint__tSoftBodySrcTex3, float4(IN.texCoord + int2(0, 0) * __tSoftBodySrcTex3__invsize.xy, 0, 0)).xy);
@@ -25468,7 +25501,7 @@ float4 FTattooHeightToNormal(float2 uv)
 // object 2596
 TATTOO_BLEND2D_OUTPUT VS_TattooNormalBlend2D(float2 position : Position, float2 texcoord : Texcoord, float3 view : Direction)
 {
-    TATTOO_BLEND2D_OUTPUT O;
+    TATTOO_BLEND2D_OUTPUT O = (TATTOO_BLEND2D_OUTPUT)0;
     O.svposition = float4(position, 0, 1);
     O.texcoord = texcoord;
     O.view = view;
@@ -26053,7 +26086,7 @@ ASTRAL_BODY_VS_OUT VS_SkyAstralBody(float3 position : Position, float2 texcoord 
     cp = mul(cp, fViewProjI);
     cp /= cp.w;
     float l = distance(position, cp.xyz);
-    float2 offset = float2(texcoord * 2.0 - 1.0);
+    float2 offset = (float2)(texcoord * 2.0 - 1.0);
     offset.y = -offset.y;
     float3 wp = position;
     wp += fAstralBodyAxisX * offset.x * l;
@@ -26508,7 +26541,7 @@ MATERIAL_CONTEXT FBRDFAnisotropicPhong(MATERIAL_CONTEXT mc, LIGHT_OUTPUT light_p
 // global buffer 798 0 float4x4 fAmbientShadowProj;
 AMBIENT_SHADOW_OUT VS_AmbientShadow(float4 position : Position)
 {
-    AMBIENT_SHADOW_OUT O;
+    AMBIENT_SHADOW_OUT O = (AMBIENT_SHADOW_OUT)0;
     O.position = mul(position, fAmbientShadowProj);
     return O;
 }
@@ -26633,7 +26666,7 @@ float4 FMRTNormalCombinear(float2 texcoord)
 // object 2682
 TRIANGLE_OUTPUT FTriangleVertexSelector(TRIANGLE_INPUT I)
 {
-    TRIANGLE_OUTPUT O;
+    TRIANGLE_OUTPUT O = (TRIANGLE_OUTPUT)0;
     O.position = FOutputTexcoord(I.idx0);
     O.idx0 = I.idx0;
     O.idx1 = I.idx1;
@@ -26644,7 +26677,7 @@ TRIANGLE_OUTPUT FTriangleVertexSelector(TRIANGLE_INPUT I)
 // object 2683
 TRIANGLE_OUTPUT FTriangleVertex1(TRIANGLE_INPUT I)
 {
-    TRIANGLE_OUTPUT O;
+    TRIANGLE_OUTPUT O = (TRIANGLE_OUTPUT)0;
     O.position = FOutputTexcoord(I.idx1);
     O.idx0 = I.idx0;
     O.idx1 = I.idx1;
@@ -26655,7 +26688,7 @@ TRIANGLE_OUTPUT FTriangleVertex1(TRIANGLE_INPUT I)
 // object 2684
 TRIANGLE_OUTPUT FTriangleVertex2(TRIANGLE_INPUT I)
 {
-    TRIANGLE_OUTPUT O;
+    TRIANGLE_OUTPUT O = (TRIANGLE_OUTPUT)0;
     O.position = FOutputTexcoord(I.idx2);
     O.idx0 = I.idx0;
     O.idx1 = I.idx1;
@@ -26738,7 +26771,7 @@ MRTOutput PS_NormalizedSeparation(TRIANGLE_OUTPUT I)
     float3 v1 = float3(tex2D(SSPoint__tVertexPositionMap, I.idx1).xy, tex2D(SSPoint__tVertexPositionSubMap, I.idx1).x);
     float3 v2 = float3(tex2D(SSPoint__tVertexPositionMap, I.idx2).xy, tex2D(SSPoint__tVertexPositionSubMap, I.idx2).x);
     float4 normal = float4(normalize(cross(v1 - v0, v2 - v0)), 0) * 0.025;
-    MRTOutput O;
+    MRTOutput O = (MRTOutput)0;
     O.Target0 = saturate(normal);
     O.Target1 = saturate(-normal);
     return O;
@@ -26769,7 +26802,7 @@ float4 PS_Mirror(MIRROR_OUTPUT I) : COLOR
 {
     float2 uv = I.projection.xy / I.projection.w;
     uv = uv * float2(0.5, -0.5) + 0.5;
-    MIRROR_FILTER filter;
+    MIRROR_FILTER filter = (MIRROR_FILTER)0;
     filter.reflection_color = tex2D(SSAlbedoMap__tBaseMap, uv);
     filter.reflection_uv = uv;
     filter.texcoord = I.texcoord;
@@ -26939,7 +26972,7 @@ float4 calcParticleRotation(float4 pos, float rot)
 // object 2709
 float4 FInfParticleSample(float2 uv)
 {
-    return float4(1.0);
+    return (float4)1.0;
 }
 
 // object 2710
@@ -26952,7 +26985,7 @@ float4 FInfParticleSampleAlbedo(float2 uv)
 // object 2711
 float2 FInfParticleCalcTexCoord(int ipn, float2 scl)
 {
-    return float2(0.0);
+    return (float2)0.0;
 }
 
 // object 2712
@@ -28270,7 +28303,7 @@ MATERIAL_CONTEXT FAlbedoMapWaterColor(inout MATERIAL_CONTEXT mc) : DDScrAlbedo
 // object 2804
 float4 PS_DDMaterialWaterDepth(MATERIAL_OUTPUT I, bool isfrontface : VFACE = true) : COLOR
 {
-    return {0, 0, 0, 0};
+    return float4(0, 0, 0, 0);
 }
 
 // object 2805

@@ -104,8 +104,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r1.w = r2.x * -r2.x + 1.0;
     r1.w = r2.y * -r2.y + r1.w;
     r2.z = -r1.w + 0.0001;
-    r1.w = rsqrt(r1.w);
-    r1.w = 1.0 / r1.w;
+    r1.w = sqrt(r1.w);
     r1.w = (r2.z >= 0 ? 0.01 : r1.w);
     r4.xyz = r2.yyy * v5;
     r4.xyz = v4 * r2.xxx + r4.xyz;
@@ -141,12 +140,13 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r13 = tex2D(SSNormalMap__tDDMaterialNormalMapEx, r1.zw);
     r1.zw = r13.wy + float2(-0.49803922, -0.49803922);
     r1.zw = r1.zw * fDDMaterialFactor.yy;
+    r13.xy = float2(0.5, 0.5) + vPos;
+    r4.w = 1.0;
     r1.zw = r1.zw * float2(2.0, 2.0) + r2.xy;
     r2.x = r1.z * -r1.z + 1.0;
     r2.x = r1.w * -r1.w + r2.x;
     r3.w = max(r2.x, 0.0);
-    r2.x = rsqrt(r3.w);
-    r2.x = 1.0 / r2.x;
+    r2.x = sqrt(r3.w);
     r2.yzw = r1.www * v5;
     r2.yzw = v4 * r1.zzz + r2.yzw;
     r2.xyz = r4.xyz * r2.xxx + r2.yzw;
@@ -154,14 +154,12 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r1.z = dot(r3.xyz, r4.xyz);
     r1.z = r1.z + r1.z;
     r2.xyz = r4.xyz * -r1.zzz + r3.xyz;
-    r13.xy = float2(0.5, 0.5) + vPos;
     r13.z = v0.y;
     r13.w = v3.y;
     r7 = (-r1.xxxx >= 0 ? r7 : r13);
     r13.xy = v3.xz;
     r13.zw = v6;
     r8 = (-r1.xxxx >= 0 ? r8 : r13);
-    r4.w = 1.0;
     r4 = (-r1.xxxx >= 0 ? r9 : r4);
     r0 = (-r1.xxxx >= 0 ? r10 : r0);
     r3.xyz = (-r1.xxx >= 0 ? r11.xyz : r3.xyz);
@@ -202,8 +200,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r11 = r11 * CBAmbient__packed9.xxxx;
     r0.x = dot(r11.xyz, float3(0.298912, 0.58661, 0.114478));
     r1.x = max(CBAmbient__packed1.w, r0.x);
-    r0.x = 1.0 / r1.x;
-    r0.x = r0.x * r11.w;
+    r0.x = r11.w / r1.x;
     r0.y = r0.z * sLightParamDL0.__packed0.w;
     r1.x = r0.w * sLightParamDL0.__packed1.w;
     r2.w = max(r0.y, r1.x);
@@ -277,8 +274,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r0.x = exp2(r0.x);
     r0.x = r0.x * CBAppReflect__packed0.y;
     r2 = texCUBE(SSEnvMap__tEnvMap, r2.xyz);
-    r0.y = 1.0 / r2.w;
-    r0.yzw = r0.yyy * r2.xyz;
+    r0.yzw = r2.xyz / r2.w;
     r0.yzw = r0.yzw * CBMaterial__packed1.xyz;
     r2.z = 1.0;
     r1.x = CBAmbient__packed1.x * -r1.x + r2.z;
@@ -405,11 +401,6 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     clip(r1.xyzw);
     r1.w = saturate(r0.w * r9.z + CBDissolve__packed0.z);
     r0.xyz = r0.xyz * CBHDRFactor__packed0.xxx;
-    r0.x = rsqrt(r0.x);
-    r0.y = rsqrt(r0.y);
-    r0.z = rsqrt(r0.z);
-    r1.x = 1.0 / r0.x;
-    r1.y = 1.0 / r0.y;
-    r1.z = 1.0 / r0.z;
+    r1.xyz = sqrt(r0.xyz);
     oC0 = r1;
 }

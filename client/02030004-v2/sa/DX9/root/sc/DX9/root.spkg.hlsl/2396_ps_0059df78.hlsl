@@ -16,10 +16,10 @@ void main(in float4 v0 : TEXCOORD0, in float2 v1 : TEXCOORD1, out float4 oC0 : C
     r1 = r0.xzxz + float4(-0.482353, -0.482353, -0.482353, -0.482353);
     r0.xz = saturate(r1.xw * float2(1.402, 1.772) + r0.ww);
     r2.x = pow(r0.x, 2.2);
-    r0.x = r1.y * -0.34414 + r0.w;
-    r0.x = saturate(r1.z * -0.71414 + r0.x);
-    r2.y = pow(r0.x, 2.2);
     r2.z = pow(r0.z, 2.2);
+    r0.x = r0.w - r1.y * 0.34414;
+    r0.x = saturate(r0.x - r1.z * 0.71414);
+    r2.y = pow(r0.x, 2.2);
     r2.w = r0.y;
     r0 = r2 * v0;
     r1 = fGUIColorScale;
@@ -27,11 +27,6 @@ void main(in float4 v0 : TEXCOORD0, in float2 v1 : TEXCOORD1, out float4 oC0 : C
     r1.x = -r0.w + CBROPTest__packed0.x;
     r1 = (r1.xxxx >= 0 ? float4(-1.0, -1.0, -1.0, -1.0) : float4(-0.0, -0.0, -0.0, -0.0));
     clip(r1.xyzw);
-    r0.x = rsqrt(r0.x);
-    r0.y = rsqrt(r0.y);
-    r0.z = rsqrt(r0.z);
-    oC0.x = 1.0 / r0.x;
-    oC0.y = 1.0 / r0.y;
-    oC0.z = 1.0 / r0.z;
+    oC0.xyz = sqrt(r0.xyz);
     oC0.w = r0.w;
 }

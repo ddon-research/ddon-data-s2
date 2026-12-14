@@ -25,7 +25,7 @@ void main(in float4 v0 : POSITION0, out float4 o0 : POSITION0, out float4 o1 : T
     o3.xy = min(r0.xy, CBFilter__packed0.zw);
     o0.x = -fScreenHalfPixelOffset.x + v0.x;
     o0.y = fScreenHalfPixelOffset.y + v0.y;
-    o0.zw = float2(0.0, 1.0);
     o3.zw = float2(0.0, 0.0);
+    o0.zw = float2(0.0, 1.0);
     o4 = float4(1.0, 0.0, 0.0, 0.0);
 }

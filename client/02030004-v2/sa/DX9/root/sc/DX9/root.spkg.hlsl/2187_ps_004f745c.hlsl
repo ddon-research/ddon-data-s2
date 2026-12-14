@@ -95,6 +95,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r1.x = -r1.x + 1.0;
     r3.x = max(r1.w, 0.0);
     r1.yzw = r3.xxx * r5.xyz;
+    r3.xw = float2(1.0, 2.0);
     r1.yzw = (-r0.www >= 0 ? r1.yzw : float3(0.0, 0.0, 0.0));
     r1.yzw = r2.xyz + r1.yzw;
     r1.yzw = r1.yzw * CBMaterial__packed0.xyz;
@@ -102,7 +103,6 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r2.x = r1.x * r1.x;
     r2.x = r2.x * r2.x;
     r1.x = r1.x * r2.x;
-    r3.xw = float2(1.0, 2.0);
     r2.x = lerp(Globals__packed9.x, r3.x, r1.x);
     r1.x = r3.w + -sLightParam0.__packed2.w;
     r3.xyz = r1.xxx * r4.xyz;
@@ -123,10 +123,5 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r2.xyz = r2.xxx * r2.yzw;
     r0.xyz = r0.xyz * r1.yzw + r2.xyz;
     r0.xyz = r0.xyz * CBHDRFactor__packed0.xxx;
-    r0.x = rsqrt(r0.x);
-    oC0.x = 1.0 / r0.x;
-    r0.x = rsqrt(r0.y);
-    r0.y = rsqrt(r0.z);
-    oC0.z = 1.0 / r0.y;
-    oC0.y = 1.0 / r0.x;
+    oC0.xyz = sqrt(r0.xyz);
 }

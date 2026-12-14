@@ -27,6 +27,7 @@ void main(in float4 v0 : POSITION0, out float4 o0 : POSITION0, out float4 o1 : T
     r0.x = min(r0.x, r1.x);
     r0.xy = max(r0.xy, float2(-0.01, 0.0));
     r0.y = -r0.x + r0.y;
+    o1.w = 0.0;
     r0.y = max(r0.y, 1e-6);
     r0.y = 1.0 / r0.y;
     r1 = fViewProjI[0] * v0.xxxx;
@@ -57,11 +58,8 @@ void main(in float4 v0 : POSITION0, out float4 o0 : POSITION0, out float4 o1 : T
     r0 = r1 + fViewProjI[3];
     r0.w = 1.0 / r0.w;
     r0.xyz = r0.xyz * r0.www + -CBViewProjection__packed4.xyz;
-    r0.w = dot(r0.xyz, r0.xyz);
-    r0.w = rsqrt(r0.w);
-    o1.xyz = r0.www * r0.xyz;
+    o1.xyz = normalize(r0.xyz);
     o0.x = -fScreenHalfPixelOffset.x + v0.x;
     o0.zw = float2(1.0, 1.0);
-    o1.w = 0.0;
     o2 = v0.xyxx * float4(0.5, -0.5, 0.0, 0.0) + float4(0.5, 0.5, 0.0, 0.0);
 }

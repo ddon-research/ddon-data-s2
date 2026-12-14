@@ -39,8 +39,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r0.x = dot(-CBViewProjection__packed5.xyz, r1.xyz);
     r0.x = r0.x + -fPrimModelAlpha.x;
     r0.y = -fPrimModelAlpha.x + fPrimModelAlpha.y;
-    r0.y = 1.0 / r0.y;
-    r0.x = saturate(r0.y * r0.x);
+    r0.x = saturate(r0.x / r0.y);
     r0.y = r0.x * -2.0 + 3.0;
     r0.x = r0.x * r0.x;
     r0.x = r0.x * r0.y;
@@ -52,8 +51,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r0.y = r0.y * fGlobalTransparency;
     r0.x = r0.y * r0.x + -fPrimLvCorrValue.x;
     r0.y = -fPrimLvCorrValue.x + fPrimLvCorrValue.y;
-    r0.y = 1.0 / r0.y;
-    oC0.w = saturate(r0.y * r0.x);
+    oC0.w = saturate(r0.x / r0.y);
     r0.x = dot(v6, r1.xyz);
     r0.x = r0.x + r0.x;
     r0.xyz = r1.xyz * -r0.xxx + v6;
@@ -67,12 +65,12 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r1.x = v1.y + v1.x;
     r1.x = r1.x + v1.z;
     r1.x = r1.x * v2.w;
+    r1.y = 1.0;
     r1.x = r1.x * 0.33333334;
     r0.xyz = r0.xyz * r1.xxx;
     r1.x = r0.w * r0.w;
     r1.x = r1.x * r1.x;
     r0.w = r0.w * r1.x;
-    r1.y = 1.0;
     r2.w = lerp(Globals__packed9.x, r1.y, r0.w);
     r0.xyz = r0.xyz * r2.www;
     r1.xzw = CBMaterial__packed0.xyz * v1.xyz;
@@ -95,10 +93,5 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r1.xyz = lerp(r2.xyz, CBFog__packed2.xyz, r3.xxx);
     r0.xyz = r0.xyz * r3.yzw + r1.xyz;
     r0.xyz = r0.xyz * CBHDRFactor__packed0.xxx;
-    r0.x = rsqrt(r0.x);
-    oC0.x = 1.0 / r0.x;
-    r0.x = rsqrt(r0.y);
-    r0.y = rsqrt(r0.z);
-    oC0.z = 1.0 / r0.y;
-    oC0.y = 1.0 / r0.x;
+    oC0.xyz = sqrt(r0.xyz);
 }

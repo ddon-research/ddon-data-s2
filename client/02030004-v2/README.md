@@ -128,17 +128,18 @@ repository (`cargo build --release`).
 
 ### Shaders
 
+Refreshed on 2026-12-14 with explorer `efd00646` (and Windows Kits `10.0.22621.0/x64/fxc.exe`):
+
 | Input | Programs | Decompiled to HLSL | fxc compiles back instruction-identical |
 | --- | --- | --- | --- |
-| `root.spkg` | 3,104 (1,692 vs, 1,412 ps) | 3,104 | 140 (2,964 differ, most in `def` constants' operands) |
-| `launcher.spkg` | 36 (12 vs, 24 ps) | 36 | 13 (23 differ) |
+| `root.spkg` | 3,104 (1,692 vs, 1,412 ps) | 3,104 | 280 (2,824 differ, 0 compile failures) |
+| `launcher.spkg` | 36 (12 vs, 24 ps) | 36 | 23 (13 differ, 0 compile failures) |
 
 `DDOShaderPackage.mfx`: 1,815 functions written as HLSL in both dialects, 0 refused; 496 pass
-stages give 300 distinct programs, 0 refused; fxc compiles 144 of the 300 (the rest fail on
-semantics the effect names that shader model 3 refuses, such as `ScreenPosition` and
-`UV_Primary`; fxc's messages stay with the run logs), 15 instruction-identical to a package program.
-"Differs" is the explorer's own compare of the recompiled program with the original; it is not a
-refusal, the HLSL is written either way.
+stages give 300 distinct programs, 0 refused; fxc compiles all 300 of the 300, with 24
+instruction-identical to a `root.spkg` program (9 package programs). "Differs" is the explorer's
+own compare of the recompiled program with the original; it is not a refusal, the HLSL is written
+either way.
 
 ## Commands
 

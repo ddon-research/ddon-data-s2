@@ -46,8 +46,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r1.z = dot(r1, r2);
     r0.w = 1.0 / r0.z;
     r0.w = r1.z * r0.w + fProj[2].z;
-    r0.w = 1.0 / r0.w;
-    o3.z = r0.w * fProj[3].z;
+    o3.z = fProj[3].z / r0.w;
     o4.xy = fPrimInvTextureSize.xy * v2.xy;
     r0.w = 128.0 + v4.w;
     r0.w = r0.w * CBPrimitiveEx__packed1.x;
@@ -55,8 +54,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     o2.w = 1.0 / r0.w;
     r2.xyz = -CBViewProjection__packed4.xyz + v0.xyz;
     r0.w = dot(r2.xyz, r2.xyz);
-    r0.w = rsqrt(r0.w);
-    r0.w = 1.0 / r0.w;
+    r0.w = sqrt(r0.w);
     r1.x = lerp(r0.w, r0.z, CBFog__packed5.x);
     r0.w = r1.x + -CBFog__packed1.z;
     r0.w = saturate(r0.w * CBFog__packed1.w);
@@ -65,8 +63,8 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r1.x = saturate(r1.x * CBFog__packed1.y);
     r1.x = r1.x * CBFog__packed2.w;
     r0.w = max(r0.w, r1.x);
-    r0.w = -r0.w + 1.0;
     r1.x = 32768.0 + v3.y;
+    r0.w = -r0.w + 1.0;
     r1.x = r1.x * 0.00390625;
     r2.xyz = r1.xxx * v1.xyz;
     r2.w = v1.w;

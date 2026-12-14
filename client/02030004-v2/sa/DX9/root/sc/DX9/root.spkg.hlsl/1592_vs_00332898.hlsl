@@ -23,8 +23,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r3.xyz = r1.xyz * r2.yzx;
     r1.xyz = r1.zxy * r2.zxy + -r3.xyz;
     r1.w = dot(r2.xyz, r2.xyz);
-    r1.w = rsqrt(r1.w);
-    r1.w = 1.0 / r1.w;
+    r1.w = sqrt(r1.w);
     r2.xyz = normalize(r1.xyz).xyz;
     r1.x = 0.03125 * v4.x;
     r1.xyz = r2.xyz * r1.xxx + v0.xyz;
@@ -64,6 +63,6 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     o0.y = fScreenHalfPixelOffset.y * r0.w + r0.z;
     o0.w = r0.w;
     o1.w = v1.w;
-    o2.w = 0.0;
     o4 = v2.xyxx * float4(0.00390625, 0.00390625, 0.0, 0.0) + float4(127.99609, 127.99609, 0.0, 0.0);
+    o2.w = 0.0;
 }

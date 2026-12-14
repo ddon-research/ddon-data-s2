@@ -38,13 +38,13 @@ void main(in float3 v0 : TEXCOORD0, in float3 v1 : TEXCOORD1, in float3 v2 : TEX
             r4.x = 1.0 / r1.y;
             r4.y = 1.0 / r1.z;
             r0.yz = saturate(r0.yz * r4.xy);
+            r3.w = 0.0;
+            r2.w = 0.0;
             r1.yz = r0.yz * float2(-2.0, -2.0) + float2(3.0, 3.0);
             r0.yz = r0.yz * r0.yz;
             r0.yz = r0.yz * r1.yz;
             r0.y = (r1.x >= 0 ? r0.z : r0.y);
-            r3.w = 0.0;
             r1 = tex2Dlod(SSShadowVariance__tShadowMapCombine, r3.xyww);
-            r2.w = 0.0;
             r4 = tex2Dlod(SSShadowVariance__tShadowMapCombine, r2.xzww);
             r1.xz = r1.xy;
             r1.yw = r4.xy;

@@ -32,11 +32,6 @@ void main(in float4 v0 : TEXCOORD0, in float4 v1 : TEXCOORD1, in float4 v2 : TEX
     r0.y = r1.w * -r2.x + CBROPTest__packed0.x;
     r2 = (r0.yyyy >= 0 ? float4(-1.0, -1.0, -1.0, -1.0) : float4(-0.0, -0.0, -0.0, -0.0));
     clip(r2.xyzw);
-    r0.y = rsqrt(r1.x);
-    r0.z = rsqrt(r1.y);
-    r0.w = rsqrt(r1.z);
-    oC0.x = 1.0 / r0.y;
-    oC0.y = 1.0 / r0.z;
-    oC0.z = 1.0 / r0.w;
+    oC0.xyz = sqrt(r1.xyz);
     oC0.w = r0.x;
 }

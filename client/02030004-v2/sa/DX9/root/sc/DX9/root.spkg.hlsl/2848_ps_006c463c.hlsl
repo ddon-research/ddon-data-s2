@@ -33,8 +33,7 @@ void main(in float2 v0 : TEXCOORD0, out float4 oC0 : COLOR0)
     r0.yz = (r0.ww >= 0 ? r0.yz : r2.zw);
     r0.yz = r0.yz + -v0;
     r0.y = dot(r0.yz, r0.yz) + 0.0;
-    r0.y = rsqrt(r0.y);
-    r0.y = 1.0 / r0.y;
+    r0.y = sqrt(r0.y);
     r0.x = r0.x * r0.y;
     r1 = tex2D(SSBorderLinear__tBaseMap, v0);
     r0.yzw = r1.xyz * r1.xyz;
@@ -53,10 +52,5 @@ void main(in float2 v0 : TEXCOORD0, out float4 oC0 : COLOR0)
     r1.x = max(r0.w, 0.01);
     r0.xyz = r0.xyz * r1.xxx;
     oC0.w = r1.x;
-    r0.x = rsqrt(r0.x);
-    oC0.x = 1.0 / r0.x;
-    r0.x = rsqrt(r0.y);
-    r0.y = rsqrt(r0.z);
-    oC0.z = 1.0 / r0.y;
-    oC0.y = 1.0 / r0.x;
+    oC0.xyz = sqrt(r0.xyz);
 }

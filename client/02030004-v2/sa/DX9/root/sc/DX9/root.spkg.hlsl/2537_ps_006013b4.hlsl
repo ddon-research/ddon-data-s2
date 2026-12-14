@@ -27,8 +27,7 @@ void main(in float4 v0 : TEXCOORD0, in float3 v1 : TEXCOORD1, in float3 v2 : TEX
     r0.y = dot(fPrimLvCorrColorConst, r1.xyz);
     r0.y = r0.y + -fPrimLvCorrValue.x;
     r0.z = -fPrimLvCorrValue.x + fPrimLvCorrValue.y;
-    r0.z = 1.0 / r0.z;
-    r0.y = saturate(r0.z * r0.y);
+    r0.y = saturate(r0.y / r0.z);
     r0.y = -r0.y + 1.0;
     r0.y = r0.y * fPrimLvCorrValue.z;
     r0.y = r0.y * 5.77078;

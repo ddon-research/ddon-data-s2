@@ -15,8 +15,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float3 v2 : TEXCOO
     float4 r0;
     float4 r1;
     float4 r2;
-    r0.x = 1.0 / v0.y;
-    r0.w = r0.x * v0.x;
+    r0.w = v0.x / v0.y;
     r0.xyz = v2;
     r1.yz = float2(0.5, 0.5) + vPos;
     r1.x = v1.w;
@@ -92,7 +91,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float3 v2 : TEXCOO
     r2 = r1.yyyy * float4(1.0, 1.0, 1.0, 1.0);
     clip(r2.xyzw);
     r1.x = r1.x + CBDissolve__packed0.z;
-    r1.y = r1.x + -0.0;
+    r1.y = r1.x - 0.0;
     r1.x = (r1.y >= 0 ? r1.x : 0.0);
     r1.y = r1.x + -1.0;
     r1.x = (r1.y >= 0 ? 1.0 : r1.x);
@@ -118,8 +117,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float3 v2 : TEXCOO
     r0.xyz = -r0.xyz;
     r0.xyz = r0.xyz + CBShadowLight__packed0.xyz;
     r0.x = dot(r0.xyz, r0.xyz);
-    r0.x = rsqrt(r0.x);
-    r0.x = 1.0 / r0.x;
+    r0.x = sqrt(r0.x);
     r0.x = r0.x * CBShadowLight__packed0.w;
     r0.y = r0.w * CBShadowLight__packed2.x;
     r0.x = r0.x * CBShadowLight__packed2.y;

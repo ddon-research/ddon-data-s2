@@ -13,9 +13,9 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : BINOR
     r0 = fWorld[0].yyyy * v5;
     r0 = fWorld[0].xxxx * v4 + r0;
     r0 = fWorld[0].zzzz * v6 + r0;
+    r2.xyz = v1.xyz * float3(2.0, 2.0, 2.0) + float3(-1.0, -1.0, -1.0);
     r1.yw = float2(-1.0, -0.0);
     r0 = fWorld[0].wwww * -r1.wwwy + r0;
-    r2.xyz = v1.xyz * float3(2.0, 2.0, 2.0) + float3(-1.0, -1.0, -1.0);
     r3.x = dot(r0.xyz, r2.xyz);
     r4 = fWorld[1].yyyy * v5;
     r4 = fWorld[1].xxxx * v4 + r4;
@@ -27,18 +27,16 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : BINOR
     r5 = fWorld[2].zzzz * v6 + r5;
     r1 = fWorld[2].wwww * -r1.wwwy + r5;
     r3.z = dot(r1.xyz, r2.xyz);
-    r2.x = dot(r3.xyz, r3.xyz);
-    r2.x = rsqrt(r2.x);
-    o3.xyz = r2.xxx * r3.xyz;
+    o3.xyz = normalize(r3.xyz);
     r2.xyz = float3(1.001, 1.001, 1.001) + -v3.xyz;
-    r2.x = 1.0 / r2.x;
-    r2.x = r2.x * v3.x;
+    r2.x = v3.x / r2.x;
     r3.x = log2(r2.x);
     r2.x = 1.0 / r2.y;
     r2.y = 1.0 / r2.z;
     r2.xy = r2.xy * v3.yz;
     r3.z = log2(r2.y);
     r3.y = log2(r2.x);
+    o4.w = 0.0;
     r2.xyz = r3.xyz * float3(2.2, 2.2, 2.2);
     r3.x = exp2(r2.x);
     r3.y = exp2(r2.y);
@@ -59,6 +57,5 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : BINOR
     o0.zw = r0.zw;
     o1 = r0.zw;
     o3.w = v1.w;
-    o4.w = 0.0;
     o5 = v2.xyxy;
 }

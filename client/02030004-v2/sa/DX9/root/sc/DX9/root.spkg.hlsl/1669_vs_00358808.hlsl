@@ -44,8 +44,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r1.w = r0.x * v1.w;
     r2.xyz = -CBViewProjection__packed4.xyz + v0.xyz;
     r0.x = dot(r2.xyz, r2.xyz);
-    r0.x = rsqrt(r0.x);
-    r0.x = 1.0 / r0.x;
+    r0.x = sqrt(r0.x);
     r2.x = lerp(r0.x, r0.w, CBFog__packed5.x);
     r0.x = r2.x + -CBFog__packed1.z;
     r0.x = saturate(r0.x * CBFog__packed1.w);
@@ -54,8 +53,8 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r2.x = saturate(r2.x * CBFog__packed1.y);
     r2.x = r2.x * CBFog__packed2.w;
     r0.x = max(r0.x, r2.x);
-    r0.x = -r0.x + 1.0;
     r2.x = 32768.0 + v3.y;
+    r0.x = -r0.x + 1.0;
     r2.x = r2.x * 0.00390625;
     r1.xyz = r2.xxx * v1.xyz;
     o1 = r0.xxxx * r1;

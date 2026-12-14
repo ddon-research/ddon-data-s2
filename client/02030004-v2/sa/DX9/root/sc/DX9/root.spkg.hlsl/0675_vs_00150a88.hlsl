@@ -31,11 +31,11 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     float4 r13;
     float4 r14;
     float4 r15;
-    r0.xy = v4.zz * float2(1.0, 0.0) + float2(-128.0, 4.0);
-    r0.zw = float2(-128.0, -128.0) + v4.xy;
     r1.xyz = float3(32768.0, 32768.0, 32768.0) + v3.zwy;
+    r0.zw = float2(-128.0, -128.0) + v4.xy;
     r1.xz = r1.xz * float2(0.00390625, 0.00390625);
     r1.y = r1.y * 0.00024414065 + 0.5;
+    r0.xy = v4.zz * float2(1.0, 0.0) + float2(-128.0, 4.0);
     r1.y = frac(r1.y);
     r1.y = r1.y * 6.2831855 + -3.1415927;
     r2.x = cos(r1.y);
@@ -44,6 +44,10 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     o1.xyz = r1.zzz * v1.xyz;
     r0.xy = r0.xy * r0.zw;
     r0.yz = r2.yx * r0.yy;
+    r6.z = 0.0;
+    o2.w = 0.0;
+    o4.zw = float2(0.0, 0.0);
+    r3.w = 1.0;
     r0.x = r0.x * 0.25;
     r0.z = r0.x * r2.y + r0.z;
     r0.x = r0.x * r2.x + -r0.y;
@@ -64,15 +68,12 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r4.y = fViewProj[1].w;
     r4.z = fViewProj[2].w;
     r4.w = fViewProj[3].w;
-    r3.w = 1.0;
     r1.w = dot(r3, r4);
-    r1.w = 1.0 / r1.w;
-    r2 = r1.wwww * r2;
+    r2 = r2 / r1.w;
     o0.z = dot(r3, r2);
     r2.xyz = -CBViewProjection__packed4.xyz + v0.xyz;
     r1.w = dot(r2.xyz, r2.xyz);
-    r1.w = rsqrt(r1.w);
-    r1.w = 1.0 / r1.w;
+    r1.w = sqrt(r1.w);
     r2.x = lerp(r1.w, r1.z, CBFog__packed5.x);
     r1.w = r2.x + -CBFog__packed1.z;
     r1.w = saturate(r1.w * CBFog__packed1.w);
@@ -132,7 +133,6 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r5.xy = min(r2.zw, r0.yw);
     r0.yw = max(r2.xy, r3.zw);
     r6.xy = min(r2.zw, r0.yw);
-    r6.z = 0.0;
     r5.zw = r6.zy;
     r7 = tex2Dlod(SSPrimOcclusionMap__tPrimDepthMap, r5.xwzz);
     r0.y = dot(r7.xyz, float3(1.0, 0.003921569, 1.53787e-5));
@@ -169,13 +169,13 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r11.yw = r9.zw;
     r14 = tex2Dlod(SSPrimOcclusionMap__tPrimDepthMap, r11.xyzz);
     r15 = tex2Dlod(SSPrimOcclusionMap__tPrimDepthMap, r11.xwzz);
+    r11.xz = r7.zy * float2(1.0, 0.0);
+    r9.xz = r7.wy * float2(1.0, 0.0);
     r0.w = dot(r15.xyz, float3(1.0, 0.003921569, 1.53787e-5));
     r0.w = (float)(r0.z < r0.w);
     r1.w = dot(r14.xyz, float3(1.0, 0.003921569, 1.53787e-5));
     r1.w = (float)(r0.z < r1.w);
     r0.y = r0.y + r1.w;
-    r11.xz = r7.zy * float2(1.0, 0.0);
-    r9.xz = r7.wy * float2(1.0, 0.0);
     r7 = tex2Dlod(SSPrimOcclusionMap__tPrimDepthMap, r11.xyzz);
     r11 = tex2Dlod(SSPrimOcclusionMap__tPrimDepthMap, r11.xwzz);
     r1.w = dot(r11.xyz, float3(1.0, 0.003921569, 1.53787e-5));
@@ -284,6 +284,4 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     o0.x = fScreenHalfPixelOffset.x * -r0.x + r1.x;
     o0.y = fScreenHalfPixelOffset.y * r0.x + r1.y;
     o0.w = r0.x;
-    o2.w = 0.0;
-    o4.zw = float2(0.0, 0.0);
 }

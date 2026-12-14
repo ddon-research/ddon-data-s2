@@ -12,9 +12,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : BINOR
     r1.x = dot(fWorld[0].xyz, r0.xyz);
     r1.y = dot(fWorld[1].xyz, r0.xyz);
     r1.z = dot(fWorld[2].xyz, r0.xyz);
-    r0.x = dot(r1.xyz, r1.xyz);
-    r0.x = rsqrt(r0.x);
-    o3.xyz = r0.xxx * r1.xyz;
+    o3.xyz = normalize(r1.xyz);
     r0.xyz = v2.xyx * float3(1.0, 1.0, 0.0) + float3(0.0, 0.0, 1.0);
     o8.x = dot(r0.xyz, fUVTransform[0].xyw);
     o8.y = dot(r0.xyz, fUVTransform[1].xyw);
@@ -23,9 +21,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : BINOR
     r1.y = dot(fWorld[1], r0);
     r1.z = dot(fWorld[2], r0);
     r0.xyz = r1.xyz + -CBViewProjection__packed4.xyz;
-    r0.w = dot(r0.xyz, r0.xyz);
-    r0.w = rsqrt(r0.w);
-    o7.xyz = r0.www * r0.xyz;
+    o7.xyz = normalize(r0.xyz);
     r0 = r1.yyyy * fViewProj[1];
     o4.xyz = r1.xyz;
     r0 = r1.xxxx * fViewProj[0] + r0;
@@ -37,9 +33,9 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : BINOR
     o1 = r0.zw;
     o2 = float4(0.0, 0.0, 0.0, 1.0);
     o3.w = v1.w;
-    o4.w = 0.0;
     o5 = float4(0.0, 1.0, 0.0, 0.0);
     o6 = float4(1.0, 0.0, 0.0, 0.0);
+    o4.w = 0.0;
     o7.w = 0.0;
     o8.zw = v2.xy;
 }

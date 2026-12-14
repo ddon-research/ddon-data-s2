@@ -21,10 +21,10 @@ void main(in float4 v0 : TEXCOORD0, in float2 v1 : TEXCOORD1, out float4 oC0 : C
     r1 = r0.xzxz + float4(-0.482353, -0.482353, -0.482353, -0.482353);
     r0.xz = saturate(r1.xw * float2(1.402, 1.772) + r0.ww);
     r2.x = pow(r0.x, 2.2);
-    r0.x = r1.y * -0.34414 + r0.w;
-    r0.x = saturate(r1.z * -0.71414 + r0.x);
-    r2.y = pow(r0.x, 2.2);
     r2.z = pow(r0.z, 2.2);
+    r0.x = r0.w - r1.y * 0.34414;
+    r0.x = saturate(r0.x - r1.z * 0.71414);
+    r2.y = pow(r0.x, 2.2);
     r2.w = r0.y;
     r0 = r2 * v0;
     r1 = fGUIColorScale;

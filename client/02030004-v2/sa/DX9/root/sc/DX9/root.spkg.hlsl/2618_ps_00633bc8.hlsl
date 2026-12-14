@@ -64,7 +64,7 @@ void main(in float3 v0 : TEXCOORD0, in float2 vPos : VPOS, out float4 oC0 : COLO
     r0.x = dot(r0.xy, float2(1.0, 0.003921569)) + 0.0;
     r0.x = r0.x * CBViewProjection__packed6.x;
     r0.x = exp2(r0.x);
-    r0.x = r0.x + -1.0;
+    r0.x = r0.x - 1.0;
     r2.x = r0.x + -CBLightVolume__packed0.y;
     r2.yzw = -r0.xxx + CBLightVolume__packed0.zzz;
     clip(r2.xyzw);
@@ -94,11 +94,14 @@ void main(in float3 v0 : TEXCOORD0, in float2 vPos : VPOS, out float4 oC0 : COLO
         r6.xyz = r3.xxx * sShadowReceiveParam.fShadowProjectFar[0].xyz + r6.xyz;
         r6.xyz = r3.zzz * sShadowReceiveParam.fShadowProjectFar[2].xyz + r6.xyz;
         r6.xyz = r6.xyz + sShadowReceiveParam.fShadowProjectFar[3].xyz;
+        r4.w = 0.0;
+        r15.zw = float2(0.0, 0.0);
+        r5.w = 0.0;
         r0.zw = r4.xy * float2(1.0, 3.0) + float2(-0.5, -0.5);
-        r7.xy = r5.xy * float2(1.0, 3.0) + float2(-0.5, -1.5);
-        r7.zw = r6.xy * float2(1.0, 3.0) + float2(-0.5, -2.5);
         r8.xy = abs(r0.zw) + float2(-0.4975, -0.4975);
         r8.xy = (r8.xy >= 0 ? float2(0.0, 0.0) : float2(1.0, 1.0));
+        r7.xy = r5.xy * float2(1.0, 3.0) + float2(-0.5, -1.5);
+        r7.zw = r6.xy * float2(1.0, 3.0) + float2(-0.5, -2.5);
         r1.w = r8.y * r8.x;
         r8.xy = abs(r7.xy) + float2(-0.4975, -0.4975);
         r8.xy = (r8.xy >= 0 ? float2(0.0, 0.0) : float2(1.0, 1.0));
@@ -120,7 +123,6 @@ void main(in float3 v0 : TEXCOORD0, in float2 vPos : VPOS, out float4 oC0 : COLO
         r10 = r7.xyxy * float4(0.0, -1.0, 0.0, 1.0) + r4.xyxy;
         r11 = r10.xyxx * float4(1.0, 1.0, 0.0, 0.0);
         r11 = tex2Dlod(SSShadowDepth__tShadowMapCombine, r11);
-        r4.w = 0.0;
         r12 = tex2Dlod(SSShadowDepth__tShadowMapCombine, r4.xyww);
         r10 = r10.zwxx * float4(1.0, 1.0, 0.0, 0.0);
         r10 = tex2Dlod(SSShadowDepth__tShadowMapCombine, r10);
@@ -130,7 +132,6 @@ void main(in float3 v0 : TEXCOORD0, in float2 vPos : VPOS, out float4 oC0 : COLO
         r13 = r13.zwxx * float4(1.0, 1.0, 0.0, 0.0);
         r13 = tex2Dlod(SSShadowDepth__tShadowMapCombine, r13);
         r15.xy = r4.xy + __tShadowMapCombine__invsize.xy;
-        r15.zw = float2(0.0, 0.0);
         r15 = tex2Dlod(SSShadowDepth__tShadowMapCombine, r15);
         r6.y = r9.x;
         r6.z = r8.x;
@@ -156,6 +157,7 @@ void main(in float3 v0 : TEXCOORD0, in float2 vPos : VPOS, out float4 oC0 : COLO
         r4.xy = r5.xy + -__tShadowMapCombine__invsize.xy;
         r4.zw = float2(0.0, 0.0);
         r4 = tex2Dlod(SSShadowDepth__tShadowMapCombine, r4);
+        r13.zw = float2(0.0, 0.0);
         r6 = r7.xyxy * float4(-1.0, 0.0, -1.0, 1.0) + r5.xyxy;
         r8 = r6.xyxx * float4(1.0, 1.0, 0.0, 0.0);
         r8 = tex2Dlod(SSShadowDepth__tShadowMapCombine, r8);
@@ -164,7 +166,6 @@ void main(in float3 v0 : TEXCOORD0, in float2 vPos : VPOS, out float4 oC0 : COLO
         r9 = r7.xyxy * float4(0.0, -1.0, 0.0, 1.0) + r5.xyxy;
         r10 = r9.xyxx * float4(1.0, 1.0, 0.0, 0.0);
         r10 = tex2Dlod(SSShadowDepth__tShadowMapCombine, r10);
-        r5.w = 0.0;
         r11 = tex2Dlod(SSShadowDepth__tShadowMapCombine, r5.xyww);
         r9 = r9.zwxx * float4(1.0, 1.0, 0.0, 0.0);
         r9 = tex2Dlod(SSShadowDepth__tShadowMapCombine, r9);
@@ -174,7 +175,6 @@ void main(in float3 v0 : TEXCOORD0, in float2 vPos : VPOS, out float4 oC0 : COLO
         r7 = r7.zwxx * float4(1.0, 1.0, 0.0, 0.0);
         r7 = tex2Dlod(SSShadowDepth__tShadowMapCombine, r7);
         r13.xy = r5.xy + __tShadowMapCombine__invsize.xy;
-        r13.zw = float2(0.0, 0.0);
         r13 = tex2Dlod(SSShadowDepth__tShadowMapCombine, r13);
         r4.y = r8.x;
         r4.z = r6.x;
@@ -199,7 +199,7 @@ void main(in float3 v0 : TEXCOORD0, in float2 vPos : VPOS, out float4 oC0 : COLO
         r2.w = r4.x * r5.y + r2.w;
         r2.w = r2.w * 0.25;
         r4.x = max(r0.z, r0.w);
-        r0.z = saturate(r4.x * -16.080402 + 8.0);
+        r0.z = saturate(8.0 - r4.x * 16.080402);
         r0.w = r1.w * 0.25 + -r2.w;
         r0.z = r0.z * r0.w + r2.w;
     } else {
@@ -209,16 +209,16 @@ void main(in float3 v0 : TEXCOORD0, in float2 vPos : VPOS, out float4 oC0 : COLO
     r4.x = dot(sLightParam0.fLightRangeMat[0], r3);
     r4.y = dot(sLightParam0.fLightRangeMat[1], r3);
     r4.z = dot(sLightParam0.fLightRangeMat[2], r3);
-    r4.xyz = abs(r4.xyz) + float3(-1.0, -1.0, -1.0);
+    r4.xyz = abs(r4.xyz) - float3(1.0, 1.0, 1.0);
     r4.xyz = (r4.xyz >= 0 ? float3(1.0, 1.0, 1.0) : float3(0.0, 0.0, 0.0));
     r0.w = dot(r4.xyz, r4.xyz);
     [branch] if (-r0.w >= 0.0) {
-        r1.z = r1.z * 11.54156;
         r1.xy = r1.xy * float2(4.0, 4.0) + float2(-2.0, -2.0);
+        r6.y = 1.0;
         r1.w = dot(r1.xy, r1.xy) + 0.0;
-        r4.xy = r1.ww * float2(-0.25, -0.5) + float2(1.0, 1.0);
-        r1.w = rsqrt(r4.x);
-        r1.w = 1.0 / r1.w;
+        r4.xy = float2(1.0, 1.0) - r1.ww * float2(0.25, 0.5);
+        r1.z = r1.z * 11.54156;
+        r1.w = sqrt(r4.x);
         r1.xy = r1.ww * r1.xy;
         r4.xzw = r1.yyy * fViewI[1].xyz;
         r1.xyw = r1.xxx * fViewI[0].xyz + r4.xzw;
@@ -234,6 +234,7 @@ void main(in float3 v0 : TEXCOORD0, in float2 vPos : VPOS, out float4 oC0 : COLO
         r1.w = r0.x * -2.0 + 3.0;
         r0.x = r0.x * r0.x;
         r0.x = r0.x * r1.w;
+        r1.w = -2.0;
         r0.x = (r1.z >= 0 ? r0.x : 0.0);
         r0.x = r0.x * r0.z;
         r5.x = CBLightVolume__packed0.x;
@@ -252,13 +253,11 @@ void main(in float3 v0 : TEXCOORD0, in float2 vPos : VPOS, out float4 oC0 : COLO
         r1.z = saturate(r1.z * sLightParam0.fAttenuation.w);
         r2.w = pow(r1.z, sLightParam0.fAttenuation2.x);
         r1.z = r0.x * sLightParam0.__packed1.w;
-        r6.y = 1.0;
         r0.x = r0.x * -sLightParam0.__packed1.w + r6.y;
         r0.x = (r1.z >= 0 ? r0.x : 1.0);
         r0.z = r0.z * r2.w;
         r0.x = r0.x * r0.z;
         r5.xyz = r0.xxx * r5.xyz;
-        r1.w = -2.0;
         r0.x = -r1.w + -sLightParam0.__packed2.w;
         r6.xyz = r0.xxx * r5.xyz;
         r5.xyz = r5.xyz * sLightParam0.__packed2.www;

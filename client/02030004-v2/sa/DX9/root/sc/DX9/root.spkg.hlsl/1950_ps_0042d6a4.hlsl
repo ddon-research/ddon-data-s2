@@ -36,9 +36,9 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r2 = r0.xxxx + float4(1.0, 1.0, 1.0, 1.0);
     clip(r2.xyzw);
     r0.x = -fPrimLvCorrValue.x + fPrimLvCorrValue.y;
-    r0.x = 1.0 / r0.x;
-    r0.x = saturate(r0.x * r0.y);
+    r0.x = saturate(r0.y / r0.x);
     r0.x = r0.x * fPrimLvCorrValue.z;
+    r2.y = 1.0;
     r0.x = r0.x * -5.77078;
     r0.x = exp2(r0.x);
     oC0.w = -r0.x + 1.0;
@@ -56,7 +56,6 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r0.w = saturate(r0.w * CBFog__packed1.w);
     r0.w = r0.w * CBFog__packed0.w;
     r1.w = r0.w * CBFog__packed4.y;
-    r2.y = 1.0;
     r0.w = r0.w * -CBFog__packed4.y + r2.y;
     r2.xzw = r1.www * CBFog__packed0.xyz;
     r1.w = -CBFog__packed1.x + v3.y;
@@ -68,10 +67,5 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r3.yzw = min(r1.xyz, float3(1.0, 1.0, 1.0));
     r1.xyz = lerp(r2.xzw, CBFog__packed2.xyz, r3.xxx);
     r0.xyz = r0.xyz * r3.yzw + r1.xyz;
-    r0.x = rsqrt(r0.x);
-    oC0.x = 1.0 / r0.x;
-    r0.x = rsqrt(r0.y);
-    r0.y = rsqrt(r0.z);
-    oC0.z = 1.0 / r0.y;
-    oC0.y = 1.0 / r0.x;
+    oC0.xyz = sqrt(r0.xyz);
 }

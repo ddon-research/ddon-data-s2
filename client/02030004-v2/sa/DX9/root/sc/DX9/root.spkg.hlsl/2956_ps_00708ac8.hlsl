@@ -41,12 +41,11 @@ void main(in float3 v0 : TEXCOORD0, in float2 vPos : VPOS, out float4 oC0 : COLO
     r0.z = -r0.z + 0.5;
     r2 = (r0.zzzz >= 0 ? float4(-1.0, -1.0, -1.0, -1.0) : float4(-0.0, -0.0, -0.0, -0.0));
     clip(r2.xyzw);
-    r0.w = r1.z * 11.54156;
     r1.xy = r1.xy * float2(4.0, 4.0) + float2(-2.0, -2.0);
+    r0.w = r1.z * 11.54156;
     r1.z = dot(r1.xy, r1.xy) + 0.0;
-    r1.zw = r1.zz * float2(-0.25, -0.5) + float2(1.0, 1.0);
-    r1.z = rsqrt(r1.z);
-    r1.z = 1.0 / r1.z;
+    r1.zw = float2(1.0, 1.0) - r1.zz * float2(0.25, 0.5);
+    r1.z = sqrt(r1.z);
     r1.xy = r1.zz * r1.xy;
     r2.xyz = r1.yyy * fViewI[1].xyz;
     r1.xyz = r1.xxx * fViewI[0].xyz + r2.xyz;
@@ -54,8 +53,7 @@ void main(in float3 v0 : TEXCOORD0, in float2 vPos : VPOS, out float4 oC0 : COLO
     r2.xyz = normalize(r1.xyz).xyz;
     r0.w = exp2(r0.w);
     r1.x = dot(CBViewProjection__packed5.xyz, v0);
-    r1.x = 1.0 / r1.x;
-    r1.xyz = r1.xxx * v0;
+    r1.xyz = v0 / r1.x;
     r3 = tex2D(SSPoint__tDSFBuffer, r0.xy);
     r0.x = dot(r3.xy, float2(1.0, 0.003921569)) + 0.0;
     r0.x = r0.x * CBViewProjection__packed6.x;

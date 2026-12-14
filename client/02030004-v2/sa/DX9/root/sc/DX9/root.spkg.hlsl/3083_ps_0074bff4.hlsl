@@ -18,8 +18,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float2 v2 : TEXCOO
     r0.y = r1.x + fProj[2].z;
     r0.y = 1.0 / r0.y;
     r0.y = fProj[3].z * r0.y + -v0.y;
-    r0.z = 1.0 / CBMaterial__packed1.w;
-    r0.y = r0.z * abs(r0.y);
+    r0.y = abs(r0.y) / CBMaterial__packed1.w;
     r1.x = min(r0.y, 1.0);
     r0.x = r0.x * r1.x;
     r0.y = r0.x * CBMaterial__packed0.w;
@@ -36,8 +35,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float2 v2 : TEXCOO
     clip(r1.xyzw);
     r0.z = CBDissolve__packed0.z;
     r0.x = saturate(r0.y * fGlobalTransparency + r0.z);
-    r0.y = 1.0 / v0.y;
-    r0.y = r0.y * v0.x;
+    r0.y = v0.x / v0.y;
     r1 = r0.xxxx + -CBShadowCast__packed0.zzzz;
     clip(r1.xyzw);
     r0.x = ddx(r0.y);

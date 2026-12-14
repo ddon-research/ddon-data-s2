@@ -40,8 +40,7 @@ void main(in float3 v0 : TEXCOORD0, in float3 v1 : TEXCOORD1, in float3 v2 : TEX
     r0.z = r0.x * -r0.x + 1.0;
     r0.z = r0.y * -r0.y + r0.z;
     r1.x = max(r0.z, 0.0);
-    r0.z = rsqrt(r1.x);
-    r0.z = 1.0 / r0.z;
+    r0.z = sqrt(r1.x);
     r1.xyz = r0.yyy * v3;
     r0.xyw = v2 * r0.xxx + r1.xyz;
     r1.xyz = (vFace.xxx >= 0 ? -v0 : v0);

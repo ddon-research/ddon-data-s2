@@ -19,9 +19,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : BINORMAL0, in float4 v2 : TEX
     float4 r5;
     float4 r6;
     [branch] if (v3.z < -7000.0) {
-        r0.x = 32768.0 * v0.w;
-        r0.y = frac(r0.x);
-        r0.x = -r0.y + r0.x;
+        r0.x = floor(32768.0 * v0.w);
         r0.x = r0.x * CBSkinning__packed0.x + CBSkinning__packed0.y;
         r1.zw = float2(1.0, 0.0);
         r0.yzw = r1.zww * CBSkinning__packed0.zzz;
@@ -29,9 +27,9 @@ void main(in float4 v0 : POSITION0, in float4 v1 : BINORMAL0, in float4 v2 : TEX
         r1.xy = __tMatrixMap__invsize.xy * r1.zw + r0.xy;
         r1.zw = float2(0.0, 0.0);
         r1 = tex2Dlod(SSPoint__tMatrixMap, r1);
+        r0.zw = float2(0.0, 0.0);
         r3.xy = float2(2.0, 0.0);
         r0.xy = __tMatrixMap__invsize.xy * r3.xy + r0.xy;
-        r0.zw = float2(0.0, 0.0);
         r0 = tex2Dlod(SSPoint__tMatrixMap, r0);
         r3 = v0.xyzx * float4(1.0, 1.0, 1.0, 0.0) + float4(0.0, 0.0, 0.0, 1.0);
         r2.x = dot(r2, r3);
@@ -40,9 +38,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : BINORMAL0, in float4 v2 : TEX
     } else {
         r0.yz = float2(2000.0, 2000.0) + v2.xz;
         r0.w = 1.0 / CBLatticeDeform__packed3.y;
-        r1.yz = r0.ww * r0.yz;
-        r2.yz = frac(r1.yz);
-        r1.yz = r1.yz + -r2.yz;
+        r1.yz = floor(r0.ww * r0.yz);
         r0.yz = CBLatticeDeform__packed3.yy * -r1.yz + r0.yz;
         r0.yz = r0.yz + float2(0.25, 0.25);
         r3.xy = r0.ww * r0.yz;
@@ -53,16 +49,15 @@ void main(in float4 v0 : POSITION0, in float4 v1 : BINORMAL0, in float4 v2 : TEX
         r5 = tex2Dlod(SSPoint__tWcVtfPos, r3.xzww);
         r4.zw = r3.yw;
         r3 = tex2Dlod(SSPoint__tWcVtfPos, r4.zyww);
+        r3.w = 1.0;
+        r4.zw = float2(0.0, 0.0);
         r0.y = 2000.0 + v3.x;
-        r0.z = r0.w * r0.y;
-        r1.z = frac(r0.z);
-        r0.z = r0.z + -r1.z;
+        r0.z = floor(r0.w * r0.y);
         r0.y = CBLatticeDeform__packed3.y * -r0.z + r0.y;
         r0.y = r0.y + 0.25;
         r4.x = r0.w * r0.y;
         r0.y = r0.z + 0.25;
         r4.y = r1.y * r0.y;
-        r4.zw = float2(0.0, 0.0);
         r4 = tex2Dlod(SSPoint__tWcVtfPos, r4);
         r0.yzw = -r5.zxy + r4.zxy;
         r1.yzw = -r5.yzx + r3.yzx;
@@ -80,7 +75,6 @@ void main(in float4 v0 : POSITION0, in float4 v1 : BINORMAL0, in float4 v2 : TEX
         r2.yzw = r5.xyz * v2.yyy + r2.yzw;
         r2.yzw = r4.xyz * v3.yyy + r2.yzw;
         r3.xyz = r0.yzw * r1.yyy + r2.yzw;
-        r3.w = 1.0;
         r2.x = dot(fSbNullWorldMatrix[0], r3);
         r1.x = dot(fSbNullWorldMatrix[1], r3);
         r0.x = dot(fSbNullWorldMatrix[2], r3);

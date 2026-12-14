@@ -99,8 +99,8 @@ void main(out float4 oC0 : COLOR0)
     r14 = tex2Dlod(SSPrimOcclusionMap__tPrimDepthMap, r11.xwzz);
     r1.x = dot(r14.xyz, float3(1.0, 0.003921569, 1.53787e-5));
     r1.x = r2.z * r1.y + -r1.x;
-    r1.x = (r1.x >= 0 ? 0.0 : 1.0);
     r2.w = dot(r13.xyz, float3(1.0, 0.003921569, 1.53787e-5));
+    r1.x = (r1.x >= 0 ? 0.0 : 1.0);
     r2.w = r2.z * r1.y + -r2.w;
     r2.w = (r2.w >= 0 ? 0.0 : 1.0);
     r0.y = r0.y + r2.w;
@@ -110,8 +110,8 @@ void main(out float4 oC0 : COLOR0)
     r11 = tex2Dlod(SSPrimOcclusionMap__tPrimDepthMap, r11.xwzz);
     r2.w = dot(r11.xyz, float3(1.0, 0.003921569, 1.53787e-5));
     r2.w = r2.z * r1.y + -r2.w;
-    r2.w = (r2.w >= 0 ? 0.0 : 1.0);
     r3.z = dot(r6.xyz, float3(1.0, 0.003921569, 1.53787e-5));
+    r2.w = (r2.w >= 0 ? 0.0 : 1.0);
     r3.z = r2.z * r1.y + -r3.z;
     r3.z = (r3.z >= 0 ? 0.0 : 1.0);
     r0.y = r0.y + r3.z;
@@ -211,8 +211,8 @@ void main(out float4 oC0 : COLOR0)
     r3 = tex2Dlod(SSPrimOcclusionMap__tPrimDepthMap, r3);
     r0.w = dot(r3.xyz, float3(1.0, 0.003921569, 1.53787e-5));
     r0.w = r2.z * r1.y + -r0.w;
-    r0.w = (r0.w >= 0 ? 0.0 : 1.0);
     r1.x = dot(r4.xyz, float3(1.0, 0.003921569, 1.53787e-5));
+    r0.w = (r0.w >= 0 ? 0.0 : 1.0);
     r1.x = r2.z * r1.y + -r1.x;
     r1.x = (r1.x >= 0 ? 0.0 : 1.0);
     r0.x = r0.x + r1.x;

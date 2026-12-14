@@ -26,8 +26,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r2.x = fPrimLvCorrValue.x;
     r0.x = r0.x * fGlobalTransparency + -r2.x;
     r0.y = -fPrimLvCorrValue.x + fPrimLvCorrValue.y;
-    r0.y = 1.0 / r0.y;
-    r0.x = saturate(r0.y * r0.x);
+    r0.x = saturate(r0.x / r0.y);
     r0.x = r0.x * fPrimLvCorrValue.z;
     r0.x = r0.x * -5.77078;
     r0.x = exp2(r0.x);
@@ -53,10 +52,5 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r0.xyz = lerp(r2.xyw, CBFog__packed2.xyz, r3.xxx);
     r0.xyz = r1.xyz * r3.yzw + r0.xyz;
     r0.xyz = r0.xyz * CBHDRFactor__packed0.xxx;
-    r0.x = rsqrt(r0.x);
-    oC0.x = 1.0 / r0.x;
-    r0.x = rsqrt(r0.y);
-    r0.y = rsqrt(r0.z);
-    oC0.z = 1.0 / r0.y;
-    oC0.y = 1.0 / r0.x;
+    oC0.xyz = sqrt(r0.xyz);
 }

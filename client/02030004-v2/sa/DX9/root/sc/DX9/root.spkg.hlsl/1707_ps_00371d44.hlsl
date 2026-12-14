@@ -41,6 +41,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r0.y = log2(r1.y);
     r0.z = log2(r1.z);
     r0.w = log2(r1.w);
+    r2.w = 1.0;
     r1 = min(-r0, float4(8.0, 8.0, 8.0, 8.0));
     r0 = tex2D(SSNormalMap__tNormalMap, v7);
     r0.xy = r0.wy + float2(-0.49803922, -0.49803922);
@@ -56,7 +57,6 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r0.xyw = v4 * r0.xxx + r3.xyz;
     r0.xyz = r2.xyz * r0.zzz + r0.xyw;
     r2.xyz = normalize(r0.xyz).xyz;
-    r2.w = 1.0;
     r0.x = dot(fSHCoef[0], r2);
     r0.y = dot(fSHCoef[1], r2);
     r0.z = dot(fSHCoef[2], r2);
@@ -74,10 +74,10 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r1 = r1 * CBAmbient__packed9.xxxx;
     r0.xyz = r0.xyz * CBMaterial__packed0.xyz;
     r0.xyz = r0.xyz * v2.www;
+    r2.z = 1.0;
     r0.w = dot(r1.xyz, float3(0.298912, 0.58661, 0.114478));
     r2.y = max(CBAmbient__packed1.w, r0.w);
-    r0.w = 1.0 / r2.y;
-    r0.w = r0.w * r1.w;
+    r0.w = r1.w / r2.y;
     r1.xyz = r0.www * r1.xyz;
     r1.xyz = r1.xyz * Globals__packed10.xyz;
     r3 = tex2D(SSSpecularMap__tSpecularMap, v7);
@@ -86,7 +86,6 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r0.w = r2.x * r2.x;
     r0.w = r0.w * r0.w;
     r0.w = r0.w * r2.x;
-    r2.z = 1.0;
     r1.w = lerp(Globals__packed9.x, r2.z, r0.w);
     r1.xyz = r1.www * r1.xyz;
     r3 = tex2D(SSAlbedoMap__tAlbedoMap, v7);
@@ -109,10 +108,5 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r2.xyz = min(r0.xyz, float3(1.0, 1.0, 1.0));
     r0.xyz = r1.xyz * r2.xyz + r3.xyz;
     r0.xyz = r0.xyz * CBHDRFactor__packed0.xxx;
-    r0.x = rsqrt(r0.x);
-    oC0.x = 1.0 / r0.x;
-    r0.x = rsqrt(r0.y);
-    r0.y = rsqrt(r0.z);
-    oC0.z = 1.0 / r0.y;
-    oC0.y = 1.0 / r0.x;
+    oC0.xyz = sqrt(r0.xyz);
 }

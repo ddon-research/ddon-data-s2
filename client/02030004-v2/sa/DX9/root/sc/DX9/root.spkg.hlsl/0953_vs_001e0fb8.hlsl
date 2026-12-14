@@ -34,6 +34,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : BINOR
     r0.w = fViewProj[3].w;
     r1.xyz = v0.xyz;
     r1.xyz = fViewI[2].xyz * -v2.xxx + r1.xyz;
+    r6.z = 0.0;
     r1.w = 1.0;
     r0.x = dot(r1, r0);
     r0.x = 1.0 / r0.x;
@@ -85,7 +86,6 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : BINOR
     r1.xy = min(r5.zw, r1.xy);
     r3.zw = max(r3.xy, r5.xy);
     r6.xy = min(r5.zw, r3.zw);
-    r6.z = 0.0;
     r1.zw = r6.zy;
     r7 = tex2Dlod(SSPrimOcclusionMap__tPrimDepthMap, r1.xwzz);
     r0.x = dot(r7.xyz, float3(1.0, 0.003921569, 1.53787e-5));
@@ -227,8 +227,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : BINOR
     r0.x = r0.x * 0.04;
     r1.xyz = -CBViewProjection__packed4.xyz + v0.xyz;
     r1.x = dot(r1.xyz, r1.xyz);
-    r1.x = rsqrt(r1.x);
-    r1.x = 1.0 / r1.x;
+    r1.x = sqrt(r1.x);
     r2.x = lerp(r1.x, r0.w, CBFog__packed5.x);
     r1.x = r2.x + -CBFog__packed1.z;
     r1.x = saturate(r1.x * CBFog__packed1.w);

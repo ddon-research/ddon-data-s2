@@ -63,8 +63,8 @@ void main(in float v0 : TEXCOORD0, out float4 oC0 : COLOR0)
     r0.x = r0.x + r1.y;
     r0.x = 1.0 / r0.x;
     r3.x = -r1.y + r1.z;
-    r0.x = r3.x * -r0.x + 1.0;
     r4 = float4(0.0, 1.0, 6.0, 5.0);
+    r0.x = r3.x * -r0.x + 1.0;
     r5 = fHermiteParam[5].yyyy * r4.xyxx + r4.xxxz;
     r5 = (r0.wwww >= 0 ? float4(0.0, 0.0, 0.0, 0.0) : r5);
     r6.xzw = fHermiteParam[7].xyx * r4.yyx + r4.xxw;
@@ -92,16 +92,15 @@ void main(in float v0 : TEXCOORD0, out float4 oC0 : COLOR0)
     r0.w = -r0.y + r0.z;
     r0.x = (-r2.w >= 0 ? r0.w : r0.x);
     r1.x = r0.y + r0.y;
-    r1.x = r0.z * -2.0 + r1.x;
+    r1.x = r1.x - r0.z * 2.0;
     r1.x = r0.x + r1.x;
     r1.w = -r1.z + r2.x;
-    r1.w = 1.0 / r1.w;
-    r1.w = r1.w * r3.x;
+    r1.w = r3.x / r1.w;
     r2.x = 1.0 / r3.x;
     r3.x = lerp(r0.z, r2.z, r1.w);
     r1.w = -r0.y + r3.x;
     r1.w = r1.w * 0.5;
-    r1.z = r1.z + -1.0;
+    r1.z = r1.z - 1.0;
     r1.y = -r1.y + v0;
     r1.y = r2.x * r1.y;
     r0.w = (-abs(r1.z) >= 0 ? r0.w : r1.w);
@@ -119,12 +118,8 @@ void main(in float v0 : TEXCOORD0, out float4 oC0 : COLOR0)
     oC0.w = r0.x;
     r0.xyz = r0.yyy * fColorCorrectGamma;
     r0.x = exp2(r0.x);
-    r0.x = rsqrt(r0.x);
-    oC0.x = 1.0 / r0.x;
+    oC0.x = sqrt(r0.x);
     r0.x = exp2(r0.y);
     r0.y = exp2(r0.z);
-    r0.y = rsqrt(r0.y);
-    oC0.z = 1.0 / r0.y;
-    r0.x = rsqrt(r0.x);
-    oC0.y = 1.0 / r0.x;
+    oC0.yz = sqrt(r0.xy);
 }

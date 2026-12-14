@@ -5,8 +5,7 @@ void main(in float2 vPos : VPOS, out float4 oC0 : COLOR0)
     float4 r0;
     float4 r1;
     r0.xy = float2(0.5, 0.5) + vPos;
-    r0.zw = frac(r0.xy);
-    r0.xy = -r0.zw + r0.xy;
+    r0.xy = floor(r0.xy);
     r0.zw = r0.xy * float2(0.5, 0.5);
     r0.zw = frac(abs(r0.zw));
     r0.xy = (r0.xy >= 0 ? r0.zw : -r0.zw);

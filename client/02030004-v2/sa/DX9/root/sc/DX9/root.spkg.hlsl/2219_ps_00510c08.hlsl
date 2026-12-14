@@ -125,12 +125,12 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r8 = tex2D(SSNormalMap__tNormalBurnMap, v6.xy);
     r8.xy = r8.wy + float2(-0.49803922, -0.49803922);
     r8.xy = r8.xy + r8.xy;
+    r8.w = 1.0;
     r7.xz = r7.xz * float2(2.0, 2.0) + -r8.xy;
     r7.xz = r3.ww * r7.xz + r8.xy;
     r4.w = r7.x * -r7.x + 1.0;
     r4.w = r7.z * -r7.z + r4.w;
-    r4.w = rsqrt(r4.w);
-    r4.w = 1.0 / r4.w;
+    r4.w = sqrt(r4.w);
     r8.xyz = r7.zzz * v5;
     r7.xzw = v4 * r7.xxx + r8.xyz;
     r3.xyz = r3.xyz * r4.www + r7.xzw;
@@ -162,18 +162,17 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r10.y = log2(r9.y);
     r10.z = log2(r9.z);
     r10.w = log2(r9.w);
+    r6.x = 2.0;
     r9 = min(-r10, float4(8.0, 8.0, 8.0, 8.0));
     r9 = r9 * CBAmbient__packed9.xxxx;
     r1.x = dot(r9.xyz, float3(0.298912, 0.58661, 0.114478));
     r4.w = max(CBAmbient__packed1.w, r1.x);
-    r1.x = 1.0 / r4.w;
-    r1.x = r1.x * r9.w;
+    r1.x = r9.w / r4.w;
     r1.y = r6.z * sLightParamDL0.__packed0.w;
     r1.z = r6.w * sLightParamDL0.__packed1.w;
     r4.w = max(r1.y, r1.z);
     r1.y = -r4.w + 1.0;
     r7.xzw = r1.yyy * sLightParamDL0.__packed2.xyz;
-    r6.x = 2.0;
     r1.y = r6.x + -sLightParamDL0.__packed2.w;
     r10.xyz = r1.yyy * r7.xzw;
     r7.xzw = r7.xzw * sLightParamDL0.__packed2.www;
@@ -233,7 +232,6 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r11.xyz = lerp(r9.xyz, r10.xyz, Globals__packed6.www);
     r9 = tex2D(SSThinMap__tThinMap, v6.zw);
     r9.xyz = r9.yyy * Globals__packed6.xyz;
-    r8.w = 1.0;
     r10.x = dot(fSHCoef[0], r8);
     r10.y = dot(fSHCoef[1], r8);
     r10.z = dot(fSHCoef[2], r8);
@@ -262,8 +260,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r1.w = exp2(r1.w);
     r1.w = r1.w * CBAppReflect__packed0.y;
     r6 = texCUBE(SSEnvMap__tEnvMap, r3.xyz);
-    r3.x = 1.0 / r6.w;
-    r3.xyz = r3.xxx * r6.xyz;
+    r3.xyz = r6.xyz / r6.w;
     r3.xyz = r3.xyz * CBMaterial__packed1.xyz;
     r3.w = -r3.w * CBAmbient__packed1.x;
     r1.w = r1.w * 7.0 + r3.w;
@@ -343,11 +340,6 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r1.z = CBDissolve__packed0.z;
     r1.w = saturate(r2.x * fGlobalTransparency + r1.z);
     r0.xyz = r0.xyz * CBHDRFactor__packed0.xxx;
-    r0.x = rsqrt(r0.x);
-    r0.y = rsqrt(r0.y);
-    r0.z = rsqrt(r0.z);
-    r1.x = 1.0 / r0.x;
-    r1.y = 1.0 / r0.y;
-    r1.z = 1.0 / r0.z;
+    r1.xyz = sqrt(r0.xyz);
     oC0 = r1;
 }

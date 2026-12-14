@@ -23,26 +23,27 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     float4 r7;
     float4 r8;
     float4 r9;
+    r3.xzw = float3(2.0, 1.0, 0.0);
     r0.xyz = v4.xyx * float3(1.0, 1.0, 0.0) + float3(0.0, 0.0, 1.0);
     o4.x = dot(r0.xyz, fUVTransform[0].xyw);
     o4.y = dot(r0.xyz, fUVTransform[1].xyw);
+    o2 = float4(0.0, 0.0, 0.0, 1.0);
     r0.zw = float2(0.0, 0.0);
     r1.y = CBSkinning__packed0.z;
     r2 = v3 * CBSkinning__packed0.xxxx + CBSkinning__packed0.yyyy;
     r1.xzw = r2.yxx * float3(1.0, 0.0, 0.0);
-    r3.xzw = float3(2.0, 1.0, 0.0);
     r0.xy = __tMatrixMap__invsize.xy * r3.zw + r1.xy;
     r0 = tex2Dlod(SSPoint__tMatrixMap, r0);
     r0 = r0 * v4.zzzz;
-    r4.zw = float2(0.0, 0.0);
     r5.xzw = r2.xxx * float3(1.0, 0.0, 0.0);
+    r6.xzw = r2.zxx * float3(1.0, 0.0, 0.0);
+    r2.xzw = r2.wxx * float3(1.0, 0.0, 0.0);
+    r4.zw = float2(0.0, 0.0);
     r5.y = CBSkinning__packed0.z;
     r4.xy = __tMatrixMap__invsize.xy * r3.zw + r5.xy;
     r4 = tex2Dlod(SSPoint__tMatrixMap, r4);
     r0 = r4 * v0.wwww + r0;
     r4.zw = float2(0.0, 0.0);
-    r6.xzw = r2.zxx * float3(1.0, 0.0, 0.0);
-    r2.xzw = r2.wxx * float3(1.0, 0.0, 0.0);
     r6.y = CBSkinning__packed0.z;
     r4.xy = __tMatrixMap__invsize.xy * r3.zw + r6.xy;
     r4 = tex2Dlod(SSPoint__tMatrixMap, r4);
@@ -99,6 +100,8 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r3.x = CBVertexDisplacement2__packed0.x + v5.w;
     r3.x = frac(r3.x);
     r3.x = r3.x * CBVertexDisplacement2__packed0.z;
+    r5.w = 0.0;
+    o3.w = 0.0;
     r3.yzw = float3(0.125, 0.0, 3.0);
     r3.xy = __tVtxDisplacement__invsize.xy * r3.zw + r3.xy;
     r3.zw = float2(1.0, 0.0);
@@ -108,7 +111,6 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r3.y = frac(r3.y);
     r5.x = r3.y * CBVertexDisplacement__packed0.z;
     r5.yz = float2(0.125, 1.0);
-    r5.w = 0.0;
     r5 = tex2Dlod(SSClampLinear__tVtxDisplacement, r5);
     r3.x = r5.x * CBVertexDisplacement__packed0.y + r3.x;
     r5 = v0.xyzx * float4(1.0, 1.0, 1.0, 0.0) + float4(0.0, 0.0, 0.0, 1.0);
@@ -126,7 +128,5 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     o0.z = r0.z + CBROPTest__packed0.z;
     o0.w = r0.w;
     o1 = r0.zw;
-    o2 = float4(0.0, 0.0, 0.0, 1.0);
-    o3.w = 0.0;
     o4.zw = v5.zw;
 }

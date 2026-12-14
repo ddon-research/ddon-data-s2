@@ -26,11 +26,10 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
         r2.y = dot(fWorld[1], r0);
         r2.z = dot(fWorld[2], r0);
     } else {
+        r6.w = 1.0;
         r0.xy = float2(2000.0, 2000.0) + v3.xz;
         r0.z = 1.0 / CBLatticeDeform__packed3.y;
-        r3.xy = r0.zz * r0.xy;
-        r3.zw = frac(r3.xy);
-        r3.xy = -r3.zw + r3.xy;
+        r3.xy = floor(r0.zz * r0.xy);
         r0.xy = CBLatticeDeform__packed3.yy * -r3.xy + r0.xy;
         r0.xy = r0.xy + float2(0.25, 0.25);
         r4.xy = r0.zz * r0.xy;
@@ -41,16 +40,14 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
         r5 = tex2Dlod(SSPoint__tWcVtfPos, r4.xzww);
         r3.zw = r4.yw;
         r3 = tex2Dlod(SSPoint__tWcVtfPos, r3.zyww);
+        r4.zw = float2(0.0, 0.0);
         r0.x = 2000.0 + v4.x;
-        r0.y = r0.z * r0.x;
-        r1.w = frac(r0.y);
-        r0.y = r0.y + -r1.w;
+        r0.y = floor(r0.z * r0.x);
         r0.x = CBLatticeDeform__packed3.y * -r0.y + r0.x;
         r0.x = r0.x + 0.25;
         r4.x = r0.z * r0.x;
         r0.x = r0.y + 0.25;
         r4.y = r0.w * r0.x;
-        r4.zw = float2(0.0, 0.0);
         r0 = tex2Dlod(SSPoint__tWcVtfPos, r4);
         r4.xyz = -r5.zxy + r0.zxy;
         r6.xyz = -r5.yzx + r3.yzx;
@@ -76,7 +73,6 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
         r3.xyz = r5.xyz * v4.www + r3.xyz;
         r0.xyz = r0.xyz * v5.www + r3.xyz;
         r0.xyz = r4.xyz * r1.www + r0.xyz;
-        r6.w = 1.0;
         r2.x = dot(fSbNullWorldMatrix[0], r6);
         r2.y = dot(fSbNullWorldMatrix[1], r6);
         r2.z = dot(fSbNullWorldMatrix[2], r6);
@@ -95,9 +91,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r0 = r2.xxxx * fViewProj[0] + r0;
     r0 = r2.zzzz * fViewProj[2] + r0;
     r0 = r0 + fViewProj[3];
-    r1.w = dot(r1.xyz, r1.xyz);
-    r1.w = rsqrt(r1.w);
-    o3.xyz = r1.www * r1.xyz;
+    o3.xyz = normalize(r1.xyz);
     r1.xyz = v2.xyx * float3(1.0, 1.0, 0.0) + float3(0.0, 0.0, 1.0);
     o5.x = dot(r1.xyz, fUVTransform[0].xyw);
     o5.y = dot(r1.xyz, fUVTransform[1].xyw);

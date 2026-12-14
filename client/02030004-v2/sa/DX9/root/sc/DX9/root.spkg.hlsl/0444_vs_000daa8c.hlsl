@@ -19,10 +19,10 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     float4 r2;
     float4 r3;
     r0.x = -fDepthBlend.x + fDepthBlend.y;
-    r0.x = max(r0.x, 0.0);
-    r0.x = 1.0 / r0.x;
     r1 = float4(32768.0, 32768.0, 32768.0, 32768.0) + v2;
     r0.y = r1.w * 0.00024414065 + 0.5;
+    r0.x = max(r0.x, 0.0);
+    r0.x = 1.0 / r0.x;
     r0.y = frac(r0.y);
     r0.y = r0.y * 6.2831855 + -3.1415927;
     r2.x = cos(r0.y);
@@ -48,6 +48,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r0.y = r0.y + -fDepthBlend.x;
     r0.x = saturate(r0.x * r0.y);
     r3.w = r0.x * v1.w;
+    o2.zw = float2(0.0, 0.0);
     r0.x = (float)(r3.w < 1e-6);
     r2 = r1.yyyy * fViewProj[1];
     r2 = r1.xxxx * fViewProj[0] + r2;
@@ -59,20 +60,19 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r0.y = saturate(r0.y * CBFog__packed1.y);
     r0.y = r0.y * CBFog__packed2.w;
     r0.z = dot(r1.xzw, r1.xzw);
-    r0.z = rsqrt(r0.z);
-    r0.z = 1.0 / r0.z;
+    r0.z = sqrt(r0.z);
     r1.x = lerp(r0.z, r0.x, CBFog__packed5.x);
     r0.z = r1.x + -CBFog__packed1.z;
     r0.z = saturate(r0.z * CBFog__packed1.w);
     r0.z = r0.z * CBFog__packed0.w;
     r0.y = max(r0.y, r0.z);
+    r1.z = 0.5;
     r0.y = -r0.y + 1.0;
     o1 = r0.yyyy * r3;
     r0.z = CBGPUParticleTex__packed1.z;
     r1.xy = r0.zz * CBGPUParticleTex__packed0.zw;
     r0.yz = float2(1.0, 1.0) + v3.xy;
     r3.x = r1.x * r0.y;
-    r1.z = 0.5;
     r3.z = r0.z * -r1.z + 1.0;
     r0.yz = r1.zy * r3.xz;
     r1.x = 1.0 / CBGPUParticleTex__packed1.w;
@@ -82,13 +82,11 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r2.w = lerp(-r1.x, r1.x, r1.y);
     r1.x = r2.w * CBGPUParticleTex__packed1.w;
     r1.x = CBGPUParticleTex__packed1.z * r1.x + CBGPUParticleTex__packed1.x;
-    r1.z = frac(r0.w);
-    r0.w = r0.w + -r1.z;
+    r0.w = floor(r0.w);
     r1.y = CBGPUParticleTex__packed1.z * r0.w + CBGPUParticleTex__packed1.y;
     o2.xy = r1.xy * CBGPUParticleTex__packed0.zw + r0.yz;
     o0.x = fScreenHalfPixelOffset.x * -r0.x + r2.x;
     o0.y = fScreenHalfPixelOffset.y * r0.x + r2.y;
     o0.z = r2.z;
     o0.w = r0.x;
-    o2.zw = float2(0.0, 0.0);
 }

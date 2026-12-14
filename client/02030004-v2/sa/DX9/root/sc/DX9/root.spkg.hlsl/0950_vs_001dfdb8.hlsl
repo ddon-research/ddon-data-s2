@@ -13,6 +13,8 @@ void main(in float4 v0 : POSITION0, out float4 o0 : POSITION0, out float4 o1 : T
     r0.xy = max(r0.xy, CBFilter__packed0.xy);
     o1.xy = min(r0.xy, CBFilter__packed0.zw);
     r0.zw = CBRadialBlurFilter__packed0.zw;
+    o0.zw = float2(0.0, 1.0);
+    o5.yzw = float3(0.0, 0.0, 0.0);
     r1 = r0.wwww * float4(0.14285715, 0.2857143, 0.42857143, 0.5714286) + r0.zzzz;
     r2 = lerp(CBRadialBlurFilter__packed0.xyxy, v0.zwzw, r1.xxyy);
     r3 = lerp(CBRadialBlurFilter__packed0.xyxy, v0.zwzw, r1.zzww);
@@ -32,8 +34,6 @@ void main(in float4 v0 : POSITION0, out float4 o0 : POSITION0, out float4 o1 : T
     o4 = min(r0.zwxy, CBFilter__packed0.zwzw);
     o0.x = -fScreenHalfPixelOffset.x + v0.x;
     o0.y = fScreenHalfPixelOffset.y + v0.y;
-    o0.zw = float2(0.0, 1.0);
     r0 = tex2Dlod(SSPoint__tOcclusionMap, float4(0.0, 0.0, 0.0, 0.0));
     o5.x = r0.x;
-    o5.yzw = float3(0.0, 0.0, 0.0);
 }

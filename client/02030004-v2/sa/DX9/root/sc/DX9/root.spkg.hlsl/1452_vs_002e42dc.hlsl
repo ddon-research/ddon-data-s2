@@ -38,8 +38,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     o1.xyz = r0.xxx * v1.xyz;
     r1.xyz = -CBViewProjection__packed4.xyz + v0.xyz;
     r0.x = dot(r1.xyz, r1.xyz);
-    r0.x = rsqrt(r0.x);
-    r0.x = 1.0 / r0.x;
+    r0.x = sqrt(r0.x);
     r1.x = lerp(r0.x, r0.w, CBFog__packed5.x);
     r0.x = r1.x + -CBFog__packed1.z;
     r0.x = saturate(r0.x * CBFog__packed1.w);
@@ -56,15 +55,18 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     o2.xyz = r2.xyz * r1.yyy + r1.xzw;
     o3.xyz = r0.xxx * r1.yyy;
     r1.xyz = float3(-128.0, -128.0, -128.0) + v5.zxy;
-    r1.xyz = r1.xyz * float3(0.007843138, 0.007843138, 0.007843138);
     r2 = float4(-128.0, -128.0, -128.0, -128.0) + v4;
+    r1.xyz = r1.xyz * float3(0.007843138, 0.007843138, 0.007843138);
     r2.xyz = r2.xyz * float3(0.007843138, 0.007843138, 0.007843138);
+    o4 = v5.xyzx * float4(0.007843138, 0.007843138, 0.007843138, 0.0) + float4(-1.0039216, -1.0039216, -1.0039216, 0.0);
     r0.x = (float)(0.0 < r2.w);
     r3.xyz = normalize(r2.xyz).xyz;
     r2.xyz = r1.xyz * r3.yzx;
     r1.xyz = r1.zxy * r3.zxy + -r2.xyz;
     r2.xyz = normalize(r1.xyz).xyz;
     r1.xyz = r0.xxx * r2.xyz;
+    o2.w = 0.0;
+    o6.w = 0.0;
     o5.xyz = r1.xyz * float3(-2.0, -2.0, -2.0) + r2.xyz;
     r1.xyz = CBViewProjection__packed4.xyz + -v0.xyz;
     r2.xyz = normalize(r1.xyz).xyz;
@@ -77,9 +79,6 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     o0.y = fScreenHalfPixelOffset.y * r0.w + r0.z;
     o0.w = r0.w;
     o1.w = v1.w;
-    o2.w = 0.0;
-    o4 = v5.xyzx * float4(0.007843138, 0.007843138, 0.007843138, 0.0) + float4(-1.0039216, -1.0039216, -1.0039216, 0.0);
-    o6.w = 0.0;
     o7 = float4(1.0, 1.0, 1.0, 0.0) * v0.xyzx;
     o8 = float4(0.00024414063, 0.00024414063, 0.0, 0.0) * v2.xyxx;
 }

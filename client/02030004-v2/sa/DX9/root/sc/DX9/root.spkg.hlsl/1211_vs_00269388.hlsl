@@ -15,9 +15,10 @@ void main(in float4 v0 : POSITION0, in float4 v1 : BINORMAL0, out float4 o0 : PO
     float4 r5;
     float4 r6;
     float4 r7;
+    r2.xyz = float3(1.0, 0.0, 2.0);
+    o2 = float4(0.0, 0.0, 0.0, 1.0);
     r0.zw = float2(0.0, 0.0);
     r1.xy = v1.zw * CBSkinning__packed0.xx + CBSkinning__packed0.yy;
-    r2.xyz = float3(1.0, 0.0, 2.0);
     r1.zw = r2.xy * CBSkinning__packed0.zz;
     r0.xy = __tMatrixMap__invsize.xy * r2.xy + r1.xz;
     r0 = tex2Dlod(SSPoint__tMatrixMap, r0);
@@ -49,7 +50,6 @@ void main(in float4 v0 : POSITION0, in float4 v1 : BINORMAL0, out float4 o0 : PO
     o0.z = r0.z + CBROPTest__packed0.z;
     o0.w = r0.w;
     o1 = r0.zw;
-    o2 = float4(0.0, 0.0, 0.0, 1.0);
     o3.w = 0.0;
     o4 = v1.xyxy;
 }

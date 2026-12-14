@@ -57,6 +57,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r0.xy = float2(0.5, 0.5) + vPos;
     r0.xy = r0.xy * CBScreen__packed1.zw;
     r1 = tex2D(SSPoint__tDepthMap, r0.xy);
+    r6 = v3.xyzx * float4(1.0, 1.0, 1.0, 0.0) + float4(0.0, 0.0, 0.0, 1.0);
     r0.z = dot(r1.xyz, float3(1.0, 0.003921569, 1.53787e-5));
     r0.z = r0.z + fProj[2].z;
     r0.z = 1.0 / r0.z;
@@ -117,11 +118,10 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r0.z = r1.w + -sLightParam0.__packed2.w;
     r5.xyz = r0.zzz * r4.xyz;
     r4.xyz = r4.xyz * sLightParam0.__packed2.www;
-    r6 = v3.xyzx * float4(1.0, 1.0, 1.0, 0.0) + float4(0.0, 0.0, 0.0, 1.0);
     r7.x = dot(sLightParam0.fLightRangeMat[0], r6);
     r7.y = dot(sLightParam0.fLightRangeMat[1], r6);
     r7.z = dot(sLightParam0.fLightRangeMat[2], r6);
-    r7.xyz = abs(r7.xyz) + float3(-1.0, -1.0, -1.0);
+    r7.xyz = abs(r7.xyz) - float3(1.0, 1.0, 1.0);
     r7.xyz = (r7.xyz >= 0 ? float3(1.0, 1.0, 1.0) : float3(0.0, 0.0, 0.0));
     r0.z = dot(r7.xyz, r7.xyz);
     r1.xyz = (-r0.zzz >= 0 ? r1.xyz : float3(0.0, 0.0, 0.0));
@@ -160,7 +160,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r9.x = dot(sLightParam1.fLightRangeMat[0], r6);
     r9.y = dot(sLightParam1.fLightRangeMat[1], r6);
     r9.z = dot(sLightParam1.fLightRangeMat[2], r6);
-    r6.xyz = abs(r9.xyz) + float3(-1.0, -1.0, -1.0);
+    r6.xyz = abs(r9.xyz) - float3(1.0, 1.0, 1.0);
     r6.xyz = (r6.xyz >= 0 ? float3(1.0, 1.0, 1.0) : float3(0.0, 0.0, 0.0));
     r0.z = dot(r6.xyz, r6.xyz);
     r6.xyz = (-r0.zzz >= 0 ? r8.xyz : float3(0.0, 0.0, 0.0));
@@ -191,15 +191,15 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r3.w = v1.y + v1.x;
     r3.w = r3.w + v1.z;
     r3.w = r3.w * v2.w;
+    r4.z = 1.0;
+    r4.xyw = (-r0.zzz >= 0 ? r7.xyz : float3(0.0, 0.0, 0.0));
     r3.w = r3.w * 0.33333334;
     r2.xyz = r2.xyz * r3.www;
     r3.w = r1.w * r1.w;
     r3.w = r3.w * r3.w;
     r1.w = r1.w * r3.w;
-    r4.z = 1.0;
     r3.w = lerp(Globals__packed9.x, r4.z, r1.w);
     r2.xyz = r2.xyz * r3.www;
-    r4.xyw = (-r0.zzz >= 0 ? r7.xyz : float3(0.0, 0.0, 0.0));
     r4.xyw = r4.xyw * r2.www + r1.xyz;
     r1.xyz = (-r0.zzz >= 0 ? r4.xyw : r1.xyz);
     r1.xyz = r1.xyz + v1.xyz;
@@ -223,10 +223,5 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r3.xyz = min(r1.xyz, float3(1.0, 1.0, 1.0));
     r1.xyz = r2.xyz * r3.xyz + r4.xyz;
     r0.xyz = r0.xyw * r1.xyz;
-    r0.x = rsqrt(r0.x);
-    oC0.x = 1.0 / r0.x;
-    r0.x = rsqrt(r0.y);
-    r0.y = rsqrt(r0.z);
-    oC0.z = 1.0 / r0.y;
-    oC0.y = 1.0 / r0.x;
+    oC0.xyz = sqrt(r0.xyz);
 }

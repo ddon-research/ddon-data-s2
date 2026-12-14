@@ -40,8 +40,7 @@ void main(in float3 v0 : TEXCOORD0, in float2 vPos : VPOS, out float4 oC0 : COLO
     r0 = tex2D(SSPoint__tDepthMap, r0.xy);
     r0.x = dot(r0.xyz, float3(1.0, 0.003921569, 1.53787e-5));
     r0.x = r0.x + fProj[2].z;
-    r0.x = 1.0 / r0.x;
-    r0.x = r0.x * fProj[3].z;
+    r0.x = fProj[3].z / r0.x;
     r0.yzw = r0.xxx * v0 + CBViewProjection__packed4.xyz;
     r1 = r0.zzzz * sShadowReceiveParam.fShadowProjectNear[1];
     r1 = r0.yyyy * sShadowReceiveParam.fShadowProjectNear[0] + r1;

@@ -15,11 +15,6 @@ void main(in float4 v0 : TEXCOORD0, in float4 v1 : TEXCOORD1, out float4 oC0 : C
     r0.x = r0.w * -r1.w + CBROPTest__packed0.x;
     r0 = (r0.xxxx >= 0 ? float4(-1.0, -1.0, -1.0, -1.0) : float4(-0.0, -0.0, -0.0, -0.0));
     clip(r0.xyzw);
-    r0.x = rsqrt(r2.x);
-    r0.y = rsqrt(r2.y);
-    r0.z = rsqrt(r2.z);
-    oC0.x = 1.0 / r0.x;
-    oC0.y = 1.0 / r0.y;
-    oC0.z = 1.0 / r0.z;
+    oC0.xyz = sqrt(r2.xyz);
     oC0.w = r2.w;
 }

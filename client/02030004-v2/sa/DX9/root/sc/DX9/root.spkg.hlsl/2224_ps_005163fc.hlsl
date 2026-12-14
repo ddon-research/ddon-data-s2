@@ -57,10 +57,11 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r0.xyz = r0.xyz * Globals__packed0.yzw;
     r0.w = r0.w * CBMaterial__packed0.w;
     oC0.w = r0.w * fGlobalTransparency;
+    r2.xy = float2(0.5, 0.5) + vPos;
+    r7.w = 1.0;
     r1.z = 2.0;
     r0.w = r1.z + -sLightParamDL1.__packed2.w;
     r1.xyw = r0.www * sLightParamDL1.__packed2.xyz;
-    r2.xy = float2(0.5, 0.5) + vPos;
     r2.xy = r2.xy * CBScreen__packed1.zw;
     r2 = tex2D(SSPoint__tLightAccumulationTexture0, r2.xy);
     r3.x = log2(r2.x);
@@ -71,8 +72,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r3 = r2 * CBAmbient__packed9.xxxx;
     r0.w = dot(r3.xyz, float3(0.298912, 0.58661, 0.114478));
     r2.w = max(CBAmbient__packed1.w, r0.w);
-    r0.w = 1.0 / r2.w;
-    r0.w = r0.w * r3.w;
+    r0.w = r3.w / r2.w;
     r1.z = r1.z + -sLightParamDL0.__packed2.w;
     r4.xyz = r1.zzz * sLightParamDL0.__packed2.xyz;
     r5.xyz = sLightParamDL0.__packed1.xyz + -v6;
@@ -126,7 +126,6 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r3.z = 1.0;
     r1.w = lerp(Globals__packed9.x, r3.z, r0.w);
     r1.xyz = r1.www * r1.xyz;
-    r7.w = 1.0;
     r4.x = dot(fSHCoef[0], r7);
     r4.y = dot(fSHCoef[1], r7);
     r4.z = dot(fSHCoef[2], r7);
@@ -169,10 +168,5 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r2.xyz = min(r1.xyz, float3(1.0, 1.0, 1.0));
     r0.xyz = r0.xyz * r2.xyz + r3.xyz;
     r0.xyz = r0.xyz * CBHDRFactor__packed0.xxx;
-    r0.x = rsqrt(r0.x);
-    oC0.x = 1.0 / r0.x;
-    r0.x = rsqrt(r0.y);
-    r0.y = rsqrt(r0.z);
-    oC0.z = 1.0 / r0.y;
-    oC0.y = 1.0 / r0.x;
+    oC0.xyz = sqrt(r0.xyz);
 }

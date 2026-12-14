@@ -17,11 +17,11 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     float4 r2;
     float4 r3;
     float4 r4;
-    r0.xy = v4.zz * float2(1.0, 0.0) + float2(-128.0, 4.0);
-    r0.zw = float2(-128.0, -128.0) + v4.xy;
     r1.xyz = float3(32768.0, 32768.0, 32768.0) + v3.zwy;
+    r0.zw = float2(-128.0, -128.0) + v4.xy;
     r1.xz = r1.xz * float2(0.00390625, 0.00390625);
     r1.y = r1.y * 0.00024414065 + 0.5;
+    r0.xy = v4.zz * float2(1.0, 0.0) + float2(-128.0, 4.0);
     r1.y = frac(r1.y);
     r1.y = r1.y * 6.2831855 + -3.1415927;
     r2.x = cos(r1.y);
@@ -66,8 +66,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r1.w = r0.x * v1.w;
     r0.xyz = -CBViewProjection__packed4.xyz + v0.xyz;
     r0.x = dot(r0.xyz, r0.xyz);
-    r0.x = rsqrt(r0.x);
-    r0.x = 1.0 / r0.x;
+    r0.x = sqrt(r0.x);
     r2.x = lerp(r0.x, r3.w, CBFog__packed5.x);
     r0.x = r2.x + -CBFog__packed1.z;
     r0.x = saturate(r0.x * CBFog__packed1.w);
@@ -78,11 +77,11 @@ void main(in float4 v0 : POSITION0, in float4 v1 : NORMAL0, in float4 v2 : TANGE
     r0.x = max(r0.y, r0.x);
     r0.x = -r0.x + 1.0;
     r0 = r0.xxxx * r1;
+    o2.zw = float2(0.0, 0.0);
     r1.x = (float)(r0.w < 1e-6);
     o1 = r0;
     r0.x = r1.x * -r3.w + r3.w;
     o0.x = fScreenHalfPixelOffset.x * -r0.x + r3.y;
     o0.y = fScreenHalfPixelOffset.y * r0.x + r3.z;
     o0.w = r0.x;
-    o2.zw = float2(0.0, 0.0);
 }

@@ -114,8 +114,7 @@ void main(in float4 v0 : TEXCOORD0, in float3 v1 : TEXCOORD1, in float2 v2 : TEX
     r0.xzw = r0.xzw + float3(0.0, 0.0, 0.0);
     r0.w = r0.w * 8.0;
     r0.w = r0.w + 8.0;
-    r0.w = rsqrt(r0.w);
-    r0.w = 1.0 / r0.w;
+    r0.w = sqrt(r0.w);
     r1.x = 1.0 / r0.w;
     r1.y = 1.0 / r0.w;
     r0.xz = r0.xz * r1.xy;

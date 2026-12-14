@@ -12,19 +12,18 @@ void main(in float4 v0 : POSITION0, in float4 v1 : BINORMAL0, in float4 v2 : TEX
     float4 r2;
     float4 r3;
     float4 r4;
+    r1.x = floor(32768.0 * v0.w);
     r0.xyz = v1.xyx * float3(1.0, 1.0, 0.0) + float3(0.0, 0.0, 1.0);
     o3.x = dot(r0.xyz, fUVTransform[0].xyw);
     o3.y = dot(r0.xyz, fUVTransform[1].xyw);
-    r0.zw = float2(0.0, 0.0);
-    r1.x = 32768.0 * v0.w;
-    r1.y = frac(r1.x);
-    r1.x = -r1.y + r1.x;
-    r1.x = r1.x * CBSkinning__packed0.x + CBSkinning__packed0.y;
     r2.yzw = float3(1.0, 0.0, 2.0);
+    r3 = v0.xyzx * float4(1.0, 1.0, 1.0, 0.0) + float4(0.0, 0.0, 0.0, 1.0);
+    o2 = float4(0.0, 0.0, 0.0, 1.0);
+    r0.zw = float2(0.0, 0.0);
+    r1.x = r1.x * CBSkinning__packed0.x + CBSkinning__packed0.y;
     r1.yzw = r2.yzz * CBSkinning__packed0.zzz;
     r0.xy = __tMatrixMap__invsize.xy * r2.yz + r1.xy;
     r0 = tex2Dlod(SSPoint__tMatrixMap, r0);
-    r3 = v0.xyzx * float4(1.0, 1.0, 1.0, 0.0) + float4(0.0, 0.0, 0.0, 1.0);
     r0.x = dot(r0, r3);
     r0 = r0.xxxx * fViewProj[1];
     r4 = tex2Dlod(SSPoint__tMatrixMap, r1);
@@ -40,6 +39,5 @@ void main(in float4 v0 : POSITION0, in float4 v1 : BINORMAL0, in float4 v2 : TEX
     o0.y = fScreenHalfPixelOffset.y * r0.w + r0.y;
     o0.zw = r0.zw;
     o1 = r0.zw;
-    o2 = float4(0.0, 0.0, 0.0, 1.0);
     o3.zw = v2.xy;
 }

@@ -29,9 +29,7 @@ void main(in float4 v0 : POSITION0, in float4 v1 : BINORMAL0, in float4 v2 : TEX
     } else {
         r1.yz = float2(2000.0, 2000.0) + v3.xz;
         r1.w = 1.0 / CBLatticeDeform__packed3.y;
-        r2.yz = r1.ww * r1.yz;
-        r3.xy = frac(r2.yz);
-        r2.yz = r2.yz + -r3.xy;
+        r2.yz = floor(r1.ww * r1.yz);
         r1.yz = CBLatticeDeform__packed3.yy * -r2.yz + r1.yz;
         r1.yz = r1.yz + float2(0.25, 0.25);
         r3.xy = r1.ww * r1.yz;
@@ -42,16 +40,15 @@ void main(in float4 v0 : POSITION0, in float4 v1 : BINORMAL0, in float4 v2 : TEX
         r5 = tex2Dlod(SSPoint__tWcVtfPos, r3.xzww);
         r4.zw = r3.yw;
         r3 = tex2Dlod(SSPoint__tWcVtfPos, r4.zyww);
+        r3.w = 1.0;
+        r4.zw = float2(0.0, 0.0);
         r1.y = 2000.0 + v4.x;
-        r1.z = r1.w * r1.y;
-        r2.z = frac(r1.z);
-        r1.z = r1.z + -r2.z;
+        r1.z = floor(r1.w * r1.y);
         r1.y = CBLatticeDeform__packed3.y * -r1.z + r1.y;
         r1.y = r1.y + 0.25;
         r4.x = r1.w * r1.y;
         r1.y = r1.z + 0.25;
         r4.y = r2.y * r1.y;
-        r4.zw = float2(0.0, 0.0);
         r4 = tex2Dlod(SSPoint__tWcVtfPos, r4);
         r1.yzw = -r5.zxy + r4.zxy;
         r2.yzw = -r5.yzx + r3.yzx;
@@ -69,7 +66,6 @@ void main(in float4 v0 : POSITION0, in float4 v1 : BINORMAL0, in float4 v2 : TEX
         r3.xyz = r5.xyz * v3.yyy + r3.xyz;
         r3.xyz = r4.xyz * v4.yyy + r3.xyz;
         r3.xyz = r1.yzw * r2.yyy + r3.xyz;
-        r3.w = 1.0;
         r0.w = dot(fSbNullWorldMatrix[0], r3);
         r2.x = dot(fSbNullWorldMatrix[1], r3);
         r1.x = dot(fSbNullWorldMatrix[2], r3);

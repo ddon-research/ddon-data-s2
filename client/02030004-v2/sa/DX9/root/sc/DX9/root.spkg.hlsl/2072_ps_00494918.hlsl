@@ -81,18 +81,18 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r3.y = log2(r2.y);
     r3.z = log2(r2.z);
     r3.w = log2(r2.w);
+    r8.w = 1.0;
     r2 = min(-r3, float4(8.0, 8.0, 8.0, 8.0));
     r3 = r2 * CBAmbient__packed9.xxxx;
+    r5.z = 2.0;
     r0.z = dot(r3.xyz, float3(0.298912, 0.58661, 0.114478));
     r1.x = max(CBAmbient__packed1.w, r0.z);
-    r0.z = 1.0 / r1.x;
-    r0.z = r0.z * r3.w;
+    r0.z = r3.w / r1.x;
     r0.w = r0.x * sLightParamDL0.__packed0.w;
     r1.x = r0.y * sLightParamDL0.__packed1.w;
     r2.w = max(r0.w, r1.x);
     r0.w = -r2.w + 1.0;
     r4.xyz = r0.www * sLightParamDL0.__packed2.xyz;
-    r5.z = 2.0;
     r0.w = r5.z + -sLightParamDL0.__packed2.w;
     r5.xyw = r0.www * r4.xyz;
     r4.xyz = r4.xyz * sLightParamDL0.__packed2.www;
@@ -113,6 +113,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r6.xyz = r8.xyz * r0.www + r6.xyz;
     r8.xyz = normalize(r6.xyz).xyz;
     r0.w = dot(r8.xyz, r7.xyz);
+    r6.z = 1.0;
     r1.x = r0.w + -1e-5;
     r0.w = log2(r0.w);
     r0.w = (r1.x >= 0 ? r0.w : -16.60964);
@@ -123,7 +124,6 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r0.z = r0.x * sLightParamDL1.__packed0.w;
     r0.w = r0.y * sLightParamDL1.__packed1.w;
     r1.x = max(r0.x, r0.y);
-    r6.z = 1.0;
     r0.x = CBAmbient__packed1.x * -r1.x + r6.z;
     r1.x = max(r0.z, r0.w);
     r0.y = -r1.x + 1.0;
@@ -158,7 +158,6 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r0.x = r0.x * r1.x;
     r1.x = lerp(Globals__packed9.x, r6.z, r0.x);
     r3.xyz = r1.xxx * r3.xyz;
-    r8.w = 1.0;
     r5.x = dot(fSHCoef[0], r8);
     r5.y = dot(fSHCoef[1], r8);
     r5.z = dot(fSHCoef[2], r8);
@@ -198,10 +197,5 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r2.xyz = min(r0.xyz, float3(1.0, 1.0, 1.0));
     r0.xyz = r1.xyz * r2.xyz + r3.xyz;
     r0.xyz = r0.xyz * CBHDRFactor__packed0.xxx;
-    r0.x = rsqrt(r0.x);
-    oC0.x = 1.0 / r0.x;
-    r0.x = rsqrt(r0.y);
-    r0.y = rsqrt(r0.z);
-    oC0.z = 1.0 / r0.y;
-    oC0.y = 1.0 / r0.x;
+    oC0.xyz = sqrt(r0.xyz);
 }

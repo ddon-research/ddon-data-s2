@@ -15,8 +15,7 @@ void main(in float4 v0 : TEXCOORD0, in float3 v1 : TEXCOORD1, in float3 v2 : TEX
     r1 = tex2D(SSWrapLinear__tBaseMap, v5);
     r1.xyz = r1.xyz * r1.xyz;
     r1 = r1 * v0;
-    r0.z = 1.0 / v3.w;
-    r0.z = r0.z * 0.5;
+    r0.z = 0.5 / v3.w;
     r2 = tex2D(SSPoint__tPrimDepthMap, r0.xy);
     r0.x = dot(r2.xyz, float3(1.0, 0.003921569, 1.53787e-5));
     r0.x = r0.x + fProj[2].z;
@@ -35,11 +34,6 @@ void main(in float4 v0 : TEXCOORD0, in float3 v1 : TEXCOORD1, in float3 v2 : TEX
     r0.xzw = min(v2, float3(1.0, 1.0, 1.0));
     r0.xzw = r1.xyz * r0.xzw + v1;
     r0.xzw = r0.xzw * CBHDRFactor__packed0.xxx;
-    r0.x = rsqrt(r0.x);
-    r0.z = rsqrt(r0.z);
-    r0.w = rsqrt(r0.w);
-    oC0.x = 1.0 / r0.x;
-    oC0.y = 1.0 / r0.z;
-    oC0.z = 1.0 / r0.w;
+    oC0.xyz = sqrt(r0.xzw);
     oC0.w = r0.y;
 }

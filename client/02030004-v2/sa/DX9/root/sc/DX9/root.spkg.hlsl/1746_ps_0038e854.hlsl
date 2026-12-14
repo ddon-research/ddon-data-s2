@@ -25,8 +25,7 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r0.x = dot(-CBViewProjection__packed5.xyz, r1.xyz);
     r0.x = r0.x + -fPrimModelAlpha.x;
     r0.y = -fPrimModelAlpha.x + fPrimModelAlpha.y;
-    r0.y = 1.0 / r0.y;
-    r0.x = saturate(r0.y * r0.x);
+    r0.x = saturate(r0.x / r0.y);
     r0.y = r0.x * -2.0 + 3.0;
     r0.x = r0.x * r0.x;
     r0.x = r0.x * r0.y;
@@ -53,13 +52,11 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r0.y = r0.y + fProj[2].z;
     r0.y = 1.0 / r0.y;
     r0.y = fProj[3].z * r0.y + -v0.y;
-    r0.z = 1.0 / CBMaterial__packed1.w;
-    r0.y = r0.z * abs(r0.y);
+    r0.y = abs(r0.y) / CBMaterial__packed1.w;
     r1.x = min(r0.y, 1.0);
     r0.x = r0.x * r1.x + -fPrimLvCorrValue.x;
     r0.y = -fPrimLvCorrValue.x + fPrimLvCorrValue.y;
-    r0.y = 1.0 / r0.y;
-    r0.x = saturate(r0.y * r0.x);
+    r0.x = saturate(r0.x / r0.y);
     r0.x = r0.x * fPrimLvCorrValue.z;
     r0.x = r0.x * -5.77078;
     r0.x = exp2(r0.x);
@@ -68,10 +65,5 @@ void main(in float2 v0 : COLOR0, in float4 v1 : TEXCOORD0, in float4 v2 : TEXCOO
     r0.xyz = r0.xyz * v2.www;
     r0.xyz = r0.xyz * r1.yzw;
     r0.xyz = r0.xyz * CBHDRFactor__packed0.xxx;
-    r0.x = rsqrt(r0.x);
-    oC0.x = 1.0 / r0.x;
-    r0.x = rsqrt(r0.y);
-    r0.y = rsqrt(r0.z);
-    oC0.z = 1.0 / r0.y;
-    oC0.y = 1.0 / r0.x;
+    oC0.xyz = sqrt(r0.xyz);
 }

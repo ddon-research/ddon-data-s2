@@ -1,0 +1,16 @@
+{
+  "decode_mismatches": 24,
+  "decode_review": {
+    "gap-candidate": 18,
+    "unresolved": 6,
+    "wait-x87": 51
+  },
+  "entry": "0x17c238b",
+  "functions": 128058,
+  "ida": "9.5",
+  "input_sha256": "83630ea5bf2cb27f1369ec72226609b3e77e340a986f5c9c2ad7641498b72c72",
+  "instructions": 5756401,
+  "noreturn": 63,
+  "switches": 3544,
+  "xrefs": 1555297
+}

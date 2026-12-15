@@ -1,0 +1,3 @@
+type	name	language	codepage	rva	file_offset	size	sha256
+16	1	1041	0	0xd80a0	0xd80a0	796	2dae572f8a6f594fb24b852696ff88621dc75becff264991fecfd83709355e3d
+24	1	1033	0	0xd83c0	0xd83c0	392	165c5c883fd4fd36758bcba6baf2faffb77d2f4872ffd5ee918a16f91de5a8a8

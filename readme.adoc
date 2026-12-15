@@ -4,6 +4,8 @@ The Dragon's Dogma Online client as reconstructed from its PS4 executable, build
 
 The reconstruction is not complete: the https://ddon-research.github.io/ddon-data-s2/[documentation's Home page] gives what it covers and how much of it has a body.
 
+The PS4 ELF gives us the Season 2.2 types and compiled code. The March and May Windows clients let us test Season 2.3 startup, login and resource loading on a running game. See link:docs/explanation/pc-binaries.md[why we keep the PC binaries] for the differences between platforms and builds.
+
 == What is where
 
 `docs/`:: The documentation site: the client's architecture, its features, the resource classes and their file formats, how-to guides and a glossary. Its configuration is `zensical.toml` at the root.
@@ -11,8 +13,8 @@ The reconstruction is not complete: the https://ddon-research.github.io/ddon-dat
 `includes/`:: Text the pages share: the abbreviations every page explains on hover, generated from the glossary by `python -m tools.docs.abbreviations` (never edited by hand; `tools/docs/abbreviations.toml` lists the terms left out, with their reasons).
 `packets/`:: The names of the PC client's network packets, build 02030004, one per line.
 `research/`:: Working material behind the pages: ImHex patterns and decompiled functions for the PC client's resource classes (`research/02030004/`), and the scripts and notes the documentation's counts were taken with.
-`binaries/`:: Decompiler output for an older PS4 build, 02000004: the type headers and the decompiled C of the game's executable and of its launcher. It corroborates; the pages rest on build 02020005's DWARF.
-`tools/`:: The documentation's build and checks (`tools/docs/`).
+`binaries/`:: Decompiler output for PS4 build 02000004 and link:binaries/README.md[static PC dumps] for `PC_02030004`, `PC_02030010` and the shared `PC_Launchers`. The PS4 reconstruction rests on build 02020005's DWARF.
+`tools/`:: The documentation's build and checks live in `tools/docs/`. The shared link:tools/unpack-pc/README.md[unpack-pc uv tool] supports the Season 1 and 2 clients, launchers, boot helpers and standalone benchmark. It also exports and verifies the static dumps. See link:docs/explanation/pc-client-analysis.md[how the IDA image differs from the playable file] and link:docs/how-to/check-a-pc-client-fault.md[how to investigate a suspected fault].
 `client/`:: JSON exports of the PC client's resource files, build 02030004, and tables that list them. The measurements read them; they are not part of the published site.
 
 == The documentation

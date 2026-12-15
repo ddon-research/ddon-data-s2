@@ -1,0 +1,23 @@
+[
+  {
+    "age": 1,
+    "guid": "8f024fb5-f0dc-4d20-bb39-70f8ae2c7165",
+    "mapped_offset": "0x1abbde0",
+    "pdb": "D:\\publishDDO_PC_02_03_Master\\DDO_02_03\\DD_ONLINE\\buildout\\MasterReleaseWin32\\DDO.pdb",
+    "recorded_offset": "0x1abafe0",
+    "rva": "0x1abbde0",
+    "same_payload": false,
+    "sha256": "20644ca8e3595223ff683c0e7f943765fc566370a0101c2f0db0eca3f3367801",
+    "size": 110,
+    "type": 2
+  },
+  {
+    "mapped_offset": "0x1abbe50",
+    "recorded_offset": "0x1abb050",
+    "rva": "0x1abbe50",
+    "same_payload": false,
+    "sha256": "ba3644f7bb025bf9605015a7a608521ba66e4670fc38a88013c4e5f7c9d12d14",
+    "size": 16,
+    "type": 12
+  }
+]

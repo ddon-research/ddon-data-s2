@@ -1,0 +1,17 @@
+{
+  "analysis": {
+    "bytes": 30937088,
+    "path": "02030010/expanded/02030010.expanded.pe",
+    "sha256": "83630ea5bf2cb27f1369ec72226609b3e77e340a986f5c9c2ad7641498b72c72"
+  },
+  "database": {
+    "bytes": 378149174,
+    "path": "02030010/expanded/02030010.expanded.pe.i64",
+    "sha256": "daf37aeedd1e7015bf10f74001edd3e7cc0c509c85bf619508580cc206d941c9"
+  },
+  "index": {
+    "bytes": 1283934,
+    "path": "02030010/expanded/02030010.expanded.pe.json",
+    "sha256": "cc307cd40bb3efe01cf80b7cfdedd5b733e314d9e27550720df986ffdeb21a86"
+  }
+}

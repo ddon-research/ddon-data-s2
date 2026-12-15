@@ -41,5 +41,7 @@ Legend: amber, file bytes; pink, the reconstruction's host, which is not the gam
 
 ## Where this connects
 
+- [Why keep the PC binaries?](../pc-binaries.md) explains what the executable can tell us beyond the file census, including which versions a particular loader accepts.
+
 - [Resource lifecycle](lifecycle.md): what the load does once the bytes are in the PS4 layout.
 - [Versions and extensions](../../reference/versions-and-extensions.md): the version checks the census compared.

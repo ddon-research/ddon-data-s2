@@ -1,0 +1,76 @@
+va	bytes	class	segment	function	fallthrough	code_from	data_from	ida_text
+0x43736d	f029e3	gap-candidate	.text		1			lock sub ebx, esp
+0x4becef	f0	unresolved	.text	0x4becb0	0			lock
+0x56fa3d	f02ccc	gap-candidate	.text		1			lock sub al, 0CCh
+0x575a6c	f01a7802	gap-candidate	.text		1			lock sbb bh, [eax+2]
+0x67465e	f047	gap-candidate	.text		0			lock inc edi
+0x6c20cc	0f3fd402	unresolved	.text		0			vpcext 0D4h, 2
+0x713dcf	f0	gap-candidate	.text		0			lock
+0x719cca	0f2624	gap-candidate	.text		1			mov tr4, esp
+0x7ba961	cd346022	gap-candidate	.text		0			fsub dword ptr [eax+22h]
+0x7f3c3f	f0	gap-candidate	.text		1			lock
+0x9064fc	f04d	unresolved	.text		0			lock dec ebp
+0xa0b658	f044	gap-candidate	.text		1			lock inc esp
+0xa98700	f0	unresolved	.text		0			lock
+0xb02c0f	f0	gap-candidate	.text		0			lock
+0xb7f42f	f0	gap-candidate	.text		1			lock
+0xc33fe9	cd39a65136cc8b	gap-candidate	.text		1			frstor byte ptr [esi-7433C9AFh]
+0xc56abf	f0	gap-candidate	.text		1			lock
+0xc60ecd	0f7b2e	unresolved	.text		0			rsldt byte ptr [esi]
+0xc8b3ae	f049	gap-candidate	.text		1			lock dec ecx
+0xcd85ef	f0	gap-candidate	.text		0			lock
+0xd1c53c	f046	gap-candidate	.text		1			lock inc esi
+0xd83bbf	f0	gap-candidate	.text		1			lock
+0xdbb5ff	f0	gap-candidate	.text		1			lock
+0x120f2c6	f012a66247ca35	unresolved	.text		1			lock adc ah, [esi+35CA4762h]
+0x17bf1d8	9bdfe0	wait-x87	.text	0x17bf1d4	1			fstsw ax
+0x17c2d70	9bd93c24	wait-x87	.text	0x17c2d6d	1			fstcw [esp+4+var_4]
+0x17c2e7c	9bdd7108	wait-x87	.text	0x17c2d6d	1			fsave byte ptr [ecx+8]
+0x17c2f3a	9bdfe0	wait-x87	.text	0x17c2f32	1			fstsw ax
+0x17c2f4e	9bdfe0	wait-x87	.text	0x17c2f32	1			fstsw ax
+0x17c3096	9bd97dfe	wait-x87	.text	0x17c3090	1			fstcw [ebp+var_2]
+0x17c3159	9bd93c24	wait-x87	.text	0x17c3158	1			fstcw [esp+4+var_4]
+0x17c32a9	9bd93c24	wait-x87	.text	0x17c3210	1			fstcw word ptr [esp+4+var_4]
+0x17c33f9	9bd93c24	wait-x87	.text	0x17c33f8	1			fstcw [esp+4+var_4]
+0x17c3539	9bd93c24	wait-x87	.text	0x17c3538	1			fstcw [esp+4+var_4]
+0x17c354f	9bdfe0	wait-x87	.text	0x17c3538	1			fstsw ax
+0x17c357c	9bdfe0	wait-x87	.text	0x17c3538	1			fstsw ax
+0x17c36f9	9bd93c24	wait-x87	.text	0x17c36f8	1			fstcw [esp+4+var_4]
+0x17c3849	9bd93c24	wait-x87	.text	0x17c3848	1			fstcw [esp+4+var_4]
+0x17c385f	9bdfe0	wait-x87	.text	0x17c3848	1			fstsw ax
+0x17c388c	9bdfe0	wait-x87	.text	0x17c3848	1			fstsw ax
+0x17c38fe	9bd93c24	wait-x87	.text	0x17c38fd	1			fstcw [esp+4+var_4]
+0x17c3a39	9bd93c24	wait-x87	.text	0x17c39a0	1			fstcw word ptr [esp+4+var_4]
+0x17c3a4f	9bdfe0	wait-x87	.text	0x17c39a0	1			fstsw ax
+0x17c3a7e	9bdfe0	wait-x87	.text	0x17c39a0	1			fstsw ax
+0x17c574a	9bd97c2410	wait-x87	.text	0x17c5646	1			fstcw [esp+1Eh+var_E]
+0x17cb761	9bd97dfc	wait-x87	.text	0x17cb75d	1			fstcw [ebp+var_4]
+0x17cb7a2	9bdfe0	wait-x87	.text	0x17cb786	1			fstsw ax
+0x17cb7af	9bdfe0	wait-x87	.text	0x17cb786	1			fstsw ax
+0x17cb7e0	9bdd7dfc	wait-x87	.text	0x17cb7dc	1			fstsw [ebp+var_4]
+0x17ccb1a	9bd9bd5cffffff	wait-x87	.text	0x17ccb10	1			fstcw [ebp+var_A4]
+0x17ccb58	9bd9bd5cffffff	wait-x87	.text	0x17ccb4e	1			fstcw [ebp+var_A4]
+0x17ccbb1	9bd9bd5cffffff	wait-x87	.text	0x17ccb8b	1			fstcw [ebp+var_A4]
+0x17ccc13	9bdfe0	wait-x87	.text	0x17ccbd3	1			fstsw ax
+0x17ccc7e	9bdfe0	wait-x87	.text	0x17ccbd3	1			fstsw ax
+0x17cccac	9bdfe0	wait-x87	.text	0x17ccbd3	1			fstsw ax
+0x17ccd32	9bd9bd5cffffff	wait-x87	.text	0x17ccd1a	1			fstcw [ebp+var_A4]
+0x17ccdc5	9bddbd60ffffff	wait-x87	.text	0x17ccd90	1			fstsw word ptr [ebp-0A0h]
+0x17cce2c	9bddbd60ffffff	wait-x87	.text	0x17ccdf7	1			fstsw word ptr [ebp-0A0h]
+0x17cce44	9bddbd60ffffff	wait-x87	.text	0x17ccdf7	1			fstsw word ptr [ebp-0A0h]
+0x17d5a80	9bddbd60ffffff	wait-x87	.text		1			fstsw word ptr [ebp-0A0h]
+0x17d5b03	9bddbd60ffffff	wait-x87	.text	0x17d5b4e	1			fstsw word ptr [ebp-0A0h]
+0x17d5b5a	9bddbd60ffffff	wait-x87	.text	0x17d5b4e	1			fstsw word ptr [ebp-0A0h]
+0x17d5b71	9bddbd60ffffff	wait-x87	.text	0x17d5b4e	1			fstsw word ptr [ebp-0A0h]
+0x17d5b85	9bddbd60ffffff	wait-x87	.text	0x17d5b4e	1			fstsw word ptr [ebp-0A0h]
+0x17d5b97	9bdfe0	wait-x87	.text	0x17d5b91	1			fstsw ax
+0x17d5bab	9bdfe0	wait-x87	.text	0x17d5b91	1			fstsw ax
+0x17d5bd8	9bdd7608	wait-x87	.text	0x17d5bc5	1			fsave byte ptr [esi+8]
+0x17d5d1b	9bdfe0	wait-x87	.text	0x17c3158	1			fstsw ax
+0x17d5d74	9bdfe0	wait-x87	.text	0x17d5d49	1			fstsw ax
+0x17d5db0	9bdfe0	wait-x87	.text	0x17d5d49	1			fstsw ax
+0x17d5dd9	9bdfe0	wait-x87	.text	0x17d5d49	1			fstsw ax
+0x17d6e80	9bddbd60ffffff	wait-x87	.text	0x17d6e6c	1			fstsw word ptr [ebp-0A0h]
+0x17d71b6	9bd97c2410	wait-x87	.text	0x17d70ae	1			fstcw [esp+12h+var_2]
+0x17df155	9bd97dfc	wait-x87	.text	0x17df14f	1			fstcw [ebp+var_4]
+0x17df21c	9bd97df8	wait-x87	.text	0x17df14f	1			fstcw word ptr [ebp+var_8]

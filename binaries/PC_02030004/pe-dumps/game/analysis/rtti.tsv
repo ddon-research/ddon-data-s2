@@ -1,0 +1,13 @@
+va	decorated_name
+0x1f05130	.?AVsnj_browser_event_queue@@
+0x1f1ede0	.?AVbad_alloc@std@@
+0x1f1edfc	.?AVexception@std@@
+0x1f1ee18	.?AVlogic_error@std@@
+0x1f1ee38	.?AVlength_error@std@@
+0x1f1ee58	.?AVout_of_range@std@@
+0x1f1ee78	.?AVerror_category@std@@
+0x1f1ee9c	.?AV_Generic_error_category@std@@
+0x1f1eec8	.?AV_Iostream_error_category@std@@
+0x1f1eef4	.?AV_System_error_category@std@@
+0x1f20a68	.?AVtype_info@@
+0x1f21aa8	.?AVbad_exception@std@@

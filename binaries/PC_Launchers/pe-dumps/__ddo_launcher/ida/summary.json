@@ -1,0 +1,19 @@
+{
+  "decode_mismatches": 21,
+  "decode_review": {
+    "data-reference": 2,
+    "gap-candidate": 1,
+    "pointer-table-candidate": 2,
+    "resource-section": 1,
+    "unresolved": 15,
+    "wait-x87": 51
+  },
+  "entry": "0xce46d7",
+  "functions": 41482,
+  "ida": "9.5",
+  "input_sha256": "ea2435caa6009a19b4ff92560c3082ba88d7924326b555509d15ea13ccd2b433",
+  "instructions": 2771082,
+  "noreturn": 25,
+  "switches": 1579,
+  "xrefs": 525069
+}

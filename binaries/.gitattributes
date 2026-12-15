@@ -1,0 +1,2 @@
+# The manifests hash exact bytes, including line endings.
+PC_*/pe-dumps/** -text

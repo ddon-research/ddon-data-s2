@@ -1,0 +1,133 @@
+{
+  "coff": {
+    "Characteristics": 290,
+    "Machine": 332,
+    "NumberOfSections": 8,
+    "NumberOfSymbols": 0,
+    "PointerToSymbolTable": 0,
+    "SizeOfOptionalHeader": 224,
+    "TimeDateStamp": "0x58BE3551 [Tue Mar  7 04:21:37 2017 UTC]"
+  },
+  "directories": {
+    "IMAGE_DIRECTORY_ENTRY_BASERELOC": {
+      "file_offset": "0x1be5000",
+      "rva": "0x1be5000",
+      "sha256": "8db1cdc92411d430dc62c4d29cd791d5afdff8a16c4d9e35f2706f6e7c0b8be1",
+      "size": 1440256
+    },
+    "IMAGE_DIRECTORY_ENTRY_BOUND_IMPORT": {
+      "size": 0
+    },
+    "IMAGE_DIRECTORY_ENTRY_COM_DESCRIPTOR": {
+      "size": 0
+    },
+    "IMAGE_DIRECTORY_ENTRY_COPYRIGHT": {
+      "size": 0
+    },
+    "IMAGE_DIRECTORY_ENTRY_DEBUG": {
+      "file_offset": "0x15431a0",
+      "rva": "0x15431a0",
+      "sha256": "d1a2fd0a08fa422a296948f1f968d1d41453ca74f680a701176bdeedfbd037b9",
+      "size": 56
+    },
+    "IMAGE_DIRECTORY_ENTRY_DELAY_IMPORT": {
+      "size": 0
+    },
+    "IMAGE_DIRECTORY_ENTRY_EXCEPTION": {
+      "size": 0
+    },
+    "IMAGE_DIRECTORY_ENTRY_EXPORT": {
+      "file_offset": "0x1abed50",
+      "rva": "0x1abed50",
+      "sha256": "82a7ba1c8078df01797d1a23f9ced7574c025a92cb102ffdc2e25bab26751dc9",
+      "size": 78
+    },
+    "IMAGE_DIRECTORY_ENTRY_GLOBALPTR": {
+      "size": 0
+    },
+    "IMAGE_DIRECTORY_ENTRY_IAT": {
+      "file_offset": "0x1be4284",
+      "rva": "0x1be4284",
+      "sha256": "d736330d7458a31f473f0a3cf1e95b31535d9cdb8f1697e7de05d48897e7b850",
+      "size": 1564
+    },
+    "IMAGE_DIRECTORY_ENTRY_IMPORT": {
+      "file_offset": "0x1d78000",
+      "rva": "0x1d78000",
+      "sha256": "277fca41ade86161e0e9d1c48588359970d09dc68bee0895ef242629c148c2d3",
+      "size": 940
+    },
+    "IMAGE_DIRECTORY_ENTRY_LOAD_CONFIG": {
+      "size": 0
+    },
+    "IMAGE_DIRECTORY_ENTRY_RESERVED": {
+      "size": 0
+    },
+    "IMAGE_DIRECTORY_ENTRY_RESOURCE": {
+      "file_offset": "0x1bc0000",
+      "rva": "0x1bc0000",
+      "sha256": "497a18b7995b4e76dae338e3b684ce168f92dff5e0b3c807e264eecf796a21da",
+      "size": 138040
+    },
+    "IMAGE_DIRECTORY_ENTRY_SECURITY": {
+      "size": 0
+    },
+    "IMAGE_DIRECTORY_ENTRY_TLS": {
+      "size": 0
+    }
+  },
+  "dos": {
+    "e_cblp": 144,
+    "e_cp": 3,
+    "e_cparhdr": 4,
+    "e_crlc": 0,
+    "e_cs": 0,
+    "e_csum": 0,
+    "e_ip": 0,
+    "e_lfanew": 352,
+    "e_lfarlc": 64,
+    "e_magic": 23117,
+    "e_maxalloc": 65535,
+    "e_minalloc": 0,
+    "e_oemid": 0,
+    "e_oeminfo": 0,
+    "e_ovno": 0,
+    "e_res": "\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00",
+    "e_res2": "\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00",
+    "e_sp": 184,
+    "e_ss": 0
+  },
+  "optional": {
+    "AddressOfEntryPoint": 20709547,
+    "BaseOfCode": 4096,
+    "BaseOfData": 4096,
+    "CheckSum": 0,
+    "DllCharacteristics": 33024,
+    "FileAlignment": 4096,
+    "ImageBase": 4194304,
+    "LoaderFlags": 0,
+    "Magic": 267,
+    "MajorImageVersion": 0,
+    "MajorLinkerVersion": 11,
+    "MajorOperatingSystemVersion": 6,
+    "MajorSubsystemVersion": 6,
+    "MinorImageVersion": 0,
+    "MinorLinkerVersion": 0,
+    "MinorOperatingSystemVersion": 0,
+    "MinorSubsystemVersion": 0,
+    "NumberOfRvaAndSizes": 16,
+    "Reserved1": 0,
+    "SectionAlignment": 4096,
+    "SizeOfCode": 22241280,
+    "SizeOfHeaders": 4096,
+    "SizeOfHeapCommit": 4096,
+    "SizeOfHeapReserve": 1048576,
+    "SizeOfImage": 30904320,
+    "SizeOfInitializedData": 8658944,
+    "SizeOfStackCommit": 4096,
+    "SizeOfStackReserve": 1048576,
+    "SizeOfUninitializedData": 0,
+    "Subsystem": 2
+  },
+  "warnings": []
+}

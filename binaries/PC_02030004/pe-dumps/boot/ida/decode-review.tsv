@@ -1,0 +1,38 @@
+va	bytes	class	segment	function	fallthrough	code_from	data_from	ida_text
+0x40ff4c	9bdfe0	wait-x87	.text	0x40ff36	1			fstsw ax
+0x424d5c	f0	unresolved	.text		0			lock
+0x42c77b	9bddbd60ffffff	wait-x87	.text		1			fstsw word ptr [ebp-0A0h]
+0x42c793	9bddbd60ffffff	wait-x87	.text		1			fstsw word ptr [ebp-0A0h]
+0x42e04c	f043	unresolved	.text		1			lock inc ebx
+0x440683	f0	unresolved	.text		1			lock
+0x443dc2	f0	unresolved	.text		0			lock
+0x445228	9bddbd60ffffff	wait-x87	.text	0x477c97	1			fstsw word ptr [ebp-0A0h]
+0x448d6c	f0	unresolved	.text		0			lock
+0x44b988	f0	unresolved	.text		0			lock
+0x44d06e	9bdfe0	wait-x87	.text	0x44d06c	1			fstsw ax
+0x4515f5	f0	unresolved	.text		1			lock
+0x4581bf	f0	unresolved	.text		0			lock
+0x462e92	9bdfe0	wait-x87	.text		1			fstsw ax
+0x46f96e	f0	unresolved	.text		0			lock
+0x46fbe9	f034ab	unresolved	.text		1			lock xor al, 0ABh
+0x47a563	f0	unresolved	.text		0			lock
+0x4fc7a5	9bd97dfc	wait-x87	.text		1			fstcw word ptr [ebp-4]
+0x511b3e	9bdfe0	wait-x87	.text		0	0x477f64		fstsw ax
+0x52070e	9bdfe0	wait-x87	.text		1			fstsw ax
+0x5229e4	f043	unresolved	.text		0			lock inc ebx
+0x531d34	f046	unresolved	.text		1			lock inc esi
+0x545a0d	0f7daec5a09d3e	gap-candidate	.text		1			rsts byte ptr [esi+3E9DA0C5h]
+0x54b2be	9bd93c24	wait-x87	.text		1			fstcw word ptr [esp]
+0x54cc1d	9bdfe0	wait-x87	.text		0	0x47a9e4		fstsw ax
+0x556c7d	9bd97dfc	wait-x87	.text		1			fstcw word ptr [ebp-4]
+0x55bca1	f0	unresolved	.text		1			lock
+0x58753f	9bd93c24	wait-x87	.text		1			fstcw word ptr [esp]
+0x588319	9bdd7dfc	wait-x87	.text		0	0x52f8a3		fstsw word ptr [ebp-4]
+0x5b2913	9bdfe0	wait-x87	.text		1			fstsw ax
+0x5dbda6	9bdfe0	wait-x87	.text		1			fstsw ax
+0x601922	f00c5a	unresolved	.text	0x60191d	1			lock or al, 5Ah
+0x601bae	9bdfe0	wait-x87	.text		1			fstsw ax
+0x6239ac	9bd97df8	wait-x87	.text		0	0x45e759		fstcw word ptr [ebp-8]
+0x628725	9bd93c24	wait-x87	.text		1			fstcw word ptr [esp]
+0x639043	9bdfe0	wait-x87	.text		0	0x477f0b		fstsw ax
+0x64119a	9bdfe0	wait-x87	.text		0	0x507167		fstsw ax

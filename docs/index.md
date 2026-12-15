@@ -7,6 +7,9 @@ These pages describe the Dragon's Dogma Online client itself: how the PS4 build 
 
     --8<-- "export-totals.md"
 
+For the differences between the PS4 build and the two playable Windows clients,
+see [Why keep the PC binaries?](explanation/pc-binaries.md).
+
 ## Three homes
 
 The project keeps three sets of documents apart:

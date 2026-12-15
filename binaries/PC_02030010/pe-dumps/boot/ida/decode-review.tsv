@@ -1,0 +1,31 @@
+va	bytes	class	segment	function	fallthrough	code_from	data_from	ida_text
+0x40d024	f0	unresolved	.text		0			lock
+0x418420	f0	unresolved	.text		0			lock
+0x423b72	f0	unresolved	.text		0			lock
+0x42c3bc	f0	unresolved	.text		1			lock
+0x43bcf3	f0	unresolved	.text		0			lock
+0x43cb18	f0	unresolved	.text		0			lock
+0x43e052	f0	unresolved	.text		0			lock
+0x44011a	9bdfe0	wait-x87	.text		0	0x47809b		fstsw ax
+0x459f0d	f0	gap-candidate	.text		0			lock
+0x45d0fc	f0	gap-candidate	.text		0			lock
+0x46e0d2	f0	unresolved	.text		0			lock
+0x47c56c	f0234000	unresolved	.rdataw		1			lock and eax, [eax+0]
+0x4e3a72	9bddbd60ffffff	wait-x87	.text		1			fstsw word ptr [ebp-0A0h]
+0x512374	9bdfe0	wait-x87	.text	0x512372	1			fstsw ax
+0x528d2f	9bd93c24	wait-x87	.text	0x528d2b	1			fstcw [esp+4+var_4]
+0x52f286	9bdfe0	wait-x87	.text		1			fstsw ax
+0x561c6f	9bd93c24	wait-x87	.text		1			fstcw word ptr [esp]
+0x5748f4	9bdfe0	wait-x87	.text		1			fstsw ax
+0x57cc7c	f043	unresolved	.text		1			lock inc ebx
+0x582aa4	0f7b4d5a	unresolved	.text		1			rsldt byte ptr [ebp+5Ah]
+0x59c94b	9bddbd60ffffff	wait-x87	.text		1			fstsw word ptr [ebp-0A0h]
+0x59c963	9bddbd60ffffff	wait-x87	.text		1			fstsw word ptr [ebp-0A0h]
+0x5b8ddc	9bdfe0	wait-x87	.text		0	0x47ab65		fstsw ax
+0x5b8de9	9bdfe0	wait-x87	.text		1			fstsw ax
+0x5b9889	9bdd7dfc	wait-x87	.text		1			fstsw word ptr [ebp-4]
+0x5c962e	9bd97df8	wait-x87	.text		0	0x5cce41		fstcw word ptr [ebp-8]
+0x5d2cfd	9bd97dfc	wait-x87	.text		1			fstcw word ptr [ebp-4]
+0x5f8fac	f0	unresolved	.text		0			lock
+0x5ffe25	9bdfe0	wait-x87	.text		1			fstsw ax
+0x602dec	9bdfe0	wait-x87	.text		0	0x4780f4		fstsw ax

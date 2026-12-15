@@ -1,0 +1,12 @@
+{
+  "analysis": {
+    "bytes": 33071104,
+    "path": "launchers/2.3/ddo_launcher.unpacked.pe",
+    "sha256": "a029dcc14d9cd53f5e28c679199057d491e35d8c2a2b4f1411f5733d3828930e"
+  },
+  "database": {
+    "bytes": 245500730,
+    "path": "launchers/2.3/ddo_launcher.unpacked.pe.i64",
+    "sha256": "fc762e06496b040a5f3583eb67a1d4f33206867bd497371c35337bb04b317b8d"
+  }
+}

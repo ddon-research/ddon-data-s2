@@ -140,6 +140,8 @@ nav = [
       { "Game settings" = "explanation/features/game-settings.md" },
       { "The in-game browser" = "explanation/features/in-game-browser.md" },
     ] },
+    { "Why keep the PC binaries?" = "explanation/pc-binaries.md" },
+    { "Why PC functions can look broken in IDA" = "explanation/pc-client-analysis.md" },
   ] },
   { "Reference" = [
     { "Source tree" = "reference/source-tree.md" },
@@ -297,6 +299,7 @@ nav = [
     { "Read an rTbl2 table's head" = "how-to/read-an-rtbl2-table.md" },
     { "List an archive's header" = "how-to/list-an-archive.md" },
     { "Extract the full client" = "how-to/extract-the-full-client.md" },
+    { "Check a suspected PC client fault" = "how-to/check-a-pc-client-fault.md" },
   ] },
 ]
 

@@ -25,7 +25,7 @@ Legend: red, an end with an error code or the update message; the others are the
 
 ## The command line
 
-The client is started with one argument that holds its settings, for example `"addr=127.0.0.1 port=52100 token=… DL=http://127.0.0.1:52099/win/ LVer=… RVer=02030004"`. WinMain (0x8D9B20) finds each setting with `strstr` on `GetCommandLineA()` and copies its value up to the first space, so the settings may stand in any order, inside one argument or several. Each has a length limit and a reader:
+The client is started with one argument that holds its settings, for example `"addr=127.0.0.1 port=52100 token=… DL=http://127.0.0.1:52099/win/ LVer=02.03.000.20170216.0 RVer=2030004"`. WinMain (0x8D9B20) finds each setting with `strstr` on `GetCommandLineA()` and copies its value up to the first space, so the settings may stand in any order, inside one argument or several. Each has a length limit and a reader:
 
 | Setting | Limit | Read by |
 | --- | --- | --- |
@@ -33,10 +33,10 @@ The client is started with one argument that holds its settings, for example `"a
 | `port=` | 5 characters, parsed as a decimal number | the title (0x742B30) |
 | `token=` | 20 characters | the login connection, which sends it after the challenge (0xA9A7F0, in 0x7412B0) |
 | `DL=` | 255 characters | the patcher, which takes it as the download server's address (0xA25600, as the PS4's `sHttpPatch::registDLServer` does) |
-| `LVer=` | 63 characters | nothing after WinMain |
+| `LVer=` | 63 characters | no direct reader found after WinMain |
 | `RVer=` | 63 characters, also stopping at `"` | the title screen only, which prints it beside the version (0xDB3A6F, `"%s%02x.%02x.%03x : %s"`) |
 
-Two of the settings are never checked. `LVer`, the launcher's version, is copied and never read again: its only cross-reference is WinMain *(only direct cross-references were checked; the protected parts of the executable could hold another reader)*. `RVer` is only displayed. So neither decides anything, and their values may be any text.
+The active PC launcher supplies `LVer=02.03.000.20170216.0` and formats `RVer` as the resource number in hexadecimal without leading zeroes. The only direct reference found for `LVer` was in WinMain. The title displays `RVer`. Neither field supplies the game version compared in the download check. Protected code could contain additional readers.
 
 Two details of the copy matter to whoever writes the line. The copy of `DL` stops only at a space, not at a closing quote, so `DL` must not be the last setting inside the quotes: its value would take the quote with it. And `addr` is first tried as a numeric address with `inet_addr`, then resolved with `gethostbyname`, which answers IPv4 only *(inferred: 0x11BBAF0 is taken to be the login socket's resolver)*.
 
@@ -149,4 +149,6 @@ After an accepted response the handler sets the state 2 and the login continues:
 - Which of the challenge response's first two numbers is the error and which the result.
 - Whether any protected code reads `LVer`, `RVer` or the launcher's version.
 
-Checked again: the PS4 client has no string `LVer` or `RVer` (IDA), as it has no launcher, so only the PC client can answer these, and its protected code is not read. A real 2.3 client has logged in against the season 2 server with the server answering both numbers of the challenge response as 0, which the client accepts but which does not tell the two apart; the season 2 server records the check cipher's key as unverified.
+The PS4 game ELF contains neither `LVer` nor `RVer` as a string. That finding concerns the game executable alone. The [PS4 and PC startup paths](../../pc-binaries.md#login-crosses-three-boundaries) have separate evidence for the launcher and the game.
+
+A real PC 2.3 client accepted a challenge response with both numbers set to zero. This leaves their individual meanings unresolved. The check cipher's key remains unverified.

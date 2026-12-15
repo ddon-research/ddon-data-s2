@@ -1,0 +1,137 @@
+{
+  "coff": {
+    "Characteristics": 259,
+    "Machine": 332,
+    "NumberOfSections": 8,
+    "NumberOfSymbols": 0,
+    "PointerToSymbolTable": 0,
+    "SizeOfOptionalHeader": 224,
+    "TimeDateStamp": "0x58B64B75 [Wed Mar  1 04:17:57 2017 UTC]"
+  },
+  "directories": {
+    "IMAGE_DIRECTORY_ENTRY_BASERELOC": {
+      "file_offset": "0x1f609f0",
+      "rva": "0x1f609f0",
+      "sha256": "96130616b859d7a44e701e62d4adbee7d9148dec183827bb27793a9ec2eb5654",
+      "size": 101828
+    },
+    "IMAGE_DIRECTORY_ENTRY_BOUND_IMPORT": {
+      "size": 0
+    },
+    "IMAGE_DIRECTORY_ENTRY_COM_DESCRIPTOR": {
+      "size": 0
+    },
+    "IMAGE_DIRECTORY_ENTRY_COPYRIGHT": {
+      "size": 0
+    },
+    "IMAGE_DIRECTORY_ENTRY_DEBUG": {
+      "file_offset": "0x93b630",
+      "rva": "0x93b630",
+      "sha256": "ced98656879614f3eb7c5ed013938b56d2d59a3e18361bb9014d368dd75dbc84",
+      "size": 56
+    },
+    "IMAGE_DIRECTORY_ENTRY_DELAY_IMPORT": {
+      "size": 0
+    },
+    "IMAGE_DIRECTORY_ENTRY_EXCEPTION": {
+      "size": 0
+    },
+    "IMAGE_DIRECTORY_ENTRY_EXPORT": {
+      "size": 0
+    },
+    "IMAGE_DIRECTORY_ENTRY_GLOBALPTR": {
+      "size": 0
+    },
+    "IMAGE_DIRECTORY_ENTRY_IAT": {
+      "file_offset": "0x1a34f80",
+      "rva": "0x1a34f80",
+      "sha256": "959de4e17cfdc7ad10d39dbd872d80d1e23fab86f9d9db3fcc1f12c3f7cc1bd7",
+      "size": 1412
+    },
+    "IMAGE_DIRECTORY_ENTRY_IMPORT": {
+      "file_offset": "0x1f89000",
+      "rva": "0x1f89000",
+      "sha256": "b344edd6748fa7a0891d5529db279d65aab37b8b8fe16110e3215bdd06836a5d",
+      "size": 900
+    },
+    "IMAGE_DIRECTORY_ENTRY_LOAD_CONFIG": {
+      "size": 0
+    },
+    "IMAGE_DIRECTORY_ENTRY_RESERVED": {
+      "size": 0
+    },
+    "IMAGE_DIRECTORY_ENTRY_RESOURCE": {
+      "file_offset": "0xcfb000",
+      "rva": "0xcfb000",
+      "sha256": "1394616d3d7751b9f6f2c2850e372c607566b1463f5be40fb95bf2f3a512f70a",
+      "size": 13858064
+    },
+    "IMAGE_DIRECTORY_ENTRY_SECURITY": {
+      "size": 0
+    },
+    "IMAGE_DIRECTORY_ENTRY_TLS": {
+      "size": 0
+    }
+  },
+  "dos": {
+    "e_cblp": 144,
+    "e_cp": 3,
+    "e_cparhdr": 4,
+    "e_crlc": 0,
+    "e_cs": 0,
+    "e_csum": 0,
+    "e_ip": 0,
+    "e_lfanew": 352,
+    "e_lfarlc": 64,
+    "e_magic": 23117,
+    "e_maxalloc": 65535,
+    "e_minalloc": 0,
+    "e_oemid": 0,
+    "e_oeminfo": 0,
+    "e_ovno": 0,
+    "e_res": "\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00",
+    "e_res2": "\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00",
+    "e_sp": 184,
+    "e_ss": 0
+  },
+  "optional": {
+    "AddressOfEntryPoint": 9325175,
+    "BaseOfCode": 4096,
+    "BaseOfData": 4096,
+    "CheckSum": 0,
+    "DllCharacteristics": 33024,
+    "FileAlignment": 4096,
+    "ImageBase": 4194304,
+    "LoaderFlags": 0,
+    "Magic": 267,
+    "MajorImageVersion": 0,
+    "MajorLinkerVersion": 11,
+    "MajorOperatingSystemVersion": 6,
+    "MajorSubsystemVersion": 6,
+    "MinorImageVersion": 0,
+    "MinorLinkerVersion": 0,
+    "MinorOperatingSystemVersion": 0,
+    "MinorSubsystemVersion": 0,
+    "NumberOfRvaAndSizes": 16,
+    "Reserved1": 0,
+    "SectionAlignment": 4096,
+    "SizeOfCode": 33064448,
+    "SizeOfHeaders": 1024,
+    "SizeOfHeapCommit": 4096,
+    "SizeOfHeapReserve": 1048576,
+    "SizeOfImage": 33071104,
+    "SizeOfInitializedData": 33064448,
+    "SizeOfStackCommit": 4096,
+    "SizeOfStackReserve": 1048576,
+    "SizeOfUninitializedData": 33064448,
+    "Subsystem": 2
+  },
+  "warnings": [
+    "Suspicious flags set for section 0. Both IMAGE_SCN_MEM_WRITE and IMAGE_SCN_MEM_EXECUTE are set. This might indicate a packed executable.",
+    "Suspicious flags set for section 1. Both IMAGE_SCN_MEM_WRITE and IMAGE_SCN_MEM_EXECUTE are set. This might indicate a packed executable.",
+    "Suspicious flags set for section 3. Both IMAGE_SCN_MEM_WRITE and IMAGE_SCN_MEM_EXECUTE are set. This might indicate a packed executable.",
+    "Suspicious flags set for section 4. Both IMAGE_SCN_MEM_WRITE and IMAGE_SCN_MEM_EXECUTE are set. This might indicate a packed executable.",
+    "Suspicious flags set for section 5. Both IMAGE_SCN_MEM_WRITE and IMAGE_SCN_MEM_EXECUTE are set. This might indicate a packed executable.",
+    "Suspicious flags set for section 6. Both IMAGE_SCN_MEM_WRITE and IMAGE_SCN_MEM_EXECUTE are set. This might indicate a packed executable."
+  ]
+}

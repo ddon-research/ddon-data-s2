@@ -1,0 +1,73 @@
+va	bytes	class	segment	function	fallthrough	code_from	data_from	ida_text
+0x7fd168	f01c07	unresolved	.text		1			lock sbb al, 7
+0xce55c0	9bd93c24	wait-x87	.text	0xce55bd	1			fstcw [esp+4+var_4]
+0xce56cc	9bdd7108	wait-x87	.text	0xce55bd	1			fsave byte ptr [ecx+8]
+0xce578a	9bdfe0	wait-x87	.text	0xce5782	1			fstsw ax
+0xce579e	9bdfe0	wait-x87	.text	0xce5782	1			fstsw ax
+0xce58e6	9bd97dfe	wait-x87	.text	0xce58e0	1			fstcw [ebp+var_2]
+0xce5928	9bdfe0	wait-x87	.text		1			fstsw ax
+0xce5af9	9bd93c24	wait-x87	.text	0xce5af8	1			fstcw [esp+4+var_4]
+0xce5c49	9bd93c24	wait-x87	.text	0xce5bb0	1			fstcw word ptr [esp+4+var_4]
+0xce5d99	9bd93c24	wait-x87	.text	0xce5d98	1			fstcw [esp+4+var_4]
+0xce5ed9	9bd93c24	wait-x87	.text	0xce5ed8	1			fstcw [esp+4+var_4]
+0xce5eef	9bdfe0	wait-x87	.text	0xce5ed8	1			fstsw ax
+0xce5f1c	9bdfe0	wait-x87	.text	0xce5ed8	1			fstsw ax
+0xce6099	9bd93c24	wait-x87	.text	0xce6098	1			fstcw [esp+4+var_4]
+0xce61e9	9bd93c24	wait-x87	.text	0xce61e8	1			fstcw [esp+4+var_4]
+0xce61ff	9bdfe0	wait-x87	.text	0xce61e8	1			fstsw ax
+0xce622c	9bdfe0	wait-x87	.text	0xce61e8	1			fstsw ax
+0xce629e	9bd93c24	wait-x87	.text	0xce629d	1			fstcw [esp+4+var_4]
+0xce63d9	9bd93c24	wait-x87	.text	0xce6340	1			fstcw word ptr [esp+4+var_4]
+0xce63ef	9bdfe0	wait-x87	.text	0xce6340	1			fstsw ax
+0xce641e	9bdfe0	wait-x87	.text	0xce6340	1			fstsw ax
+0xce8fae	9bd97c2410	wait-x87	.text	0xce8eaa	1			fstcw [esp+1Eh+var_E]
+0xceffe5	9bd97dfc	wait-x87	.text	0xceffe1	1			fstcw [ebp+var_4]
+0xcf0026	9bdfe0	wait-x87	.text	0xcf000a	1			fstsw ax
+0xcf0033	9bdfe0	wait-x87	.text	0xcf000a	1			fstsw ax
+0xcf0064	9bdd7dfc	wait-x87	.text	0xcf0060	1			fstsw [ebp+var_4]
+0xcf54b0	9bddbd60ffffff	wait-x87	.text		1			fstsw word ptr [ebp-0A0h]
+0xcf5533	9bddbd60ffffff	wait-x87	.text	0xcf557e	1			fstsw word ptr [ebp-0A0h]
+0xcf558a	9bddbd60ffffff	wait-x87	.text	0xcf557e	1			fstsw word ptr [ebp-0A0h]
+0xcf55a1	9bddbd60ffffff	wait-x87	.text	0xcf557e	1			fstsw word ptr [ebp-0A0h]
+0xcf55b5	9bddbd60ffffff	wait-x87	.text	0xcf557e	1			fstsw word ptr [ebp-0A0h]
+0xcf55c7	9bdfe0	wait-x87	.text	0xcf55c1	1			fstsw ax
+0xcf55db	9bdfe0	wait-x87	.text	0xcf55c1	1			fstsw ax
+0xcf5608	9bdd7608	wait-x87	.text	0xcf55f5	1			fsave byte ptr [esi+8]
+0xcf5665	9bddbd60ffffff	wait-x87	.text	0xcf5630	1			fstsw word ptr [ebp-0A0h]
+0xcf56cc	9bddbd60ffffff	wait-x87	.text	0xcf5697	1			fstsw word ptr [ebp-0A0h]
+0xcf56e4	9bddbd60ffffff	wait-x87	.text	0xcf5697	1			fstsw word ptr [ebp-0A0h]
+0xcf591b	9bdfe0	wait-x87	.text	0xce5af8	1			fstsw ax
+0xcf5974	9bdfe0	wait-x87	.text	0xcf5949	1			fstsw ax
+0xcf59b0	9bdfe0	wait-x87	.text	0xcf5949	1			fstsw ax
+0xcf59d9	9bdfe0	wait-x87	.text	0xcf5949	1			fstsw ax
+0xcf5f5a	9bd9bd5cffffff	wait-x87	.text	0xcf5f50	1			fstcw [ebp+var_A4]
+0xcf5f98	9bd9bd5cffffff	wait-x87	.text	0xcf5f8e	1			fstcw [ebp+var_A4]
+0xcf5ff1	9bd9bd5cffffff	wait-x87	.text	0xcf5fcb	1			fstcw [ebp+var_A4]
+0xcf6053	9bdfe0	wait-x87	.text	0xcf6013	1			fstsw ax
+0xcf60be	9bdfe0	wait-x87	.text	0xcf6013	1			fstsw ax
+0xcf60ec	9bdfe0	wait-x87	.text	0xcf6013	1			fstsw ax
+0xcf6172	9bd9bd5cffffff	wait-x87	.text	0xcf615a	1			fstcw [ebp+var_A4]
+0xcf70c0	9bddbd60ffffff	wait-x87	.text	0xcf70ac	1			fstsw word ptr [ebp-0A0h]
+0xcf73f6	9bd97c2410	wait-x87	.text	0xcf72ee	1			fstcw [esp+12h+var_2]
+0xd00f4c	9bd97dfc	wait-x87	.text	0xd00f46	1			fstcw [ebp+var_4]
+0xd01013	9bd97df8	wait-x87	.text	0xd00f46	1			fstcw word ptr [ebp+var_8]
+0x106bd84	f080c100	pointer-table-candidate	.rdata		1			lock add cl, 0
+0x1dfbd74	f00300	resource-section	.rsrc		1			lock add eax, [eax]
+0x1e6eabe	f04e	unresolved	.text		0			lock dec esi
+0x1e77a9c	f083e901	unresolved	.text		1			lock sub ecx, 1
+0x1eb4386	f03302	unresolved	.text		1			lock xor eax, [edx]
+0x1ebc792	f03302	unresolved	.text		1			lock xor eax, [edx]
+0x1ee8d5a	f083e901	unresolved	.text		1			lock sub ecx, 1
+0x1eeae24	f083c208	unresolved	.text		1			lock add edx, 8
+0x1f654d8	f0	unresolved	.text		0			lock
+0x1f72167	f083c008	unresolved	.text		1			lock add eax, 8
+0x1f7a4b4	f083c008	unresolved	.text		1			lock add eax, 8
+0x1fab601	f03302	unresolved	.text		1			lock xor eax, [edx]
+0x2013f30	f0	unresolved	.text		1			lock
+0x20ed13c	0f2616	unresolved	.text		1			mov tr2, esi
+0x21045d0	f0	unresolved	.text		0			lock
+0x2141561	f0	unresolved	.text		1			lock
+0x220ce94	f042	unresolved	.text		1			lock inc edx
+0x225d2ff	f083e648	gap-candidate	.text		1			lock and esi, 48h
+0x229b9e2	f03484	unresolved	.text		1			lock xor al, 84h
+0x2384ae5	f06d	unresolved	.text		1			lock insd

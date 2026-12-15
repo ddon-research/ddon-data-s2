@@ -1,0 +1,14 @@
+{
+  "analysis": {
+    "bytes": 2711552,
+    "original_sha256": "1404b852fb17b26e08bdb1bb9c0ec1ea6fe39250f3f91284d946417579cac5ce",
+    "path": "02030010/boot/ddo_boot.pe",
+    "sha256": "f5bbf07921fb6c188a496eac4704471bcec7bcec38389c1594af437403a7dd83",
+    "view": "unpacked boot"
+  },
+  "database": {
+    "bytes": 26141866,
+    "path": "02030010/boot/ddo_boot.pe.i64",
+    "sha256": "84baf4648a30027dba5a3e43c0c5364685200ed8dba07ebcf5e064af7dd269a0"
+  }
+}

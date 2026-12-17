@@ -25,16 +25,80 @@ The importer uses these local inputs in descending precedence.
    Japanese names come from `ddon-data/client/03040008/base/etc/itemlist.ipa.json`.
    Both grades must share a name and each name/grade and material must resolve
    uniquely. FC2 can label either starting or resulting grades. A bare G after
-   a quantity means the price is missing. Never use a production fee here.
+   a quantity means the price is missing. Consumables and materials are both
+   eligible. Production fees are only used for the optional price model.
 4. Two matching stream86 craft settings under `ddon-data/packets/decrypted_json`
    supply the dye exclusion list, filtered to March equipment IDs.
 
-The current inputs yield 3,391 Season 1 rows, 2,249 Haig additions and 127 FC2
-additions. Haig disagrees with 116 accepted prices or material lists and FC2
-with 35. Earlier sources win. Pass `--missing PATH` to list the 2,761 unresolved
-source IDs for further research. Some candidates may never have been offered.
-Generated IDs, 350 base points and wiki-only XP of 6 are local policy.
-Keep the generated catalogue outside Git.
+The default import gives 5,793 rows. Season 1 supplies 3,391, Haig adds 2,267
+and FC2 adds 135. Haig disagrees with 116 accepted prices or material lists
+and FC2 with 36. Earlier sources win. Pass `--missing PATH` for the unresolved
+source IDs. Some candidates may never have been offered. Generated IDs, 350
+base points and 6 XP for entries outside Season 1 are local choices.
+
+### Optional recovery for the local server
+
+The installed configuration uses both switches below. Omit either to exclude
+its additions. Pass the same switches to `--check`. Keep the generated
+catalogue outside Git.
+
+```powershell
+python -X utf8 -I tools/catalogue/workshop.py D:/ --seven 'C:/Program Files/7-Zip/7z.exe' --community D:/GitHub/Sehkah/Arrowgene.DragonsDogmaOnline.Upstream --estimate
+```
+
+| Evidence | Added | Remaining |
+| --- | ---: | ---: |
+| Previous import | — | 2,761 |
+| Published materials and prices including event consumables and alternate multiplication marks | 26 | 2,735 |
+| Stable community match to an independently sourced recipe | 30 | 2,705 |
+| Published materials and an estimated price | 8 | 2,697 |
+
+The community check reads `CraftingRecipesGradeUp.json` with Git at
+[2e4bd1b0](https://github.com/sebastian-heinz/Arrowgene.DragonsDogmaOnline/commit/2e4bd1b0375bf223dead96051bc39e4269f317cb)
+and [adae0743](https://github.com/sebastian-heinz/Arrowgene.DragonsDogmaOnline/commit/adae0743da8e398d7268f7f20801c9f950a7a443).
+The latter explicitly generated replacements. Of 2,345 original gaps with
+matching targets and usable IDs, 2,277 previously cost 1,000 G and one item
+13811. Exclude that placeholder and every changed recipe. Of the 68 other
+rows, 53 retained their fee and ingredients. Require an exact match to a
+published recipe at the same March category, rank, grade and item price.
+The comment `peer-N` identifies the source item. Shared ancestry between
+wikis and community data is possible. These are reconstructions.
+
+### Price evidence
+
+The input is the base item's production fee from Season 1 or a unique wiki
+fee. Never substitute the resale price. Divide families by SHA-256 of their
+decimal base ID, keeping all grades together. The holdout column uses first
+bytes below 51. The split checks consistency within the archive. The patterns
+were discovered by exploring the same archive, so this is not an independent
+historical validation.
+
+| Item rank | Proposed gold per attempt | Reference exact | Holdout exact |
+| --- | --- | ---: | ---: |
+| 1–8 | 20% rounded up to 10 G | 2,131/2,143 | 540/540 |
+| 9–12 | Same | 678/811 | 239/287 |
+| 15–50 | 10% rounded down to whole G | 269/273 | 69/69 |
+| 55–75 | Same | 138/181 | 44/64 |
+
+Before optional additions, 1,424 gaps have a production fee, 71 have a
+material list without a fee, and just 25 have both. Only estimate within
+ranks 15–50 when at least two published recipes sharing rank, category,
+grade and production fee unanimously support the prediction. This adds
+four grades of Paled Heart at 20,000 G each and four of Decayed Evil Eye
+at 14,000 G each. Their comments say `estimated`. The remaining gaps cannot
+be filled from a price alone.
+
+### Archive audit
+
+A text scan of all 1,038 local HTML and 2,060 MDX files in `ddon-news`
+found 440 HTML pages with production costs and no explicit enhancement cost
+table. Those pages include manufacturing times, quantities and XP. The wiki
+audit covered indexed successful HTML responses and available extracted text
+in 4gamer, ddon38, donutland, FC2, Haig, mystrikingly, rilassato, seiyria,
+wikidot and wikiwiki, plus the dd-on-jp Wayback directory. Only Haig and
+FC2 supplied usable named grade tables in this pass. Image-only tables and
+unarchived dynamic responses remain possible. The [ddon38 progress diary](https://ddon38.jp/blog-entry-308.html)
+supports the 4/5/5/5 crystal counts for an Azure weapon, but gives no fee.
 
 ## Historical Season 2 deliveries
 

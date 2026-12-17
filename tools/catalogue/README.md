@@ -123,6 +123,24 @@ for the source IDs supporting the fee and materials. The catalogue comments
 also retain the rule and donor IDs. Family entries use the existing local
 6 XP and 350 base points.
 
+#### Secondary check of the 56 single-donor predictions
+
+Keep rank, grade and every published sibling recipe fixed. Relax equipment
+category, resale price and required level. The report lists additional
+published donors with identical fees and materials under `support` and
+the dissenting IDs under `conflicts`. The original donor never counts twice.
+
+- 11 gained unanimous support across families. The source IDs are 11580,
+  11585, 12579, 12609, 12639, 12836, 12896, 14915, 14916, 15285 and 15286.
+- 11579 and 11584 gained both matches and contradictions.
+- 43 had no extra donors. A separate comparison with community revision
+  `2e4bd1b0` found one exact match among all 56 (4050), subsequently
+  changed. Later generated rows cannot establish the original recipe.
+
+The same filter found eight eligible published single-donor holdouts.
+All eight matched. This small subset shares sources with the primary
+model, so all 56 remain report-only.
+
 #### Validation against published recipes
 
 Each run tests all 5,793 published transitions twice. The grade test hides

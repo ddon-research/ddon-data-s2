@@ -305,6 +305,11 @@ def families(pairs, items, recipes, unpriced, partial, install):
             )
             groups[key].append(chain)
 
+    # Secondary evidence only. Keep the original strict donor as a control.
+    by_rank = collections.defaultdict(list)
+    for (_, rank, _, _), group in groups.items():
+        by_rank[rank].extend(group)
+
     def predict(chain, grade, peers, anchors):
         donors = [
             other[grade]
@@ -328,7 +333,20 @@ def families(pairs, items, recipes, unpriced, partial, install):
             tier, rule = "high", "armor"
         else:
             tier, rule = "low", "metadata"
+        extra = {}
+        if tier == "medium":
+            matches = [
+                other[grade]
+                for other in by_rank[base["Rank"]]
+                if other != chain
+                and other[grade] in published
+                and other[grade] not in donors
+                and all(published.get(other[j]) == published[chain[j]] for j in anchors)
+            ]
+            extra["support"] = sorted(k for k in matches if published[k] == (fee, materials))
+            extra["conflicts"] = sorted(set(matches) - set(extra["support"]))
         return {
+            **extra,
             "confidence": tier,
             "rule": rule,
             "donors": donors,
@@ -358,6 +376,10 @@ def families(pairs, items, recipes, unpriced, partial, install):
                         correct = (
                             guess["fee"] == cost and guess["materials"] == materials
                         )
+                        if guess.get("support") and not guess["conflicts"]:
+                            audit = scores["grade/medium/rank_agreement"]
+                            audit["tested"] += 1
+                            audit["exact"] += int(correct)
                         scores[label]["tested"] += 1
                         scores[label]["exact"] += int(correct)
                         scores[label]["fee"] += int(guess["fee"] == cost)

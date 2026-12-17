@@ -40,6 +40,16 @@ class FamilyTest(unittest.TestCase):
             self.recipes[11], (100, ((5, 2),), 6, "family-high-sibling-21,31")
         )
 
+    def test_rank_evidence_never_installs_a_single_strict_match(self):
+        self.items[30]["Category"] = 2
+        for num, support, conflicts in ((2, [31], []), (3, [], [31])):
+            with self.subTest(num=num):
+                self.recipes[31] = (100, [(5, num)], 6, "fc2")
+                guess = self.infer()["candidates"][11]
+                self.assertEqual(guess["support"], support)
+                self.assertEqual(guess["conflicts"], conflicts)
+                self.assertNotIn(11, self.recipes)
+
     def test_missing_sibling_only_allows_qualified_armor(self):
         del self.recipes[10]
         self.assertEqual(self.infer()["candidates"][11]["confidence"], "low")

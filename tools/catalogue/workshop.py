@@ -36,7 +36,142 @@ def names(path):
     return result
 
 
-def haig(z, production):
+def furniture_tables(raw):
+    for row in re.findall(r"<tr\b[^>]*>(.*?)</tr>", raw, re.DOTALL):
+        cells = [
+            norm(html.unescape(re.sub("<[^>]+>", " ", cell))).removesuffix(" ?")
+            for cell in re.findall(r"<td\b[^>]*>(.*?)</td>", row, re.DOTALL)
+        ]
+        if cells and len(cells[0]) < 100:
+            yield cells
+
+
+def furniture(pages, layouts, goals, jp, index, mats):
+    """Join the two archive tables only through unique March identities."""
+
+    def unique(records):
+        grouped = collections.defaultdict(set)
+        for key, value in records:
+            grouped[key].add(value)
+        return {k: next(iter(v)) for k, v in grouped.items() if len(v) == 1}
+
+    products = unique(
+        (jp[k], k)
+        for k in layouts
+        if k in jp and k in index and index[k]["ItemCategory"] == 6
+    )
+    scrolls = unique(
+        (jp[k], k) for k in index if k in jp and index[k]["ItemCategory"] == 7
+    )
+    unlocks = unique(
+        (row[0], row[1])
+        for row in furniture_tables(pages["アチーブメント/家具レシピ"])
+        if len(row) == 3
+    )
+    result = []
+    for row in furniture_tables(pages["クラフト/特殊/家具"]):
+        if len(row) != 5:
+            continue
+        name, rank, price, duration, ingredients = row
+        if name == "ダイニングフラワーポット":
+            name = "ダイニング・フラワーポット"
+        goal = unlocks.get(name)
+        if goal == "愛こそ全て":
+            goal = "愛こそすべて"
+        k = products.get(name)
+        scroll = scrolls.get("レシピ:" + name)
+        if not k or not scroll or not goals.get(goal):
+            continue
+        if not re.fullmatch(r"\d+:[0-5]\d:[0-5]\d", duration):
+            continue
+        h, m, s = map(int, duration.split(":"))
+        if not rank.isdecimal() or not price.isdecimal():
+            continue
+        if not re.fullmatch(r"(?:[^×]+×[1-9]\d*)+", ingredients):
+            continue
+        parts = re.findall(r"([^×]+)×(\d+)", ingredients)
+        if any(len(mats.get(mat.strip(), [])) != 1 for mat, _ in parts):
+            continue
+        materials = tuple((mats[mat.strip()][0], int(n)) for mat, n in parts)
+        layout = layouts[k]
+        result.append(
+            (
+                k,
+                (
+                    int(rank),
+                    int(price),
+                    3600 * h + 60 * m + s,
+                    materials,
+                    goals[goal],
+                    scroll,
+                    layout["LayoutId"],
+                    layout["OmId"],
+                ),
+            )
+        )
+    return unique(result)
+
+
+def room_lines(base, pages, jp, index, mats):
+    march = base / "ddon-data-s2/client/02030004"
+    layouts = read(march / "MyRoom/param/furniture_item.fni.json")["FurnitureItemList"]
+    path = "ui/gui_cmn/ui/00_param/achievement.acv.json"
+    early = {a["Id"]: a for a in read(march / path)["AchievementDataList"]}
+    late = read(base / "ddon-data/client/03040008" / path)["AchievementDataList"]
+    goals = collections.defaultdict(set)
+    for a in late:
+        b = early.get(a["Id"])
+        name = (a.get("AchievementName") or {}).get("Jp")
+        if name and b and all(a[x] == b[x] for x in ("Category", "TargetNum")):
+            goals[norm(name)].add(a["Id"])
+    recipes = furniture(
+        pages,
+        {r["ItemId"]: r for r in layouts},
+        {k: min(v) for k, v in goals.items() if len(v) == 1},
+        jp,
+        index,
+        mats,
+    )
+    # S3 stream65 TCP 9. Use only static identity fields, never player state.
+    folder = base / "ddon-data/packets/decrypted_json"
+    paths = sorted(
+        folder.glob("stream65-*tcp-stream-9/1894_*GET_FURNITURE_REWARD_LIST_RES*.json")
+    )
+    if len(paths) != 1:
+        raise ValueError("Expected one stream65 TCP 9 furniture list at packet 1894")
+    packet = read(paths[0])["packet"]
+    rewards = {}
+    for entry in packet["RewardList"]["entries"]:
+        item = entry["FurnitureItemId"]
+        if item not in recipes:
+            continue
+        if (
+            entry["AchieveIdenfier"]["Uid"] != recipes[item][4]
+            or entry["RewardId"] != entry["SortId"]
+        ):
+            raise ValueError(f"Inconsistent furniture identity for {item}")
+        if item in rewards or entry["RewardId"] in rewards.values():
+            raise ValueError(f"Duplicate furniture reward for {item}")
+        rewards[item] = entry["RewardId"]
+    if rewards.keys() != recipes.keys():
+        raise ValueError("Missing furniture reward identity")
+    print("Furniture with achievement and layout", len(recipes))
+    for k, (rank, cost, seconds, materials, goal, scroll, slot, om) in sorted(
+        recipes.items()
+    ):
+        yield f"\n[craft_recipe.{40000 + k}]"
+        yield "category = 27"
+        yield f"item = {k}\ntime = {seconds}\nnum = 1\ncost = {cost}"
+        yield f"exp = 1500\nneed_rank = {rank}\nnpc_act = 1"
+        yield (
+            "materials = ["
+            + ", ".join(f"{{ item = {i}, num = {n} }}" for i, n in materials)
+            + "]"
+        )
+        yield f"furniture = {{ reward = {rewards[k]}, achievement = {goal}, blueprint = {scroll}, slot = {slot}, om = {om} }}"
+
+
+def haig(z, production, pages):
     """Read only successful wiki HTML responses at their CDX offsets."""
     found = {}
     with gzip.GzipFile(fileobj=z.open("indexes/index.cdx.gz")) as index:
@@ -45,7 +180,8 @@ def haig(z, production):
             if info.get("mime") != "text/html" or info.get("status") != "200":
                 continue
             key = norm(unquote(info["url"]).partition("/dd-on/?")[2])
-            if not key or "/" in key or key in found:
+            room = key in ("アチーブメント/家具レシピ", "クラフト/特殊/家具")
+            if not key or ("/" in key and not room) or key in found:
                 continue
             with z.open("archive/" + info["filename"]) as resp:
                 resp.seek(int(info["offset"]))
@@ -54,6 +190,9 @@ def haig(z, production):
                 )[-1]
                 if raw.startswith(b"\x1f\x8b"):
                     raw = gzip.decompress(raw)
+                if room:
+                    pages[key] = raw.decode("utf8")
+                    continue
                 if "強化素材".encode() not in raw:
                     continue
                 text = re.sub(r"\s+", " ", re.sub("<[^>]+>", " ", raw.decode("utf8")))
@@ -343,7 +482,9 @@ def families(pairs, items, recipes, unpriced, partial, install):
                 and other[grade] not in donors
                 and all(published.get(other[j]) == published[chain[j]] for j in anchors)
             ]
-            extra["support"] = sorted(k for k in matches if published[k] == (fee, materials))
+            extra["support"] = sorted(
+                k for k in matches if published[k] == (fee, materials)
+            )
             extra["conflicts"] = sorted(set(matches) - set(extra["support"]))
         return {
             **extra,
@@ -465,8 +606,9 @@ def build(base, seven, backups, community, estimate, infer):
     unpriced = {}
     partial = collections.defaultdict(set)
     grouped = collections.Counter((jp.get(k), index[k]["Grade"]) for k in pairs)
+    pages = {}
     for src, stem, parser in [
-        ("haig", "h1g-dd-on", haig),
+        ("haig", "h1g-dd-on", lambda z, p: haig(z, p, pages)),
         ("fc2", "fc2-dogmaonlineyyy", fc2),
     ]:
         tables = wiki(backups, stem, parser, seven, production)
@@ -531,6 +673,9 @@ def build(base, seven, backups, community, estimate, infer):
             f"{k} = {{first={60000 + k},stages=[{k},{pairs[k]}],materials=[{costs}],"
             f"cost={price},exp={xp},points=350}} # {src}"
         )
+    if len(pages) != 2:
+        raise ValueError("Missing Haig furniture or achievement table")
+    lines.extend(room_lines(base, pages, jp, index, mats))
     return "\n".join(lines) + "\n", missing, report
 
 

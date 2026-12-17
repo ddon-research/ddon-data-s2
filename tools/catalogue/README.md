@@ -184,6 +184,31 @@ FC2 supplied usable named grade tables in this pass. Image-only tables and
 unarchived dynamic responses remain possible. The [ddon38 progress diary](https://ddon38.jp/blog-entry-308.html)
 supports the 4/5/5/5 crystal counts for an Azure weapon, but gives no fee.
 
+## March room furniture
+
+The same command installs 42 category 27 recipes in the local fragment.
+Regenerate it with the matching server version. The importer joins two
+Haig pages (`クラフト/特殊/家具` and `アチーブメント/家具レシピ`) with
+March `MyRoom/param/furniture_item.fni.json` and both clients’ item and
+`ui/gui_cmn/ui/00_param/achievement.acv.json` tables. Later Japanese
+names identify candidate IDs. The March item category, achievement
+category and target must agree. Each material must resolve uniquely.
+
+The independent check uses `ddon-data/packets/decrypted_json`, stream65
+TCP 9, packet 1894. Of 136 later rewards, 51 products occur in March room
+data. All 42 complete rows agree on achievement and product. Reuse the
+reward and sort IDs where equal. Read the achievement index from March.
+Discard player-specific receipt state. IDs 16124, 16171–16173, 16176,
+16179, 16183, 16186 and 16187 lack complete matching recipes. For example,
+16124 has unnamed materials. Never infer production from the reward alone.
+
+Community comparison agreed on rank, price, duration and blueprint for
+42 rows and on materials for 41. For 16182 the importer follows Haig’s
+ingredient list. That disagreement remains open. Recipe IDs use 40000
+plus product ID locally. One unit, action 1 and 1,500 XP are working
+assumptions. A 24-hour duration is valid. No player data or extracted
+recipe table belongs in the committed source.
+
 ## Historical Season 2 deliveries
 
 [Valentine election, February 2017](valentine-2017.json) records an event from

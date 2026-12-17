@@ -4,7 +4,37 @@ import contextlib
 import io
 import unittest
 
-from workshop import families
+from workshop import families, furniture
+
+
+class FurnitureTest(unittest.TestCase):
+    def test_require_complete_unambiguous_materials_and_unlock(self):
+        for text, ids, goal, accepted in (
+            ("木 ×2<br>水 ×1", [3], 90, True),
+            ("木 ×2 未知 ×1", [3], 90, False),
+            ("木 ×0", [3], 90, False),
+            ("木 ×2", [3, 5], 90, False),
+            ("木 ×2", [3], None, False),
+        ):
+            with self.subTest(text=text, ids=ids, goal=goal):
+                pages = {
+                    "クラフト/特殊/家具": f"<tr><td>机</td><td>8</td><td>100</td><td>24:00:00</td><td>{text}</td></tr>",
+                    "アチーブメント/家具レシピ": "<tr><td>机</td><td>達成</td><td>条件</td></tr>",
+                }
+                result = furniture(
+                    pages,
+                    {1: {"LayoutId": 2, "OmId": 10}},
+                    {"達成": goal},
+                    {1: "机", 2: "レシピ:机"},
+                    {1: {"ItemCategory": 6}, 2: {"ItemCategory": 7}},
+                    {"木": ids, "水": [4]},
+                )
+                self.assertEqual(
+                    result,
+                    {1: (8, 100, 86400, ((3, 2), (4, 1)), 90, 2, 2, 10)}
+                    if accepted
+                    else {},
+                )
 
 
 class FamilyTest(unittest.TestCase):

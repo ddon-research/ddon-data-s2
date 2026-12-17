@@ -2,9 +2,56 @@
 
 import contextlib
 import io
+import tomllib
 import unittest
 
-from workshop import families, furniture
+from workshop import families, furniture, sword_lines
+
+
+class SwordTest(unittest.TestCase):
+    def test_sword_identity_and_order(self):
+        item = {"ItemCategory": 3, "Category": 1, "Grade": 0, "Rank": 2, "Price": 50}
+        mat = {"ItemCategory": 2, "Category": 4, "Rank": 1, "Price": 10}
+        catalog = {1: item, 2: mat, 3: mat, 62: item}
+        mats = [
+            {"ItemID": i, "Num": i, "SortNo": 4 - i, "unk_bool": False} for i in [2, 3]
+        ]
+        row = {
+            "ItemID": 1,
+            "RecipeID": 7,
+            "Time": 21,
+            "Num": 1,
+            "Cost": 4,
+            "Exp": 9,
+            "NeedRank": 1,
+            "NpcAct": 1,
+            "IsHide": False,
+            "CraftMaterialList": {"count": 2, "entries": mats},
+        }
+        rows = [
+            row,
+            dict(row, ItemID=62, RecipeID=221),
+            dict(row, ItemID=99, RecipeID=8),
+        ]
+        packet = {
+            "Error": 0,
+            "Category": 1,
+            "RecipeList": {"count": 3, "entries": rows},
+        }
+        output = tomllib.loads("\n".join(sword_lines(packet, catalog, catalog)))[
+            "craft_recipe"
+        ]
+        self.assertEqual(list(output), ["7"])
+        self.assertEqual(
+            output["7"]["materials"], [{"item": 3, "num": 3}, {"item": 2, "num": 2}]
+        )
+        for late in [
+            catalog | {1: dict(item, Rank=3)},
+            {1: item},
+            catalog | {2: dict(mat, Category=5)},
+        ]:
+            with self.subTest(late=late), self.assertRaises(ValueError):
+                list(sword_lines(packet, catalog, late))
 
 
 class FurnitureTest(unittest.TestCase):

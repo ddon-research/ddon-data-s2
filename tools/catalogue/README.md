@@ -36,6 +36,21 @@ and FC2 with 36. Earlier sources win. Pass `--missing PATH` for the unresolved
 source IDs. Some candidates may never have been offered. Generated IDs, 350
 base points and 6 XP for entries outside Season 1 are local choices.
 
+### Sword production
+
+Stream 86 TCP 9 packet 3365 contains 79 category 1 recipes. The importer
+keeps the 60 grade-zero main weapons that exist in March. It checks rank,
+price, item class and grade against the Season 3 item table, and checks
+rank, price, class and category for all 273 ingredient rows. Nineteen
+later outputs are absent. Bronze Sword (221) already ships in the server,
+so the generated fragment adds 59 recipes. Ingredients follow SortNo,
+including sparse and zero-based orders. The server renumbers them from one.
+
+Recipe numbers, ingredients, costs, durations, rank requirements, XP and
+pawn actions are Season 3 observations. March item compatibility does
+not establish that the earlier service offered those recipes unchanged.
+No armor production list appeared in the three archived 54.0 responses.
+
 ### Optional recovery for the local server
 
 The installed configuration uses three optional sources. Omit a switch to

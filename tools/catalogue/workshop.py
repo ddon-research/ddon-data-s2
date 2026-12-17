@@ -24,16 +24,73 @@ def norm(text):
     return unicodedata.normalize("NFKC", text).strip()
 
 
-def names(path):
+def names(groups):
     # Season 3 groups weapon/armor variants under a single localized name.
     result = {}
-    for group in read(path)["ItemParamList"]:
+    for group in groups:
         name = norm(group.get("ItemName", {}).get("Jp") or "")
         if name:
             for item in group.get("WeaponGroup", group.get("ArmorGroup", [group])):
                 if "ItemId" in item:
                     result[item["ItemId"]] = name
     return result
+
+
+def sword_lines(packet, march, late):
+    """Stream 86 category one, excluding the server's Bronze Sword."""
+    rows = packet["RecipeList"]
+    if (
+        packet["Error"]
+        or packet["Category"] != 1
+        or rows["count"] != len(rows["entries"])
+    ):
+        raise ValueError("Invalid sword recipe response")
+    seen = set()
+    for row in rows["entries"]:
+        key, item = row["RecipeID"], row["ItemID"]
+        if item not in march:
+            continue
+        if key in seen or row["IsHide"]:
+            raise ValueError(f"Duplicate or hidden sword recipe {key}")
+        seen.add(key)
+        mats = row["CraftMaterialList"]
+        ordered = sorted(mats["entries"], key=lambda m: m["SortNo"])
+        if (
+            not ordered
+            or len(ordered) != mats["count"]
+            or len({m["ItemID"] for m in ordered}) != len(ordered)
+            or any(m["unk_bool"] or m["Num"] <= 0 for m in ordered)
+        ):
+            raise ValueError(f"Unexpected ingredients for sword {item}")
+        for k in [item] + [m["ItemID"] for m in ordered]:
+            fields = (
+                "Rank",
+                "Price",
+                "ItemCategory",
+                "Grade" if k == item else "Category",
+            )
+            if (
+                k not in march
+                or k not in late
+                or any(march[k][f] != late[k][f] for f in fields)
+            ):
+                raise ValueError(f"Different or absent item {k} in sword recipe {key}")
+        target = march[item]
+        if (target["ItemCategory"], target["Category"], target["Grade"]) != (3, 1, 0):
+            raise ValueError(f"Not a base weapon {item}")
+        if (key, item) == (221, 62):
+            continue
+        yield f"\n[craft_recipe.{key}]"
+        yield f"category = 1\nitem = {item}"
+        yield f"time = {row['Time']}\nnum = {row['Num']}\ncost = {row['Cost']}"
+        yield f"exp = {row['Exp']}\nneed_rank = {row['NeedRank']}\nnpc_act = {row['NpcAct']}"
+        yield (
+            "materials = ["
+            + ", ".join(
+                f"{{ item = {m['ItemID']}, num = {m['Num']} }}" for m in ordered
+            )
+            + "]"
+        )
 
 
 def furniture_tables(raw):
@@ -573,7 +630,8 @@ def build(base, seven, backups, community, estimate, infer):
     items = read(base / "ddon-data-s2/client/02030004/base/etc/itemlist.ipa.json")[
         "ItemParamList"
     ]
-    jp = names(data / "client/03040008/base/etc/itemlist.ipa.json")
+    groups = read(data / "client/03040008/base/etc/itemlist.ipa.json")["ItemParamList"]
+    jp = names(groups)
     index = {x["ItemId"]: x for x in items}
     mats = collections.defaultdict(list)
     for k, item in index.items():
@@ -675,6 +733,21 @@ def build(base, seven, backups, community, estimate, infer):
         )
     if len(pages) != 2:
         raise ValueError("Missing Haig furniture or achievement table")
+    captures = list(
+        (data / "packets/decrypted_json").glob(
+            "stream86*_tcp-stream-9/3365_S2C_CRAFT_RECIPE_GET_CRAFT_RECIPE_RES*.json"
+        )
+    )
+    if len(captures) != 1:
+        raise ValueError("Expected one sword list at stream 86 TCP 9 packet 3365")
+    late = {
+        row["ItemId"]: row
+        for group in groups
+        for row in group.get("WeaponGroup", group.get("ArmorGroup", [group]))
+        if "ItemId" in row
+    }
+    lines.append("\n# Season 3 sword production, stream 86 TCP 9 packet 3365")
+    lines.extend(sword_lines(read(captures[0])["packet"], index, late))
     lines.extend(room_lines(base, pages, jp, index, mats))
     return "\n".join(lines) + "\n", missing, report
 

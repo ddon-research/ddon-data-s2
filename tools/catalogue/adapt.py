@@ -123,6 +123,13 @@ def main():
                if len(r["ItemList"]) == 1 and r["ItemList"][0]["ItemId"] == 10682}
     if festival["points"] != points or festival["tickets"] != tickets:
         raise ValueError("festival materials or ticket thresholds differ from the captured event")
+    ranking = {
+        str(tier["Rank"]): {str(item["ItemId"]): item["Num"] for item in tier["ItemList"]
+                            if item["ItemId"] not in tier["missing"]}
+        for tier in event["RankingRewardList"]
+    }
+    if festival["ranking"] != ranking:
+        raise ValueError("festival ranking tiers differ from the compatible captured prizes")
     for key, prizes in report["boxes"].items():
         actual = shop["boxes"][str(key)]["prizes"]
         if {int(k): v for k, v in actual.items()} != prizes or not prizes.keys() <= items.keys():

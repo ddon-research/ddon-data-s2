@@ -21,7 +21,9 @@ in ddon-shop. Use `--root` to specify the parent of the repositories.
 - Box 93 is checked separately against all nine stock, quantity and rank records.
 - Event 29 checks 27 material values and the 300-point Silver Ticket tier. The
   report retains missing reward IDs. The server supplies the local dates and NPCs.
-  It does not award rank prizes.
+  All four ranking brackets are checked against the compatible subset of the
+  captured prizes. Items 13820 and 13823 each pay 5, 3, 2 or 1 coins through
+  system mail after the event closes. Upper ranks include ties.
 
 The March client exercised a purchase and both draw types. See ddon-data
 specs/011-commerce-recovery/tasks.md for the test boundaries.

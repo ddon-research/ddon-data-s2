@@ -38,12 +38,12 @@ base points and 6 XP for entries outside Season 1 are local choices.
 
 ### Optional recovery for the local server
 
-The installed configuration uses both switches below. Omit either to exclude
-its additions. Pass the same switches to `--check`. Keep the generated
+The installed configuration uses three optional sources. Omit a switch to
+exclude its additions. Pass the same switches to `--check`. Keep the generated
 catalogue outside Git.
 
 ```powershell
-python -X utf8 -I tools/catalogue/workshop.py D:/ --seven 'C:/Program Files/7-Zip/7z.exe' --community D:/GitHub/Sehkah/Arrowgene.DragonsDogmaOnline.Upstream --estimate
+python -X utf8 -I tools/catalogue/workshop.py D:/ --seven 'C:/Program Files/7-Zip/7z.exe' --community D:/GitHub/Sehkah/Arrowgene.DragonsDogmaOnline.Upstream --estimate --families --family-report .cache/workshop-confidence.json
 ```
 
 | Evidence | Added | Remaining |
@@ -52,6 +52,7 @@ python -X utf8 -I tools/catalogue/workshop.py D:/ --seven 'C:/Program Files/7-Zi
 | Published materials and prices including event consumables and alternate multiplication marks | 26 | 2,735 |
 | Stable community match to an independently sourced recipe | 30 | 2,705 |
 | Published materials and an estimated price | 8 | 2,697 |
+| High-confidence equipment family predictions | 30 | 2,667 |
 
 The community check reads `CraftingRecipesGradeUp.json` with Git at
 [2e4bd1b0](https://github.com/sebastian-heinz/Arrowgene.DragonsDogmaOnline/commit/2e4bd1b0375bf223dead96051bc39e4269f317cb)
@@ -87,6 +88,71 @@ grade and production fee unanimously support the prediction. This adds
 four grades of Paled Heart at 20,000 G each and four of Decayed Evil Eye
 at 14,000 G each. Their comments say `estimated`. The remaining gaps cannot
 be filled from a price alone.
+
+### Equipment families
+
+The installed March catalogue contains 5,861 of 8,528 potential grade
+transitions. The family step adds 30 transitions across 21 equipment lines.
+Omit `--families` to preview predictions without installing any. To regenerate
+the local JSON report, supply `--family-report PATH` on a normal run. Create
+the destination directory first. The report stays local because it contains
+material lists. `--check` compares the catalogue without writing any files.
+
+The importer follows four transitions from each zero-star item. A family
+shares the base item's category, rank, resale price and required level.
+A donor must have a published recipe for the requested grade. If the target
+has other published grades, each donor must match **every** such grade in
+gold, material IDs and quantities. Discard the prediction if eligible donors
+disagree. A conflicting material list, incompatible published fee or malformed
+ingredient row also blocks the prediction. Only Season 1, Haig and FC2 rows
+can serve as donors or comparison grades. New predictions cannot feed back
+into the model or replace earlier entries.
+
+| Confidence | Evidence | Candidates | Installed |
+| --- | --- | ---: | ---: |
+| High, sibling | Another grade matches and at least two donors agree | 14 | 14 |
+| High, armor | No sibling evidence, category 3–9, rank at least 15 and at least two donors agree | 16 | 16 |
+| Medium | A single eligible donor matches the other published grades | 56 | 0 |
+| Low | Other matches based on equipment metadata alone | 347 | 0 |
+
+For the other 2,264 gaps the importer found no eligible match (1,734),
+conflicting donors (483), incompatible materials (3) or incomplete or
+conflicting wiki evidence (44). The JSON report keys candidates by source
+item ID. Inspect `anchors` for the target's comparison grades and `donors`
+for the source IDs supporting the fee and materials. The catalogue comments
+also retain the rule and donor IDs. Family entries use the existing local
+6 XP and 350 base points.
+
+#### Validation against published recipes
+
+Each run tests all 5,793 published transitions twice. The grade test hides
+the requested transition while allowing other published grades on that
+item. The whole-item test hides all grades of the target. An exact prediction
+requires the fee and every ingredient and quantity to match. The counts
+below cover predictions made. The model abstained on 4,725 grade tests and
+4,474 whole-item tests. The two tests overlap and must be read separately.
+
+| Test and rule | Exact | Correct fee | Correct materials |
+| --- | ---: | ---: | ---: |
+| Grade, high sibling | 803/808 | 808/808 | 803/808 |
+| Grade, high armor | 4/4 | 4/4 | 4/4 |
+| Grade, medium | 210/234 | 234/234 | 210/234 |
+| Grade, low | 13/22 | 22/22 | 13/22 |
+| Whole item, high armor | 521/522 | 522/522 | 521/522 |
+| Whole item, low | 297/797 | 753/797 | 316/797 |
+
+The report lists each mismatch by test and item ID. The high sibling
+misses were 11589, 11624, 14086, 3178 and 14969. The whole-item armor miss
+was 14969. These are ingredient errors. The rules were selected after
+examining this archive, and several items can share the same source. The
+confidence labels describe evidence strength, not historical certainty.
+The tests do not establish XP, enhancement rolls or live client behavior.
+
+Run the synthetic tests without any extracted game data.
+
+```powershell
+python -B -X utf8 -I -m unittest discover -s tools/catalogue -p test_workshop.py
+```
 
 ### Archive audit
 

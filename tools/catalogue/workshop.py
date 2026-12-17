@@ -105,7 +105,7 @@ def wiki(folder, stem, parser, seven, production):
             return parser(archive, production)
 
 
-def rows(text, materials, source):
+def rows(text, materials, source, partial=None):
     # Haig labels the result. FC2 also has tables labeled by starting grade.
     # A separate 真 row describes evolution beyond the fourth star.
     text = re.split(r"\s真\s+\d", norm(text), maxsplit=1)[0]
@@ -126,6 +126,14 @@ def rows(text, materials, source):
         cell = re.split("進化|入手方法|備考", cell)[0].strip()
         # A quantity followed by a bare G is a missing price. Never split the digits.
         match = re.fullmatch(r"(.*?)[、,\s]+([1-9]\d*)\s*G", cell, re.DOTALL)
+        # Even rejected rows can rule out a family prediction. A broken or
+        # duplicated ingredient list must not be silently replaced by a peer.
+        if partial is not None:
+            price_only = re.search(r"[、,]\s*([1-9]\d*)\s*G$", cell)
+            if match or price_only:
+                partial[grade] = int(match[2] if match else price_only[1])
+            if re.search(r"[×☓]|x\s*\d", cell):
+                partial[grade] = None
         if "?" in cell:
             continue
         if match:
@@ -150,6 +158,8 @@ def rows(text, materials, source):
         if all(
             len(materials.get(name, ())) == 1 and int(num) > 0 for name, num in parts
         ):
+            if partial is not None:
+                partial.pop(grade, None)
             result[grade] = (
                 int(price) if price is not None else None,
                 sorted((materials[name][0], int(num)) for name, num in parts),
@@ -272,7 +282,130 @@ def pricing(base, pairs, items, jp, production, recipes, unpriced, estimate):
                 recipes[k] = (predicted, unpriced[k], 6, "estimated")
 
 
-def build(base, seven, backups, community, estimate):
+def families(pairs, items, recipes, unpriced, partial, install):
+    """Leave one grade or a whole item out. Never learn from another prediction."""
+    published = {
+        k: (fee, tuple(sorted(materials)))
+        for k, (fee, materials, _, source) in recipes.items()
+        if source in {"s1", "haig", "fc2"}
+    }
+    groups = collections.defaultdict(list)
+    for root in sorted(pairs):
+        item = items[root]
+        if item["Grade"] != 0:
+            continue
+        chain = []
+        current = root
+        while current in pairs:
+            chain.append(current)
+            current = pairs[current]
+        if len(chain) == 4:
+            key = tuple(
+                item[field] for field in ("Category", "Rank", "Price", "IsUseLv")
+            )
+            groups[key].append(chain)
+
+    def predict(chain, grade, peers, anchors):
+        donors = [
+            other[grade]
+            for other in peers
+            if other != chain
+            and other[grade] in published
+            and all(published.get(other[j]) == published[chain[j]] for j in anchors)
+        ]
+        if not donors:
+            return None, "no_match"
+        values = {published[k] for k in donors}
+        if len(values) != 1:
+            return None, "disagreement"
+        fee, materials = values.pop()
+        base = items[chain[0]]
+        armor = 3 <= base["Category"] <= 9 and base["Rank"] >= 15
+        if anchors:
+            tier = "high" if len(donors) >= 2 else "medium"
+            rule = "sibling"
+        elif armor and len(donors) >= 2:
+            tier, rule = "high", "armor"
+        else:
+            tier, rule = "low", "metadata"
+        return {
+            "confidence": tier,
+            "rule": rule,
+            "donors": donors,
+            "anchors": [chain[j] for j in anchors],
+            "fee": fee,
+            "materials": materials,
+        }, None
+
+    scores = collections.defaultdict(collections.Counter)
+    failures = []
+    candidates = {}
+    refused = collections.Counter()
+    for peers in groups.values():
+        for chain in peers:
+            for grade, k in enumerate(chain):
+                anchors = [
+                    j for j, i in enumerate(chain) if j != grade and i in published
+                ]
+                if k in published:
+                    for mask, visible in (("grade", anchors), ("whole", [])):
+                        guess, reason = predict(chain, grade, peers, visible)
+                        if reason:
+                            scores[f"{mask}/abstain"][reason] += 1
+                            continue
+                        label = f"{mask}/{guess['rule']}/{guess['confidence']}"
+                        cost, materials = published[k]
+                        correct = (
+                            guess["fee"] == cost and guess["materials"] == materials
+                        )
+                        scores[label]["tested"] += 1
+                        scores[label]["exact"] += int(correct)
+                        scores[label]["fee"] += int(guess["fee"] == cost)
+                        scores[label]["materials"] += int(
+                            guess["materials"] == materials
+                        )
+                        if not correct:
+                            failures.append((label, k))
+                    continue
+                if k in recipes:
+                    continue
+                guess, reason = predict(chain, grade, peers, anchors)
+                if reason:
+                    refused[reason] += 1
+                    continue
+                if k in unpriced and (
+                    not unpriced[k] or tuple(unpriced[k]) != guess["materials"]
+                ):
+                    refused["material_conflict"] += 1
+                    continue
+                if k in partial and partial[k] != {guess["fee"]}:
+                    refused["partial_wiki_conflict"] += 1
+                    continue
+                guess["installed"] = install and guess["confidence"] == "high"
+                candidates[k] = guess
+                if guess["installed"]:
+                    provenance = (
+                        "family-high-"
+                        + guess["rule"]
+                        + "-"
+                        + ",".join(map(str, guess["donors"]))
+                    )
+                    recipes[k] = (guess["fee"], guess["materials"], 6, provenance)
+    print(
+        "Family confidence",
+        collections.Counter(g["confidence"] for g in candidates.values()),
+    )
+    for label, totals in sorted(scores.items()):
+        print(label, dict(totals))
+    return {
+        "validation": scores,
+        "mismatches": failures,
+        "candidates": candidates,
+        "abstentions": refused,
+    }
+
+
+def build(base, seven, backups, community, estimate, infer):
     data = base / "ddon-data"
     items = read(base / "ddon-data-s2/client/02030004/base/etc/itemlist.ipa.json")[
         "ItemParamList"
@@ -308,6 +441,7 @@ def build(base, seven, backups, community, estimate):
     counts = collections.Counter()
     production = collections.defaultdict(set)
     unpriced = {}
+    partial = collections.defaultdict(set)
     grouped = collections.Counter((jp.get(k), index[k]["Grade"]) for k in pairs)
     for src, stem, parser in [
         ("haig", "h1g-dd-on", haig),
@@ -318,7 +452,10 @@ def build(base, seven, backups, community, estimate):
             name, grade = jp.get(k), index[k]["Grade"]
             if not name or jp.get(target) != name or grouped[name, grade] != 1:
                 continue
-            entry = rows(tables.get(name, ""), mats, src).get(grade)
+            incomplete = {}
+            entry = rows(tables.get(name, ""), mats, src, incomplete).get(grade)
+            if grade in incomplete:
+                partial[k].add(incomplete[grade])
             if entry is None:
                 continue
             if entry[0] is None:
@@ -335,6 +472,7 @@ def build(base, seven, backups, community, estimate):
     pricing(base, pairs, index, jp, production, recipes, unpriced, estimate)
     if community:
         corroborate(community, pairs, index, recipes)
+    report = families(pairs, index, recipes, unpriced, partial, infer)
     packets = sorted(
         (data / "packets/decrypted_json").glob(
             "stream86*9/*_S2C_CRAFT_GET_CRAFT_SETTING_RES_*"
@@ -371,7 +509,7 @@ def build(base, seven, backups, community, estimate):
             f"{k} = {{first={60000 + k},stages=[{k},{pairs[k]}],materials=[{costs}],"
             f"cost={price},exp={xp},points=350}} # {src}"
         )
-    return "\n".join(lines) + "\n", missing
+    return "\n".join(lines) + "\n", missing, report
 
 
 if __name__ == "__main__":
@@ -402,14 +540,25 @@ if __name__ == "__main__":
         action="store_true",
         help="Allow corroborated 10 percent prices for otherwise complete rank 15-50 entries",
     )
+    cli.add_argument(
+        "--families",
+        action="store_true",
+        help="Include high-confidence equipment family matches",
+    )
+    cli.add_argument(
+        "--family-report",
+        type=Path,
+        help="Local JSON of predictions, confidence, donors and validation",
+    )
     args = cli.parse_args()
     output = args.out or args.base / "ddon-s2-server/data/workshop.local"
-    text, gaps = build(
+    text, gaps, report = build(
         args.base,
         args.seven,
         args.wiki or args.base / "research/wiki-backups",
         args.community,
         args.estimate,
+        args.families,
     )
     if args.check:
         if not output.is_file() or output.read_text(encoding="utf8") != text:
@@ -422,5 +571,9 @@ if __name__ == "__main__":
             path.replace(output)
         finally:
             path.unlink(missing_ok=True)
+    if args.family_report and not args.check:
+        args.family_report.write_text(
+            json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf8"
+        )
     if args.missing and not args.check:
         args.missing.write_text(json.dumps(gaps), encoding="utf8")

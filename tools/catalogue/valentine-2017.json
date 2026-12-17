@@ -1,0 +1,300 @@
+{
+  "notice": "https://ddon-research.github.io/ddon-members/info/detail/2/1358",
+  "name": "バレンタイン総選挙",
+  "after_maintenance": "2017-02-02",
+  "before_maintenance": "2017-02-16",
+  "quests": {
+    "60200024": "Shape of Love for Someone (1)",
+    "60200025": "Shape of Love for Someone (2)",
+    "60200026": "Shape of Love for Someone",
+    "60200028": "Heartfelt Gift Return",
+    "60200029": "White Day Gift Return: Lise and Mayleaf",
+    "60200030": "White Day Gift Return: Elliot and Gurdolin",
+    "60200031": "White Day Gift Return: Klaus"
+  },
+  "stage": "st0200",
+  "placement_quest": 60200026,
+  "cast": [
+    {
+      "npc": 4711,
+      "name": "Shelly",
+      "role": "quest",
+      "marker": 0,
+      "position": {
+        "X": -7530.662,
+        "Y": 12154.969,
+        "Z": -14458.642
+      },
+      "angle": {
+        "X": -0.117555,
+        "Y": -0.52369,
+        "Z": 0.067625
+      },
+      "cloth": 1,
+      "dialogue": [
+        22864,
+        22871,
+        22892
+      ],
+      "quest_60200025": [
+        22848,
+        22849,
+        22850,
+        22851,
+        22852,
+        22853
+      ]
+    },
+    {
+      "npc": 4714,
+      "name": "Angelo",
+      "role": "standings",
+      "marker": 1,
+      "position": {
+        "X": -7605.787,
+        "Y": 12140.0,
+        "Z": -14655.788
+      },
+      "angle": {
+        "X": -0.0,
+        "Y": -0.506107,
+        "Z": 0.0
+      },
+      "cloth": 1,
+      "dialogue": [
+        22865,
+        22872,
+        22891
+      ],
+      "quest_60200025": []
+    },
+    {
+      "npc": 4952,
+      "name": "Klaus",
+      "role": "recipient",
+      "marker": 2,
+      "position": {
+        "X": -6898.1978,
+        "Y": 12265.429,
+        "Z": -14767.36
+      },
+      "angle": {
+        "X": -0.0,
+        "Y": -0.497995,
+        "Z": 0.0
+      },
+      "cloth": 0,
+      "dialogue": [
+        22868,
+        22881,
+        22888
+      ],
+      "quest_60200025": [
+        23007,
+        22861,
+        22932
+      ]
+    },
+    {
+      "npc": 4954,
+      "name": "Lise",
+      "role": "recipient",
+      "marker": 3,
+      "position": {
+        "X": -7079.9453,
+        "Y": 12265.429,
+        "Z": -14879.37
+      },
+      "angle": {
+        "X": -0.0,
+        "Y": -0.529401,
+        "Z": 0.0
+      },
+      "cloth": 0,
+      "dialogue": [
+        22870,
+        22883,
+        22890
+      ],
+      "quest_60200025": [
+        23009,
+        22863,
+        22934
+      ]
+    },
+    {
+      "npc": 4953,
+      "name": "Mayleaf",
+      "role": "recipient",
+      "marker": 4,
+      "position": {
+        "X": -6707.492,
+        "Y": 12265.429,
+        "Z": -14674.1
+      },
+      "angle": {
+        "X": -0.0,
+        "Y": -0.514386,
+        "Z": 0.0
+      },
+      "cloth": 0,
+      "dialogue": [
+        22869,
+        22882,
+        22889
+      ],
+      "quest_60200025": [
+        23008,
+        22862,
+        22933
+      ]
+    },
+    {
+      "npc": 4951,
+      "name": "Elliot",
+      "role": "recipient",
+      "marker": 5,
+      "position": {
+        "X": -7285.364,
+        "Y": 12265.429,
+        "Z": -15019.582
+      },
+      "angle": {
+        "X": -0.0,
+        "Y": -0.520118,
+        "Z": 0.0
+      },
+      "cloth": 0,
+      "dialogue": [
+        22867,
+        22880,
+        22887
+      ],
+      "quest_60200025": [
+        23006,
+        22860,
+        22931
+      ]
+    },
+    {
+      "npc": 4950,
+      "name": "Gurdolin",
+      "role": "recipient",
+      "marker": 6,
+      "position": {
+        "X": -6507.2417,
+        "Y": 12265.429,
+        "Z": -14602.403
+      },
+      "angle": {
+        "X": -0.0,
+        "Y": -0.52197,
+        "Z": 0.0
+      },
+      "cloth": 0,
+      "dialogue": [
+        22866,
+        22879,
+        22886
+      ],
+      "quest_60200025": [
+        23005,
+        22859,
+        22930
+      ]
+    }
+  ],
+  "recipe": {
+    "id": 17108,
+    "name": "特製チョコレート"
+  },
+  "ingredients": [
+    {
+      "id": 34,
+      "name": "癒しの薬",
+      "quantity": 1
+    },
+    {
+      "id": 17106,
+      "name": "厳選カカオ",
+      "quantity": 1
+    }
+  ],
+  "gift": {
+    "id": 17107,
+    "name": "特製チョコレート"
+  },
+  "recipients_per_player": 1,
+  "daily_tally_jst": "10:00",
+  "mail_lifetime_days": 180,
+  "personal": [
+    {
+      "count": 50,
+      "furniture": {
+        "id": 16745,
+        "name": "バレンタイン・カーペット"
+      }
+    },
+    {
+      "count": 100,
+      "furniture": {
+        "id": 16751,
+        "name": "バレンタイン・クッション"
+      }
+    },
+    {
+      "count": 150,
+      "furniture": {
+        "id": 16749,
+        "name": "ダイニングテーブル・ビター"
+      }
+    },
+    {
+      "count": 214,
+      "furniture": {
+        "id": 16753,
+        "name": "ムーディランプ・バレンタイン"
+      }
+    }
+  ],
+  "collective": {
+    "count": 2140000,
+    "requires_completed": 60200025,
+    "furniture": {
+      "id": 16755,
+      "name": "チョコレート・ファウンテン"
+    }
+  },
+  "results": {
+    "total": 27828976,
+    "winner_npc": 4953,
+    "individual_top_five": [
+      {
+        "rank": 1,
+        "count": 222222,
+        "npc": 4953
+      },
+      {
+        "rank": 2,
+        "count": 200000,
+        "npc": 4950
+      },
+      {
+        "rank": 3,
+        "count": 111111,
+        "npc": 4954
+      },
+      {
+        "rank": 4,
+        "count": 88888,
+        "npc": 4953
+      },
+      {
+        "rank": 4,
+        "count": 88888,
+        "npc": 4950
+      }
+    ]
+  },
+  "ranking_rewards": null
+}

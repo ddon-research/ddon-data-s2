@@ -1,5 +1,68 @@
 # Season 2 catalogue adaptation
 
+## Historical Season 2 deliveries
+
+[Valentine election, February 2017](valentine-2017.json) records an event from
+before the March client build. Check it from this repository alone with Python
+3.11+. Append `--apply` to regenerate just that JSON. This mode leaves the live
+server and shop untouched.
+
+```powershell
+python -X utf8 -I tools/catalogue/adapt.py --history-only
+```
+
+[Members notice 1358](https://ddon-research.github.io/ddon-members/info/detail/2/1358)
+gives the rules and dates. The restored images under ddon-members/static/img/info/u/image
+supply the recipe (1358_10.jpg), result (1358_11.jpg) and individual standings
+(1358_13.jpg). [GAME Watch](https://game.watch.impress.co.jp/docs/news/1044646.html)
+confirms Mayleaf won and 27,828,976 was the aggregate. The two fourth places each
+had 88,888 gifts. The published top five span several recipients. No rank payout
+table was found, so `ranking_rewards` is null. The rules and image values are
+transcribed. Regeneration checks the client joins, not the transcription.
+
+### How the event ran
+
+1. Shelly in the Clan Tavern offered 60200024. Defeat monsters for Handpicked
+   Cacao (17106) and earn recipe 17108. Craft one Healing Potion (34) and one
+   cacao into Special Chocolate (17107). Production bonuses can increase yield.
+2. Quest 60200025 requires crafted chocolate in the bag. Storage alone fails.
+   The quest text then directs the player to report to Shelly, give chocolate
+   to one NPC and report back. The first choice binds the player for the event.
+3. Each recipient shows their total, the event total, the player's count and
+   the leading five. Angelo shows totals across recipients.
+4. Daily at 10:00 JST, award each reached tier once by mail. At 50, 100, 150
+   and 214 gifts the prizes are a carpet, cushion, table and lamp respectively.
+   At final tally, 2,140,000 gifts collectively unlock the fountain for everyone
+   who completed 60200025. Mail expires after 180 days. Claiming transfers the
+   furniture to the player's room.
+5. The client also contains Angelo's winner follow-up (60200028) and White Day
+   quests 60200029–31. Their presence does not establish a second delivery event.
+
+### Client evidence and server implications
+
+Only [60200026](../../client/02030004/quest/q60200026) contains the literal
+`大口納品` among 1,355 March quest text tables searched. Its stage 0200 QST
+places seven actors. The exporter checks their positions against QMI and joins
+MSS dialogue group serials by NPC. Marker IDs are local to the quest. Use the
+event actors below for any replay. The ordinary story IDs differ.
+
+| NPC | Role | Candidate March client route |
+|---|---|---|
+| 4711 Shelly | Quest giver | Quest dialogue |
+| 4950 Gurdolin, 4951 Elliot, 4952 Klaus, 4953 Mayleaf, 4954 Lise | Gift and individual standings | Function 61 → group 60 operations 1, 2, 3. Function 62 → 1, 4 |
+| 4714 Angelo | Compare recipients | Function 63 → group 60 operations 0, 5 |
+
+Seneka (1013, group 22900) and Cameron (1030, group 23014) mention the tavern
+in 60200026. Neither appears in its seven placements. These menu assignments
+are an inference from the March packet shapes and the notice. The original
+facility reply, event and category IDs, and exact recipient lock point remain
+unknown. A replay would need a persistent choice per participant, five separate
+subtotals, a shared total and room grants. Keep the Season 3 event 29 model
+separate. The May item tables distinguish the recipe and gift by type even
+though both display 特製チョコレート.
+
+## Season 3 catalogue adapted for the local server
+
 Run from ddon-data-s2 with Python 3.11+ and sibling ddon-data, ddon-shop
 and ddon-s2-server checkouts. First refresh ddon-data/research/03040008/catalogue.
 

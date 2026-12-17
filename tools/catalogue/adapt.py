@@ -1,4 +1,4 @@
-"""Adapt the 03040008 observations to the 02030010 name tables and local 2.3 server."""
+"""Check Season 2 event history or adapt Season 3 observations for the local 2.3 server."""
 import argparse
 import json
 import re
@@ -99,13 +99,97 @@ def render(report, items):
     return "\n".join(lines) + "\n"
 
 
+def valentine(repo, items):
+    """Join the February 2017 notice to the March quest cast and May item types."""
+    quests = repo / "client/02030004/quest"
+
+    def read(quest, relative):
+        path = quests / f"q{quest}" / (relative + ".json")
+        return json.loads(path.read_text(encoding="utf-8-sig"))
+
+    def dialogue(quest):
+        groups = read(quest, f"ui/00_message/quest/q{quest}.mss")["NativeMsgGroupArray"]
+        by_npc = defaultdict(list)
+        for group in groups:
+            by_npc[group["NpcId"]].append(group["GroupSerial"])
+        return by_npc
+
+    def item(jp, kind):
+        matches = [ident for ident, (_, name, table) in items.items() if (name, table) == (jp, kind)]
+        if len(matches) != 1:
+            raise ValueError(f"{jp} in {kind} has {len(matches)} matches")
+        return {"id": matches[0], "name": jp}
+
+    event = 60200026
+    titles = {}
+    for quest in (60200024, 60200025, event, 60200028, 60200029, 60200030, 60200031):
+        rows = read(quest, f"ui/00_param/quest_text/q{quest}_00.qtd")["QuestTextDataList"]
+        titles[str(quest)] = rows[0]["Message"]["En"]
+        if quest == event and not any(row["Message"]["Jp"] == "大口納品" for row in rows):
+            raise ValueError("missing large delivery objective")
+
+    stage = read(event, f"quest/{event}/q{event}_st0200.qst")["QuestStageList"]
+    markers = read(event, f"quest/{event}/st0200_marker_npc.qmi")["InfoList"]
+    actors = [row["SetInfo"] for group in stage[0]["QuestGrp"] for row in group["QuestSet"]]
+    groups = dialogue(event)
+    gifts = dialogue(60200025)
+    cast = []
+    for actor, marker in zip(actors, markers, strict=True):
+        npc = actor["NpcId"]
+        character = actor["InfoCharacter"]
+        if character["Position"] != marker["Pos"] or npc not in groups:
+            raise ValueError(f"unmatched marker or dialogue for {npc}")
+        role = {4711: "quest", 4714: "standings"}.get(npc, "recipient")
+        if role == "recipient" and npc not in gifts:
+            raise ValueError(f"missing gift dialogue for {npc}")
+        cast.append(dict(npc=npc, name=actor["NpcName"]["En"], role=role,
+                         marker=marker["UniqueId"], position=marker["Pos"],
+                         angle=character["Angle"], cloth=actor["ClothType"],
+                         dialogue=groups[npc], quest_60200025=gifts.get(npc, [])))
+    if {row["npc"] for row in cast} != {4711, 4714, 4950, 4951, 4952, 4953, 4954} or len(cast) != 7:
+        raise ValueError("unexpected Valentine cast")
+
+    # Notice 1358, including the recipe and results embedded in its images.
+    tiers = [(50, "バレンタイン・カーペット"), (100, "バレンタイン・クッション"),
+             (150, "ダイニングテーブル・ビター"), (214, "ムーディランプ・バレンタイン")]
+    return dict(
+        notice="https://ddon-research.github.io/ddon-members/info/detail/2/1358",
+        name="バレンタイン総選挙", after_maintenance="2017-02-02", before_maintenance="2017-02-16",
+        quests=titles, stage="st0200", placement_quest=event, cast=cast,
+        recipe=item("特製チョコレート", "craft-recipe"),
+        ingredients=[dict(**item(name, "use-item"), quantity=1) for name in ("癒しの薬", "厳選カカオ")],
+        gift=item("特製チョコレート", "use-item"), recipients_per_player=1,
+        daily_tally_jst="10:00", mail_lifetime_days=180,
+        personal=[dict(count=count, furniture=item(name, "furniture")) for count, name in tiers],
+        collective=dict(count=2140000, requires_completed=60200025,
+                        furniture=item("チョコレート・ファウンテン", "furniture")),
+        results=dict(total=27828976, winner_npc=4953, individual_top_five=[
+            dict(rank=rank, count=count, npc=npc) for rank, count, npc in
+            [(1, 222222, 4953), (2, 200000, 4950), (3, 111111, 4954),
+             (4, 88888, 4953), (4, 88888, 4950)]
+        ]),
+        ranking_rewards=None,
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[3])
-    parser.add_argument("--apply", action="store_true", help="refresh server and shop outputs")
+    parser.add_argument("--apply", action="store_true", help="refresh the selected catalogue outputs")
+    parser.add_argument("--history-only", action="store_true", help="check only the Season 2 archive")
     args = parser.parse_args()
     root = args.root
     items, materials = names(root / "ddon-data-s2/docs/reference/names/items")
+    if args.history_only:
+        history = valentine(root / "ddon-data-s2", items)
+        path = Path(__file__).with_name("valentine-2017.json")
+        content = json.dumps(history, ensure_ascii=False, indent=2) + "\n"
+        if args.apply:
+            path.write_text(content, encoding="utf8", newline="\n")
+        elif path.read_text(encoding="utf8") != content:
+            raise SystemExit(f"stale {path}")
+        print(path.name, len(history["cast"]), "NPCs,", len(history["personal"]), "personal tiers")
+        return
     source = root / "ddon-data/research/03040008/catalogue/catalogue.jsonl"
     report = adapt(map(json.loads, source.read_text(encoding="utf8").splitlines()), items, materials)
     server = root / "ddon-s2-server/data/entry.toml"

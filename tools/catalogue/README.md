@@ -1,5 +1,41 @@
 # Season 2 catalogue adaptation
 
+## March equipment enhancement
+
+Run from the data repository with Python 3.11+. The first argument is the
+directory containing the sibling repositories. The default destination is
+`ddon-s2-server/data/workshop.local`. Use `--out` for another server data folder.
+Run again with `--check` to validate an installation without writing. Restart the
+server after regeneration.
+
+```powershell
+python -X utf8 -I tools/catalogue/workshop.py D:/ --seven 'C:/Program Files/7-Zip/7z.exe'
+```
+
+The importer uses these local inputs in descending precedence.
+
+1. `ddon-data-s2/client/02030004/base/etc/itemlist.ipa.json` defines possible
+   adjacent grades. Both records must be equipment with the same category,
+   consecutive NameId values and a one-star increment.
+2. `ddon-data-s1/client/01010004/craft_common/craft/craftrecipe2.5810D1F1.json`
+   supplies the fee, materials and XP when CreateTime matches the next item ID
+   and all materials exist. This resource uses CreateTime as an ID.
+3. `research/wiki-backups/h1g-dd-on.7z` then `fc2-dogmaonlineyyy.7z` supply
+   additional priced rows. Use `--wiki DIR` to point to uncompressed WACZ files.
+   Japanese names come from `ddon-data/client/03040008/base/etc/itemlist.ipa.json`.
+   Both grades must share a name and each name/grade and material must resolve
+   uniquely. FC2 can label either starting or resulting grades. A bare G after
+   a quantity means the price is missing. Never use a production fee here.
+4. Two matching stream86 craft settings under `ddon-data/packets/decrypted_json`
+   supply the dye exclusion list, filtered to March equipment IDs.
+
+The current inputs yield 3,391 Season 1 rows, 2,249 Haig additions and 127 FC2
+additions. Haig disagrees with 116 accepted prices or material lists and FC2
+with 35. Earlier sources win. Pass `--missing PATH` to list the 2,761 unresolved
+source IDs for further research. Some candidates may never have been offered.
+Generated IDs, 350 base points and wiki-only XP of 6 are local policy.
+Keep the generated catalogue outside Git.
+
 ## Historical Season 2 deliveries
 
 [Valentine election, February 2017](valentine-2017.json) records an event from

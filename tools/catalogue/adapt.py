@@ -186,7 +186,8 @@ def product_panels(settings, items, rows):
 
     for product in settings["online_shop"]["offers"].values():
         add(product, items[product["item"]][1])
-    for section, category, delivery in (("products", 1, "voucher"), ("voices", 7, "voice")):
+    types = (("products", 1, "voucher"), ("masters", 3, "ticket"), ("voices", 7, "voice"))
+    for section, category, delivery in types:
         for key, product in settings["gp"][section].items():
             if category == 1 and key == "9007" and product["lineup"] == 9007:
                 jp = "グランドミッションコース（3日）"

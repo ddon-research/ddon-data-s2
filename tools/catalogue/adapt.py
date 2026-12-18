@@ -172,6 +172,36 @@ def valentine(repo, items):
     )
 
 
+def product_panels(settings, items, rows):
+    """Match the server's selected display variants, indexed by sale lineup."""
+    displays = {str(r["id"]): r["value"] for r in rows if r["kind"] == "offers"}
+    panels = {}
+
+    def add(product, jp, **extra):
+        lineup = product["lineup"]
+        if lineup in panels:
+            raise ValueError(f"duplicate sale lineup {lineup}")
+        panels[lineup] = dict(name=product["name"], jp=jp, count=product.get("count", 1),
+                              gp=product["gp"], **extra)
+
+    for product in settings["online_shop"]["offers"].values():
+        add(product, items[product["item"]][1])
+    for section, category, delivery in (("products", 1, "voucher"), ("voices", 7, "voice")):
+        for key, product in settings["gp"][section].items():
+            if category == 1 and key == "9007" and product["lineup"] == 9007:
+                jp = "グランドミッションコース（3日）"
+            else:
+                offer = displays[key]
+                if (offer["Category"], offer["LineupID"], offer["GP"], offer["DiscountType"]) != (
+                    category, product["lineup"], product["gp"], 0
+                ):
+                    raise ValueError(f"display {key} has incompatible category, lineup or price")
+                jp = offer["Name"].removeprefix("【セット】").removeprefix("【即時発動】")
+                jp = jp.translate(str.maketrans("+()", "＋（）"))
+            add(product, jp, delivery="immediate" if product.get("immediate") else delivery)
+    return dict(sorted(panels.items()))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[3])
@@ -191,7 +221,8 @@ def main():
         print(path.name, len(history["cast"]), "NPCs,", len(history["personal"]), "personal tiers")
         return
     source = root / "ddon-data/research/03040008/catalogue/catalogue.jsonl"
-    report = adapt(map(json.loads, source.read_text(encoding="utf8").splitlines()), items, materials)
+    rows = list(map(json.loads, source.read_text(encoding="utf8").splitlines()))
+    report = adapt(rows, items, materials)
     server = root / "ddon-s2-server/data/entry.toml"
     text = server.read_text(encoding="utf8")
     start = "# Adapted PC catalogue"
@@ -218,8 +249,7 @@ def main():
         actual = shop["boxes"][str(key)]["prizes"]
         if {int(k): v for k, v in actual.items()} != prizes or not prizes.keys() <= items.keys():
             raise ValueError(f"box {key} stock mismatch")
-    panels = {v["lineup"]: dict(name=v["name"], jp=items[v["item"]][1], count=v["count"], gp=v["gp"])
-              for v in shop["offers"].values()}
+    panels = product_panels(settings, items, rows)
     outputs = {server: updated, Path(__file__).with_name("compatibility.json"): report,
                root / "ddon-shop/tools/pc-products.json": panels}
     for path, data in outputs.items():

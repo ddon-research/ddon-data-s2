@@ -300,7 +300,13 @@ in ddon-shop. Use `--root` to specify the parent of the repositories.
 
 - Of 122 displays, 24 match 21 unambiguous material lineups by Japanese name,
   quantity and undiscounted price. The other 98 display IDs are listed in excluded.
-  Two local offers bring the panel count to 23. The server uses local display IDs.
+  Two local offers bring the material count to 23. Their lineups 10001 and
+  10002 keep 1 and 2 free for courses. The server uses local display IDs for items.
+- The panel generator also joins 13 selected course displays and 12 paid pawn
+  voices to the captured display, category, lineup and price. Grand Mission
+  offer 9007 is a local addition. This makes 49 panels. The material report's
+  exclusions only describe the material filter. A display can still supply a
+  course or a voice. Duplicate sale lineups fail before any file is written.
 - The five normal pools keep 55, 65, 44, 38 and 34 rows whose IDs occur in
   02030010 equipment tables. A missing English translation falls back to Japanese.
   These matches do not prove historical availability. Display probabilities become

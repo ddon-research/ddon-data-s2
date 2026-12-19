@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <sce_atomic.h>
 #include <stdio.h>
 #include <string.h>
 #include "nNet.h"
@@ -46,9 +47,32 @@ MtObject* CDataClientPartyListInfo::MyDTI::newInstance() const {
     return new (16u) CDataClientPartyListInfo;
 }
 
-__attribute__((weak)) void nNet::clearBaseInfo(CCommunityCharacterBaseInfo& info) {
-    DDON_STUB("nNet::clearBaseInfo")
-    /* stub */
+void nNet::clearBaseInfo(CCommunityCharacterBaseInfo& info) {
+    info.m_unCharacterID = 0;
+    if (info.m_CharacterName.m_wstrFirstName.value != nullptr) {
+        if ("" != info.m_CharacterName.m_wstrFirstName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&info.m_CharacterName.m_wstrFirstName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(info.m_CharacterName.m_wstrFirstName.value));
+            }
+            info.m_CharacterName.m_wstrFirstName.value = nullptr;
+        }
+    }
+    if (info.m_CharacterName.m_wstrLastName.value != nullptr) {
+        if ("" != info.m_CharacterName.m_wstrLastName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&info.m_CharacterName.m_wstrLastName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(info.m_CharacterName.m_wstrLastName.value));
+            }
+            info.m_CharacterName.m_wstrLastName.value = nullptr;
+        }
+    }
+    if (info.m_wstrClanName.value != nullptr) {
+        if ("" != info.m_wstrClanName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&info.m_wstrClanName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(info.m_wstrClanName.value));
+            }
+            info.m_wstrClanName.value = nullptr;
+        }
+    }
 }
 
 bool nNet::isOnline(u8 onlineStatus) {

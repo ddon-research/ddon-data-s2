@@ -28,6 +28,7 @@ namespace nCaplink { class cUserBaseInfo; }
 class rGUI;
 class uGUICaplinkFriendList;
 class uGUICaplinkProfileEdit;
+class uGUICaplinkTopMenu;
 
 // Declarations
 class uGUICaplinkTalk;
@@ -43,6 +44,7 @@ using u32 = unsigned int;
 
 class uGUICaplinkTalk : public uGUICaplinkMenuBase
 {
+    friend class uGUICaplinkTopMenu;
 public:
     enum
     {

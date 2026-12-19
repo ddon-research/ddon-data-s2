@@ -32,6 +32,7 @@ using u8 = unsigned char;
 
 class uScrollCollisionGeometryModel : public uScrollCollision
 {
+    friend class uScrollCollisionGeometryGroupModel;
 public:
     class MyDTI;
 public:

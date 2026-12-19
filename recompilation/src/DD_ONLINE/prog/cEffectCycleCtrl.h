@@ -305,6 +305,10 @@ inline void cCyclePartReqInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cCyclePartReqInfo::DTI)->memFree(p_addr);
 }
 
+inline void* cEffectCycleCtrl::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cEffectCycleCtrl::DTI)->memAlloc(sz, align, ::cEffectCycleCtrl::DTI.::MtDTI::getID());
+}
+
 inline void cEffectCycleCtrl::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cEffectCycleCtrl::DTI)->memFree(p_addr);
 }

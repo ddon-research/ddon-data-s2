@@ -30,7 +30,6 @@
 #include "cQuestSvRequestManager.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
-#include "nDDOUtility.h"
 #include "nGUIItem.h"
 #include "nQuest.h"
 #include "rArchiveListArray.h"
@@ -85,9 +84,40 @@ bool uGUINewspaper::loadResource() {
     return true;
 }
 
-__attribute__((weak)) void uGUINewspaper::setup() {
-    DDON_STUB("uGUINewspaper::setup")
-    /* stub */
+void uGUINewspaper::setup() {
+    // Approximate from the ELF
+    this->uGUIBase::setup();
+    if (!mIsEndLoadResource) {
+        return;
+    }
+    setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(11u), true);
+    mControls.setup(static_cast<uGUIBase*>(this));
+    mControls.mIsChildPosTransfar = false;
+    setPlay(true);
+    mClose.setup(static_cast<uGUIBase*>(this), getInstance(225u, false), static_cast<cReferenceUICloseBtn::CloseFunc>(&::uGUINewspaper::evCtrlClose));
+    uGUIPopDetail01* t0 = new (16u) uGUIPopDetail01(static_cast<uGUIBase*>(this), false);
+    mpGUIPopDetail = t0;
+    t0->mIsDraw = false;
+    *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t0) + 5320) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t0) + 5320)) & 254;
+    sUnit* t1 = sUnit::getInstance();
+    t1->addBottom(static_cast<MOVE_LINE>(t1->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUIPopDetail), getUnitGroup());
+    mpGUIPopDetail->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+    unsigned int t2 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t2 & 0xFFFFBFFFu;
+    if ((t2 & 18439u) == 18434) {
+        callbackChangeVisibleTrueToFalse();
+    }
+    initNews();
+    initEventPop();
+    initEventCommon();
+    initEvent();
+    initRanking();
+    initReward();
+    initEventRewardSummary();
+    initEventRewardDetail();
+    startGetQuestInfo();
+    sQuestManagerExt::getInstance()->notifyOpenNewspaper();
+    sQuestManagerExt::getInstance()->setIsOpenNewspaper(true);
 }
 
 void uGUINewspaper::kill() {
@@ -368,9 +398,15 @@ u32 uGUINewspaper::evCtrlSelectListCursorUD(cControl::Message* pMsg) {
     }
 }
 
-__attribute__((weak)) u32 uGUINewspaper::evCtrlDialogChangeEvent(cControl::Message* pMsg) {
-    DDON_STUB("uGUINewspaper::evCtrlDialogChangeEvent")
-    return {};
+u32 uGUINewspaper::evCtrlDialogChangeEvent(cControl::Message* pMsg) {
+    // Approximate from the ELF
+    if (mType == 0) {
+        if (static_cast<unsigned int>(mMode) <= 1) {
+            setInputEvent(69u);
+            return 1;
+        }
+    }
+    return 0;
 }
 
 u32 uGUINewspaper::evCtrlAreaQuestDecide(cControl::Message* pMsg) {
@@ -613,7 +649,7 @@ u32 uGUINewspaper::evCtrlRankingListClick(cControl::Message* pMsg) {
     return 1;
 }
 
-void uGUINewspaper::startGetQuestInfo() {
+__attribute__((weak)) void uGUINewspaper::startGetQuestInfo() {
     // Approximate from the ELF
     if (cQuestSvRequestManager::canRequest(true)) {
         if (mFirstOpenType != 1) {
@@ -727,7 +763,7 @@ __attribute__((weak)) void uGUINewspaper::initNews() {
     /* stub */
 }
 
-void uGUINewspaper::initEventPop() {
+__attribute__((weak)) void uGUINewspaper::initEventPop() {
     // Approximate from the ELF
     cGUIInstance* t0 = getInstance(229u, false);
     if ((mpEventPop = static_cast<cGUIInstNull*>(t0)) != nullptr) {
@@ -2348,9 +2384,93 @@ __attribute__((weak)) void uGUINewspaper::updateQuickMatchButton() {
     }
 }
 
-__attribute__((weak)) void uGUINewspaper::setWarpDialog() {
-    DDON_STUB("uGUINewspaper::setWarpDialog")
-    /* stub */
+void uGUINewspaper::setWarpDialog() {
+    // Approximate from the ELF
+    if (mpDialog != nullptr) {
+        mpDialog->mEndType = 0;
+        mpDialog->end();
+        mpDialog = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+        const CDataAreaWarpPoint* pwarp = getWarpInfo();
+        if (pwarp != nullptr) {
+            uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
+            if ((mpDialog = t0) != nullptr) {
+                if (sItemManager::getInstance()->mPoint[2] < pwarp->m_unPrice) {
+                    t0->setMsgAnalyzeWorkText(0u, static_cast<s32>(pwarp->m_unPrice), -1);
+                    mpDialog->setMsgAnalyzeWorkText(1u, static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(sItemManager::getInstance()) + 128)), -1);
+                    uGUISystemMsg* t1 = mpDialog;
+                    t1->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 17u), -1);
+                    mpDialog->mMode = 0;
+                    mDialogMode = 1;
+                    sUnit* t6 = sUnit::getInstance();
+                    t6->addBottom(static_cast<MOVE_LINE>(t6->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpDialog), getUnitGroup());
+                    setWindowActive(false);
+                } else {
+                    t0->setMsgAnalyzeWorkText(0u, static_cast<s32>(pwarp->m_unAreaID), -1);
+                    mpDialog->setMsgAnalyzeWorkText(1u, static_cast<s32>(pwarp->m_unPrice), -1);
+                    mpDialog->setMsgAnalyzeWorkText(2u, static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(sItemManager::getInstance()) + 128)), -1);
+                    uGUISystemMsg* t2 = mpDialog;
+                    t2->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 16u), -1);
+                    mpDialog->setSE(nGUIExt::TRG_DECIDE, 182u, static_cast<rSoundRequest*>(nullptr));
+                    mpDialog->setSE(nGUIExt::TRG_CANCEL, 5u, static_cast<rSoundRequest*>(nullptr));
+                    uGUISystemMsg* t3 = mpDialog;
+                    t3->mMode = 2;
+                    t3->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 18u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                    uGUISystemMsg* t4 = mpDialog;
+                    t4->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 19u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                    uGUISystemMsg* t5 = mpDialog;
+                    t5->setChoiceErrorMsg(0u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 227u), -1);
+                    mpDialog->setDefaultChoicePos(0, -1);
+                    mpDialog->setCancelChoicePos(1, -1);
+                    mDialogMode = 0;
+                    sUnit* t6 = sUnit::getInstance();
+                    t6->addBottom(static_cast<MOVE_LINE>(t6->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpDialog), getUnitGroup());
+                    setWindowActive(false);
+                }
+            }
+        }
+    } else {
+        mpDialog = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+        const CDataAreaWarpPoint* pwarp = getWarpInfo();
+        if (pwarp != nullptr) {
+            uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
+            if ((mpDialog = t0) != nullptr) {
+                if (sItemManager::getInstance()->mPoint[2] < pwarp->m_unPrice) {
+                    t0->setMsgAnalyzeWorkText(0u, static_cast<s32>(pwarp->m_unPrice), -1);
+                    mpDialog->setMsgAnalyzeWorkText(1u, static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(sItemManager::getInstance()) + 128)), -1);
+                    uGUISystemMsg* t1 = mpDialog;
+                    t1->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 17u), -1);
+                    mpDialog->mMode = 0;
+                    mDialogMode = 1;
+                    sUnit* t6 = sUnit::getInstance();
+                    t6->addBottom(static_cast<MOVE_LINE>(t6->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpDialog), getUnitGroup());
+                    setWindowActive(false);
+                } else {
+                    t0->setMsgAnalyzeWorkText(0u, static_cast<s32>(pwarp->m_unAreaID), -1);
+                    mpDialog->setMsgAnalyzeWorkText(1u, static_cast<s32>(pwarp->m_unPrice), -1);
+                    mpDialog->setMsgAnalyzeWorkText(2u, static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(sItemManager::getInstance()) + 128)), -1);
+                    uGUISystemMsg* t2 = mpDialog;
+                    t2->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 16u), -1);
+                    mpDialog->setSE(nGUIExt::TRG_DECIDE, 182u, static_cast<rSoundRequest*>(nullptr));
+                    mpDialog->setSE(nGUIExt::TRG_CANCEL, 5u, static_cast<rSoundRequest*>(nullptr));
+                    uGUISystemMsg* t3 = mpDialog;
+                    t3->mMode = 2;
+                    t3->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 18u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                    uGUISystemMsg* t4 = mpDialog;
+                    t4->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 19u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                    uGUISystemMsg* t5 = mpDialog;
+                    t5->setChoiceErrorMsg(0u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonDialog(), 227u), -1);
+                    mpDialog->setDefaultChoicePos(0, -1);
+                    mpDialog->setCancelChoicePos(1, -1);
+                    mDialogMode = 0;
+                    sUnit* t6 = sUnit::getInstance();
+                    t6->addBottom(static_cast<MOVE_LINE>(t6->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpDialog), getUnitGroup());
+                    setWindowActive(false);
+                }
+            }
+        }
+    }
 }
 
 __attribute__((weak)) bool uGUINewspaper::moveWarpDialog() {
@@ -2592,22 +2712,8 @@ inline uGUINewspaper::cScrollRankingItemList::MyDTI::MyDTI(MT_CTSTR class_name, 
 
 uGUINewspaper::cScrollRankingItemList::MyDTI uGUINewspaper::cScrollRankingItemList::DTI("uGUINewspaper::cScrollRankingItemList", &::uGUIBase::cScrollListInfoBase::DTI, 40ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUINewspaper::cScrollRankingItemList::MyDTI::newInstance() const {
-    uGUINewspaper::cScrollRankingItemList* t1 = static_cast<uGUINewspaper::cScrollRankingItemList*>(
-        MtMemoryAllocator::getAllocator(uGUINewspaper::cScrollRankingItemList::DTI)->memAlloc(
-            sizeof(uGUINewspaper::cScrollRankingItemList), 16u, uGUINewspaper::cScrollRankingItemList::DTI.getID()));
-    t1->mIsMouseCheck = false;
-    t1->mItemType = 0;
-    t1->mIsVisible = false;
-    t1->mMouseTopPos = 0.0f;
-    t1->mMouseBottomPos = 0.0f;
-    t1->mTopPos = 0.0f;
-    t1->mBottomPos = 0.0f;
-    t1->mpItem = nullptr;
-    t1->mIsCheckScroll = true;
-    t1->mIsDisable = false;
-    new (t1) uGUINewspaper::cScrollRankingItemList(*t1);
-    return t1;
+MtObject* uGUINewspaper::cScrollRankingItemList::MyDTI::newInstance() const {
+    return new (16u) uGUINewspaper::cScrollRankingItemList;
 }
 
 const MtDTI& uGUINewspaper::cScrollRewardDetailInfoList::getDTI() const {
@@ -2618,9 +2724,8 @@ inline uGUINewspaper::cScrollRewardDetailInfoList::MyDTI::MyDTI(MT_CTSTR class_n
 
 uGUINewspaper::cScrollRewardDetailInfoList::MyDTI uGUINewspaper::cScrollRewardDetailInfoList::DTI("uGUINewspaper::cScrollRewardDetailInfoList", &::uGUIBase::cScrollListInfoBase::DTI, 56ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUINewspaper::cScrollRewardDetailInfoList::MyDTI::newInstance() const {
-    DDON_STUB("uGUINewspaper::cScrollRewardDetailInfoList::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUINewspaper::cScrollRewardDetailInfoList::MyDTI::newInstance() const {
+    return new (16u) uGUINewspaper::cScrollRewardDetailInfoList;
 }
 
 const MtDTI& uGUINewspaper::cScrollRewardSummaryInfoList::getDTI() const {
@@ -2631,9 +2736,8 @@ inline uGUINewspaper::cScrollRewardSummaryInfoList::MyDTI::MyDTI(MT_CTSTR class_
 
 uGUINewspaper::cScrollRewardSummaryInfoList::MyDTI uGUINewspaper::cScrollRewardSummaryInfoList::DTI("uGUINewspaper::cScrollRewardSummaryInfoList", &::uGUIBase::cScrollListInfoBase::DTI, 48ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUINewspaper::cScrollRewardSummaryInfoList::MyDTI::newInstance() const {
-    DDON_STUB("uGUINewspaper::cScrollRewardSummaryInfoList::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUINewspaper::cScrollRewardSummaryInfoList::MyDTI::newInstance() const {
+    return new (16u) uGUINewspaper::cScrollRewardSummaryInfoList;
 }
 
 template MtTypedArray<uGUINewspaper::cCycleContentsNewsInfo>::~MtTypedArray();

@@ -54,6 +54,7 @@ using u32 = unsigned int;
 
 class cMenuSupport : public MtObject
 {
+    friend class cMenuBase;
 public:
     class MyDTI;
 public:

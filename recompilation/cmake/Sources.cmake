@@ -772,6 +772,7 @@ set(DDON_SOURCES
   src/DD_ONLINE/prog/cpPivotCtrl.cpp
   src/DD_ONLINE/prog/cpReaction.cpp
   src/DD_ONLINE/prog/cpRegionStatusCtrl.cpp
+  src/DD_ONLINE/prog/cpResetCtrl.cpp
   src/DD_ONLINE/prog/cpReturnTerritory.cpp
   src/DD_ONLINE/prog/cpRigidBody.cpp
   src/DD_ONLINE/prog/cpRootComponent.cpp
@@ -1549,7 +1550,6 @@ set(DDON_SOURCES
   src/DD_ONLINE/prog/uGUIEventSkip.cpp
   src/DD_ONLINE/prog/uGUIExHint.cpp
   src/DD_ONLINE/prog/uGUIFKeyPalette.cpp
-  src/DD_ONLINE/prog/uGUIFKeyPalette.placed.cpp
   src/DD_ONLINE/prog/uGUIFreeGroupChat.cpp
   src/DD_ONLINE/prog/uGUIFreeGroupChat.placed.cpp
   src/DD_ONLINE/prog/uGUIGPConfirm.cpp
@@ -1695,6 +1695,8 @@ set(DDON_SOURCES
   src/DD_ONLINE/prog/uGUIServerSelect.placed.cpp
   src/DD_ONLINE/prog/uGUIServerUIBase.cpp
   src/DD_ONLINE/prog/uGUIServerUIDialog.cpp
+  src/DD_ONLINE/prog/uGUIServerUITimeEvent.cpp
+  src/DD_ONLINE/prog/uGUIServerUITimeEvent.placed.cpp
   src/DD_ONLINE/prog/uGUIShakeEnemy.cpp
   src/DD_ONLINE/prog/uGUIShakeStick.cpp
   src/DD_ONLINE/prog/uGUIShopBuy.cpp
@@ -1749,6 +1751,7 @@ set(DDON_SOURCES
   src/DD_ONLINE/prog/uPlayer.cpp
   src/XFramework/uRagdoll.cpp
   src/DD_ONLINE/prog/uRagdollExt.cpp
+  src/DD_ONLINE/prog/uResetFlag.cpp
   src/DD_ONLINE/prog/uResidingCallDraw.cpp
   src/XFramework/uRigidBody.cpp
   src/DD_ONLINE/prog/uRigidBodyExt.cpp

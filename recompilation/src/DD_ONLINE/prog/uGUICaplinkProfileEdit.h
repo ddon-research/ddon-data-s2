@@ -490,6 +490,12 @@ inline void* uGUICaplinkProfileEdit::cListInfo::operator new(size_t sz, void* p_
     return p_addr;
 }
 
+inline uGUICaplinkProfileEdit::cListInfo::cListInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->mKind = 0;
+    this->mKindIndex = 0;
+    this->mpName = nullptr;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
@@ -524,6 +530,10 @@ inline void* uGUICaplinkProfileEdit::cBtnContent::operator new(size_t sz, u32 al
 
 inline void uGUICaplinkProfileEdit::cBtnContent::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUICaplinkProfileEdit::cBtnContent::DTI)->memFree(p_addr);
+}
+
+inline void* uGUICaplinkProfileEdit::cListInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUICaplinkProfileEdit::cListInfo::DTI)->memAlloc(sz, align, ::uGUICaplinkProfileEdit::cListInfo::DTI.::MtDTI::getID());
 }
 
 inline void uGUICaplinkProfileEdit::cListInfo::operator delete(void* p_addr) {

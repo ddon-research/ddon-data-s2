@@ -16,6 +16,7 @@ class MtObject;
 class MtSize;
 class MtVector3;
 class uGUIBase;
+class uGUIBazaarItemSearch;
 
 // Declarations
 class uGUIPopBase;
@@ -29,6 +30,7 @@ using u32 = unsigned int;
 
 class uGUIPopBase : public uGUIsMenuBase
 {
+    friend class uGUIBazaarItemSearch;
 public:
     enum MODE
     {

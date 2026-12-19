@@ -138,8 +138,13 @@ const MtDTI& cEffectCycleCtrl::getDTI() const {
 }
 
 cEffectCycleCtrl::cEffectCycleCtrl() {
-    DDON_STUB("cEffectCycleCtrl::cEffectCycleCtrl")
-    /* stub */
+    // Approximate from the ELF
+    mCurrentPartIndex = -1;
+    mpModel = nullptr;
+    mEffectPartArray.mpArray = nullptr;
+    mEffectPartArray.mBufsiz = 0;
+    mEffectPartArray.mLength = 0;
+    mEffectPartArray.mAutoDelete = true;
 }
 
 cEffectCycleCtrl::~cEffectCycleCtrl() {
@@ -501,9 +506,9 @@ inline cEffectCycleCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t siz
 
 cEffectCycleCtrl::MyDTI cEffectCycleCtrl::DTI("cEffectCycleCtrl", &::MtObject::DTI, 56ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cEffectCycleCtrl::MyDTI::newInstance() const {
-    DDON_STUB("cEffectCycleCtrl::MyDTI::newInstance")
-    return nullptr;
+MtObject* cEffectCycleCtrl::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) cEffectCycleCtrl;
 }
 
 template MtTypedArray<cCyclePartInfo>::~MtTypedArray();

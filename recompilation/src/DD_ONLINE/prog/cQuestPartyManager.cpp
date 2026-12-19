@@ -101,9 +101,44 @@ void cQuestPartyManager::requestGetLeaderQuestInfo() {
     mIsReqGetPartyQuestInfo = true;
 }
 
-__attribute__((weak)) void cQuestPartyManager::setHelperState() {
-    DDON_STUB("cQuestPartyManager::setHelperState")
-    /* stub */
+void cQuestPartyManager::setHelperState() {
+    // Approximate from the ELF
+    unsigned int i0_10 = 0;
+    unsigned int i1_3;
+    for (;;) {
+        if (!nQuest::isSoloQuest(static_cast<nQuest::QUEST_TYPE>(i0_10))) {
+            if (!nQuest::isCycleContents(static_cast<nQuest::QUEST_TYPE>(i0_10))) {
+                cQuestManagerBase* v1_10 = sQuestManagerExt::getInstance()->getQuestManager(static_cast<nQuest::QUEST_TYPE>(i0_10));
+                if (v1_10 != nullptr) {
+                    u32 v1_12 = v1_10->getQuestNum();
+                    if (v1_12 != 0) {
+                        i1_3 = 0;
+                        for (;;) {
+                            cQuestTask* t0 = v1_10->getQuestTask(i1_3);
+                            if (t0 != nullptr) {
+                                if (!t0->isSoloQuest()) {
+                                    if (t0->isMyOrder()) {
+                                        t0->pushHelper();
+                                        t0->setHelper(true);
+                                    }
+                                }
+                            }
+                            if (v1_12 != (i1_3 + 1u)) {
+                                i1_3 += 1u;
+                            } else {
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        if ((i0_10 + 1u) != 12) {
+            i0_10 += 1u;
+        } else {
+            break;
+        }
+    }
 }
 
 __attribute__((weak)) void cQuestPartyManager::cancelWaitOrderQuest() {

@@ -6,7 +6,6 @@
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPrimitive2D.h"
 #include "../../MT/MtString.h"
@@ -45,6 +44,18 @@ const MtDTI& uGUIAnnounce::getDTI() const {
 
 void* uGUIAnnounce::operator new(size_t sz, u32 align) {
     return uGUIAnnounce::getAllocator()->memAlloc(sz, align, uGUIAnnounce::DTI.getID());
+}
+
+uGUIAnnounce::uGUIAnnounce() : uGUIBase(0u, false), mpObjColAdjText(static_cast<cGUIObjColorAdjust*>(nullptr)), mpObjColAdjWindow(static_cast<cGUIObjColorAdjust*>(nullptr)), mpObjMsg(static_cast<cGUIObjMessage*>(nullptr)), mpInstAnim(static_cast<cGUIInstAnimation*>(nullptr)), mpINST_Null_all(static_cast<cGUIInstNull*>(nullptr)), mpGUIRes(static_cast<rGUI*>(nullptr)) {
+    // Approximate from the ELF
+    mIsStart = false;
+    mFrame = 0.0f;
+    mType = 0;
+    mColor = 0;
+    mIsAnalyze = true;
+    mBaseF = mBaseF | 32u;
+    mEndType = 0;
+    setArcTag(rArchiveListArray::convTagId("uGUIAnnounce"), 0u, false);
 }
 
 uGUIAnnounce::~uGUIAnnounce() {
@@ -462,8 +473,8 @@ inline uGUIAnnounce::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 
 uGUIAnnounce::MyDTI uGUIAnnounce::DTI("uGUIAnnounce", &::uGUIBase::DTI, 2736ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIAnnounce::MyDTI::newInstance() const {
-    DDON_STUB("uGUIAnnounce::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIAnnounce::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) uGUIAnnounce;
 }
 

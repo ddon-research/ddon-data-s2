@@ -60,9 +60,39 @@ void* nCaplink::FriendListGetReqCtx::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nCaplink::FriendListGetReqCtx::DTI)->memAlloc(sz, align, ::nCaplink::FriendListGetReqCtx::DTI.mID);
 }
 
-nCaplink::FriendListGetReqCtx::FriendListGetReqCtx(MT_CTSTR from_datetime, s32 offset, s32 count) {
-    DDON_STUB("nCaplink::FriendListGetReqCtx::FriendListGetReqCtx")
-    /* stub */
+nCaplink::FriendListGetReqCtx::FriendListGetReqCtx(MT_CTSTR from_datetime, s32 offset, s32 count) : nCaplink::HttpRequestContext(17) {
+    // Approximate from the ELF
+    mFromDatetime.value = nullptr;
+    mUniqueId.value = nullptr;
+    if (from_datetime != "") {
+        if (from_datetime != nullptr) {
+            size_t t0 = ::strlen(from_datetime);
+            if (static_cast<unsigned int>(t0) != 0) {
+                void* t1 = (::MtString::mpAllocator)->memAlloc(static_cast<size_t>(static_cast<unsigned int>(t0)) + 12, 16u);
+                mFromDatetime.value = static_cast<MtString::STRING*>(t1);
+                mFromDatetime.value->ref = 1;
+                mFromDatetime.value->length = static_cast<unsigned int>(t0);
+                ::strcpy(reinterpret_cast<char*>(mFromDatetime.value->str), from_datetime);
+                mOffset = offset;
+                mCount = count;
+                mFriendInfoTbl.mAutoDelete = true;
+            } else {
+                mFromDatetime.value = nullptr;
+                mOffset = offset;
+                mCount = count;
+                mFriendInfoTbl.mAutoDelete = true;
+            }
+        } else {
+            mFromDatetime.value = nullptr;
+            mOffset = offset;
+            mCount = count;
+            mFriendInfoTbl.mAutoDelete = true;
+        }
+    } else {
+        mOffset = offset;
+        mCount = count;
+        mFriendInfoTbl.mAutoDelete = true;
+    }
 }
 
 __attribute__((weak)) void nCaplink::FriendListGetReqCtx::update() {

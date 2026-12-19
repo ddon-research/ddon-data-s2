@@ -187,6 +187,22 @@ inline void* uGUIRetry::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGUIRetry::stItem::stItem() {
+    this->isEnable = false;
+    this->mpObjPolyMouseCollision = nullptr;
+    this->mpObjMsgNum = nullptr;
+    this->mpObjMsgText = nullptr;
+    this->mpInstAnimNum = nullptr;
+    this->mpInstAnimText = nullptr;
+    this->mpInstAnimIcon = nullptr;
+    this->mpInstNull = nullptr;
+}
+
+inline uGUIRetry::stCount::stCount() {
+    this->mpObjMsg = nullptr;
+    this->mpInstAnim = nullptr;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"

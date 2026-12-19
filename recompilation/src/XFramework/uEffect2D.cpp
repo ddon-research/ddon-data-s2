@@ -344,20 +344,14 @@ bool uEffect2D::getGroupFlagBit(u32 No) const {
     return ((static_cast<unsigned long>(mGroupFlag) >> static_cast<unsigned long>(No & 31u)) & 1ul) != 0;
 }
 
-__attribute__((weak)) void uEffect2D::setGroupFlagBit(bool Flag, u32 No) {
-    DDON_STUB("uEffect2D::setGroupFlagBit")
-    /* stub */
-}
+static auto ddon_emit_0x01b664c0 __attribute__((used)) = &uEffect2D::setGroupFlagBit;
 
 bool uEffect2D::getMaterialFlagBit(u32 No) const {
     // Approximate from the ELF
     return ((static_cast<unsigned long>(mMaterialFlag) >> static_cast<unsigned long>(No & 31u)) & 1ul) != 0;
 }
 
-__attribute__((weak)) void uEffect2D::setMaterialFlagBit(bool Flag, u32 No) {
-    DDON_STUB("uEffect2D::setMaterialFlagBit")
-    /* stub */
-}
+static auto ddon_emit_0x01b66530 __attribute__((used)) = &uEffect2D::setMaterialFlagBit;
 
 static auto ddon_emit_0x01b665a0 __attribute__((used)) = &uEffect2D::getRTMaskMapAlpha;
 

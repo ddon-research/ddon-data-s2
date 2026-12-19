@@ -16,6 +16,7 @@
 #include "../../XFramework/cGUIObject.h"
 #include "cOpeningMovie.h"
 #include "../../XFramework/cResource.h"
+#include "../../XFramework/cUnit.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
@@ -216,9 +217,57 @@ __attribute__((weak)) void uGUITitle::updateMovie() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUITitle::updateCredit() {
-    DDON_STUB("uGUITitle::updateCredit")
-    /* stub */
+void uGUITitle::updateCredit() {
+    // Approximate from the ELF
+    unsigned int j0;
+    updateDisp();
+    if (!mIsFlowEnd) {
+        return;
+    }
+    if (mRno == 8) {
+        if (mpGUIMenuChild != nullptr) {
+            if (mpGUIMenuChild->mResult == RESULT_EXIT) {
+                mpGUIMenuChild->kill();
+                mpGUIMenuChild = nullptr;
+                mpInstAnimFixLogo->setSequenceId(0xF4242u);
+                mpInstAnimLogoBack->setSequenceId(0xF4242u);
+                setFlowAndInit(8u, false);
+                mRno = 9;
+            }
+        }
+    } else {
+        if (mRno == 7) {
+            if (mpGUIMenuChild != nullptr) {
+                mpGUIMenuChild->kill();
+                mpGUIMenuChild = nullptr;
+            }
+            if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpCtrl) + 3120)) != 0) {
+                j0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpCtrl) + 3120)) + (static_cast<long>(static_cast<int>(mpCtrl->getCurrentTag())) * 4)) + 0);
+            } else {
+                j0 = mpCtrl->getCurrentTag();
+            }
+            if (j0 == 3) {
+                uGUICredit* t0 = new (16u) uGUICredit;
+                if ((mpGUIMenuChild = static_cast<uGUIBase*>(t0)) != nullptr) {
+                    sUnit::getInstance()->addBottom(LINE_18, static_cast<cUnit*>(t0), sUnitExt::GPT_UI_SUB);
+                    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUIMenuChild) + 6208) = 0;
+                }
+            } else {
+                uGUIOption* t1 = new (16u) uGUIOption;
+                if ((mpGUIMenuChild = static_cast<uGUIBase*>(t1)) != nullptr) {
+                    sUnit::getInstance()->addBottom(LINE_18, static_cast<cUnit*>(t1), sUnitExt::GPT_UI_SUB);
+                    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpGUIMenuChild) + 2400) = 1;
+                }
+            }
+            mRno = 8;
+        } else {
+            mRno = 0;
+            mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUITitle::updateWait);
+            setSequenceIdWithTexRect(mpCtrl->getCurrentPos(), 4u);
+            mpInstAnimFixLogo->setSequenceId(1u);
+            mpInstAnimLogoBack->setSequenceId(1u);
+        }
+    }
 }
 
 void uGUITitle::updateExit() {

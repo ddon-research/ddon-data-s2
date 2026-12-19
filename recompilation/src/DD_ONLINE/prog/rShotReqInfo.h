@@ -138,14 +138,8 @@ inline cShotReqInfo::cShotReqInfo() {
     this->mSetTarget = 0;
     this->mJointNo = 255;
     this->mIsConst = false;
-    this->mOffsetPos.x = ::MtVector3::Zero.x;
-    this->mOffsetPos.y = ::MtVector3::Zero.y;
-    this->mOffsetPos.z = ::MtVector3::Zero.z;
-    this->mOffsetPos.pad_ = 0.0f;
-    this->mOffsetDir.x = ::MtVector3::Zero.x;
-    this->mOffsetDir.y = ::MtVector3::Zero.y;
-    this->mOffsetDir.z = ::MtVector3::Zero.z;
-    this->mOffsetDir.pad_ = 0.0f;
+    this->mOffsetPos = ::MtVector3::Zero;
+    this->mOffsetDir = ::MtVector3::Zero;
     this->mIsLockOnTarget = false;
 }
 

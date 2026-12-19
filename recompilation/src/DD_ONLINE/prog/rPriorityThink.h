@@ -4442,10 +4442,7 @@ inline void cPrioThkCmdRetGoto::operator delete(void* p_addr) {
 
 inline cPrioThkCmdRetGoto::cPrioThkCmdRetGoto() {
     this->mReqTargetType = 2;
-    this->mReqTargetRealPos.x = ::MtVector3::Zero.x;
-    this->mReqTargetRealPos.y = ::MtVector3::Zero.y;
-    this->mReqTargetRealPos.z = ::MtVector3::Zero.z;
-    this->mReqTargetRealPos.pad_ = 0.0f;
+    this->mReqTargetRealPos = ::MtVector3::Zero;
     this->mReqTargetRange = 100.0f;
     this->mReqMoveType = 0;
 }

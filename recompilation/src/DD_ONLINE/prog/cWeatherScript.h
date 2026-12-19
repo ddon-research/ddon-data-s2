@@ -148,6 +148,10 @@ inline cWeatherScriptCmdCtrl::cWeatherScriptCmdCtrl() {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void* cWeatherScript::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cWeatherScript::DTI)->memAlloc(sz, align, ::cWeatherScript::DTI.::MtDTI::getID());
+}
+
 inline void cWeatherScript::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cWeatherScript::DTI)->memFree(p_addr);
 }

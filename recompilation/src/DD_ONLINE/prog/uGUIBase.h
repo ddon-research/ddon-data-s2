@@ -127,6 +127,7 @@ class uGUICaplinkProfile;
 class uGUICaplinkProfileEdit;
 class uGUICaplinkTag;
 class uGUICaplinkTalk;
+class uGUICaplinkTopMenu;
 class uGUICaplinkTrophyReceive;
 class uGUICharaEditPartsWrap;
 class uGUICharacter;
@@ -195,6 +196,7 @@ class uGUIQuestInfo;
 class uGUIQuestList;
 class uGUIRankingBoard;
 class uGUIRetry;
+class uGUIRimWarp;
 class uGUISaveListComment;
 class uGUIServerSelectBase;
 class uGUIServerSelectSMENU;
@@ -292,8 +294,10 @@ class uGUIBase : public uGUI
     friend class uGUICaplinkMenuBase;
     friend class uGUICaplinkMessage;
     friend class uGUICaplinkProfile;
+    friend class uGUICaplinkProfileEdit;
     friend class uGUICaplinkTag;
     friend class uGUICaplinkTalk;
+    friend class uGUICaplinkTopMenu;
     friend class uGUICaplinkTrophyReceive;
     friend class uGUICharaEditPartsWrap;
     friend class uGUICharacterEdit;
@@ -325,17 +329,21 @@ class uGUIBase : public uGUI
     friend class uGUIMail;
     friend class uGUIMenuAreaInfo;
     friend class uGUIMenuTutorial;
+    friend class uGUIMissionResult;
     friend class uGUINewspaper;
     friend class uGUIOption;
     friend class uGUIPSStore;
     friend class uGUIPartyList;
+    friend class uGUIPhoto;
     friend class uGUIPhotoAlbum;
     friend class uGUIPopCmd01;
+    friend class uGUIQuestBoard;
     friend class uGUIQuestDelivery;
     friend class uGUIQuestInfo;
     friend class uGUIQuestList;
     friend class uGUIRankingBoard;
     friend class uGUIRetry;
+    friend class uGUIRimWarp;
     friend class uGUISaveListComment;
     friend class uGUIServerUIBase;
     friend class uGUIServerUIDialog;
@@ -2328,6 +2336,7 @@ public:
 public:
     class cReferenceUIScrollBar : public uGUIBase::cReferenceUIBase
     {
+        friend class uGUIBase;
         friend class uGUIGPShopDialog;
     public:
         enum
@@ -4507,6 +4516,7 @@ public:
     {
         friend class uGUIBazaarPopBuy;
         friend class uGUIBazaarPopPriceSetting;
+        friend class uGUICraft;
         friend class uGUIEntryBoardRecruit;
         friend class uGUIPopNumber01;
         friend class uGUIPopPartyList;
@@ -5215,6 +5225,7 @@ public:
         friend class uGUIInfo;
         friend class uGUIJobMaster;
         friend class uGUIKeyConfig;
+        friend class uGUIMenuAreaInfo;
         friend class uGUIMenuComm;
         friend class uGUIMenuTutorial;
         friend class uGUIMyRoom;
@@ -5226,6 +5237,7 @@ public:
         friend class uGUIQuestBoard;
         friend class uGUIQuestDelivery;
         friend class uGUIQuestInfo;
+        friend class uGUIQuestList;
         friend class uGUIRankingBoard;
         friend class uGUIServerSelectBase;
         friend class uGUIServerSelectSMENU;
@@ -6292,6 +6304,10 @@ inline void* uGUIBase::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline bool uGUIBase::isChatSubMenu() {
+    return this->mIsChatSubMenu;
+}
+
 inline u32 uGUIBase::evCtrlDummy(cControl::Message* msg) {
     this->mInputEventId = 1;
     return 0;
@@ -6480,6 +6496,19 @@ inline uGUIBase::cScrollListItemBase::cScrollListItemBase() {
 
 inline void* uGUIBase::cScrollListInfoBase::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline uGUIBase::cScrollListInfoBase::cScrollListInfoBase(f32 Top, f32 Bottom) {
+    this->mpItem = nullptr;
+    this->mTopPos = Top;
+    this->mBottomPos = Bottom;
+    this->mIsMouseCheck = false;
+    this->mItemType = 0;
+    this->mIsVisible = false;
+    this->mMouseTopPos = 0.0f;
+    this->mMouseBottomPos = 0.0f;
+    this->mIsCheckScroll = true;
+    this->mIsDisable = false;
 }
 
 inline void* uGUIBase::cReferenceUIPullDown::operator new(size_t sz, void* p_addr) {
@@ -6827,6 +6856,9 @@ inline void* uGUIBase::cReferenceUIButton2::operator new(size_t sz, void* p_addr
     return p_addr;
 }
 
+inline uGUIBase::cReferenceUIButton2::cReferenceUIButton2() {
+}
+
 inline void* uGUIBase::cReferenceUIToggleBtn::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -6998,6 +7030,7 @@ inline void* uGUIBase::cScreenAdjustPos::operator new(size_t sz, void* p_addr) {
 #include "cQuestSvRequestManager.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/rTexture.h"
+#include "sArchiveManager.h"
 #include "sQuestManagerExt.h"
 
 inline void* uGUIBase::operator new(size_t sz, u32 align) {
@@ -7167,8 +7200,16 @@ inline void uGUIBase::cReferenceUICloseBtn::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIBase::cReferenceUICloseBtn::DTI)->memFree(p_addr);
 }
 
+inline void* uGUIBase::cReferenceUIIconQuest::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIBase::cReferenceUIIconQuest::DTI)->memAlloc(sz, align, ::uGUIBase::cReferenceUIIconQuest::DTI.::MtDTI::getID());
+}
+
 inline void uGUIBase::cReferenceUIIconQuest::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIBase::cReferenceUIIconQuest::DTI)->memFree(p_addr);
+}
+
+inline void* uGUIBase::cReferenceUIButton::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIBase::cReferenceUIButton::DTI)->memAlloc(sz, align, ::uGUIBase::cReferenceUIButton::DTI.::MtDTI::getID());
 }
 
 inline void uGUIBase::cReferenceUIButton::operator delete(void* p_addr) {
@@ -7205,6 +7246,10 @@ inline void uGUIBase::cReferenceUIBtnGuide::operator delete(void* p_addr) {
 
 inline void uGUIBase::cReferenceUIBtnGuide::cWork::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIBase::cReferenceUIBtnGuide::cWork::DTI)->memFree(p_addr);
+}
+
+inline void* uGUIBase::cReferenceUITooltip::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIBase::cReferenceUITooltip::DTI)->memAlloc(sz, align, ::uGUIBase::cReferenceUITooltip::DTI.::MtDTI::getID());
 }
 
 inline void uGUIBase::cReferenceUITooltip::operator delete(void* p_addr) {
@@ -7408,6 +7453,10 @@ inline void uGUIBase::cReferenceUICheckbox::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIBase::cReferenceUICheckbox::DTI)->memFree(p_addr);
 }
 
+inline void* uGUIBase::cReferenceUIButton2::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIBase::cReferenceUIButton2::DTI)->memAlloc(sz, align, ::uGUIBase::cReferenceUIButton2::DTI.::MtDTI::getID());
+}
+
 inline void uGUIBase::cReferenceUIButton2::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIBase::cReferenceUIButton2::DTI)->memFree(p_addr);
 }
@@ -7422,6 +7471,10 @@ inline void uGUIBase::cReferenceUIToggleBtn::operator delete(void* p_addr) {
 
 inline void uGUIBase::cReferenceUIPullDownSkill::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIBase::cReferenceUIPullDownSkill::DTI)->memFree(p_addr);
+}
+
+inline void* uGUIBase::cReferenceUISimpleBtn::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIBase::cReferenceUISimpleBtn::DTI)->memAlloc(sz, align, ::uGUIBase::cReferenceUISimpleBtn::DTI.::MtDTI::getID());
 }
 
 inline void uGUIBase::cReferenceUISimpleBtn::operator delete(void* p_addr) {
@@ -7450,6 +7503,16 @@ inline void uGUIBase::cReferenceUICheckListForClan::operator delete(void* p_addr
 
 inline void uGUIBase::cReferenceUIClanEmblem::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIBase::cReferenceUIClanEmblem::DTI)->memFree(p_addr);
+}
+
+inline uGUIBase::cArcLoader::cArcLoader() {
+    this->mTicket = ::sArchiveManager::INVALID_TICKET;
+    this->mArcTagId = 1;
+    this->mArcTagIdReq = 1;
+    this->mIsLoading = false;
+    this->mIsComplete = false;
+    this->mTimer = 0.0f;
+    this->mId = 0;
 }
 
 inline MtAllocator* uGUIBase::cReferenceUINumBox::getAllocator() {

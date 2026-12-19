@@ -587,9 +587,371 @@ uCharacterEdit::CHARA_REGIST_RESULT uCharacterEdit::charaRegistInGame() {
     }
 }
 
-__attribute__((weak)) uCharacterEdit::GOLD_STONE_RESULT uCharacterEdit::checkGoldStone() {
-    DDON_STUB("uCharacterEdit::checkGoldStone")
-    return {};
+uCharacterEdit::GOLD_STONE_RESULT uCharacterEdit::checkGoldStone() {
+    // Approximate from the ELF
+    switch (mGoldStoneRno) {
+        case GOLD_STONE_ROUTINE_SETUP:
+        {
+            u32 t0 = checkDiffEditParam(mPalorParam.mpEditParam, false);
+            mSalonChargeFlag = t0;
+            if ((t0 & 1u) != 0) {
+                if (mpGUISystemMsg != nullptr) {
+                    mpGUISystemMsg->mEndType = 0;
+                    mpGUISystemMsg->end();
+                    mpGUISystemMsg = nullptr;
+                    if (mpGmdDialog != nullptr) {
+                        MT_CTSTR t1 = mpGmdDialog->getMessage(14u);
+                        MT_CTSTR t2 = mpGmdDialog->getMessage(3u);
+                        uGUISystemMsg* t3 = cGUIUtility::reqDialog(nGUIExt::DIALOG_TYPE_NORMAL, t1, 1, t2, mpGmdDialog->getMessage(6u), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), false);
+                        if ((mpGUISystemMsg = t3) != nullptr) {
+                            t3->setMsgAnalyzeWorkText(0u, static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 3672)), -1);
+                            mGoldStoneRno = GOLD_STONE_ROUTINE_DIALOG_WAIT;
+                            if (mpGUISystemMsg != nullptr) {
+                                if (mpGUISystemMsg->mResult == uGUIBase::RESULT_EXIT) {
+                                    s32 t4 = mpGUISystemMsg->getChoicePos(-1);
+                                    if (t4 == 1) {
+                                        mGoldStoneRno = GOLD_STONE_ROUTINE_END;
+                                        if (mpGUISystemMsg != nullptr) {
+                                            mpGUISystemMsg->mEndType = 0;
+                                            mpGUISystemMsg->end();
+                                            mpGUISystemMsg = nullptr;
+                                            return GOLD_STONE_RESULT_CANCEL;
+                                        } else {
+                                            mpGUISystemMsg = nullptr;
+                                            return GOLD_STONE_RESULT_CANCEL;
+                                        }
+                                    } else {
+                                        if (t4 == 0) {
+                                            mGoldStoneRno = GOLD_STONE_ROUTINE_CHECK;
+                                            if (mpGUISystemMsg != nullptr) {
+                                                mpGUISystemMsg->mEndType = 0;
+                                                mpGUISystemMsg->end();
+                                                mpGUISystemMsg = nullptr;
+                                                return GOLD_STONE_RESULT_NONE;
+                                            } else {
+                                                mpGUISystemMsg = nullptr;
+                                                return GOLD_STONE_RESULT_NONE;
+                                            }
+                                        } else {
+                                            if (mpGUISystemMsg != nullptr) {
+                                                mpGUISystemMsg->mEndType = 0;
+                                                mpGUISystemMsg->end();
+                                                mpGUISystemMsg = nullptr;
+                                                return GOLD_STONE_RESULT_ERROR;
+                                            } else {
+                                                mpGUISystemMsg = nullptr;
+                                                return GOLD_STONE_RESULT_ERROR;
+                                            }
+                                        }
+                                    }
+                                } else {
+                                    return GOLD_STONE_RESULT_NONE;
+                                }
+                            } else {
+                                return GOLD_STONE_RESULT_NONE;
+                            }
+                        } else {
+                            return GOLD_STONE_RESULT_ERROR;
+                        }
+                    } else {
+                        return GOLD_STONE_RESULT_ERROR;
+                    }
+                } else {
+                    mpGUISystemMsg = nullptr;
+                    if (mpGmdDialog != nullptr) {
+                        MT_CTSTR t1 = mpGmdDialog->getMessage(14u);
+                        MT_CTSTR t2 = mpGmdDialog->getMessage(3u);
+                        uGUISystemMsg* t3 = cGUIUtility::reqDialog(nGUIExt::DIALOG_TYPE_NORMAL, t1, 1, t2, mpGmdDialog->getMessage(6u), static_cast<MT_CTSTR>(nullptr), static_cast<MT_CTSTR>(nullptr), false);
+                        if ((mpGUISystemMsg = t3) != nullptr) {
+                            t3->setMsgAnalyzeWorkText(0u, static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 3672)), -1);
+                            mGoldStoneRno = GOLD_STONE_ROUTINE_DIALOG_WAIT;
+                            if (mpGUISystemMsg != nullptr) {
+                                if (mpGUISystemMsg->mResult == uGUIBase::RESULT_EXIT) {
+                                    s32 t4 = mpGUISystemMsg->getChoicePos(-1);
+                                    if (t4 == 1) {
+                                        mGoldStoneRno = GOLD_STONE_ROUTINE_END;
+                                        if (mpGUISystemMsg != nullptr) {
+                                            mpGUISystemMsg->mEndType = 0;
+                                            mpGUISystemMsg->end();
+                                            mpGUISystemMsg = nullptr;
+                                            return GOLD_STONE_RESULT_CANCEL;
+                                        } else {
+                                            mpGUISystemMsg = nullptr;
+                                            return GOLD_STONE_RESULT_CANCEL;
+                                        }
+                                    } else {
+                                        if (t4 == 0) {
+                                            mGoldStoneRno = GOLD_STONE_ROUTINE_CHECK;
+                                            if (mpGUISystemMsg != nullptr) {
+                                                mpGUISystemMsg->mEndType = 0;
+                                                mpGUISystemMsg->end();
+                                                mpGUISystemMsg = nullptr;
+                                                return GOLD_STONE_RESULT_NONE;
+                                            } else {
+                                                mpGUISystemMsg = nullptr;
+                                                return GOLD_STONE_RESULT_NONE;
+                                            }
+                                        } else {
+                                            if (mpGUISystemMsg != nullptr) {
+                                                mpGUISystemMsg->mEndType = 0;
+                                                mpGUISystemMsg->end();
+                                                mpGUISystemMsg = nullptr;
+                                                return GOLD_STONE_RESULT_ERROR;
+                                            } else {
+                                                mpGUISystemMsg = nullptr;
+                                                return GOLD_STONE_RESULT_ERROR;
+                                            }
+                                        }
+                                    }
+                                } else {
+                                    return GOLD_STONE_RESULT_NONE;
+                                }
+                            } else {
+                                return GOLD_STONE_RESULT_NONE;
+                            }
+                        } else {
+                            return GOLD_STONE_RESULT_ERROR;
+                        }
+                    } else {
+                        return GOLD_STONE_RESULT_ERROR;
+                    }
+                }
+            } else {
+                mGoldStoneRno = GOLD_STONE_ROUTINE_END;
+                return GOLD_STONE_RESULT_SUCCESS;
+            }
+            break;
+        }
+        case GOLD_STONE_ROUTINE_DIALOG_WAIT:
+        {
+            if (mpGUISystemMsg != nullptr) {
+                if (mpGUISystemMsg->mResult == uGUIBase::RESULT_EXIT) {
+                    s32 t4 = mpGUISystemMsg->getChoicePos(-1);
+                    if (t4 == 1) {
+                        mGoldStoneRno = GOLD_STONE_ROUTINE_END;
+                        if (mpGUISystemMsg != nullptr) {
+                            mpGUISystemMsg->mEndType = 0;
+                            mpGUISystemMsg->end();
+                            mpGUISystemMsg = nullptr;
+                            return GOLD_STONE_RESULT_CANCEL;
+                        } else {
+                            mpGUISystemMsg = nullptr;
+                            return GOLD_STONE_RESULT_CANCEL;
+                        }
+                    } else {
+                        if (t4 == 0) {
+                            mGoldStoneRno = GOLD_STONE_ROUTINE_CHECK;
+                            if (mpGUISystemMsg != nullptr) {
+                                mpGUISystemMsg->mEndType = 0;
+                                mpGUISystemMsg->end();
+                                mpGUISystemMsg = nullptr;
+                                return GOLD_STONE_RESULT_NONE;
+                            } else {
+                                mpGUISystemMsg = nullptr;
+                                return GOLD_STONE_RESULT_NONE;
+                            }
+                        } else {
+                            if (mpGUISystemMsg != nullptr) {
+                                mpGUISystemMsg->mEndType = 0;
+                                mpGUISystemMsg->end();
+                                mpGUISystemMsg = nullptr;
+                                return GOLD_STONE_RESULT_ERROR;
+                            } else {
+                                mpGUISystemMsg = nullptr;
+                                return GOLD_STONE_RESULT_ERROR;
+                            }
+                        }
+                    }
+                } else {
+                    return GOLD_STONE_RESULT_NONE;
+                }
+            } else {
+                return GOLD_STONE_RESULT_NONE;
+            }
+            break;
+        }
+        case GOLD_STONE_ROUTINE_CHECK:
+        {
+            u64 t5 = sItemManager::getInstance()->getGp();
+            if (t5 < mSalonPrice) {
+                mGoldStoneRno = GOLD_STONE_ROUTINE_SHORTAGE;
+                return GOLD_STONE_RESULT_NONE;
+            } else {
+                mGoldStoneRno = GOLD_STONE_ROUTINE_END;
+                return GOLD_STONE_RESULT_SUCCESS;
+            }
+            break;
+        }
+        case GOLD_STONE_ROUTINE_SHORTAGE:
+        {
+            if (mpGmdDialog != nullptr) {
+                if (mpGUISystemMsg != nullptr) {
+                    mpGUISystemMsg->mEndType = 0;
+                    mpGUISystemMsg->end();
+                    mpGUISystemMsg = nullptr;
+                    MT_CTSTR t6 = mpGmdDialog->getMessage(15u);
+                    MT_CTSTR t7 = mpGmdDialog->getMessage(7u);
+                    MT_CTSTR t8 = mpGmdDialog->getMessage(5u);
+                    MT_CTSTR thirdMsg = mpGmdDialog->getMessage(8u);
+                    uGUISystemMsg* t9 = cGUIUtility::reqDialog(nGUIExt::DIALOG_TYPE_ROW_BUTTON, t6, 5, t7, t8, thirdMsg, static_cast<MT_CTSTR>(nullptr), false);
+                    if ((mpGUISystemMsg = t9) != nullptr) {
+                        t9->setCancelChoicePos(1, -1);
+                        mGoldStoneRno = GOLD_STONE_ROUTINE_SHORTAGE_WAIT;
+                        return GOLD_STONE_RESULT_NONE;
+                    } else {
+                        return GOLD_STONE_RESULT_ERROR;
+                    }
+                } else {
+                    mpGUISystemMsg = nullptr;
+                    MT_CTSTR t6 = mpGmdDialog->getMessage(15u);
+                    MT_CTSTR t7 = mpGmdDialog->getMessage(7u);
+                    MT_CTSTR t8 = mpGmdDialog->getMessage(5u);
+                    MT_CTSTR thirdMsg = mpGmdDialog->getMessage(8u);
+                    uGUISystemMsg* t9 = cGUIUtility::reqDialog(nGUIExt::DIALOG_TYPE_ROW_BUTTON, t6, 5, t7, t8, thirdMsg, static_cast<MT_CTSTR>(nullptr), false);
+                    if ((mpGUISystemMsg = t9) != nullptr) {
+                        t9->setCancelChoicePos(1, -1);
+                        mGoldStoneRno = GOLD_STONE_ROUTINE_SHORTAGE_WAIT;
+                        return GOLD_STONE_RESULT_NONE;
+                    } else {
+                        return GOLD_STONE_RESULT_ERROR;
+                    }
+                }
+            } else {
+                return GOLD_STONE_RESULT_ERROR;
+            }
+            break;
+        }
+        case GOLD_STONE_ROUTINE_SHORTAGE_WAIT:
+        {
+            if (mpGUISystemMsg != nullptr) {
+                if (mpGUISystemMsg->mResult == uGUIBase::RESULT_EXIT) {
+                    s32 t10 = mpGUISystemMsg->getChoicePos(-1);
+                    if (t10 != 2) {
+                        if (t10 == 1) {
+                            mGoldStoneRno = GOLD_STONE_ROUTINE_END;
+                            if (mpGUISystemMsg != nullptr) {
+                                mpGUISystemMsg->mEndType = 0;
+                                mpGUISystemMsg->end();
+                                mpGUISystemMsg = nullptr;
+                                return GOLD_STONE_RESULT_CANCEL;
+                            } else {
+                                mpGUISystemMsg = nullptr;
+                                return GOLD_STONE_RESULT_CANCEL;
+                            }
+                        } else {
+                            if (t10 == 0) {
+                                mGoldStoneRno = GOLD_STONE_ROUTINE_SHOP_INIT;
+                                if (mpGUISystemMsg != nullptr) {
+                                    mpGUISystemMsg->mEndType = 0;
+                                    mpGUISystemMsg->end();
+                                    mpGUISystemMsg = nullptr;
+                                    return GOLD_STONE_RESULT_NONE;
+                                } else {
+                                    mpGUISystemMsg = nullptr;
+                                    return GOLD_STONE_RESULT_NONE;
+                                }
+                            } else {
+                                if (mpGUISystemMsg != nullptr) {
+                                    mpGUISystemMsg->mEndType = 0;
+                                    mpGUISystemMsg->end();
+                                    mpGUISystemMsg = nullptr;
+                                    return GOLD_STONE_RESULT_ERROR;
+                                } else {
+                                    mpGUISystemMsg = nullptr;
+                                    return GOLD_STONE_RESULT_ERROR;
+                                }
+                            }
+                        }
+                    } else {
+                        mGoldStoneRno = GOLD_STONE_ROUTINE_EDIT_SAVE_SETUP;
+                        if (mpGUISystemMsg != nullptr) {
+                            mpGUISystemMsg->mEndType = 0;
+                            mpGUISystemMsg->end();
+                            mpGUISystemMsg = nullptr;
+                            return GOLD_STONE_RESULT_NONE;
+                        } else {
+                            mpGUISystemMsg = nullptr;
+                            return GOLD_STONE_RESULT_NONE;
+                        }
+                    }
+                } else {
+                    return GOLD_STONE_RESULT_NONE;
+                }
+            } else {
+                return GOLD_STONE_RESULT_NONE;
+            }
+            break;
+        }
+        case GOLD_STONE_ROUTINE_SHOP_INIT:
+        {
+            if (mpGUIGoldStonShop != nullptr) {
+                mpGUIGoldStonShop->mEndType = 0;
+                mpGUIGoldStonShop->end();
+                mpGUIGoldStonShop = nullptr;
+                uGUIGPShop* t11 = new (16u) uGUIGPShop;
+                if ((mpGUIGoldStonShop = t11) != nullptr) {
+                    sUnit::getInstance()->addBottom(LINE_18, static_cast<cUnit*>(t11), sUnitExt::GPT_UI_SUB);
+                    mpGUIGoldStonShop->setStartType(uGUIGPShop::SHOPMENU_CHARGE);
+                    mGoldStoneRno = GOLD_STONE_ROUTINE_SHOP_WAIT;
+                    return GOLD_STONE_RESULT_NONE;
+                } else {
+                    mGoldStoneRno = GOLD_STONE_ROUTINE_SHOP_WAIT;
+                    return GOLD_STONE_RESULT_ERROR;
+                }
+            } else {
+                mpGUIGoldStonShop = nullptr;
+                uGUIGPShop* t11 = new (16u) uGUIGPShop;
+                if ((mpGUIGoldStonShop = t11) != nullptr) {
+                    sUnit::getInstance()->addBottom(LINE_18, static_cast<cUnit*>(t11), sUnitExt::GPT_UI_SUB);
+                    mpGUIGoldStonShop->setStartType(uGUIGPShop::SHOPMENU_CHARGE);
+                    mGoldStoneRno = GOLD_STONE_ROUTINE_SHOP_WAIT;
+                    return GOLD_STONE_RESULT_NONE;
+                } else {
+                    mGoldStoneRno = GOLD_STONE_ROUTINE_SHOP_WAIT;
+                    return GOLD_STONE_RESULT_ERROR;
+                }
+            }
+            break;
+        }
+        case GOLD_STONE_ROUTINE_SHOP_WAIT:
+        {
+            if (mpGUIGoldStonShop != nullptr) {
+                if (mpGUIGoldStonShop->mResult == uGUIBase::RESULT_EXIT) {
+                    mpGUIGoldStonShop->mEndType = 0;
+                    mpGUIGoldStonShop->end();
+                    mpGUIGoldStonShop = nullptr;
+                    mGoldStoneRno = GOLD_STONE_ROUTINE_SETUP;
+                    return GOLD_STONE_RESULT_NONE;
+                } else {
+                    return GOLD_STONE_RESULT_NONE;
+                }
+            } else {
+                mGoldStoneRno = GOLD_STONE_ROUTINE_END;
+                return GOLD_STONE_RESULT_CANCEL;
+            }
+            break;
+        }
+        case GOLD_STONE_ROUTINE_EDIT_SAVE_SETUP:
+        {
+            mSaveLoadRno = EDIT_SAVE_LOAD_ROUTINE_INIT;
+            mGoldStoneRno = GOLD_STONE_ROUTINE_EDIT_SAVE_MOVE;
+            return GOLD_STONE_RESULT_NONE;
+        }
+        case GOLD_STONE_ROUTINE_EDIT_SAVE_MOVE:
+        {
+            if (checkGoldStoneSaveMove()) {
+                mGoldStoneRno = GOLD_STONE_ROUTINE_END;
+                return GOLD_STONE_RESULT_CANCEL;
+            } else {
+                return GOLD_STONE_RESULT_NONE;
+            }
+            break;
+        }
+        default:
+        {
+            return GOLD_STONE_RESULT_NONE;
+        }
+    }
 }
 
 __attribute__((weak)) bool uCharacterEdit::checkGoldStoneSaveMove() {

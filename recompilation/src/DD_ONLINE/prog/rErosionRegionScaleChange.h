@@ -137,10 +137,7 @@ inline void cErosionRegionScaleChange::operator delete(void* p_addr) {
 }
 
 inline cErosionRegionScaleChange::cErosionRegionScaleChange() {
-    this->mInitScale.x = ::MtVector3::Zero.x;
-    this->mInitScale.y = ::MtVector3::Zero.y;
-    this->mInitScale.z = ::MtVector3::Zero.z;
-    this->mInitScale.pad_ = 0.0f;
+    this->mInitScale = ::MtVector3::Zero;
     this->mChangeFrame = 0.0f;
 }
 

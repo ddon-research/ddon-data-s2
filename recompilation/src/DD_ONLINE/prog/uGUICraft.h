@@ -1336,12 +1336,27 @@ inline void* uGUICraft::cListInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGUICraft::cListInfo::cListInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->mIsHeader = false;
+    this->mRank = 0;
+    this->mIsMake = false;
+    this->mExamPawnId = 0;
+    this->mListPos = 0.0f;
+    this->mCategory = 0;
+    this->mIndex = 0;
+}
+
 inline void* uGUICraft::cCreateRecipeSort::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
 inline void* uGUICraft::cAddListInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline uGUICraft::cAddListInfo::cAddListInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->mBagType = 0;
+    this->mpItemParam = nullptr;
 }
 
 inline uGUICraft::cAddListInfo::~cAddListInfo() {
@@ -1379,10 +1394,18 @@ inline void uGUICraft::cAddListItem::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUICraft::cAddListItem::DTI)->memFree(p_addr);
 }
 
+inline void* uGUICraft::cListInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUICraft::cListInfo::DTI)->memAlloc(sz, align, ::uGUICraft::cListInfo::DTI.::MtDTI::getID());
+}
+
 inline void uGUICraft::cListInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUICraft::cListInfo::DTI)->memFree(p_addr);
 }
 
 inline void uGUICraft::cCreateRecipeSort::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUICraft::cCreateRecipeSort::DTI)->memFree(p_addr);
+}
+
+inline void* uGUICraft::cAddListInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUICraft::cAddListInfo::DTI)->memAlloc(sz, align, ::uGUICraft::cAddListInfo::DTI.::MtDTI::getID());
 }

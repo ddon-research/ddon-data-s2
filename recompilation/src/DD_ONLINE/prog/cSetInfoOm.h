@@ -1432,6 +1432,10 @@ inline void* cSetInfoOmLever::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cSetInfoOmLever::DTI)->memAlloc(sz, align, ::cSetInfoOmLever::DTI.::MtDTI::getID());
 }
 
+inline void* cSetInfoOmNav::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cSetInfoOmNav::DTI)->memAlloc(sz, align, ::cSetInfoOmNav::DTI.::MtDTI::getID());
+}
+
 inline void* cSetInfoOmOldDoor::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cSetInfoOmOldDoor::DTI)->memAlloc(sz, align, ::cSetInfoOmOldDoor::DTI.::MtDTI::getID());
 }

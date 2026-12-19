@@ -147,9 +147,31 @@ void uGUIMyRoom::onUpdateShow() {
     }
 }
 
-__attribute__((weak)) u32 uGUIMyRoom::evCtrlDecide(cControl::Message* msg) {
-    DDON_STUB("uGUIMyRoom::evCtrlDecide")
-    return {};
+u32 uGUIMyRoom::evCtrlDecide(cControl::Message* msg) {
+    // Approximate from the ELF
+    if (msg != nullptr) {
+        if (msg->pSender != nullptr) {
+            if (mList.mScrollList.mpVCtrl != nullptr) {
+                if (static_cast<unsigned int>(mList.mScrollList.mpVCtrl->getCurrentPos()) < mList.mScrollList.mInfoArray.mLength) {
+                    if (mList.mScrollList.mInfoArray.mpArray[mList.mScrollList.mpVCtrl->getCurrentPos()] != nullptr) {
+                        if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mList.mScrollList.mInfoArray.mpArray[mList.mScrollList.mpVCtrl->getCurrentPos()]) + 36)) != 0) {
+                            msg->changeSE = msg->pSender->getPresetSEId(nGUIExt::NOT_SELECT);
+                        }
+                    }
+                }
+            } else {
+                if (mList.mScrollList.mInfoArray.mLength > 0u) {
+                    if ((*mList.mScrollList.mInfoArray.mpArray) != nullptr) {
+                        if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(*mList.mScrollList.mInfoArray.mpArray) + 36)) != 0) {
+                            msg->changeSE = msg->pSender->getPresetSEId(nGUIExt::NOT_SELECT);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    setInputEvent(66u);
+    return 0;
 }
 
 u32 uGUIMyRoom::evCtrlCancel(cControl::Message* msg) {
@@ -157,9 +179,32 @@ u32 uGUIMyRoom::evCtrlCancel(cControl::Message* msg) {
     return 0;
 }
 
-__attribute__((weak)) bool uGUIMyRoom::evCtrlScrollList(cControl::Message* msg) {
-    DDON_STUB("uGUIMyRoom::evCtrlScrollList")
-    return {};
+bool uGUIMyRoom::evCtrlScrollList(cControl::Message* msg) {
+    // Approximate from the ELF
+    if (msg != nullptr) {
+        if (msg->reason == nGUIExt::MOUSE_LCLICK) {
+            if (msg->pSender != nullptr) {
+                if (mList.mScrollList.mpVCtrl != nullptr) {
+                    if (static_cast<unsigned int>(mList.mScrollList.mpVCtrl->getCurrentPos()) < mList.mScrollList.mInfoArray.mLength) {
+                        if (mList.mScrollList.mInfoArray.mpArray[mList.mScrollList.mpVCtrl->getCurrentPos()] != nullptr) {
+                            if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mList.mScrollList.mInfoArray.mpArray[mList.mScrollList.mpVCtrl->getCurrentPos()]) + 36)) != 0) {
+                                msg->changeSE = msg->pSender->getPresetSEId(nGUIExt::CLICK_NOT_SELECT);
+                            }
+                        }
+                    }
+                } else {
+                    if (mList.mScrollList.mInfoArray.mLength > 0u) {
+                        if ((*mList.mScrollList.mInfoArray.mpArray) != nullptr) {
+                            if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(*mList.mScrollList.mInfoArray.mpArray) + 36)) != 0) {
+                                msg->changeSE = msg->pSender->getPresetSEId(nGUIExt::CLICK_NOT_SELECT);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return true;
 }
 
 __attribute__((weak)) void uGUIMyRoom::showListItem(uGUIBase::cScrollListItemBase* pItemBase, uGUIBase::cScrollListInfoBase* pInfoBase, u32 index) {

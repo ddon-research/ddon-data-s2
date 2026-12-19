@@ -14342,9 +14342,9 @@ inline nUserSession::CPacket_S2C_PAWN_DUNGEON_REWARD_LIST_RES::MyDTI::MyDTI(MT_C
 
 nUserSession::CPacket_S2C_PAWN_DUNGEON_REWARD_LIST_RES::MyDTI nUserSession::CPacket_S2C_PAWN_DUNGEON_REWARD_LIST_RES::DTI("CPacket_S2C_PAWN_DUNGEON_REWARD_LIST_RES", &::CPacketDataBase::DTI, 136ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nUserSession::CPacket_S2C_PAWN_DUNGEON_REWARD_LIST_RES::MyDTI::newInstance() const {
-    DDON_STUB("nUserSession::CPacket_S2C_PAWN_DUNGEON_REWARD_LIST_RES::MyDTI::newInstance")
-    return nullptr;
+MtObject* nUserSession::CPacket_S2C_PAWN_DUNGEON_REWARD_LIST_RES::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) ::nUserSession::CPacket_S2C_PAWN_DUNGEON_REWARD_LIST_RES;
 }
 
 const MtDTI& nUserSession::CPacket_S2C_PAWN_DUNGEON_REWARD_SELECT_RES::getDTI() const {

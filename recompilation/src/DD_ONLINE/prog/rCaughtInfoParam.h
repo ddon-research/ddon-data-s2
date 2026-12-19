@@ -131,14 +131,8 @@ inline void cCaughtInfoParam::operator delete(void* p_addr) {
 inline cCaughtInfoParam::cCaughtInfoParam() {
     this->mCatchType = 0;
     this->mCaughtActionTblNo = 0;
-    this->mConstOffsetPos.x = ::MtVector3::Zero.x;
-    this->mConstOffsetPos.y = ::MtVector3::Zero.y;
-    this->mConstOffsetPos.z = ::MtVector3::Zero.z;
-    this->mConstOffsetPos.pad_ = 0.0f;
-    this->mConstOffsetAngle.x = ::MtVector3::Zero.x;
-    this->mConstOffsetAngle.y = ::MtVector3::Zero.y;
-    this->mConstOffsetAngle.z = ::MtVector3::Zero.z;
-    this->mConstOffsetAngle.pad_ = 0.0f;
+    this->mConstOffsetPos = ::MtVector3::Zero;
+    this->mConstOffsetAngle = ::MtVector3::Zero;
 }
 
 inline void* rCaughtInfoParam::operator new(size_t sz, u32 align) {

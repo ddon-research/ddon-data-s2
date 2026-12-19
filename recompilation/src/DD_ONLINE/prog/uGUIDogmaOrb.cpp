@@ -481,14 +481,336 @@ u32 uGUIDogmaOrb::evCtrlCursorCancel(cControl::Message* pMsg) {
     return 1;
 }
 
-__attribute__((weak)) u32 uGUIDogmaOrb::evCtrlCursorUDMove(cControl::Message* pMsg) {
-    DDON_STUB("uGUIDogmaOrb::evCtrlCursorUDMove")
-    return {};
+u32 uGUIDogmaOrb::evCtrlCursorUDMove(cControl::Message* pMsg) {
+    // Approximate from the ELF
+    if (pMsg != nullptr) {
+        if (mMode == 0) {
+            switch (pMsg->reason) {
+                case nGUIExt::BTN_START:
+                {
+                    switch (mCategoryPos) {
+                        case 0:
+                        {
+                            return 1;
+                        }
+                        case 1:
+                        {
+                            mCategoryPos = 0;
+                            setInputEvent(73u);
+                            return 1;
+                        }
+                        case 2:
+                        {
+                            mCategoryPos = 3;
+                            setInputEvent(73u);
+                            return 1;
+                        }
+                        case 3:
+                        {
+                            return 1;
+                        }
+                        case 4:
+                        {
+                            return 1;
+                        }
+                        case 5:
+                        {
+                            return 1;
+                        }
+                        default:
+                        {
+                            setInputEvent(73u);
+                            return 1;
+                        }
+                    }
+                    break;
+                }
+                case nGUIExt::TRG_DOWN:
+                {
+                    if (static_cast<unsigned int>(mCategoryPos) <= 5) {
+                        if (((54ul >> static_cast<unsigned long>(mCategoryPos & 31)) & 1ul) == 0) {
+                            if (mCategoryPos == 0) {
+                                mCategoryPos = 1;
+                            } else {
+                                if (mCategoryPos == 3) {
+                                    mCategoryPos = 2;
+                                }
+                            }
+                            setInputEvent(73u);
+                            return 1;
+                        } else {
+                            return 1;
+                        }
+                    } else {
+                        setInputEvent(73u);
+                        return 1;
+                    }
+                    break;
+                }
+                case nGUIExt::TRG_LEFT:
+                {
+                    switch (mCategoryPos) {
+                        case 0:
+                        {
+                            return 1;
+                        }
+                        case 1:
+                        {
+                            return 1;
+                        }
+                        case 2:
+                        {
+                            mCategoryPos = 5;
+                            setInputEvent(73u);
+                            return 1;
+                        }
+                        case 3:
+                        {
+                            mCategoryPos = 4;
+                            setInputEvent(73u);
+                            return 1;
+                        }
+                        case 4:
+                        {
+                            mCategoryPos = 0;
+                            setInputEvent(73u);
+                            return 1;
+                        }
+                        case 5:
+                        {
+                            mCategoryPos = 1;
+                            setInputEvent(73u);
+                            return 1;
+                        }
+                        default:
+                        {
+                            setInputEvent(73u);
+                            return 1;
+                        }
+                    }
+                    break;
+                }
+                case nGUIExt::TRG_RIGHT:
+                {
+                    switch (mCategoryPos) {
+                        case 0:
+                        {
+                            mCategoryPos = 4;
+                            setInputEvent(73u);
+                            return 1;
+                        }
+                        case 1:
+                        {
+                            mCategoryPos = 5;
+                            setInputEvent(73u);
+                            return 1;
+                        }
+                        case 2:
+                        {
+                            return 1;
+                        }
+                        case 3:
+                        {
+                            return 1;
+                        }
+                        case 4:
+                        {
+                            mCategoryPos = 3;
+                            setInputEvent(73u);
+                            return 1;
+                        }
+                        case 5:
+                        {
+                            mCategoryPos = 2;
+                            setInputEvent(73u);
+                            return 1;
+                        }
+                        default:
+                        {
+                            setInputEvent(73u);
+                            return 1;
+                        }
+                    }
+                    break;
+                }
+                default:
+                {
+                    setInputEvent(73u);
+                    return 1;
+                }
+            }
+        } else {
+            return 1;
+        }
+    } else {
+        return 0;
+    }
 }
 
-__attribute__((weak)) u32 uGUIDogmaOrb::evCtrlCursorLRMove(cControl::Message* pMsg) {
-    DDON_STUB("uGUIDogmaOrb::evCtrlCursorLRMove")
-    return {};
+u32 uGUIDogmaOrb::evCtrlCursorLRMove(cControl::Message* pMsg) {
+    // Approximate from the ELF
+    if (pMsg != nullptr) {
+        if (mMode == 0) {
+            switch (pMsg->reason) {
+                case nGUIExt::BTN_START:
+                {
+                    switch (mCategoryPos) {
+                        case 0:
+                        {
+                            return 1;
+                        }
+                        case 1:
+                        {
+                            mCategoryPos = 0;
+                            setInputEvent(73u);
+                            return 1;
+                        }
+                        case 2:
+                        {
+                            mCategoryPos = 3;
+                            setInputEvent(73u);
+                            return 1;
+                        }
+                        case 3:
+                        {
+                            return 1;
+                        }
+                        case 4:
+                        {
+                            return 1;
+                        }
+                        case 5:
+                        {
+                            return 1;
+                        }
+                        default:
+                        {
+                            setInputEvent(73u);
+                            return 1;
+                        }
+                    }
+                    break;
+                }
+                case nGUIExt::TRG_DOWN:
+                {
+                    if (static_cast<unsigned int>(mCategoryPos) <= 5) {
+                        if (((54ul >> static_cast<unsigned long>(mCategoryPos & 31)) & 1ul) == 0) {
+                            if (mCategoryPos == 0) {
+                                mCategoryPos = 1;
+                            } else {
+                                if (mCategoryPos == 3) {
+                                    mCategoryPos = 2;
+                                }
+                            }
+                            setInputEvent(73u);
+                            return 1;
+                        } else {
+                            return 1;
+                        }
+                    } else {
+                        setInputEvent(73u);
+                        return 1;
+                    }
+                    break;
+                }
+                case nGUIExt::TRG_LEFT:
+                {
+                    switch (mCategoryPos) {
+                        case 0:
+                        {
+                            return 1;
+                        }
+                        case 1:
+                        {
+                            return 1;
+                        }
+                        case 2:
+                        {
+                            mCategoryPos = 5;
+                            setInputEvent(73u);
+                            return 1;
+                        }
+                        case 3:
+                        {
+                            mCategoryPos = 4;
+                            setInputEvent(73u);
+                            return 1;
+                        }
+                        case 4:
+                        {
+                            mCategoryPos = 0;
+                            setInputEvent(73u);
+                            return 1;
+                        }
+                        case 5:
+                        {
+                            mCategoryPos = 1;
+                            setInputEvent(73u);
+                            return 1;
+                        }
+                        default:
+                        {
+                            setInputEvent(73u);
+                            return 1;
+                        }
+                    }
+                    break;
+                }
+                case nGUIExt::TRG_RIGHT:
+                {
+                    switch (mCategoryPos) {
+                        case 0:
+                        {
+                            mCategoryPos = 4;
+                            setInputEvent(73u);
+                            return 1;
+                        }
+                        case 1:
+                        {
+                            mCategoryPos = 5;
+                            setInputEvent(73u);
+                            return 1;
+                        }
+                        case 2:
+                        {
+                            return 1;
+                        }
+                        case 3:
+                        {
+                            return 1;
+                        }
+                        case 4:
+                        {
+                            mCategoryPos = 3;
+                            setInputEvent(73u);
+                            return 1;
+                        }
+                        case 5:
+                        {
+                            mCategoryPos = 2;
+                            setInputEvent(73u);
+                            return 1;
+                        }
+                        default:
+                        {
+                            setInputEvent(73u);
+                            return 1;
+                        }
+                    }
+                    break;
+                }
+                default:
+                {
+                    setInputEvent(73u);
+                    return 1;
+                }
+            }
+        } else {
+            return 1;
+        }
+    } else {
+        return 0;
+    }
 }
 
 __attribute__((weak)) u32 uGUIDogmaOrb::evCtrlGaugeCursorRStick(cControl::Message* pMsg) {
@@ -1041,12 +1363,51 @@ void uGUIDogmaOrb::initRequest() {
     mRoutine = 0;
 }
 
-__attribute__((weak)) void uGUIDogmaOrb::toOperateScreen() {
-    DDON_STUB("uGUIDogmaOrb::toOperateScreen")
-    /* stub */
+void uGUIDogmaOrb::toOperateScreen() {
+    // Approximate from the ELF
+    mMode = 0;
+    updateCategoryFocusDisp(mNowScreenNo, 0);
+    updateCategoryFocusDisp(mNowScreenNo, 1);
+    updateCategoryFocusDisp(mNowScreenNo, 2);
+    updateCategoryFocusDisp(mNowScreenNo, 3);
+    updateCategoryFocusDisp(mNowScreenNo, 4);
+    if (mCategoryPos <= 3) {
+        if (static_cast<unsigned int>(mCategoryPos - 2) <= 1) {
+            if (mAspect >= 1.6f) {
+            } else {
+                if (mPos.x != -180.0f) {
+                    mAimPosX = -180.0f;
+                    mAimOldX = mPos.x;
+                    mAimCounter = 2.5f;
+                }
+            }
+        } else {
+            if (static_cast<unsigned int>(mCategoryPos) <= 1) {
+                if (mAspect >= 1.6f) {
+                } else {
+                    if (mPos.x != 180.0f) {
+                        mAimPosX = 180.0f;
+                        mAimOldX = mPos.x;
+                        mAimCounter = 2.5f;
+                    }
+                }
+            }
+        }
+    } else {
+        if (mAspect >= 1.6f) {
+        } else {
+            if (mPos.x != 0.0f) {
+                mAimPosX = 0.0f;
+                mAimOldX = mPos.x;
+                mAimCounter = 2.5f;
+            }
+        }
+    }
+    updateGuide();
+    setCtrlStatus();
 }
 
-void uGUIDogmaOrb::setCtrlStatus() {
+__attribute__((weak)) void uGUIDogmaOrb::setCtrlStatus() {
     if (mMode == 1) {
         if (mpCtrl != nullptr) {
             mpCtrl->mCtrlF = mpCtrl->mCtrlF | 8u;

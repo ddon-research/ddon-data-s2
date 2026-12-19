@@ -237,8 +237,48 @@ __attribute__((weak)) void cQuestPersonalData::deleteFlags() {
 }
 
 __attribute__((weak)) void cQuestPersonalData::addTalkData(u32 npcId, u32 groupSerial) {
-    DDON_STUB("cQuestPersonalData::addTalkData")
-    /* stub */
+    // Approximate from the ELF
+    u32 v0_0 = mTalkData.mLength;
+    if (v0_0 != 0) {
+        MtObject* * v0_1 = mTalkData.getBuffer();
+        for (unsigned int i0_2 = 0;;) {
+            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_1[static_cast<int>(i0_2)]) + 12)) == npcId) {
+                if (v0_1[static_cast<int>(i0_2)] != nullptr) {
+                    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_1[static_cast<int>(i0_2)]) + 8) = groupSerial;
+                    return;
+                } else {
+                    break;
+                }
+            } else {
+                if ((i0_2 + 1u) < v0_0) {
+                    i0_2 += 1u;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
+    nQuest::cTalkData* t0 = new (16u) nQuest::cTalkData;
+    if (t0 != nullptr) {
+        t0->mNpcId = npcId;
+        t0->mGroupSerial = groupSerial;
+        u32 t1 = mTalkData.mLength;
+        u32 t2 = mTalkData.mBufsiz;
+        if (t1 < t2) {
+            mTalkData.mLength = t1 + 1u;
+            mTalkData.mpArray[t1] = static_cast<MtObject*>(t0);
+        } else {
+            void* t3 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t2 + 32u) * 8, 16u);
+            memset(t3, 0, static_cast<size_t>(t2 + 32u) * 8);
+            memcpy(t3, static_cast<const void*>(mTalkData.mpArray), static_cast<size_t>(mTalkData.mLength) * 8);
+            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mTalkData.mpArray));
+            mTalkData.mpArray = static_cast<MtObject* *>(t3);
+            mTalkData.mBufsiz = t2 + 32u;
+            u32 t4 = mTalkData.mLength;
+            mTalkData.mLength = t4 + 1u;
+            mTalkData.mpArray[t4] = static_cast<MtObject*>(t0);
+        }
+    }
 }
 
 __attribute__((weak)) cQuestTask::cQuestProcess* cQuestPersonalData::getDeliverProcess(uControl* pCtrl) const {
@@ -834,9 +874,17 @@ bool cQuestTask::isDelete() const {
     return t0 || t1;
 }
 
-__attribute__((weak)) bool cQuestTask::isClear() const {
-    DDON_STUB("cQuestTask::isClear")
-    return {};
+bool cQuestTask::isClear() const {
+    // Approximate from the ELF
+    if (mpLeaderData == nullptr) {
+        if (mpMyData != nullptr) {
+            return mpMyData->isClear();
+        } else {
+            return false;
+        }
+    } else {
+        return mpLeaderData->isClear();
+    }
 }
 
 bool cQuestTask::isClearMySelf() const {
@@ -1281,9 +1329,18 @@ s32 cQuestTask::getRequestDeliverProcessNo(uControl* pCtrl) const {
     }
 }
 
-__attribute__((weak)) s32 cQuestTask::getLastDecideDeliverBlockNo() const {
-    DDON_STUB("cQuestTask::getLastDecideDeliverBlockNo")
-    return {};
+s32 cQuestTask::getLastDecideDeliverBlockNo() const {
+    // Approximate from the ELF
+    cQuestPersonalData* j0;
+    if (mpLeaderData == nullptr) {
+        if (mpMyData == nullptr) {
+            return -1;
+        }
+        j0 = mpMyData;
+    } else {
+        j0 = mpLeaderData;
+    }
+    return j0->getLastDecideDeliverBlockNo();
 }
 
 void cQuestTask::setLastDecideDeliverBlockNo(s32 blockNo) {
@@ -1296,9 +1353,18 @@ void cQuestTask::setLastDecideDeliverBlockNo(s32 blockNo) {
     }
 }
 
-__attribute__((weak)) s32 cQuestTask::getCurrentDeliverBlockNo() const {
-    DDON_STUB("cQuestTask::getCurrentDeliverBlockNo")
-    return {};
+s32 cQuestTask::getCurrentDeliverBlockNo() const {
+    // Approximate from the ELF
+    cQuestPersonalData* j0;
+    if (mpLeaderData == nullptr) {
+        if (mpMyData == nullptr) {
+            return -1;
+        }
+        j0 = mpMyData;
+    } else {
+        j0 = mpLeaderData;
+    }
+    return j0->getCurrentDeliverBlockNo();
 }
 
 void cQuestTask::setCurrentDeliverBlockNo(s32 blockNo) {
@@ -1825,9 +1891,44 @@ void cQuestTask::eraseOmTargetData(s32 stageNo, s32 groupNo, s32 setNo, u32 ques
     }
 }
 
-__attribute__((weak)) bool cQuestTask::isTargetOm(s32 stageNo, s32 groupNo, s32 setNo) const {
-    DDON_STUB("cQuestTask::isTargetOm")
-    return {};
+bool cQuestTask::isTargetOm(s32 stageNo, s32 groupNo, s32 setNo) const {
+    // Approximate from the ELF
+    const u32 targetNum = mOmTarget.mLength;
+    if (targetNum != 0) {
+        s32 v0_1 = setNo;
+        s32 v0_2 = groupNo;
+        u32 i = 0;
+        unsigned int v1_1;
+        unsigned int v1_2;
+        for (;;) {
+            if (static_cast<cQuestOmTargetData*>(mOmTarget.mpArray[i])->mStageNo == stageNo) {
+                if (static_cast<cQuestOmTargetData*>(mOmTarget.mpArray[i])->mGrpNo == v0_2) {
+                    if (static_cast<cQuestOmTargetData*>(mOmTarget.mpArray[i])->mSetNo == v0_1) {
+                        u32 t0 = static_cast<cQuestOmTargetData*>(mOmTarget.mpArray[i])->mQuestId;
+                        if (t0 == nQuest::INVALID_QUEST_ID.nQuest::QUEST_ID::operator unsigned int()) {
+                            return true;
+                        }
+                        v1_1 = setNo;
+                    } else {
+                        v1_1 = v0_1;
+                    }
+                } else {
+                    v1_1 = v0_1;
+                }
+            } else {
+                v1_1 = v0_1;
+            }
+            v1_2 = v0_2;
+            if ((i + 1u) < targetNum) {
+                v0_1 = v1_1;
+                v0_2 = v1_2;
+                i = i + 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    return false;
 }
 
 __attribute__((weak)) bool cQuestTask::isTargetOm(s32 stageNo, s32 groupNo, s32 setNo, u32 questSeq) const {

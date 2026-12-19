@@ -921,6 +921,12 @@ inline void* uGUIChat::cLogInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGUIChat::cLogInfo::cLogInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->mMsgQueue = nullptr;
+    this->mMsgHeight = 0.0f;
+    this->mLogId = -1;
+}
+
 inline f32 uGUIChat::cLogInfo::getHeight() const {
     return this->mMsgHeight;
 }
@@ -995,6 +1001,10 @@ inline void* uGUIChat::cLogItem::operator new(size_t sz, u32 align) {
 
 inline void uGUIChat::cLogItem::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIChat::cLogItem::DTI)->memFree(p_addr);
+}
+
+inline void* uGUIChat::cLogInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIChat::cLogInfo::DTI)->memAlloc(sz, align, ::uGUIChat::cLogInfo::DTI.::MtDTI::getID());
 }
 
 inline void uGUIChat::cLogInfo::operator delete(void* p_addr) {

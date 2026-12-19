@@ -61,7 +61,6 @@ class cHitGeom;
 class cHitInfo;
 class cHitInfoAfter;
 class cHumanActBase;
-class cHumanActEmotionBase;
 class cHumanActEmotionLoop;
 class cHumanActEmotionLoopEndNoIK;
 class cHumanActEmotionRabbitJump;
@@ -146,7 +145,6 @@ class uHuman : public uCharacter
 {
     friend class cFSMUnit;
     friend class cHumanActBase;
-    friend class cHumanActEmotionBase;
     friend class cHumanActEmotionLoop;
     friend class cHumanActEmotionLoopEndNoIK;
     friend class cHumanActEmotionRabbitJump;

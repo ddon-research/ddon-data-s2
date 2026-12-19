@@ -32,10 +32,7 @@ cAIGrid::cAIGrid() {
     // Approximate from the ELF
     mGridXNum = 0;
     mGridZNum = 0;
-    mGridZeroRealPos.x = MtVector3::Zero.x;
-    mGridZeroRealPos.y = MtVector3::Zero.y;
-    mGridZeroRealPos.z = MtVector3::Zero.z;
-    mGridZeroRealPos.pad_ = 0.0f;
+    mGridZeroRealPos = MtVector3::Zero;
     mpGridValue = nullptr;
     mGridEnableYMin = -50.0f;
     mGridEnableYMax = 300.0f;

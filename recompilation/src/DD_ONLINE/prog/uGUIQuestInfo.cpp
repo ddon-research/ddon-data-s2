@@ -541,24 +541,7 @@ inline uGUIQuestInfo::cListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, si
 
 uGUIQuestInfo::cListInfo::MyDTI uGUIQuestInfo::cListInfo::DTI("uGUIQuestInfo::cListInfo", &::uGUIBase::cScrollListInfoBase::DTI, 64ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIQuestInfo::cListInfo::MyDTI::newInstance() const {
-    void* t1 = MtMemoryAllocator::getAllocator(uGUIQuestInfo::cListInfo::DTI)->memAlloc(sizeof(uGUIQuestInfo::cListInfo), 16u, uGUIQuestInfo::cListInfo::DTI.getID());
-    uGUIQuestInfo::cListInfo* t2 = static_cast<uGUIQuestInfo::cListInfo*>(t1);
-    // workaround
-    t2->mpItem = nullptr;
-    t2->mTopPos = 0.0f;
-    t2->mBottomPos = 0.0f;
-    t2->mMouseTopPos = 0.0f;
-    t2->mMouseBottomPos = 0.0f;
-    t2->mItemType = 0;
-    t2->mIsVisible = false;
-    t2->mIsMouseCheck = false;
-    t2->mIsCheckScroll = true;
-    t2->mIsDisable = false;
-    new (t1) uGUIQuestInfo::cListInfo(*t2);
-    t2->mpInstPointerTarget = nullptr;
-    t2->mpObjPointerTarget = nullptr;
-    t2->mIsReward = false;
-    return t2;
+MtObject* uGUIQuestInfo::cListInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIQuestInfo::cListInfo;
 }
 

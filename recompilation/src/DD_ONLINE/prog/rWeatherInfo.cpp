@@ -129,10 +129,7 @@ cWeatherParam::cWeatherParam() {
     mSunColor.y = 23.49f;
     mSunColor.z = 27.0f;
     mSunColor.pad_ = 0.0f;
-    mMieScattering.x = 7.554876f;
-    mMieScattering.y = 7.554876f;
-    mMieScattering.z = 7.554876f;
-    mMieScattering.pad_ = 0.0f;
+    mMieScattering = static_cast<MtVector3>(7.554876f);
     mMieDensity = 1.0f;
     mCloudHeight = 4000.0f;
     mCloudiness = 0.0f;

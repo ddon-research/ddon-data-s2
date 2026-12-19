@@ -25,9 +25,9 @@ bool cPartsCtrlTable::isPartsDisp(u32 no) const {
     return ((static_cast<unsigned long>(mPartsDisp[no >> 5]) >> static_cast<unsigned long>(no & 31u)) & 1ul) != 0;
 }
 
-__attribute__((weak)) void cPartsCtrlTable::setPartsDisp(bool disp, u32 no) {
-    DDON_STUB("cPartsCtrlTable::setPartsDisp")
-    /* stub */
+void cPartsCtrlTable::setPartsDisp(bool disp, u32 no) {
+    // Approximate from the ELF
+    mPartsDisp[no >> 5] = static_cast<unsigned int>(static_cast<unsigned long>(mPartsDisp[no >> 5] & (static_cast<unsigned int>(1ul << (no & 31u)) ^ 0xFFFFFFFFu)) | (static_cast<unsigned long>(disp) << static_cast<unsigned long>(no & 31u)));
 }
 
 static auto ddon_emit_0x01aaaeb0 __attribute__((used)) = &cPartsCtrlTable::getPartsNum;

@@ -23,8 +23,16 @@ const MtDTI& cWeatherScript::getDTI() const {
 }
 
 cWeatherScript::cWeatherScript() {
-    DDON_STUB("cWeatherScript::cWeatherScript")
-    /* stub */
+    // Approximate from the ELF
+    mScriptStepReqOn = false;
+    mScriptMoveEnable = false;
+    mScriptStepCur = 0;
+    mScriptStepReq = 0;
+    mScripts.elems[0].mAutoDelete = true;
+    mScripts.elems[1].mAutoDelete = true;
+    mScripts.elems[2].mAutoDelete = true;
+    mScripts.elems[3].mAutoDelete = true;
+    mEffectAlphaRate = 1.0f;
 }
 
 cWeatherScript::~cWeatherScript() {
@@ -195,9 +203,9 @@ inline cWeatherScript::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 
 cWeatherScript::MyDTI cWeatherScript::DTI("cWeatherScript", &::cWeatherObjectSys::DTI, 216ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cWeatherScript::MyDTI::newInstance() const {
-    DDON_STUB("cWeatherScript::MyDTI::newInstance")
-    return nullptr;
+MtObject* cWeatherScript::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) cWeatherScript;
 }
 
 const MtDTI& cWeatherScriptCmdCtrl::getDTI() const {

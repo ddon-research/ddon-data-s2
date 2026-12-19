@@ -989,9 +989,87 @@ __attribute__((weak)) void sGUIExt::loadResidentResource() {
     /* stub */
 }
 
-__attribute__((weak)) void sGUIExt::setupResidentUnit() {
-    DDON_STUB("sGUIExt::setupResidentUnit")
-    /* stub */
+void sGUIExt::setupResidentUnit() {
+    // Approximate from the ELF
+    mMouse.createGUI();
+    if (mpGUIIndicator != nullptr) {
+        mpGUIIndicator->kill();
+        mpGUIIndicator = nullptr;
+    }
+    uGUIIndicator* t0 = new (16u) uGUIIndicator;
+    if ((mpGUIIndicator = t0) != nullptr) {
+        unsigned int t2 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 16) = t2 & 0xFFFFBFFFu;
+        if ((t2 & 18439u) == 18434) {
+            t0->callbackChangeVisibleTrueToFalse();
+        }
+        sUnit::getInstance()->addBottom(LINE_17, static_cast<cUnit*>(mpGUIIndicator), sUnitExt::GPT_UI_MAIN);
+    }
+    if (mpGUINetIndicator != nullptr) {
+        mpGUINetIndicator->kill();
+        mpGUINetIndicator = nullptr;
+    }
+    uGUIIndicator* t3 = new (16u) uGUIIndicator;
+    if ((mpGUINetIndicator = t3) != nullptr) {
+        unsigned int t5 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t3) + 16);
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t3) + 16) = t5 & 0xFFFFBFFFu;
+        if ((t5 & 18439u) == 18434) {
+            t3->callbackChangeVisibleTrueToFalse();
+        }
+        uGUIIndicator* v5_2;
+        if (mpGUINetIndicator == nullptr) {
+            v5_2 = nullptr;
+        } else {
+            mpGUINetIndicator->mType = 2;
+            v5_2 = mpGUINetIndicator;
+        }
+        sUnit::getInstance()->addBottom(LINE_17, static_cast<cUnit*>(v5_2), sUnitExt::GPT_UI_MAIN);
+    }
+    if (mpGUISystemMsg != nullptr) {
+        mpGUISystemMsg->kill();
+        mpGUISystemMsg = nullptr;
+    }
+    if (mpGUIPointer != nullptr) {
+        mpGUIPointer->kill();
+        mpGUIPointer = nullptr;
+    }
+    uGUIPointer* t6 = new (16u) uGUIPointer;
+    if ((mpGUIPointer = t6) == nullptr) {
+        mpGUIPointer;
+    } else {
+        sUnit::getInstance()->addBottom(LINE_17, static_cast<cUnit*>(t6), sUnitExt::GPT_UI_NOSTOP);
+    }
+    if (mpGUILoading != nullptr) {
+        mpGUILoading->kill();
+        mpGUILoading = nullptr;
+    }
+    uGUILoading* t7 = new (16u) uGUILoading;
+    if ((mpGUILoading = t7) == nullptr) {
+        mpGUILoading;
+    } else {
+        sUnit::getInstance()->addBottom(LINE_17, static_cast<cUnit*>(t7), sUnitExt::GPT_UI_NOSTOP);
+    }
+    if (mpGUIInfo != nullptr) {
+        mpGUIInfo->kill();
+        mpGUIInfo = nullptr;
+    }
+    uGUIInfo* t8 = new (16u) uGUIInfo;
+    if ((mpGUIInfo = t8) == nullptr) {
+        mpGUIInfo;
+    } else {
+        sUnit::getInstance()->addBottom(LINE_17, static_cast<cUnit*>(t8), sUnitExt::GPT_UI_MAIN);
+    }
+    createInputText();
+    if (mpGUIBrowserBG != nullptr) {
+        mpGUIBrowserBG->kill();
+        mpGUIBrowserBG = nullptr;
+    }
+    uGUIBrowserBG* t9 = new (16u) uGUIBrowserBG;
+    if ((mpGUIBrowserBG = t9) != nullptr) {
+        sUnit::getInstance()->addBottom(LINE_17, static_cast<cUnit*>(t9), sUnitExt::GPT_UI_MAIN);
+        sBrowser::getInstance()->setJSCallback_jumpSetSizeByType(static_cast<MtObject*>(this), static_cast<sBrowser::JSCallback_jumpSetSizeByType>(&::sGUIExt::browserCallBack));
+        return;
+    }
 }
 
 __attribute__((weak)) void sGUIExt::setupGUICursorPointer() {
@@ -3834,9 +3912,19 @@ void sGUIExt::updateFKeyPaletteGuide() {
     }
 }
 
-__attribute__((weak)) void sGUIExt::setIndicatorType(u32 uType) {
-    DDON_STUB("sGUIExt::setIndicatorType")
-    /* stub */
+void sGUIExt::setIndicatorType(u32 uType) {
+    // Approximate from the ELF
+    if (uType != 2) {
+        if (uType <= 1u) {
+            if (mpGUIIndicator != nullptr) {
+                mpGUIIndicator->mType = uType;
+            }
+        }
+    } else {
+        if (mpGUINetIndicator != nullptr) {
+            mpGUINetIndicator->mType = uType;
+        }
+    }
 }
 
 void sGUIExt::setSaveIndicatorVisibleOff(bool bVisible) {
@@ -4316,8 +4404,35 @@ void sGUIExt::gaugeSkillRendaUpdate(u32 count, u32 countMax, u32 level, u32 leve
 }
 
 __attribute__((weak)) void sGUIExt::createGaugeSorcery() {
-    DDON_STUB("sGUIExt::createGaugeSorcery")
-    /* stub */
+    // Approximate from the ELF
+    if (mThreadSafe || (cSystem::mJobSafe)) {
+        if (scePthreadMutexLock(&mCS.mCSection) != 0) {
+            abort();
+        }
+    }
+    if (mpGUIGaugeSorcery != nullptr) {
+        mpGUIGaugeSorcery->kill();
+        mpGUIGaugeSorcery = nullptr;
+        uGUIGaugeSorcery* t0 = new (16u) uGUIGaugeSorcery;
+        if ((mpGUIGaugeSorcery = t0) != nullptr) {
+            sUnit::getInstance()->addBottom(LINE_17, static_cast<cUnit*>(t0), sUnitExt::GPT_UI_MAIN);
+        }
+        if (mThreadSafe || (cSystem::mJobSafe)) {
+            if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                abort();
+            }
+        }
+    } else {
+        uGUIGaugeSorcery* t0 = new (16u) uGUIGaugeSorcery;
+        if ((mpGUIGaugeSorcery = t0) != nullptr) {
+            sUnit::getInstance()->addBottom(LINE_17, static_cast<cUnit*>(t0), sUnitExt::GPT_UI_MAIN);
+        }
+        if (mThreadSafe || (cSystem::mJobSafe)) {
+            if (scePthreadMutexUnlock(&mCS.mCSection) != 0) {
+                abort();
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void sGUIExt::createGaugeArts() {
@@ -4783,9 +4898,20 @@ void sGUIExt::deleteEngageInfo() {
     }
 }
 
-__attribute__((weak)) void sGUIExt::createGainInfo() {
-    DDON_STUB("sGUIExt::createGainInfo")
-    /* stub */
+void sGUIExt::createGainInfo() {
+    // Approximate from the ELF
+    u64 v0_9 = sUnitExt::GPT_UI_SUB;
+    for (u32 i = 0; i != 8; i = i + 1u) {
+        if (mpGUIGainInfo[i] != nullptr) {
+            mpGUIGainInfo[i]->kill();
+            mpGUIGainInfo[i] = nullptr;
+        }
+        uGUIGainInfo* t0 = new (16u) uGUIGainInfo;
+        if ((mpGUIGainInfo[i] = t0) != nullptr) {
+            t0->setSleep(true);
+            sUnit::getInstance()->addBottom(LINE_18, static_cast<cUnit*>(mpGUIGainInfo[i]), v0_9);
+        }
+    }
 }
 
 void sGUIExt::deleteGainInfo() {

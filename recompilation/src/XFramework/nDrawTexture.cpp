@@ -45,10 +45,7 @@ nDraw::DepthStencilView::~DepthStencilView() {
     mpHandle = nullptr;
 }
 
-__attribute__((weak)) nDraw::HDepthStencil nDraw::DepthStencilView::getHandle() const {
-    DDON_STUB("nDraw::DepthStencilView::getHandle")
-    return {};
-}
+static auto ddon_emit_0x01bbc9a0 __attribute__((used)) = &nDraw::DepthStencilView::getHandle;
 
 inline nDraw::DepthStencilView::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
@@ -71,10 +68,7 @@ nDraw::RenderTargetView::~RenderTargetView() {
     mpHandle = nullptr;
 }
 
-__attribute__((weak)) nDraw::HRenderTarget nDraw::RenderTargetView::getHandle() const {
-    DDON_STUB("nDraw::RenderTargetView::getHandle")
-    return {};
-}
+static auto ddon_emit_0x01bbc850 __attribute__((used)) = &nDraw::RenderTargetView::getHandle;
 
 inline nDraw::RenderTargetView::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
 
@@ -234,15 +228,9 @@ static auto ddon_emit_0x01b82ec0 __attribute__((used)) = &nDraw::Texture::isSRGB
 
 static auto ddon_emit_0x01b82eb0 __attribute__((used)) = &nDraw::Texture::getMiscFlags;
 
-__attribute__((weak)) nDraw::HTexture nDraw::Texture::getHandle() const {
-    DDON_STUB("nDraw::Texture::getHandle")
-    return {};
-}
+static auto ddon_emit_0x01bbca80 __attribute__((used)) = &nDraw::Texture::getHandle;
 
-__attribute__((weak)) u32 nDraw::Texture::getViewNum() const {
-    DDON_STUB("nDraw::Texture::getViewNum")
-    return {};
-}
+static auto ddon_emit_0x01bbc820 __attribute__((used)) = &nDraw::Texture::getViewNum;
 
 __attribute__((weak)) nDraw::RenderTargetView* nDraw::Texture::getRenderTargetView(u32 subresource) const {
     DDON_STUB("nDraw::Texture::getRenderTargetView")

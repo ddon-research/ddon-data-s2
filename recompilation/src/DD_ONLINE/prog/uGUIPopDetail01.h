@@ -44,6 +44,7 @@ class uGUICraft;
 class uGUIGiveAndTake;
 class uGUILoginBonus;
 class uGUIMissionInfo;
+class uGUIMissionResult;
 class uGUINewspaper;
 class uGUIPopCraftDetail;
 class uGUIQuestInfo;
@@ -83,6 +84,7 @@ class uGUIPopDetail01 : public uGUIPopBase
     friend class uGUIGiveAndTake;
     friend class uGUILoginBonus;
     friend class uGUIMissionInfo;
+    friend class uGUIMissionResult;
     friend class uGUINewspaper;
     friend class uGUIQuestInfo;
     friend class uGUIStorage;

@@ -2,6 +2,7 @@
 #include <new>
 #include <_kernel.h>
 #include <_pthread.h>
+#include <sce_atomic.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -270,9 +271,18 @@ __attribute__((weak)) void sNetworkExt::updateWorldServerTime() {
     /* stub */
 }
 
-__attribute__((weak)) s32 sNetworkExt::getCharacterIdFromSlotNo(s32 slotNo) {
-    DDON_STUB("sNetworkExt::getCharacterIdFromSlotNo")
-    return {};
+s32 sNetworkExt::getCharacterIdFromSlotNo(s32 slotNo) {
+    // Approximate from the ELF
+    if (slotNo <= -1) {
+        if (static_cast<unsigned int>(getSlot()) < static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mCharacters.mLength) {
+            return static_cast<s32>(static_cast<CDataCharacterListInfo*>(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mCharacters.mpArray[getSlot()])->m_CharacterListElement.m_BaseInfo.m_unCharacterID);
+        }
+    } else {
+        if (static_cast<unsigned int>(slotNo) < static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mCharacters.mLength) {
+            return static_cast<s32>(static_cast<CDataCharacterListInfo*>(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mCharacters.mpArray[slotNo])->m_CharacterListElement.m_BaseInfo.m_unCharacterID);
+        }
+    }
+    return -1;
 }
 
 __attribute__((weak)) bool sNetworkExt::reqSaveCharInfo(cCharacterData* pCharData, bool isForce) {
@@ -793,9 +803,34 @@ __attribute__((weak)) bool sNetworkExt::setEntryInvite(CCommunityCharacterBaseIn
     return {};
 }
 
-__attribute__((weak)) void sNetworkExt::clearEntryInviteInfo(sNetworkExt::stEntryInvitedInfo& info) {
-    DDON_STUB("sNetworkExt::clearEntryInviteInfo")
-    /* stub */
+void sNetworkExt::clearEntryInviteInfo(sNetworkExt::stEntryInvitedInfo& info) {
+    info.mHostInfo.m_unCharacterID = 0;
+    if (info.mHostInfo.m_CharacterName.m_wstrFirstName.value != nullptr) {
+        if ("" != info.mHostInfo.m_CharacterName.m_wstrFirstName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&info.mHostInfo.m_CharacterName.m_wstrFirstName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(info.mHostInfo.m_CharacterName.m_wstrFirstName.value));
+            }
+            info.mHostInfo.m_CharacterName.m_wstrFirstName.value = nullptr;
+        }
+    }
+    if (info.mHostInfo.m_CharacterName.m_wstrLastName.value != nullptr) {
+        if ("" != info.mHostInfo.m_CharacterName.m_wstrLastName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&info.mHostInfo.m_CharacterName.m_wstrLastName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(info.mHostInfo.m_CharacterName.m_wstrLastName.value));
+            }
+            info.mHostInfo.m_CharacterName.m_wstrLastName.value = nullptr;
+        }
+    }
+    if (info.mHostInfo.m_wstrClanName.value != nullptr) {
+        if ("" != info.mHostInfo.m_wstrClanName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&info.mHostInfo.m_wstrClanName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(info.mHostInfo.m_wstrClanName.value));
+            }
+            info.mHostInfo.m_wstrClanName.value = nullptr;
+        }
+    }
+    info.mEntryBoardId = 0;
+    info.mEntryId = 0;
 }
 
 __attribute__((weak)) void sNetworkExt::updateEntryBoardAliveTimer() {

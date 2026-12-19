@@ -314,8 +314,64 @@ __attribute__((weak)) void uGUIJobMaster::setupInfo() {
 }
 
 __attribute__((weak)) void uGUIJobMaster::updatePulldown() {
-    DDON_STUB("uGUIJobMaster::updatePulldown")
-    /* stub */
+    // Approximate from the ELF
+    if (mList.mPulldown.mState != uGUIBase::cReferenceUIPullDown::STATE_NONE) {
+        return;
+    }
+    if (static_cast<unsigned int>(mList.mPulldown.mCursorIdx) <= 9) {
+        unsigned int t0 = mList.mJobList[static_cast<unsigned int>(mList.mPulldown.mCursorIdx)];
+        if (t0 == mJobId) {
+            if (mpTabCtrl != nullptr) {
+                if (mpTabCtrl->getCurrentPos() != 0) {
+                    if (mpTabCtrl->getCurrentPos() == 1) {
+                        setFlowId(5u, false);
+                    } else {
+                        if (mpTabCtrl->getCurrentPos() == 2) {
+                            setFlowId(3u, false);
+                        }
+                    }
+                } else {
+                    setFlowId(4u, false);
+                }
+            } else {
+                setFlowId(4u, false);
+            }
+        } else {
+            mJobId = t0;
+            mList.mJobIcon.set(t0);
+            static_cast<sGUIExt*>(sGUI::getInstance())->getCustomSkillData(mJobId);
+            const u32 job_index = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(mJobId));
+            if (job_index <= 9u) {
+                if (mOrderList[job_index].mLength != 0) {
+                    setFlowId(2u, true);
+                } else {
+                    mRequestFlag = mRequestFlag | 2u;
+                    if (mFlowId != 1) {
+                        setFlowId(1u, true);
+                        requestServerNext();
+                    }
+                }
+            } else {
+                setFlowId(2u, true);
+            }
+        }
+    } else {
+        if (mpTabCtrl != nullptr) {
+            if (mpTabCtrl->getCurrentPos() != 0) {
+                if (mpTabCtrl->getCurrentPos() == 1) {
+                    setFlowId(5u, false);
+                } else {
+                    if (mpTabCtrl->getCurrentPos() == 2) {
+                        setFlowId(3u, false);
+                    }
+                }
+            } else {
+                setFlowId(4u, false);
+            }
+        } else {
+            setFlowId(4u, false);
+        }
+    }
 }
 
 __attribute__((weak)) void uGUIJobMaster::updateLoadWait() {
@@ -539,9 +595,8 @@ inline uGUIJobMaster::cListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, si
 
 uGUIJobMaster::cListInfo::MyDTI uGUIJobMaster::cListInfo::DTI("uGUIJobMaster::cListInfo", &::uGUIBase::cScrollListInfoBase::DTI, 64ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIJobMaster::cListInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUIJobMaster::cListInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIJobMaster::cListInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIJobMaster::cListInfo;
 }
 
 const MtDTI& uGUIJobMaster::cListHeaderInfo::getDTI() const {
@@ -552,9 +607,8 @@ inline uGUIJobMaster::cListHeaderInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* 
 
 uGUIJobMaster::cListHeaderInfo::MyDTI uGUIJobMaster::cListHeaderInfo::DTI("uGUIJobMaster::cListHeaderInfo", &::uGUIBase::cScrollListInfoBase::DTI, 48ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIJobMaster::cListHeaderInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUIJobMaster::cListHeaderInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIJobMaster::cListHeaderInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIJobMaster::cListHeaderInfo;
 }
 
 template MtTypedArray<uGUIJobMaster::cListInfo>::~MtTypedArray();

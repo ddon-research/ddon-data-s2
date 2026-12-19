@@ -677,8 +677,7 @@ inline uGUIPresetEquip::cListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, 
 
 uGUIPresetEquip::cListInfo::MyDTI uGUIPresetEquip::cListInfo::DTI("uGUIPresetEquip::cListInfo", &::uGUIBase::cScrollListInfoBase::DTI, 48ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIPresetEquip::cListInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUIPresetEquip::cListInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIPresetEquip::cListInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIPresetEquip::cListInfo;
 }
 

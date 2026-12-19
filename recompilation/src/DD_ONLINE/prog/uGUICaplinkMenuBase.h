@@ -41,6 +41,7 @@ using u32 = unsigned int;
 
 class uGUICaplinkMenuBase : public uGUIBase
 {
+    friend class uGUICaplinkTopMenu;
 public:
     enum
     {

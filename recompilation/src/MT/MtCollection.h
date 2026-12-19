@@ -143,6 +143,7 @@ class cStageMap;
 class cStaminaDecList;
 class cTalkMsgData;
 class cWeatherScript;
+class cWeatherScriptCmds;
 class cWeatherScriptIO;
 class cWebsocketClient;
 class cZCEFLControl;
@@ -172,6 +173,9 @@ class cpStateManager;
 class cpStatusChange;
 class cpWaypoint;
 namespace nCaplink { class ChatGroupListGetAns; }
+namespace nCaplink { class ChatGroupListGetReqCtx; }
+namespace nCaplink { class ChatGroupMemberListGetReqCtx; }
+namespace nCaplink { class ChatListGetReqCtx; }
 namespace nCaplink { class ContentAchievementGetAns; }
 namespace nCaplink { class ContentAchievementGetReqCtx; }
 namespace nCaplink { class ContentAchievementListGetAns; }
@@ -179,21 +183,36 @@ namespace nCaplink { class ContentAchievementListGetReqCtx; }
 namespace nCaplink { class ContentAchievementRelationGetAns; }
 namespace nCaplink { class ContentAchievementRelationGetReqCtx; }
 namespace nCaplink { class ContentInviteAvailableListGetAns; }
+namespace nCaplink { class ContentInviteAvailableListGetReqCtx; }
 namespace nCaplink { class ContentInviteListGetAns; }
+namespace nCaplink { class ContentInviteListGetReqCtx; }
 namespace nCaplink { class ContentListGetAns; }
+namespace nCaplink { class ContentListGetReqCtx; }
 namespace nCaplink { class FriendEntryRecvListGetAns; }
+namespace nCaplink { class FriendEntryRecvListGetReqCtx; }
 namespace nCaplink { class FriendEntrySendListGetAns; }
+namespace nCaplink { class FriendEntrySendListGetReqCtx; }
 namespace nCaplink { class FriendListGetAns; }
+namespace nCaplink { class FriendListGetReqCtx; }
 namespace nCaplink { class FriendTagContentListGetAns; }
+namespace nCaplink { class FriendTagContentListGetReqCtx; }
 namespace nCaplink { class FriendTagFreeListGetAns; }
+namespace nCaplink { class FriendTagFreeListGetReqCtx; }
 namespace nCaplink { class NotifyAppListGetAns; }
+namespace nCaplink { class NotifyAppListGetReqCtx; }
 namespace nCaplink { class ResourcePresetListGetAns; }
+namespace nCaplink { class ResourcePresetListGetReqCtx; }
 namespace nCaplink { class TagListGetAns; }
+namespace nCaplink { class TagListGetReqCtx; }
 namespace nCaplink { class TagVisibleListGetAns; }
 namespace nCaplink { class UserIgnoreListGetAns; }
+namespace nCaplink { class UserIgnoreListGetReqCtx; }
 namespace nCaplink { class UserProfileContentListGetAns; }
+namespace nCaplink { class UserProfileContentListGetReqCtx; }
 namespace nCaplink { class UserSearchAns; }
+namespace nCaplink { class UserSearchReqCtx; }
 namespace nCaplink { class WebsocketServerListGetAns; }
+namespace nCaplink { class WebsocketServerListGetReqCtx; }
 namespace nCollision { class cCollisionNode; }
 namespace nCollision { class cCollisionNodeGroup; }
 namespace nCollision { class cCollisionNodeObject; }
@@ -371,6 +390,7 @@ class uGUIArisenCard;
 class uGUIArisenCardPop;
 class uGUIBase;
 class uGUIBaseExt;
+class uGUIBazaar;
 class uGUIBazaarItemSearch;
 class uGUIBazaarPopItemList;
 class uGUIBoxGachaInfo;
@@ -402,8 +422,10 @@ class uGUIInfo;
 class uGUIItem01;
 class uGUIItemBaggageEx;
 class uGUIItemBase01;
+class uGUIJobMaster;
 class uGUIMap;
 class uGUIMapMini;
+class uGUIMenuAreaInfo;
 class uGUIMissionInfo;
 class uGUIMissionResult;
 class uGUIMouseOverCursor;
@@ -426,6 +448,7 @@ class uGUIPopProfile;
 class uGUIPresetEquip;
 class uGUIQuestBoard;
 class uGUIQuestDelivery;
+class uGUIQuestList;
 class uGUIRankingBoard;
 class uGUIServerSelectBase;
 class uGUIServerUIBase;
@@ -614,6 +637,7 @@ class MtArray : public MtObject
     friend class cStaminaDecList;
     friend class cTalkMsgData;
     friend class cWeatherScript;
+    friend class cWeatherScriptCmds;
     friend class cWeatherScriptIO;
     friend class cWebsocketClient;
     friend class cZCEFLControl;
@@ -643,6 +667,9 @@ class MtArray : public MtObject
     friend class cpStatusChange;
     friend class cpWaypoint;
     friend class nCaplink::ChatGroupListGetAns;
+    friend class nCaplink::ChatGroupListGetReqCtx;
+    friend class nCaplink::ChatGroupMemberListGetReqCtx;
+    friend class nCaplink::ChatListGetReqCtx;
     friend class nCaplink::ContentAchievementGetAns;
     friend class nCaplink::ContentAchievementGetReqCtx;
     friend class nCaplink::ContentAchievementListGetAns;
@@ -650,21 +677,36 @@ class MtArray : public MtObject
     friend class nCaplink::ContentAchievementRelationGetAns;
     friend class nCaplink::ContentAchievementRelationGetReqCtx;
     friend class nCaplink::ContentInviteAvailableListGetAns;
+    friend class nCaplink::ContentInviteAvailableListGetReqCtx;
     friend class nCaplink::ContentInviteListGetAns;
+    friend class nCaplink::ContentInviteListGetReqCtx;
     friend class nCaplink::ContentListGetAns;
+    friend class nCaplink::ContentListGetReqCtx;
     friend class nCaplink::FriendEntryRecvListGetAns;
+    friend class nCaplink::FriendEntryRecvListGetReqCtx;
     friend class nCaplink::FriendEntrySendListGetAns;
+    friend class nCaplink::FriendEntrySendListGetReqCtx;
     friend class nCaplink::FriendListGetAns;
+    friend class nCaplink::FriendListGetReqCtx;
     friend class nCaplink::FriendTagContentListGetAns;
+    friend class nCaplink::FriendTagContentListGetReqCtx;
     friend class nCaplink::FriendTagFreeListGetAns;
+    friend class nCaplink::FriendTagFreeListGetReqCtx;
     friend class nCaplink::NotifyAppListGetAns;
+    friend class nCaplink::NotifyAppListGetReqCtx;
     friend class nCaplink::ResourcePresetListGetAns;
+    friend class nCaplink::ResourcePresetListGetReqCtx;
     friend class nCaplink::TagListGetAns;
+    friend class nCaplink::TagListGetReqCtx;
     friend class nCaplink::TagVisibleListGetAns;
     friend class nCaplink::UserIgnoreListGetAns;
+    friend class nCaplink::UserIgnoreListGetReqCtx;
     friend class nCaplink::UserProfileContentListGetAns;
+    friend class nCaplink::UserProfileContentListGetReqCtx;
     friend class nCaplink::UserSearchAns;
+    friend class nCaplink::UserSearchReqCtx;
     friend class nCaplink::WebsocketServerListGetAns;
+    friend class nCaplink::WebsocketServerListGetReqCtx;
     friend class nCollision::cCollisionNode;
     friend class nCollision::cCollisionNodeGroup;
     friend class nCollision::cCollisionNodeObject;
@@ -840,6 +882,7 @@ class MtArray : public MtObject
     friend class uGUIArisenCardPop;
     friend class uGUIBase;
     friend class uGUIBaseExt;
+    friend class uGUIBazaar;
     friend class uGUIBazaarItemSearch;
     friend class uGUIBazaarPopItemList;
     friend class uGUIBoxGachaInfo;
@@ -871,8 +914,10 @@ class MtArray : public MtObject
     friend class uGUIItem01;
     friend class uGUIItemBaggageEx;
     friend class uGUIItemBase01;
+    friend class uGUIJobMaster;
     friend class uGUIMap;
     friend class uGUIMapMini;
+    friend class uGUIMenuAreaInfo;
     friend class uGUIMissionInfo;
     friend class uGUIMissionResult;
     friend class uGUIMouseOverCursor;
@@ -895,6 +940,7 @@ class MtArray : public MtObject
     friend class uGUIPresetEquip;
     friend class uGUIQuestBoard;
     friend class uGUIQuestDelivery;
+    friend class uGUIQuestList;
     friend class uGUIRankingBoard;
     friend class uGUIServerSelectBase;
     friend class uGUIServerUIBase;

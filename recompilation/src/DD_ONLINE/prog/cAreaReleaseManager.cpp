@@ -171,8 +171,20 @@ bool cAreaReleaseManager::isEnableSendMsg() {
 }
 
 cAreaReleaseManager::cAreaReleaseManager() {
-    DDON_STUB("cAreaReleaseManager::cAreaReleaseManager")
-    /* stub */
+    // Approximate from the ELF
+    mAreaId = 0;
+    mIsRequested = false;
+    mResetStageNo = 0;
+    mAreaReleaseInfo.mAutoDelete = true;
+    mAreaReleaseInfoByRankUp.mAutoDelete = true;
+    mResetStageNoPt[6] = -1;
+    mResetStageNoPt[7] = -1;
+    mResetStageNoPt[4] = -1;
+    mResetStageNoPt[5] = -1;
+    mResetStageNoPt[2] = -1;
+    mResetStageNoPt[3] = -1;
+    mResetStageNoPt[0] = -1;
+    mResetStageNoPt[1] = -1;
 }
 
 __attribute__((noinline)) cAreaReleaseManager::~cAreaReleaseManager() {
@@ -236,9 +248,9 @@ inline cAreaReleaseManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t 
 
 cAreaReleaseManager::MyDTI cAreaReleaseManager::DTI("cAreaReleaseManager", &::cQuestFunctionManagerBase::DTI, 120ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cAreaReleaseManager::MyDTI::newInstance() const {
-    DDON_STUB("cAreaReleaseManager::MyDTI::newInstance")
-    return nullptr;
+MtObject* cAreaReleaseManager::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) cAreaReleaseManager;
 }
 
 const MtDTI& cAreaReleaseManager::cAreaReleaseInfo::getDTI() const {

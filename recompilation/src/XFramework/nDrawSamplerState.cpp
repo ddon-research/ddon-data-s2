@@ -29,10 +29,7 @@ __attribute__((weak)) nDraw::HSamplerState nDraw::SamplerState::getHandle() cons
     return {};
 }
 
-__attribute__((weak)) const nDraw::SAMPLER_DESC* nDraw::SamplerState::getDesc() const {
-    DDON_STUB("nDraw::SamplerState::getDesc")
-    return nullptr;
-}
+static auto ddon_emit_0x01bbc7d0 __attribute__((used)) = &nDraw::SamplerState::getDesc;
 
 nDraw::SamplerState::~SamplerState() {
 }

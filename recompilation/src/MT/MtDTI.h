@@ -9,6 +9,8 @@ class MtArray;
 namespace MtCollisionUtil { class MtArrayEx; }
 namespace MtCollisionUtil { class MtDataBuffer; }
 namespace MtCollisionUtil { class MtDtiObject; }
+namespace MtCollisionUtil { class MtDtiSelecter; }
+namespace MtCollisionUtil { class MtDtiSelecterIntermediate; }
 namespace MtCollisionUtil { class MtFuncBase; }
 namespace MtCollisionUtil { class MtLinerTree; }
 namespace MtCollisionUtil { class MtList; }
@@ -46,6 +48,7 @@ class MtNetServiceError;
 class MtObject;
 class MtPerformance;
 class MtPerformanceCounter;
+class MtPropertyList;
 class MtRegistry;
 class MtScalableAllocator;
 class MtStream;
@@ -81,6 +84,7 @@ class cAIUserProcessReference;
 class cAction;
 class cBVHCollision;
 class cCamellia;
+class cColliderGeometryParam;
 class cColliderNodeParam;
 class cContextInterface;
 class cDDMaterialCtrl;
@@ -107,6 +111,7 @@ class cLayoutSetEnemy;
 class cLayoutSetOm;
 class cMenuBase;
 class cMenuMyPawnList;
+class cMenuPawnSearch;
 class cMenuRentalPawnList;
 class cOmControl;
 class cParticleGeneratorAdhesion;
@@ -150,6 +155,7 @@ class cQuestSvNoticeCallback;
 class cQuestSvReqQuestCancel;
 class cQuestSvReqQuestProgress;
 class cQuestSvRequestManager;
+class cRemoteCall;
 class cSetInfoCharacter;
 class cSetInfoEnemy;
 class cSetInfoGeneralPoint;
@@ -184,6 +190,7 @@ class cSwing;
 class cUnit;
 class cWebsocketClient;
 class cZoneContents;
+class cZoneExtendObject;
 class cZoneLayout;
 class cpBakeJoint;
 class cpCharacterEdit;
@@ -290,6 +297,7 @@ namespace nCollision { class cCollisionNode; }
 namespace nCollision { class cCollisionNodeGroup; }
 namespace nCollision { class cCollisionNodeObject; }
 namespace nCollision { class cMotionSequenceSupport; }
+namespace nCollision { class cObjectBase; }
 namespace nCollision { class cScrCommonFilter; }
 namespace nCollisionUtil { class cOwnerSystem; }
 namespace nDraw { class Animation; }
@@ -311,6 +319,7 @@ namespace nDraw { class Scene; }
 namespace nDraw { class Texture; }
 namespace nDraw { class VertexBuffer; }
 namespace nGUI { class Draw; }
+namespace nGUI { class WrapPoint; }
 namespace nNetBase { class cNetBase; }
 namespace nNetwork { class BlockBuffer; }
 namespace nNetwork { class BlockPool; }
@@ -321,10 +330,14 @@ namespace nNetwork { class Match; }
 namespace nNetwork { class ProtocolStandard; }
 namespace nNetwork { class RpcNetSystem_AnsDetour; }
 namespace nNetwork { class RpcNetSystem_Config; }
+namespace nNetwork { class RpcNetSystem_HealthCheck; }
 namespace nNetwork { class RpcNetSystem_LinkState; }
 namespace nNetwork { class RpcNetSystem_Match; }
 namespace nNetwork { class RpcNetSystem_RouteKey; }
+namespace nNetwork { class RpcNetSystem_RouteKeyAck; }
 namespace nNetwork { class RpcNetSystem_Terminate; }
+namespace nNetwork { class RpcNetSystem_TryConnect; }
+namespace nNetwork { class SearchKeyPtr; }
 namespace nNetwork { class SessionDatabase; }
 namespace nNetwork { class SessionDriver; }
 namespace nNetwork { class SessionListener; }
@@ -334,11 +347,13 @@ namespace nNetwork { class Transport; }
 namespace nNetwork { class VoiceChat; }
 namespace nNetwork { namespace nAchievement { class Object; } }
 namespace nNetwork { namespace nRanking { class Object; } }
+namespace nNetwork { namespace nSharedMemory2 { class CNode; } }
 namespace nNetwork { namespace nSharedMemory2 { class CProtocol; } }
 namespace nNetwork { namespace nSharedMemory2 { class CRecord; } }
 namespace nNetwork { namespace nSharedMemory2 { class CSessionListener; } }
 namespace nNetwork { namespace nSharedMemory2 { class Object; } }
 namespace nPhysics { class InertiaTensor; }
+namespace nPhysics { class Mass; }
 namespace nPhysics { class Material; }
 namespace nPhysics { class RigidBody; }
 namespace nZone { class ShapeInfoAABB; }
@@ -444,6 +459,7 @@ class sZone;
 class uActorModel;
 class uBaseModel;
 class uCharacter;
+class uCnsGroup;
 class uCnsIK;
 class uCnsJointOffset;
 class uCnsLookAt;
@@ -534,6 +550,8 @@ class MtDTI
     friend class MtCollisionUtil::MtArrayEx;
     friend class MtCollisionUtil::MtDataBuffer;
     friend class MtCollisionUtil::MtDtiObject;
+    friend class MtCollisionUtil::MtDtiSelecter;
+    friend class MtCollisionUtil::MtDtiSelecterIntermediate;
     friend class MtCollisionUtil::MtFuncBase;
     friend class MtCollisionUtil::MtLinerTree;
     friend class MtCollisionUtil::MtList;
@@ -571,6 +589,7 @@ class MtDTI
     friend class MtNetServiceError;
     friend class MtPerformance;
     friend class MtPerformanceCounter;
+    friend class MtPropertyList;
     friend class MtRegistry;
     friend class MtScalableAllocator;
     friend class MtStream;
@@ -606,6 +625,7 @@ class MtDTI
     friend class cAction;
     friend class cBVHCollision;
     friend class cCamellia;
+    friend class cColliderGeometryParam;
     friend class cColliderNodeParam;
     friend class cContextInterface;
     friend class cDDMaterialCtrl;
@@ -632,6 +652,7 @@ class MtDTI
     friend class cLayoutSetOm;
     friend class cMenuBase;
     friend class cMenuMyPawnList;
+    friend class cMenuPawnSearch;
     friend class cMenuRentalPawnList;
     friend class cOmControl;
     friend class cParticleGeneratorAdhesion;
@@ -675,6 +696,7 @@ class MtDTI
     friend class cQuestSvReqQuestCancel;
     friend class cQuestSvReqQuestProgress;
     friend class cQuestSvRequestManager;
+    friend class cRemoteCall;
     friend class cSetInfoCharacter;
     friend class cSetInfoEnemy;
     friend class cSetInfoGeneralPoint;
@@ -709,6 +731,7 @@ class MtDTI
     friend class cUnit;
     friend class cWebsocketClient;
     friend class cZoneContents;
+    friend class cZoneExtendObject;
     friend class cZoneLayout;
     friend class cpBakeJoint;
     friend class cpCharacterEdit;
@@ -815,6 +838,7 @@ class MtDTI
     friend class nCollision::cCollisionNodeGroup;
     friend class nCollision::cCollisionNodeObject;
     friend class nCollision::cMotionSequenceSupport;
+    friend class nCollision::cObjectBase;
     friend class nCollision::cScrCommonFilter;
     friend class nCollisionUtil::cOwnerSystem;
     friend class nDraw::Animation;
@@ -836,6 +860,7 @@ class MtDTI
     friend class nDraw::Texture;
     friend class nDraw::VertexBuffer;
     friend class nGUI::Draw;
+    friend class nGUI::WrapPoint;
     friend class nNetBase::cNetBase;
     friend class nNetwork::BlockBuffer;
     friend class nNetwork::BlockPool;
@@ -846,10 +871,14 @@ class MtDTI
     friend class nNetwork::ProtocolStandard;
     friend class nNetwork::RpcNetSystem_AnsDetour;
     friend class nNetwork::RpcNetSystem_Config;
+    friend class nNetwork::RpcNetSystem_HealthCheck;
     friend class nNetwork::RpcNetSystem_LinkState;
     friend class nNetwork::RpcNetSystem_Match;
     friend class nNetwork::RpcNetSystem_RouteKey;
+    friend class nNetwork::RpcNetSystem_RouteKeyAck;
     friend class nNetwork::RpcNetSystem_Terminate;
+    friend class nNetwork::RpcNetSystem_TryConnect;
+    friend class nNetwork::SearchKeyPtr;
     friend class nNetwork::SessionDatabase;
     friend class nNetwork::SessionDriver;
     friend class nNetwork::SessionListener;
@@ -859,11 +888,13 @@ class MtDTI
     friend class nNetwork::VoiceChat;
     friend class nNetwork::nAchievement::Object;
     friend class nNetwork::nRanking::Object;
+    friend class nNetwork::nSharedMemory2::CNode;
     friend class nNetwork::nSharedMemory2::CProtocol;
     friend class nNetwork::nSharedMemory2::CRecord;
     friend class nNetwork::nSharedMemory2::CSessionListener;
     friend class nNetwork::nSharedMemory2::Object;
     friend class nPhysics::InertiaTensor;
+    friend class nPhysics::Mass;
     friend class nPhysics::Material;
     friend class nPhysics::RigidBody;
     friend class nZone::ShapeInfoAABB;
@@ -976,6 +1007,7 @@ class MtDTI
     friend class uActorModel;
     friend class uBaseModel;
     friend class uCharacter;
+    friend class uCnsGroup;
     friend class uCnsIK;
     friend class uCnsJointOffset;
     friend class uCnsLookAt;

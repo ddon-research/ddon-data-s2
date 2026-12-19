@@ -3,7 +3,6 @@
 #include "uGUISkillLvUp.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtString.h"
 #include "../../XFramework/cGUIInstance.h"
@@ -27,6 +26,13 @@ const MtDTI& uGUISkillLvUp::getDTI() const {
 
 void* uGUISkillLvUp::operator new(size_t sz, u32 align) {
     return uGUISkillLvUp::getAllocator()->memAlloc(sz, align, uGUISkillLvUp::DTI.getID());
+}
+
+uGUISkillLvUp::uGUISkillLvUp() : uGUIBase(0u, false), mLv(0u), mId(0u), mIconId(0u), mType(0u), mJobId(0u), mpInstNull(static_cast<cGUIInstNull*>(nullptr)), mpGUIRes(static_cast<rGUI*>(nullptr)), mpObjMsgJobName(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgLvUnit(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgLv(static_cast<cGUIObjMessage*>(nullptr)), mpObjMsgName(static_cast<cGUIObjMessage*>(nullptr)), mpInstAnim(static_cast<cGUIInstAnimation*>(nullptr)), mpInstNullSkillIcon(static_cast<cGUIInstNull*>(nullptr)) {
+    // Approximate from the ELF
+    mTimer = 0.0f;
+    mEndType = 0;
+    setArcTag(rArchiveListArray::convTagId("uGUISkillLvUp"), 0u, false);
 }
 
 uGUISkillLvUp::~uGUISkillLvUp() {
@@ -137,8 +143,8 @@ inline uGUISkillLvUp::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 
 uGUISkillLvUp::MyDTI uGUISkillLvUp::DTI("uGUISkillLvUp", &::uGUIBase::DTI, 2624ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUISkillLvUp::MyDTI::newInstance() const {
-    DDON_STUB("uGUISkillLvUp::MyDTI::newInstance")
-    return nullptr;
+__attribute__((flatten)) MtObject* uGUISkillLvUp::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) uGUISkillLvUp;
 }
 

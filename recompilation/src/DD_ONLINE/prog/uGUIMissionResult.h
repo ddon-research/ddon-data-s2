@@ -487,6 +487,12 @@ inline void* uGUIMissionResult::cResultScrollInfo::operator new(size_t sz, void*
     return p_addr;
 }
 
+inline uGUIMissionResult::cResultScrollInfo::cResultScrollInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->mpListHeader = "";
+    this->mDistX = 0.0f;
+    this->mDistY = 0.0f;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
@@ -529,6 +535,10 @@ inline void* uGUIMissionResult::cResultScrollItem::operator new(size_t sz, u32 a
 
 inline void uGUIMissionResult::cResultScrollItem::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIMissionResult::cResultScrollItem::DTI)->memFree(p_addr);
+}
+
+inline void* uGUIMissionResult::cResultScrollInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIMissionResult::cResultScrollInfo::DTI)->memAlloc(sz, align, ::uGUIMissionResult::cResultScrollInfo::DTI.::MtDTI::getID());
 }
 
 inline void uGUIMissionResult::cResultScrollInfo::operator delete(void* p_addr) {

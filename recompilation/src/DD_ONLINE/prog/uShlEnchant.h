@@ -169,6 +169,10 @@ inline f32 cShlParamEnchant::getEnchantIntervalTime() const {
     return this->mEnchantIntervalTime;
 }
 
+inline s32 cShlParamEnchant::getCustomSkillId() const {
+    return this->mCustomSkillNo;
+}
+
 inline void* uShlEnchant::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }

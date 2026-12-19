@@ -3177,24 +3177,12 @@ inline void cDDMaterialCtrl::cShaderDataEmission::operator delete(void* p_addr) 
 }
 
 inline cDDMaterialCtrl::cShaderDataEmission::cShaderDataEmission() {
-    this->mEmissionColor.x = ::MtVector3::Zero.x;
-    this->mEmissionColor.y = ::MtVector3::Zero.y;
-    this->mEmissionColor.z = ::MtVector3::Zero.z;
-    this->mEmissionColor.pad_ = 0.0f;
-    this->mEmissionBlendColor.x = ::MtVector3::Zero.x;
-    this->mEmissionBlendColor.y = ::MtVector3::Zero.y;
-    this->mEmissionBlendColor.z = ::MtVector3::Zero.z;
-    this->mEmissionBlendColor.pad_ = 0.0f;
+    this->mEmissionColor = ::MtVector3::Zero;
+    this->mEmissionBlendColor = ::MtVector3::Zero;
     this->mEmissionBlendFactor = 0.0f;
     this->mEmissionIntensity = 1.0f;
-    this->mDiffuseColor.x = ::MtVector3::Zero.x;
-    this->mDiffuseColor.y = ::MtVector3::Zero.y;
-    this->mDiffuseColor.z = ::MtVector3::Zero.z;
-    this->mDiffuseColor.pad_ = 0.0f;
-    this->mDiffuseBlendColor.x = ::MtVector3::Zero.x;
-    this->mDiffuseBlendColor.y = ::MtVector3::Zero.y;
-    this->mDiffuseBlendColor.z = ::MtVector3::Zero.z;
-    this->mDiffuseBlendColor.pad_ = 0.0f;
+    this->mDiffuseColor = ::MtVector3::Zero;
+    this->mDiffuseBlendColor = ::MtVector3::Zero;
     this->mDiffuseBlendFactor = 0.0f;
 }
 
@@ -3450,10 +3438,7 @@ inline void cDDMaterialCtrl::cShaderDataMaterialElementEnemy::operator delete(vo
 }
 
 inline cDDMaterialCtrl::cShaderDataMaterialElementEnemy::cShaderDataMaterialElementEnemy() {
-    this->mEmissionColor.x = ::MtVector3::Zero.x;
-    this->mEmissionColor.y = ::MtVector3::Zero.y;
-    this->mEmissionColor.z = ::MtVector3::Zero.z;
-    this->mEmissionColor.pad_ = 0.0f;
+    this->mEmissionColor = ::MtVector3::Zero;
     this->mStartEmissionIntensity = 10.0f;
     this->mEndEmissionIntensity = 40.0f;
     this->mPastFrame = 0.0f;

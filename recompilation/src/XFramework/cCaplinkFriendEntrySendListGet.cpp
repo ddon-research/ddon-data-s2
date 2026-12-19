@@ -58,9 +58,11 @@ void* nCaplink::FriendEntrySendListGetReqCtx::operator new(size_t sz, u32 align)
     return ::MtMemoryAllocator::getAllocator(::nCaplink::FriendEntrySendListGetReqCtx::DTI)->memAlloc(sz, align, ::nCaplink::FriendEntrySendListGetReqCtx::DTI.mID);
 }
 
-nCaplink::FriendEntrySendListGetReqCtx::FriendEntrySendListGetReqCtx(s32 offset, s32 count) {
-    DDON_STUB("nCaplink::FriendEntrySendListGetReqCtx::FriendEntrySendListGetReqCtx")
-    /* stub */
+nCaplink::FriendEntrySendListGetReqCtx::FriendEntrySendListGetReqCtx(s32 offset, s32 count) : nCaplink::HttpRequestContext(15) {
+    // Approximate from the ELF
+    mOffset = offset;
+    mCount = count;
+    mFriendEntryInfoTbl.mAutoDelete = true;
 }
 
 __attribute__((weak)) void nCaplink::FriendEntrySendListGetReqCtx::update() {

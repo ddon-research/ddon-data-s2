@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <sce_atomic.h>
 #include "rStageCustomPartsEx.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
@@ -398,28 +399,47 @@ __attribute__((weak)) bool rStageCustomPartsEx::ColorFog::save(MtDataWriter& w) 
     return true;
 }
 
-__attribute__((weak)) void rStageCustomPartsEx::ColorFog::clear() {
+void rStageCustomPartsEx::ColorFog::clear() {
     mBase.mHeightStart = 100.0f;
     mBase.mHeightEnd = 0.0f;
     mBase.mHeightDensity = 1.0f;
-    mBase.mHeightColor = MtVector3::One;
+    mBase.mHeightColor.x = MtVector3::One.x;
+    mBase.mHeightColor.y = MtVector3::One.y;
+    mBase.mHeightColor.z = MtVector3::One.z;
+    mBase.mHeightColor.pad_ = 0.0f;
     mBase.mStart = 1000.0f;
     mBase.mEnd = 30000.0f;
     mBase.mDensity = 1.0f;
-    mBase.mColor = MtVector3::One;
+    mBase.mColor.x = MtVector3::One.x;
+    mBase.mColor.y = MtVector3::One.y;
+    mBase.mColor.z = MtVector3::One.z;
+    mBase.mColor.pad_ = 0.0f;
     mBase.mDiffuseBlendFactor = 1.0f;
-    
     mNight.mHeightStart = 100.0f;
     mNight.mHeightEnd = 0.0f;
     mNight.mHeightDensity = 1.0f;
-    mNight.mHeightColor = MtVector3::One;
+    mNight.mHeightColor.x = MtVector3::One.x;
+    mNight.mHeightColor.y = MtVector3::One.y;
+    mNight.mHeightColor.z = MtVector3::One.z;
+    mNight.mHeightColor.pad_ = 0.0f;
     mNight.mStart = 1000.0f;
     mNight.mEnd = 30000.0f;
     mNight.mDensity = 1.0f;
-    mNight.mColor = MtVector3::One;
+    mNight.mColor.x = MtVector3::One.x;
+    mNight.mColor.y = MtVector3::One.y;
+    mNight.mColor.z = MtVector3::One.z;
+    mNight.mColor.pad_ = 0.0f;
     mNight.mDiffuseBlendFactor = 1.0f;
-    
-    mComment = "";
+    if (mComment.value == nullptr) {
+        return;
+    }
+    if ("" == mComment.ptr()) {
+        return;
+    }
+    if (sceAtomicAdd32Relaxed(&mComment.value->ref, -1) == 1) {
+        (MtString::mpAllocator)->memFree(static_cast<void*>(mComment.value));
+    }
+    mComment.value = nullptr;
 }
 
 inline rStageCustomPartsEx::ColorFog::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

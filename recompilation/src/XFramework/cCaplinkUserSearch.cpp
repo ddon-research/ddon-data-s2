@@ -58,9 +58,39 @@ void* nCaplink::UserSearchReqCtx::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nCaplink::UserSearchReqCtx::DTI)->memAlloc(sz, align, ::nCaplink::UserSearchReqCtx::DTI.mID);
 }
 
-nCaplink::UserSearchReqCtx::UserSearchReqCtx(s32 searchType, MT_CTSTR keyword, s32 offset, s32 count) {
-    DDON_STUB("nCaplink::UserSearchReqCtx::UserSearchReqCtx")
-    /* stub */
+nCaplink::UserSearchReqCtx::UserSearchReqCtx(s32 searchType, MT_CTSTR keyword, s32 offset, s32 count) : nCaplink::HttpRequestContext(3) {
+    // Approximate from the ELF
+    mReqKeyword.value = nullptr;
+    mReqType = searchType;
+    if (keyword != "") {
+        if (keyword != nullptr) {
+            size_t t0 = ::strlen(keyword);
+            if (static_cast<unsigned int>(t0) != 0) {
+                void* t1 = (::MtString::mpAllocator)->memAlloc(static_cast<size_t>(static_cast<unsigned int>(t0)) + 12, 16u);
+                mReqKeyword.value = static_cast<MtString::STRING*>(t1);
+                mReqKeyword.value->ref = 1;
+                mReqKeyword.value->length = static_cast<unsigned int>(t0);
+                ::strcpy(reinterpret_cast<char*>(mReqKeyword.value->str), keyword);
+                mReqOffset = offset;
+                mReqCount = count;
+                mUserInfoTbl.mAutoDelete = true;
+            } else {
+                mReqKeyword.value = nullptr;
+                mReqOffset = offset;
+                mReqCount = count;
+                mUserInfoTbl.mAutoDelete = true;
+            }
+        } else {
+            mReqKeyword.value = nullptr;
+            mReqOffset = offset;
+            mReqCount = count;
+            mUserInfoTbl.mAutoDelete = true;
+        }
+    } else {
+        mReqOffset = offset;
+        mReqCount = count;
+        mUserInfoTbl.mAutoDelete = true;
+    }
 }
 
 __attribute__((weak)) void nCaplink::UserSearchReqCtx::update() {

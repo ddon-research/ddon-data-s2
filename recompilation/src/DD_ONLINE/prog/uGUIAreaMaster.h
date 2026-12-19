@@ -1214,6 +1214,15 @@ inline void* uGUIAreaMaster::cDetailInfo::operator new(size_t sz, void* p_addr) 
     return p_addr;
 }
 
+inline uGUIAreaMaster::cDetailInfo::cDetailInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->mIsSpotButton = false;
+    this->mIsReward = false;
+    this->mIsButton = false;
+    this->mpObjPointerTarget = nullptr;
+    this->mpInstPointerTarget = nullptr;
+    this->mpOwner = nullptr;
+}
+
 inline void* uGUIAreaMaster::cListInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -1225,12 +1234,35 @@ inline void* uGUIAreaMaster::cPointInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGUIAreaMaster::cPointInfo::cPointInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->mQuestId = 0;
+    this->mRank = 0;
+    this->mBonusType = 0;
+    this->mIsRelease = false;
+    this->mIsDispQuestName = false;
+    this->mIndex = 0;
+    this->mPoint = 0;
+    this->::uGUIBase::cScrollListInfoBase::mItemType = 2;
+}
+
 inline void* uGUIAreaMaster::cSuppliesHeaderInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGUIAreaMaster::cSuppliesHeaderInfo::cSuppliesHeaderInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->mPointLow = 0;
+    this->mPointHigh = 0;
+    this->::uGUIBase::cScrollListInfoBase::mItemType = 3;
+}
+
 inline void* uGUIAreaMaster::cSuppliesInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline uGUIAreaMaster::cSuppliesInfo::cSuppliesInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->mItemId = 0;
+    this->mItemNum = 0;
+    this->::uGUIBase::cScrollListInfoBase::mItemType = 4;
 }
 
 // Included after the classes: the generic bodies below need these complete.
@@ -1291,6 +1323,10 @@ inline void uGUIAreaMaster::cSuppliesItem::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIAreaMaster::cSuppliesItem::DTI)->memFree(p_addr);
 }
 
+inline void* uGUIAreaMaster::cDetailInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIAreaMaster::cDetailInfo::DTI)->memAlloc(sz, align, ::uGUIAreaMaster::cDetailInfo::DTI.::MtDTI::getID());
+}
+
 inline void uGUIAreaMaster::cDetailInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIAreaMaster::cDetailInfo::DTI)->memFree(p_addr);
 }
@@ -1299,12 +1335,24 @@ inline void uGUIAreaMaster::cListInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIAreaMaster::cListInfo::DTI)->memFree(p_addr);
 }
 
+inline void* uGUIAreaMaster::cPointInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIAreaMaster::cPointInfo::DTI)->memAlloc(sz, align, ::uGUIAreaMaster::cPointInfo::DTI.::MtDTI::getID());
+}
+
 inline void uGUIAreaMaster::cPointInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIAreaMaster::cPointInfo::DTI)->memFree(p_addr);
 }
 
+inline void* uGUIAreaMaster::cSuppliesHeaderInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIAreaMaster::cSuppliesHeaderInfo::DTI)->memAlloc(sz, align, ::uGUIAreaMaster::cSuppliesHeaderInfo::DTI.::MtDTI::getID());
+}
+
 inline void uGUIAreaMaster::cSuppliesHeaderInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIAreaMaster::cSuppliesHeaderInfo::DTI)->memFree(p_addr);
+}
+
+inline void* uGUIAreaMaster::cSuppliesInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIAreaMaster::cSuppliesInfo::DTI)->memAlloc(sz, align, ::uGUIAreaMaster::cSuppliesInfo::DTI.::MtDTI::getID());
 }
 
 inline void uGUIAreaMaster::cSuppliesInfo::operator delete(void* p_addr) {

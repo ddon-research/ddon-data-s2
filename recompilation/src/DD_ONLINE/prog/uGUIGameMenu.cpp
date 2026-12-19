@@ -915,9 +915,46 @@ __attribute__((weak)) u32 uGUIGameMenu::evCtrlMove(cControl::Message* msg) {
     return {};
 }
 
-__attribute__((weak)) void uGUIGameMenu::createDialogLogOut(u32 uReqType) {
-    DDON_STUB("uGUIGameMenu::createDialogLogOut")
-    /* stub */
+void uGUIGameMenu::createDialogLogOut(u32 uReqType) {
+    // Approximate from the ELF
+    mEndSelectReq = static_cast<SELECT>(uReqType);
+    if (mpGUISystemMsg != nullptr) {
+        mpGUISystemMsg->mEndType = 0;
+        mpGUISystemMsg->end();
+        mpGUISystemMsg = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+        uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
+        if ((mpGUISystemMsg = t0) != nullptr) {
+            t0->mMode = 2;
+            t0->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgGameMenu(), static_cast<u32>(static_cast<unsigned long>(uReqType == 4) | 40)), -1);
+            uGUISystemMsg* t1 = mpGUISystemMsg;
+            t1->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 1u), 0u, nHuman::JOB_ID_NONE, -1, true);
+            uGUISystemMsg* t2 = mpGUISystemMsg;
+            t2->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 2u), 0u, nHuman::JOB_ID_NONE, -1, true);
+            mpGUISystemMsg->setDefaultChoicePos(0, -1);
+            mpGUISystemMsg->setCancelChoicePos(1, -1);
+            sUnit* t3 = sUnit::getInstance();
+            t3->addBottom(static_cast<MOVE_LINE>(t3->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+            mpGUISystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+        }
+    } else {
+        mpGUISystemMsg = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+        uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
+        if ((mpGUISystemMsg = t0) != nullptr) {
+            t0->mMode = 2;
+            t0->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgGameMenu(), static_cast<u32>(static_cast<unsigned long>(uReqType == 4) | 40)), -1);
+            uGUISystemMsg* t1 = mpGUISystemMsg;
+            t1->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 1u), 0u, nHuman::JOB_ID_NONE, -1, true);
+            uGUISystemMsg* t2 = mpGUISystemMsg;
+            t2->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 2u), 0u, nHuman::JOB_ID_NONE, -1, true);
+            mpGUISystemMsg->setDefaultChoicePos(0, -1);
+            mpGUISystemMsg->setCancelChoicePos(1, -1);
+            sUnit* t3 = sUnit::getInstance();
+            t3->addBottom(static_cast<MOVE_LINE>(t3->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+            mpGUISystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+        }
+    }
 }
 
 bool uGUIGameMenu::reportUrlRequestServer() {

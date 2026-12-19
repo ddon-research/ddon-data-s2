@@ -271,10 +271,7 @@ inline cIKHandle::cIKHandle() {
     this->mEff.m[1] = ::MtMatrix::Identity.m[1];
     this->mEff.m[2] = ::MtMatrix::Identity.m[2];
     this->mEff.m[3] = ::MtMatrix::Identity.m[3];
-    this->mOffset.x = ::MtVector3::Zero.x;
-    this->mOffset.y = ::MtVector3::Zero.y;
-    this->mOffset.z = ::MtVector3::Zero.z;
-    this->mOffset.pad_ = 0.0f;
+    this->mOffset = ::MtVector3::Zero;
     this->mpTargetModel = nullptr;
     this->mTargetJntNo = 255;
     this->mJntNo = 255;

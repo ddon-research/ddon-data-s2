@@ -147,9 +147,10 @@ __attribute__((weak)) void uGUICaplinkMenuBase::updateFriendRequest() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUICaplinkMenuBase::initAttribute(MT_CTSTR unique_id) {
-    DDON_STUB("uGUICaplinkMenuBase::initAttribute")
-    /* stub */
+void uGUICaplinkMenuBase::initAttribute(MT_CTSTR unique_id) {
+    // Approximate from the ELF
+    mUniqueId = unique_id;
+    mRnoSubMenu = 0;
 }
 
 __attribute__((weak)) bool uGUICaplinkMenuBase::updateAttribute() {
@@ -157,9 +158,10 @@ __attribute__((weak)) bool uGUICaplinkMenuBase::updateAttribute() {
     return {};
 }
 
-__attribute__((weak)) void uGUICaplinkMenuBase::initTag(MT_CTSTR unique_id) {
-    DDON_STUB("uGUICaplinkMenuBase::initTag")
-    /* stub */
+void uGUICaplinkMenuBase::initTag(MT_CTSTR unique_id) {
+    // Approximate from the ELF
+    mUniqueId = unique_id;
+    mRnoSubMenu = 0;
 }
 
 __attribute__((weak)) void uGUICaplinkMenuBase::updateTag() {
@@ -177,9 +179,11 @@ __attribute__((weak)) void uGUICaplinkMenuBase::updateInvite() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUICaplinkMenuBase::initReport(MT_CTSTR unique_id, s32 place) {
-    DDON_STUB("uGUICaplinkMenuBase::initReport")
-    /* stub */
+void uGUICaplinkMenuBase::initReport(MT_CTSTR unique_id, s32 place) {
+    // Approximate from the ELF
+    mUniqueId = unique_id;
+    mVal[0] = place;
+    mRnoSubMenu = 0;
 }
 
 __attribute__((weak)) void uGUICaplinkMenuBase::updateReport() {
@@ -196,9 +200,11 @@ __attribute__((weak)) bool uGUICaplinkMenuBase::updateBeginTalk() {
     return {};
 }
 
-__attribute__((weak)) void uGUICaplinkMenuBase::initAddTalk(s32 id_type, MT_CTSTR id) {
-    DDON_STUB("uGUICaplinkMenuBase::initAddTalk")
-    /* stub */
+void uGUICaplinkMenuBase::initAddTalk(s32 id_type, MT_CTSTR id) {
+    // Approximate from the ELF
+    mVal[0] = id_type;
+    mUniqueId = id;
+    mRnoSubMenu = 0;
 }
 
 __attribute__((weak)) bool uGUICaplinkMenuBase::updateAddTalk() {
@@ -226,9 +232,10 @@ __attribute__((weak)) bool uGUICaplinkMenuBase::updateLeave() {
     return {};
 }
 
-__attribute__((weak)) void uGUICaplinkMenuBase::initRename(MT_CTSTR id) {
-    DDON_STUB("uGUICaplinkMenuBase::initRename")
-    /* stub */
+void uGUICaplinkMenuBase::initRename(MT_CTSTR id) {
+    // Approximate from the ELF
+    mUniqueId = id;
+    mRnoSubMenu = 0;
 }
 
 __attribute__((weak)) bool uGUICaplinkMenuBase::updateRename() {
@@ -303,9 +310,45 @@ __attribute__((weak)) bool uGUICaplinkMenuBase::isEndNotice() {
     return {};
 }
 
-__attribute__((weak)) void uGUICaplinkMenuBase::reqDialog(MT_CTSTR msg, MT_CTSTR analyze0, MT_CTSTR analyze1, s32 def_pos) {
-    DDON_STUB("uGUICaplinkMenuBase::reqDialog")
-    /* stub */
+void uGUICaplinkMenuBase::reqDialog(MT_CTSTR msg, MT_CTSTR analyze0, MT_CTSTR analyze1, s32 def_pos) {
+    // Approximate from the ELF
+    if (mpGUISystemMsg != nullptr) {
+        mpGUISystemMsg->mEndType = 0;
+        mpGUISystemMsg->end();
+        mpGUISystemMsg = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+        uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
+        if ((mpGUISystemMsg = t0) != nullptr) {
+            t0->mMode = 2;
+            setSystemMsgText(msg, analyze0, analyze1);
+            uGUISystemMsg* t1 = mpGUISystemMsg;
+            t1->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 1u), 0u, nHuman::JOB_ID_NONE, -1, true);
+            uGUISystemMsg* t2 = mpGUISystemMsg;
+            t2->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 2u), 0u, nHuman::JOB_ID_NONE, -1, true);
+            mpGUISystemMsg->setDefaultChoicePos(def_pos, -1);
+            mpGUISystemMsg->setCancelChoicePos(1, -1);
+            sUnit* t3 = sUnit::getInstance();
+            t3->addBottom(static_cast<MOVE_LINE>(t3->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+            mpGUISystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+        }
+    } else {
+        mpGUISystemMsg = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+        uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
+        if ((mpGUISystemMsg = t0) != nullptr) {
+            t0->mMode = 2;
+            setSystemMsgText(msg, analyze0, analyze1);
+            uGUISystemMsg* t1 = mpGUISystemMsg;
+            t1->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 1u), 0u, nHuman::JOB_ID_NONE, -1, true);
+            uGUISystemMsg* t2 = mpGUISystemMsg;
+            t2->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 2u), 0u, nHuman::JOB_ID_NONE, -1, true);
+            mpGUISystemMsg->setDefaultChoicePos(def_pos, -1);
+            mpGUISystemMsg->setCancelChoicePos(1, -1);
+            sUnit* t3 = sUnit::getInstance();
+            t3->addBottom(static_cast<MOVE_LINE>(t3->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+            mpGUISystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+        }
+    }
 }
 
 s32 uGUICaplinkMenuBase::updateDialog() {

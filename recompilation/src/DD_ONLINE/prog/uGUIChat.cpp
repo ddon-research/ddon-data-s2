@@ -584,9 +584,74 @@ __attribute__((weak)) u32 uGUIChat::evCtrlFilterMove(cControl::Message* msg) {
     return {};
 }
 
-__attribute__((weak)) u32 uGUIChat::evCtrlFilterDecide(cControl::Message* msg) {
-    DDON_STUB("uGUIChat::evCtrlFilterDecide")
-    return {};
+u32 uGUIChat::evCtrlFilterDecide(cControl::Message* msg) {
+    // Approximate from the ELF
+    if (msg != nullptr) {
+        cControl* t0 = msg->pSender;
+        if (t0 != nullptr) {
+            if (static_cast<unsigned int>(t0->mCurrentPos) <= 1) {
+                evCtrlFilterMove(msg);
+                return 0;
+            } else {
+                if (msg->reason == nGUIExt::MOUSE_LCLICK) {
+                    if (mpCtrlMenu != nullptr) {
+                        mpCtrlMenu->setCurrentPos(3, false);
+                        if (msg->pSender != mpCtrlFilter) {
+                            if (msg->pSender == mpCtrlFilterLR) {
+                                if (mpCtrlFilter != nullptr) {
+                                    if (msg->pSender != nullptr) {
+                                        mpCtrlFilter->resetItemNum(msg->pSender->getItemNum(), static_cast<const u32*>(nullptr), msg->pSender->getCurrentPos());
+                                    } else {
+                                        mpCtrlFilter->resetItemNum(0, static_cast<const u32*>(nullptr), 0);
+                                    }
+                                }
+                            }
+                        } else {
+                            if (mpCtrlFilterLR != nullptr) {
+                                if (msg->pSender != nullptr) {
+                                    mpCtrlFilterLR->resetItemNum(msg->pSender->getItemNum(), static_cast<const u32*>(nullptr), msg->pSender->getCurrentPos());
+                                } else {
+                                    mpCtrlFilterLR->resetItemNum(0, static_cast<const u32*>(nullptr), 0);
+                                }
+                            }
+                        }
+                    } else {
+                        if (t0 != mpCtrlFilter) {
+                            if (t0 == mpCtrlFilterLR) {
+                                if (mpCtrlFilter != nullptr) {
+                                    mpCtrlFilter->resetItemNum(msg->pSender->getItemNum(), static_cast<const u32*>(nullptr), msg->pSender->getCurrentPos());
+                                }
+                            }
+                        } else {
+                            if (mpCtrlFilterLR != nullptr) {
+                                mpCtrlFilterLR->resetItemNum(msg->pSender->getItemNum(), static_cast<const u32*>(nullptr), msg->pSender->getCurrentPos());
+                            }
+                        }
+                    }
+                } else {
+                    if (t0 != mpCtrlFilter) {
+                        if (t0 == mpCtrlFilterLR) {
+                            if (mpCtrlFilter != nullptr) {
+                                mpCtrlFilter->resetItemNum(msg->pSender->getItemNum(), static_cast<const u32*>(nullptr), msg->pSender->getCurrentPos());
+                            }
+                        }
+                    } else {
+                        if (mpCtrlFilterLR != nullptr) {
+                            mpCtrlFilterLR->resetItemNum(msg->pSender->getItemNum(), static_cast<const u32*>(nullptr), msg->pSender->getCurrentPos());
+                        }
+                    }
+                }
+                msg->changeSE = 4;
+                setInputEvent(77u);
+                return 1;
+            }
+        } else {
+            evCtrlFilterMove(msg);
+            return 0;
+        }
+    } else {
+        return 0;
+    }
 }
 
 u32 uGUIChat::evCtrlLogCancel(cControl::Message* msg) {
@@ -732,14 +797,32 @@ u32 uGUIChat::evCtrlAddressCancel(cControl::Message* msg) {
     return 1;
 }
 
-__attribute__((weak)) u32 uGUIChat::evCtrlAddressDecide(cControl::Message* msg) {
-    DDON_STUB("uGUIChat::evCtrlAddressDecide")
-    return {};
+u32 uGUIChat::evCtrlAddressDecide(cControl::Message* msg) {
+    // Approximate from the ELF
+    if (msg != nullptr) {
+        if (msg->current > -1) {
+            if (static_cast<unsigned int>(msg->current) <= 6) {
+                msg->changeSE = 4;
+                setInputEvent(87u);
+                return 1;
+            }
+        }
+    }
+    return 0;
 }
 
-__attribute__((weak)) u32 uGUIChat::evCtrlAddressClick(cControl::Message* msg) {
-    DDON_STUB("uGUIChat::evCtrlAddressClick")
-    return {};
+u32 uGUIChat::evCtrlAddressClick(cControl::Message* msg) {
+    // Approximate from the ELF
+    if (msg != nullptr) {
+        if (msg->current > -1) {
+            if (static_cast<unsigned int>(msg->current) <= 6) {
+                msg->changeSE = 4;
+                setInputEvent(87u);
+                return 1;
+            }
+        }
+    }
+    return 0;
 }
 
 u32 uGUIChat::evCtrlFilterSubCmdMove(cControl::Message* msg) {
@@ -786,9 +869,18 @@ u32 uGUIChat::evCtrlYoNDelMove(cControl::Message* msg) {
     return 0;
 }
 
-__attribute__((weak)) u32 uGUIChat::evCtrlYoNDelDecide(cControl::Message* msg) {
-    DDON_STUB("uGUIChat::evCtrlYoNDelDecide")
-    return {};
+u32 uGUIChat::evCtrlYoNDelDecide(cControl::Message* msg) {
+    // Approximate from the ELF
+    if (msg != nullptr) {
+        if (mpCtrlFilter != nullptr) {
+            if (static_cast<unsigned int>(mpCtrlFilter->mCurrentPos) > 1) {
+                msg->changeSE = 4;
+                setInputEvent(92u);
+                return 1;
+            }
+        }
+    }
+    return 0;
 }
 
 u32 uGUIChat::evCtrlYoNDelCancel(cControl::Message* msg) {
@@ -807,7 +899,7 @@ u32 uGUIChat::evCtrlYoNDelClick(cControl::Message* msg) {
         mPopWndwYoN.mBtnCancel.uGUIBase::cReferenceUIButton::setFocus(!(t0 == 0));
         if (msg != nullptr) {
             if (mpCtrlFilter != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpCtrlFilter) + 3096)) > 1u) {
+                if (static_cast<unsigned int>(mpCtrlFilter->mCurrentPos) > 1) {
                     msg->changeSE = 4;
                     setInputEvent(92u);
                     return 1;
@@ -820,7 +912,7 @@ u32 uGUIChat::evCtrlYoNDelClick(cControl::Message* msg) {
         mPopWndwYoN.mBtnCancel.uGUIBase::cReferenceUIButton::setFocus(false);
         if (msg != nullptr) {
             if (mpCtrlFilter != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mpCtrlFilter) + 3096)) > 1u) {
+                if (static_cast<unsigned int>(mpCtrlFilter->mCurrentPos) > 1) {
                     msg->changeSE = 4;
                     setInputEvent(92u);
                     return 1;
@@ -1157,9 +1249,8 @@ inline uGUIChat::cLogInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 
 uGUIChat::cLogInfo::MyDTI uGUIChat::cLogInfo::DTI("uGUIChat::cLogInfo", &::uGUIBase::cScrollListInfoBase::DTI, 56ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIChat::cLogInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUIChat::cLogInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIChat::cLogInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIChat::cLogInfo;
 }
 
 uGUIChat::cLogList::~cLogList() {

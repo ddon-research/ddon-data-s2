@@ -145,9 +145,8 @@ inline nNetwork::SearchKeyPtr::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 
 nNetwork::SearchKeyPtr::MyDTI nNetwork::SearchKeyPtr::DTI("nNetwork::SearchKeyPtr", &::MtObject::DTI, 16ul, 0u, 2u);
 
-__attribute__((weak)) MtObject* nNetwork::SearchKeyPtr::MyDTI::newInstance() const {
-    DDON_STUB("nNetwork::SearchKeyPtr::MyDTI::newInstance")
-    return nullptr;
+MtObject* nNetwork::SearchKeyPtr::MyDTI::newInstance() const {
+    return new (16u) ::nNetwork::SearchKeyPtr;
 }
 
 __attribute__((weak)) void nNetwork::SearchResultListPtr::createProperty(MtPropertyList& s) {

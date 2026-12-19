@@ -837,9 +837,8 @@ void nQuest::cQuestMarker::setMapGroupNo(s16 mapGroupNo) {
     mMapGroupNo = mapGroupNo;
 }
 
-__attribute__((weak)) void nQuest::cQuestMarker::setQuestType(nQuest::QUEST_TYPE questType) {
-    DDON_STUB("nQuest::cQuestMarker::setQuestType")
-    /* stub */
+void nQuest::cQuestMarker::setQuestType(nQuest::QUEST_TYPE questType) {
+    mQuestType = static_cast<u8>(questType);
 }
 
 nQuest::cQuestMarker::cQuestMarker() {

@@ -10,7 +10,7 @@ MtNetSocket::MtNetSocket() {
 }
 
 MtNetSocket::~MtNetSocket() {
-    DDON_STUB("MtNetSocket::~MtNetSocket")
-    /* stub */
+    // Approximate from the ELF
+    return;
 }
 

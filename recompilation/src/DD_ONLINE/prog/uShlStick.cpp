@@ -107,8 +107,8 @@ const MtDTI& uShlStick::getDTI() const {
 }
 
 uShlStick::~uShlStick() {
-    DDON_STUB("uShlStick::~uShlStick")
-    /* stub */
+    // Approximate from the ELF
+    return;
 }
 
 __attribute__((weak)) void uShlStick::initSub() {
@@ -144,8 +144,8 @@ const MtDTI& uShlStickCtrl::getDTI() const {
 }
 
 uShlStickCtrl::~uShlStickCtrl() {
-    DDON_STUB("uShlStickCtrl::~uShlStickCtrl")
-    /* stub */
+    // Approximate from the ELF
+    return;
 }
 
 __attribute__((weak)) void uShlStickCtrl::sync() {

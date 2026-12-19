@@ -235,9 +235,73 @@ __attribute__((weak)) void uGUIWarehouseSelect::setupMenu() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIWarehouseSelect::updateMenu() {
-    DDON_STUB("uGUIWarehouseSelect::updateMenu")
-    /* stub */
+void uGUIWarehouseSelect::updateMenu() {
+    // Approximate from the ELF
+    if (mpListCtrl != nullptr) {
+        const u32 select = mpListCtrl->getCurrentPos();
+        if (select != 3) {
+            if (select <= 2u) {
+                if (mpMenu != nullptr) {
+                    if (mpMenu->mResult == RESULT_EXIT) {
+                        mpMenu->mEndType = 0;
+                        mpMenu = nullptr;
+                        setFlowId(1u);
+                        unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+                        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 | 2048u;
+                        if ((t0 & 18439u) == 18434) {
+                            if (((t0 | 2048u) & 18439u) != 18434) {
+                                callbackChangeVisibleTrueToFalse();
+                            }
+                        }
+                    }
+                } else {
+                    setFlowId(1u);
+                    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+                    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 | 2048u;
+                    if ((t0 & 18439u) == 18434) {
+                        if (((t0 | 2048u) & 18439u) != 18434) {
+                            callbackChangeVisibleTrueToFalse();
+                        }
+                    }
+                }
+            }
+        } else {
+            if (sMenu::getInstance()->mMenuDispStatus.moveDispStatus() == nMenu::MENU_RET_EXIT) {
+                setFlowId(3u);
+                unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+                *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 | 2048u;
+                if ((t0 & 18439u) == 18434) {
+                    if (((t0 | 2048u) & 18439u) != 18434) {
+                        callbackChangeVisibleTrueToFalse();
+                    }
+                }
+            }
+        }
+    } else {
+        if (mpMenu != nullptr) {
+            if (mpMenu->mResult == RESULT_EXIT) {
+                mpMenu->mEndType = 0;
+                mpMenu = nullptr;
+                setFlowId(1u);
+                unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+                *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 | 2048u;
+                if ((t0 & 18439u) == 18434) {
+                    if (((t0 | 2048u) & 18439u) != 18434) {
+                        callbackChangeVisibleTrueToFalse();
+                    }
+                }
+            }
+        } else {
+            setFlowId(1u);
+            unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+            *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 | 2048u;
+            if ((t0 & 18439u) == 18434) {
+                if (((t0 | 2048u) & 18439u) != 18434) {
+                    callbackChangeVisibleTrueToFalse();
+                }
+            }
+        }
+    }
 }
 
 u32 uGUIWarehouseSelect::evCtrlDecide(cControl::Message* msg) {

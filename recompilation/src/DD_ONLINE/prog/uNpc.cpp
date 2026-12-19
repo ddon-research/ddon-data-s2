@@ -503,9 +503,65 @@ __attribute__((weak)) void uNpc::move() {
     /* stub */
 }
 
-__attribute__((weak)) void uNpc::createComponent() {
-    DDON_STUB("uNpc::createComponent")
-    /* stub */
+void uNpc::createComponent() {
+    // Approximate from the ELF
+    this->uHuman::createComponent();
+    cpLayout* t0 = new (16u) cpLayout;
+    if (t0 != nullptr) {
+        t0->setParent(mComponentMgr.getRootComponent());
+        t0->setOwner(static_cast<MtObject*>(this));
+    }
+    cpTalkPartnerPawn* v1_3;
+    if (isPartnerPawn()) {
+        v1_3 = new (16u) cpTalkPartnerPawn;
+    } else {
+        v1_3 = static_cast<cpTalkPartnerPawn*>(new (16u) cpTalk);
+    }
+    if (v1_3 != nullptr) {
+        v1_3->setParent(mComponentMgr.getRootComponent());
+        v1_3->setOwner(static_cast<MtObject*>(this));
+    }
+    cpNpc* t2 = new (16u) cpNpc;
+    if (t2 != nullptr) {
+        t2->setParent(mComponentMgr.getRootComponent());
+        t2->setOwner(static_cast<MtObject*>(this));
+    }
+    if (!mIsLightNpc) {
+        cpPathFinding* t3 = new (16u) cpPathFinding;
+        if (t3 != nullptr) {
+            t3->setParent(mComponentMgr.getRootComponent());
+            t3->setOwner(static_cast<MtObject*>(this));
+        }
+        cpWaypoint* t4 = new (16u) cpWaypoint;
+        if (t4 != nullptr) {
+            t4->setParent(mComponentMgr.getRootComponent());
+            t4->setOwner(static_cast<MtObject*>(this));
+        }
+        cpAISensor* t5 = new (16u) cpAISensor;
+        if (t5 != nullptr) {
+            t5->setParent(mComponentMgr.getRootComponent());
+            t5->setOwner(static_cast<MtObject*>(this));
+            t5->setActive(false);
+        }
+        cpPawnThink* t6 = new (16u) cpPawnThink;
+        if (t6 != nullptr) {
+            t6->setParent(mComponentMgr.getRootComponent());
+            t6->setOwner(static_cast<MtObject*>(this));
+            t6->setActive(false);
+        }
+    }
+    if (isPartnerPawn()) {
+        cpPartnerPawn* t7 = new (16u) cpPartnerPawn;
+        if (t7 != nullptr) {
+            t7->setParent(mComponentMgr.getRootComponent());
+            t7->setOwner(static_cast<MtObject*>(this));
+        }
+    }
+    cpComponent* t8 = mComponentMgr.getRootComponent()->find(cpInputPad::DTI, true, true);
+    if (t8 != nullptr) {
+        t8->setActive(false);
+        return;
+    }
 }
 
 void uNpc::setupComponentPtr() {

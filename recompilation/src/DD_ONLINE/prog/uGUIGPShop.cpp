@@ -2325,22 +2325,8 @@ inline uGUIGPShop::cScrollShopItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI*
 
 uGUIGPShop::cScrollShopItemList::MyDTI uGUIGPShop::cScrollShopItemList::DTI("uGUIGPShop::cScrollShopItemList", &::uGUIBase::cScrollListInfoBase::DTI, 40ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIGPShop::cScrollShopItemList::MyDTI::newInstance() const {
-    uGUIGPShop::cScrollShopItemList* t1 = static_cast<uGUIGPShop::cScrollShopItemList*>(
-        MtMemoryAllocator::getAllocator(uGUIGPShop::cScrollShopItemList::DTI)->memAlloc(
-            sizeof(uGUIGPShop::cScrollShopItemList), 16u, uGUIGPShop::cScrollShopItemList::DTI.getID()));
-    t1->mIsMouseCheck = false;
-    t1->mItemType = 0;
-    t1->mIsVisible = false;
-    t1->mMouseTopPos = 0.0f;
-    t1->mMouseBottomPos = 0.0f;
-    t1->mTopPos = 0.0f;
-    t1->mBottomPos = 0.0f;
-    t1->mpItem = nullptr;
-    t1->mIsCheckScroll = true;
-    t1->mIsDisable = false;
-    new (t1) uGUIGPShop::cScrollShopItemList(*t1);
-    return t1;
+MtObject* uGUIGPShop::cScrollShopItemList::MyDTI::newInstance() const {
+    return new (16u) uGUIGPShop::cScrollShopItemList;
 }
 
 const MtDTI& uGUIGPShop::cScrollChargeItemList::getDTI() const {
@@ -2351,22 +2337,8 @@ inline uGUIGPShop::cScrollChargeItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDT
 
 uGUIGPShop::cScrollChargeItemList::MyDTI uGUIGPShop::cScrollChargeItemList::DTI("uGUIGPShop::cScrollChargeItemList", &::uGUIBase::cScrollListInfoBase::DTI, 40ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIGPShop::cScrollChargeItemList::MyDTI::newInstance() const {
-    uGUIGPShop::cScrollChargeItemList* t1 = static_cast<uGUIGPShop::cScrollChargeItemList*>(
-        MtMemoryAllocator::getAllocator(uGUIGPShop::cScrollChargeItemList::DTI)->memAlloc(
-            sizeof(uGUIGPShop::cScrollChargeItemList), 16u, uGUIGPShop::cScrollChargeItemList::DTI.getID()));
-    t1->mIsMouseCheck = false;
-    t1->mItemType = 0;
-    t1->mIsVisible = false;
-    t1->mMouseTopPos = 0.0f;
-    t1->mMouseBottomPos = 0.0f;
-    t1->mTopPos = 0.0f;
-    t1->mBottomPos = 0.0f;
-    t1->mpItem = nullptr;
-    t1->mIsCheckScroll = true;
-    t1->mIsDisable = false;
-    new (t1) uGUIGPShop::cScrollChargeItemList(*t1);
-    return t1;
+MtObject* uGUIGPShop::cScrollChargeItemList::MyDTI::newInstance() const {
+    return new (16u) uGUIGPShop::cScrollChargeItemList;
 }
 
 const MtDTI& uGUIGPShop::cScrollTicketItemList::getDTI() const {
@@ -2377,22 +2349,8 @@ inline uGUIGPShop::cScrollTicketItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDT
 
 uGUIGPShop::cScrollTicketItemList::MyDTI uGUIGPShop::cScrollTicketItemList::DTI("uGUIGPShop::cScrollTicketItemList", &::uGUIBase::cScrollListInfoBase::DTI, 40ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIGPShop::cScrollTicketItemList::MyDTI::newInstance() const {
-    uGUIGPShop::cScrollTicketItemList* t1 = static_cast<uGUIGPShop::cScrollTicketItemList*>(
-        MtMemoryAllocator::getAllocator(uGUIGPShop::cScrollTicketItemList::DTI)->memAlloc(
-            sizeof(uGUIGPShop::cScrollTicketItemList), 16u, uGUIGPShop::cScrollTicketItemList::DTI.getID()));
-    t1->mIsMouseCheck = false;
-    t1->mItemType = 0;
-    t1->mIsVisible = false;
-    t1->mMouseTopPos = 0.0f;
-    t1->mMouseBottomPos = 0.0f;
-    t1->mTopPos = 0.0f;
-    t1->mBottomPos = 0.0f;
-    t1->mpItem = nullptr;
-    t1->mIsCheckScroll = true;
-    t1->mIsDisable = false;
-    new (t1) uGUIGPShop::cScrollTicketItemList(*t1);
-    return t1;
+MtObject* uGUIGPShop::cScrollTicketItemList::MyDTI::newInstance() const {
+    return new (16u) uGUIGPShop::cScrollTicketItemList;
 }
 
 const MtDTI& uGUIGPShop::cScrollStatusItemList::getDTI() const {
@@ -2415,9 +2373,8 @@ inline uGUIGPShop::cScrollStatusItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDT
 
 uGUIGPShop::cScrollStatusItemList::MyDTI uGUIGPShop::cScrollStatusItemList::DTI("uGUIGPShop::cScrollStatusItemList", &::uGUIBase::cScrollListInfoBase::DTI, 48ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIGPShop::cScrollStatusItemList::MyDTI::newInstance() const {
-    DDON_STUB("uGUIGPShop::cScrollStatusItemList::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIGPShop::cScrollStatusItemList::MyDTI::newInstance() const {
+    return new (16u) uGUIGPShop::cScrollStatusItemList;
 }
 
 const MtDTI& uGUIGPShop::cScrollHistoryItemList::getDTI() const {
@@ -2428,22 +2385,8 @@ inline uGUIGPShop::cScrollHistoryItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtD
 
 uGUIGPShop::cScrollHistoryItemList::MyDTI uGUIGPShop::cScrollHistoryItemList::DTI("uGUIGPShop::cScrollHistoryItemList", &::uGUIBase::cScrollListInfoBase::DTI, 40ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIGPShop::cScrollHistoryItemList::MyDTI::newInstance() const {
-    uGUIGPShop::cScrollHistoryItemList* t1 = static_cast<uGUIGPShop::cScrollHistoryItemList*>(
-        MtMemoryAllocator::getAllocator(uGUIGPShop::cScrollHistoryItemList::DTI)->memAlloc(
-            sizeof(uGUIGPShop::cScrollHistoryItemList), 16u, uGUIGPShop::cScrollHistoryItemList::DTI.getID()));
-    t1->mIsMouseCheck = false;
-    t1->mItemType = 0;
-    t1->mIsVisible = false;
-    t1->mMouseTopPos = 0.0f;
-    t1->mMouseBottomPos = 0.0f;
-    t1->mTopPos = 0.0f;
-    t1->mBottomPos = 0.0f;
-    t1->mpItem = nullptr;
-    t1->mIsCheckScroll = true;
-    t1->mIsDisable = false;
-    new (t1) uGUIGPShop::cScrollHistoryItemList(*t1);
-    return t1;
+MtObject* uGUIGPShop::cScrollHistoryItemList::MyDTI::newInstance() const {
+    return new (16u) uGUIGPShop::cScrollHistoryItemList;
 }
 
 const MtDTI& uGUIGPShop::cScrollCOGItemList::getDTI() const {
@@ -2454,21 +2397,7 @@ inline uGUIGPShop::cScrollCOGItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* 
 
 uGUIGPShop::cScrollCOGItemList::MyDTI uGUIGPShop::cScrollCOGItemList::DTI("uGUIGPShop::cScrollCOGItemList", &::uGUIBase::cScrollListInfoBase::DTI, 40ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIGPShop::cScrollCOGItemList::MyDTI::newInstance() const {
-    uGUIGPShop::cScrollCOGItemList* t1 = static_cast<uGUIGPShop::cScrollCOGItemList*>(
-        MtMemoryAllocator::getAllocator(uGUIGPShop::cScrollCOGItemList::DTI)->memAlloc(
-            sizeof(uGUIGPShop::cScrollCOGItemList), 16u, uGUIGPShop::cScrollCOGItemList::DTI.getID()));
-    t1->mIsMouseCheck = false;
-    t1->mItemType = 0;
-    t1->mIsVisible = false;
-    t1->mMouseTopPos = 0.0f;
-    t1->mMouseBottomPos = 0.0f;
-    t1->mTopPos = 0.0f;
-    t1->mBottomPos = 0.0f;
-    t1->mpItem = nullptr;
-    t1->mIsCheckScroll = true;
-    t1->mIsDisable = false;
-    new (t1) uGUIGPShop::cScrollCOGItemList(*t1);
-    return t1;
+MtObject* uGUIGPShop::cScrollCOGItemList::MyDTI::newInstance() const {
+    return new (16u) uGUIGPShop::cScrollCOGItemList;
 }
 

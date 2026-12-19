@@ -30,6 +30,7 @@ namespace nPrim { class PrimVertex; }
 class rCharacterEdit;
 class rMotionList;
 class rRenderTargetTexture;
+class uGUIArisenCard;
 class uGUIPawnReview;
 class uInfiniteLightExt;
 class uMockUpModel;
@@ -49,6 +50,7 @@ using u8 = unsigned char;
 
 class uUIMockUp : public uScreenSpace
 {
+    friend class uGUIArisenCard;
     friend class uGUIPawnReview;
 public:
     enum

@@ -253,9 +253,8 @@ inline MtCollisionUtil::MtDtiSelecter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* 
 
 MtCollisionUtil::MtDtiSelecter::MyDTI MtCollisionUtil::MtDtiSelecter::DTI("MtCollisionUtil::MtDtiSelecter", &::MtCollisionUtil::MtDtiSelecterIntermediate::DTI, 16ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* MtCollisionUtil::MtDtiSelecter::MyDTI::newInstance() const {
-    DDON_STUB("MtCollisionUtil::MtDtiSelecter::MyDTI::newInstance")
-    return nullptr;
+MtObject* MtCollisionUtil::MtDtiSelecter::MyDTI::newInstance() const {
+    return new (16u) ::MtCollisionUtil::MtDtiSelecter;
 }
 
 const MtDTI& MtCollisionUtil::MtDtiSelecterIntermediate::getDTI() const {
@@ -266,9 +265,8 @@ inline MtCollisionUtil::MtDtiSelecterIntermediate::MyDTI::MyDTI(MT_CTSTR class_n
 
 MtCollisionUtil::MtDtiSelecterIntermediate::MyDTI MtCollisionUtil::MtDtiSelecterIntermediate::DTI("MtCollisionUtil::MtDtiSelecterIntermediate", &::MtDtiSelecter::DTI, 16ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* MtCollisionUtil::MtDtiSelecterIntermediate::MyDTI::newInstance() const {
-    DDON_STUB("MtCollisionUtil::MtDtiSelecterIntermediate::MyDTI::newInstance")
-    return nullptr;
+MtObject* MtCollisionUtil::MtDtiSelecterIntermediate::MyDTI::newInstance() const {
+    return new (16u) ::MtCollisionUtil::MtDtiSelecterIntermediate;
 }
 
 const MtDTI& MtCollisionUtil::MtFuncBase::getDTI() const {

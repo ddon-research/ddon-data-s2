@@ -386,8 +386,7 @@ inline uGUIContentsBoard::cListItemInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI
 
 uGUIContentsBoard::cListItemInfo::MyDTI uGUIContentsBoard::cListItemInfo::DTI("uGUIContentsBoard::cListItemInfo", &::uGUIBase::cScrollListInfoBase::DTI, 56ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIContentsBoard::cListItemInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUIContentsBoard::cListItemInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIContentsBoard::cListItemInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIContentsBoard::cListItemInfo;
 }
 

@@ -14,6 +14,7 @@ class MtAllocator;
 class MtDTI;
 class MtObject;
 class MtString;
+namespace nCaplink { class Object; }
 class sCaplinkManager;
 
 // Declarations
@@ -102,6 +103,7 @@ namespace nCaplink {
 namespace nCaplink {
     class NotifyReqCtx : public nCaplink::HttpRequestContext
     {
+        friend class nCaplink::Object;
     public:
         class MyDTI;
         class JsonParser;

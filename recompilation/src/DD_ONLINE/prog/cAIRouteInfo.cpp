@@ -25,8 +25,7 @@ const MtDTI& cAIRouteInfo::getDTI() const {
 }
 
 cAIRouteInfo::cAIRouteInfo() {
-    DDON_STUB("cAIRouteInfo::cAIRouteInfo")
-    /* stub */
+    mPartsInfo.mAutoDelete = true;
 }
 
 cAIRouteInfo::~cAIRouteInfo() {
@@ -100,9 +99,8 @@ inline cAIRouteInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 
 cAIRouteInfo::MyDTI cAIRouteInfo::DTI("cAIRouteInfo", &::cAIObject::DTI, 40ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cAIRouteInfo::MyDTI::newInstance() const {
-    DDON_STUB("cAIRouteInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* cAIRouteInfo::MyDTI::newInstance() const {
+    return new (16u) cAIRouteInfo;
 }
 
 const MtDTI& cAIRouteInfoParts::getDTI() const {

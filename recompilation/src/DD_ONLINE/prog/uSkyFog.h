@@ -187,10 +187,7 @@ inline void* cCommonSkyFogData::operator new(size_t sz, u32 align) {
 
 inline cCommonSkyFogData::cCommonSkyFogData() {
     this->mIsEnable = false;
-    this->mColor.x = ::MtVector3::One.x;
-    this->mColor.y = ::MtVector3::One.y;
-    this->mColor.z = ::MtVector3::One.z;
-    this->mColor.pad_ = 0.0f;
+    this->mColor = ::MtVector3::One;
     this->mIntensity = 1.0f;
     this->mDensity = 1.0f;
     this->mExponentDensity = 1.0f;

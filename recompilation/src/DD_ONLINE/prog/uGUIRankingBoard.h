@@ -525,6 +525,10 @@ inline void* uGUIRankingBoard::cRankingInfo::operator new(size_t sz, void* p_add
     return p_addr;
 }
 
+inline uGUIRankingBoard::cRankingInfo::cRankingInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->mRank = 0;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
@@ -551,6 +555,10 @@ inline void uGUIRankingBoard::cRankingItem::operator delete(void* p_addr) {
 
 inline void uGUIRankingBoard::cListInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIRankingBoard::cListInfo::DTI)->memFree(p_addr);
+}
+
+inline void* uGUIRankingBoard::cRankingInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIRankingBoard::cRankingInfo::DTI)->memAlloc(sz, align, ::uGUIRankingBoard::cRankingInfo::DTI.::MtDTI::getID());
 }
 
 inline void uGUIRankingBoard::cRankingInfo::operator delete(void* p_addr) {

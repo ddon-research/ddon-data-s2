@@ -340,9 +340,53 @@ __attribute__((weak)) void uGUICaplinkFriendList::setupFriendListItem(uGUICaplin
     /* stub */
 }
 
-__attribute__((weak)) void uGUICaplinkFriendList::initFriendSort() {
-    DDON_STUB("uGUICaplinkFriendList::initFriendSort")
-    /* stub */
+void uGUICaplinkFriendList::initFriendSort() {
+    // Approximate from the ELF
+    if (mpGUISystemMsg != nullptr) {
+        mpGUISystemMsg->mEndType = 0;
+        mpGUISystemMsg->end();
+        mpGUISystemMsg = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+        uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
+        if ((mpGUISystemMsg = t0) != nullptr) {
+            t0->mMode = 1;
+            t0->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 147u), -1);
+            uGUISystemMsg* t1 = mpGUISystemMsg;
+            t1->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 89u), 0u, nHuman::JOB_ID_NONE, -1, true);
+            uGUISystemMsg* t2 = mpGUISystemMsg;
+            t2->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 90u), 0u, nHuman::JOB_ID_NONE, -1, true);
+            uGUISystemMsg* t3 = mpGUISystemMsg;
+            t3->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 91u), 0u, nHuman::JOB_ID_NONE, -1, true);
+            uGUISystemMsg* t4 = mpGUISystemMsg;
+            t4->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 92u), 0u, nHuman::JOB_ID_NONE, -1, true);
+            mpGUISystemMsg->setDefaultChoicePos(static_cast<s32>(mSortNo), -1);
+            mpGUISystemMsg->setCancelChoicePos(-1, -1);
+            sUnit* t5 = sUnit::getInstance();
+            t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+            mpGUISystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+        }
+    } else {
+        mpGUISystemMsg = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+        uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
+        if ((mpGUISystemMsg = t0) != nullptr) {
+            t0->mMode = 1;
+            t0->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 147u), -1);
+            uGUISystemMsg* t1 = mpGUISystemMsg;
+            t1->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 89u), 0u, nHuman::JOB_ID_NONE, -1, true);
+            uGUISystemMsg* t2 = mpGUISystemMsg;
+            t2->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 90u), 0u, nHuman::JOB_ID_NONE, -1, true);
+            uGUISystemMsg* t3 = mpGUISystemMsg;
+            t3->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 91u), 0u, nHuman::JOB_ID_NONE, -1, true);
+            uGUISystemMsg* t4 = mpGUISystemMsg;
+            t4->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 92u), 0u, nHuman::JOB_ID_NONE, -1, true);
+            mpGUISystemMsg->setDefaultChoicePos(static_cast<s32>(mSortNo), -1);
+            mpGUISystemMsg->setCancelChoicePos(-1, -1);
+            sUnit* t5 = sUnit::getInstance();
+            t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+            mpGUISystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+        }
+    }
 }
 
 __attribute__((weak)) void uGUICaplinkFriendList::initFriendSubMenu() {
@@ -483,14 +527,204 @@ __attribute__((weak)) void uGUICaplinkFriendList::initSearchList() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUICaplinkFriendList::initSearchSelect() {
-    DDON_STUB("uGUICaplinkFriendList::initSearchSelect")
-    /* stub */
+void uGUICaplinkFriendList::initSearchSelect() {
+    // Approximate from the ELF
+    if (mpGUISystemMsg != nullptr) {
+        mpGUISystemMsg->mEndType = 0;
+        mpGUISystemMsg->end();
+        mpGUISystemMsg = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+        uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
+        if ((mpGUISystemMsg = t0) != nullptr) {
+            t0->mMode = 1;
+            t0->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 3u), -1);
+            uGUISystemMsg* t1 = mpGUISystemMsg;
+            t1->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 24u), 0u, nHuman::JOB_ID_NONE, -1, true);
+            uGUISystemMsg* t2 = mpGUISystemMsg;
+            t2->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 22u), 0u, nHuman::JOB_ID_NONE, -1, true);
+            mpGUISystemMsg->setDefaultChoicePos(0, -1);
+            mpGUISystemMsg->setCancelChoicePos(-1, -1);
+            sUnit* t3 = sUnit::getInstance();
+            t3->addBottom(static_cast<MOVE_LINE>(t3->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+            mpGUISystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+        }
+    } else {
+        mpGUISystemMsg = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+        uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
+        if ((mpGUISystemMsg = t0) != nullptr) {
+            t0->mMode = 1;
+            t0->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 3u), -1);
+            uGUISystemMsg* t1 = mpGUISystemMsg;
+            t1->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 24u), 0u, nHuman::JOB_ID_NONE, -1, true);
+            uGUISystemMsg* t2 = mpGUISystemMsg;
+            t2->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 22u), 0u, nHuman::JOB_ID_NONE, -1, true);
+            mpGUISystemMsg->setDefaultChoicePos(0, -1);
+            mpGUISystemMsg->setCancelChoicePos(-1, -1);
+            sUnit* t3 = sUnit::getInstance();
+            t3->addBottom(static_cast<MOVE_LINE>(t3->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+            mpGUISystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+        }
+    }
 }
 
-__attribute__((weak)) void uGUICaplinkFriendList::initSearchInput() {
-    DDON_STUB("uGUICaplinkFriendList::initSearchInput")
-    /* stub */
+void uGUICaplinkFriendList::initSearchInput() {
+    // Approximate from the ELF
+    if (mpGUITextBox != nullptr) {
+        mpGUITextBox->mEndType = 0;
+        mpGUITextBox->end();
+        mpGUITextBox = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+        uGUIDialogTextBox* t0 = new (16u) uGUIDialogTextBox;
+        if ((mpGUITextBox = t0) != nullptr) {
+            if (mSearchMode != 0) {
+                MT_CTSTR t1 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 22u);
+                if (t1 != nullptr) {
+                    if (t1 != (&t0->mTitle.mStr[0])) {
+                        size_t t2 = strlen(t1);
+                        t0->mTitle.mLength = (static_cast<int>(t2) <= 127) ? static_cast<unsigned int>(t2) : 127u;
+                        if (((static_cast<int>(t2) <= 127) ? static_cast<unsigned int>(t2) : 127u) != 0) {
+                            memcpy(static_cast<void*>(&t0->mTitle.mStr[0]), static_cast<const void*>(t1), static_cast<size_t>((static_cast<int>(t2) <= 127) ? static_cast<unsigned int>(t2) : 127u));
+                            t0->mTitle.mStr[(static_cast<int>(t2) <= 127) ? static_cast<unsigned int>(t2) : 127u] = 0;
+                            mpGUITextBox->mMsgMax = 32;
+                            mpGUITextBox->mKIType = 1;
+                            sUnit* t5 = sUnit::getInstance();
+                            t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUITextBox), getUnitGroup());
+                        } else {
+                            t0->mTitle.mStr[0] = 0;
+                            mpGUITextBox->mMsgMax = 32;
+                            mpGUITextBox->mKIType = 1;
+                            sUnit* t5 = sUnit::getInstance();
+                            t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUITextBox), getUnitGroup());
+                        }
+                    } else {
+                        mpGUITextBox->mMsgMax = 32;
+                        mpGUITextBox->mKIType = 1;
+                        sUnit* t5 = sUnit::getInstance();
+                        t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUITextBox), getUnitGroup());
+                    }
+                } else {
+                    t0->mTitle.mStr[0] = 0;
+                    t0->mTitle.mLength = 0;
+                    mpGUITextBox->mMsgMax = 32;
+                    mpGUITextBox->mKIType = 1;
+                    sUnit* t5 = sUnit::getInstance();
+                    t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUITextBox), getUnitGroup());
+                }
+            } else {
+                MT_CTSTR t3 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 24u);
+                if (t3 != nullptr) {
+                    if (t3 != (&t0->mTitle.mStr[0])) {
+                        size_t t4 = strlen(t3);
+                        t0->mTitle.mLength = (static_cast<int>(t4) <= 127) ? static_cast<unsigned int>(t4) : 127u;
+                        if (((static_cast<int>(t4) <= 127) ? static_cast<unsigned int>(t4) : 127u) != 0) {
+                            memcpy(static_cast<void*>(&t0->mTitle.mStr[0]), static_cast<const void*>(t3), static_cast<size_t>((static_cast<int>(t4) <= 127) ? static_cast<unsigned int>(t4) : 127u));
+                            t0->mTitle.mStr[(static_cast<int>(t4) <= 127) ? static_cast<unsigned int>(t4) : 127u] = 0;
+                            mpGUITextBox->mMsgMax = 10;
+                            mpGUITextBox->mKIType = 2;
+                            sUnit* t5 = sUnit::getInstance();
+                            t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUITextBox), getUnitGroup());
+                        } else {
+                            t0->mTitle.mStr[0] = 0;
+                            mpGUITextBox->mMsgMax = 10;
+                            mpGUITextBox->mKIType = 2;
+                            sUnit* t5 = sUnit::getInstance();
+                            t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUITextBox), getUnitGroup());
+                        }
+                    } else {
+                        mpGUITextBox->mMsgMax = 10;
+                        mpGUITextBox->mKIType = 2;
+                        sUnit* t5 = sUnit::getInstance();
+                        t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUITextBox), getUnitGroup());
+                    }
+                } else {
+                    t0->mTitle.mStr[0] = 0;
+                    t0->mTitle.mLength = 0;
+                    mpGUITextBox->mMsgMax = 10;
+                    mpGUITextBox->mKIType = 2;
+                    sUnit* t5 = sUnit::getInstance();
+                    t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUITextBox), getUnitGroup());
+                }
+            }
+            mpGUITextBox->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+        }
+    } else {
+        mpGUITextBox = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+        uGUIDialogTextBox* t0 = new (16u) uGUIDialogTextBox;
+        if ((mpGUITextBox = t0) != nullptr) {
+            if (mSearchMode != 0) {
+                MT_CTSTR t1 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 22u);
+                if (t1 != nullptr) {
+                    if (t1 != (&t0->mTitle.mStr[0])) {
+                        size_t t2 = strlen(t1);
+                        t0->mTitle.mLength = (static_cast<int>(t2) <= 127) ? static_cast<unsigned int>(t2) : 127u;
+                        if (((static_cast<int>(t2) <= 127) ? static_cast<unsigned int>(t2) : 127u) != 0) {
+                            memcpy(static_cast<void*>(&t0->mTitle.mStr[0]), static_cast<const void*>(t1), static_cast<size_t>((static_cast<int>(t2) <= 127) ? static_cast<unsigned int>(t2) : 127u));
+                            t0->mTitle.mStr[(static_cast<int>(t2) <= 127) ? static_cast<unsigned int>(t2) : 127u] = 0;
+                            mpGUITextBox->mMsgMax = 32;
+                            mpGUITextBox->mKIType = 1;
+                            sUnit* t5 = sUnit::getInstance();
+                            t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUITextBox), getUnitGroup());
+                        } else {
+                            t0->mTitle.mStr[0] = 0;
+                            mpGUITextBox->mMsgMax = 32;
+                            mpGUITextBox->mKIType = 1;
+                            sUnit* t5 = sUnit::getInstance();
+                            t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUITextBox), getUnitGroup());
+                        }
+                    } else {
+                        mpGUITextBox->mMsgMax = 32;
+                        mpGUITextBox->mKIType = 1;
+                        sUnit* t5 = sUnit::getInstance();
+                        t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUITextBox), getUnitGroup());
+                    }
+                } else {
+                    t0->mTitle.mStr[0] = 0;
+                    t0->mTitle.mLength = 0;
+                    mpGUITextBox->mMsgMax = 32;
+                    mpGUITextBox->mKIType = 1;
+                    sUnit* t5 = sUnit::getInstance();
+                    t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUITextBox), getUnitGroup());
+                }
+            } else {
+                MT_CTSTR t3 = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 24u);
+                if (t3 != nullptr) {
+                    if (t3 != (&t0->mTitle.mStr[0])) {
+                        size_t t4 = strlen(t3);
+                        t0->mTitle.mLength = (static_cast<int>(t4) <= 127) ? static_cast<unsigned int>(t4) : 127u;
+                        if (((static_cast<int>(t4) <= 127) ? static_cast<unsigned int>(t4) : 127u) != 0) {
+                            memcpy(static_cast<void*>(&t0->mTitle.mStr[0]), static_cast<const void*>(t3), static_cast<size_t>((static_cast<int>(t4) <= 127) ? static_cast<unsigned int>(t4) : 127u));
+                            t0->mTitle.mStr[(static_cast<int>(t4) <= 127) ? static_cast<unsigned int>(t4) : 127u] = 0;
+                            mpGUITextBox->mMsgMax = 10;
+                            mpGUITextBox->mKIType = 2;
+                            sUnit* t5 = sUnit::getInstance();
+                            t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUITextBox), getUnitGroup());
+                        } else {
+                            t0->mTitle.mStr[0] = 0;
+                            mpGUITextBox->mMsgMax = 10;
+                            mpGUITextBox->mKIType = 2;
+                            sUnit* t5 = sUnit::getInstance();
+                            t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUITextBox), getUnitGroup());
+                        }
+                    } else {
+                        mpGUITextBox->mMsgMax = 10;
+                        mpGUITextBox->mKIType = 2;
+                        sUnit* t5 = sUnit::getInstance();
+                        t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUITextBox), getUnitGroup());
+                    }
+                } else {
+                    t0->mTitle.mStr[0] = 0;
+                    t0->mTitle.mLength = 0;
+                    mpGUITextBox->mMsgMax = 10;
+                    mpGUITextBox->mKIType = 2;
+                    sUnit* t5 = sUnit::getInstance();
+                    t5->addBottom(static_cast<MOVE_LINE>(t5->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUITextBox), getUnitGroup());
+                }
+            }
+            mpGUITextBox->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+        }
+    }
 }
 
 __attribute__((weak)) void uGUICaplinkFriendList::updateSearchInput() {

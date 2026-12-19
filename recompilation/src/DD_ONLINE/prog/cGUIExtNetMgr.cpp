@@ -222,9 +222,100 @@ u32 cGUIExtNetMgr::getPawnDogmaOrbPageParcent(u32 Page) const {
     return calcDogmaOrbPageParcent(&mData.PawnDogmaOrb[Page]);
 }
 
-__attribute__((weak)) void cGUIExtNetMgr::setupAbilityParam(rAcquirement::rAbilityData* pData) {
-    DDON_STUB("cGUIExtNetMgr::setupAbilityParam")
-    /* stub */
+void cGUIExtNetMgr::setupAbilityParam(rAcquirement::rAbilityData* pData) {
+    // Approximate from the ELF
+    mData.PawnDisableAbility[44] = 0;
+    mData.PawnDisableAbility[45] = 0;
+    mData.PawnDisableAbility[46] = 0;
+    mData.PawnDisableAbility[47] = 0;
+    mData.PawnDisableAbility[40] = 0;
+    mData.PawnDisableAbility[41] = 0;
+    mData.PawnDisableAbility[42] = 0;
+    mData.PawnDisableAbility[43] = 0;
+    mData.PawnDisableAbility[36] = 0;
+    mData.PawnDisableAbility[37] = 0;
+    mData.PawnDisableAbility[38] = 0;
+    mData.PawnDisableAbility[39] = 0;
+    mData.PawnDisableAbility[32] = 0;
+    mData.PawnDisableAbility[33] = 0;
+    mData.PawnDisableAbility[34] = 0;
+    mData.PawnDisableAbility[35] = 0;
+    mData.PawnDisableAbility[28] = 0;
+    mData.PawnDisableAbility[29] = 0;
+    mData.PawnDisableAbility[30] = 0;
+    mData.PawnDisableAbility[31] = 0;
+    mData.PawnDisableAbility[24] = 0;
+    mData.PawnDisableAbility[25] = 0;
+    mData.PawnDisableAbility[26] = 0;
+    mData.PawnDisableAbility[27] = 0;
+    mData.PawnDisableAbility[20] = 0;
+    mData.PawnDisableAbility[21] = 0;
+    mData.PawnDisableAbility[22] = 0;
+    mData.PawnDisableAbility[23] = 0;
+    mData.PawnDisableAbility[16] = 0;
+    mData.PawnDisableAbility[17] = 0;
+    mData.PawnDisableAbility[18] = 0;
+    mData.PawnDisableAbility[19] = 0;
+    mData.PawnDisableAbility[12] = 0;
+    mData.PawnDisableAbility[13] = 0;
+    mData.PawnDisableAbility[14] = 0;
+    mData.PawnDisableAbility[15] = 0;
+    mData.PawnDisableAbility[8] = 0;
+    mData.PawnDisableAbility[9] = 0;
+    mData.PawnDisableAbility[10] = 0;
+    mData.PawnDisableAbility[11] = 0;
+    mData.PawnDisableAbility[4] = 0;
+    mData.PawnDisableAbility[5] = 0;
+    mData.PawnDisableAbility[6] = 0;
+    mData.PawnDisableAbility[7] = 0;
+    mData.PawnDisableAbility[0] = 0;
+    mData.PawnDisableAbility[1] = 0;
+    mData.PawnDisableAbility[2] = 0;
+    mData.PawnDisableAbility[3] = 0;
+    if (pData != nullptr) {
+        u32 v0_11 = pData->getDataNum();
+        if (v0_11 != 0) {
+            unsigned int i0_3 = 0;
+            unsigned int i0_10 = 0;
+            unsigned int v1_9;
+            for (;;) {
+                rAcquirement::cAbilityData* t0 = pData->getData(i0_3);
+                if (t0 == nullptr) {
+                    v1_9 = i0_10;
+                } else {
+                    u16 t1 = t0->mId;
+                    if (t1 == 0) {
+                        v1_9 = i0_10;
+                    } else {
+                        if (t1 > 499) {
+                            v1_9 = i0_10;
+                        } else {
+                            mData.AbilityParam[t1].mMsgIndex = t0->mMsgNameIndex;
+                            mData.AbilityParam[t1].mIconId = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t0) + 14);
+                            mData.AbilityParam[t1].mCost = *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t0) + 16);
+                            mData.AbilityParam[t1].mSortNo = t0->mSortNo;
+                            if (!t0->mIsPawnDisable) {
+                                v1_9 = i0_10;
+                            } else {
+                                if (i0_10 > 47u) {
+                                    v1_9 = i0_10;
+                                } else {
+                                    mData.PawnDisableAbility[i0_10] = t1;
+                                    v1_9 = i0_10 + 1u;
+                                }
+                            }
+                        }
+                    }
+                }
+                if (v0_11 != (i0_3 + 1u)) {
+                    i0_3 += 1u;
+                    i0_10 = v1_9;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
 }
 
 __attribute__((weak)) bool cGUIExtNetMgr::isExitRequest(u32 ReqID) {
@@ -354,9 +445,9 @@ void cGUIExtNetMgr::setArisenCardProfile(const CDataArisenProfile& Profile) {
     mArisenCardData.m_unMotionFrameNo = Profile.m_unMotionFrameNo;
 }
 
-__attribute__((weak)) void cGUIExtNetMgr::setArisenCardComment(MtString& Comment) {
-    DDON_STUB("cGUIExtNetMgr::setArisenCardComment")
-    /* stub */
+void cGUIExtNetMgr::setArisenCardComment(MtString& Comment) {
+    // Approximate from the ELF
+    mArisenCardComment = Comment;
 }
 
 __attribute__((weak)) void cGUIExtNetMgr::initCustomSkill(cGUIExtNetMgr::_REQData* pData) {

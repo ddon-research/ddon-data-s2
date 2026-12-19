@@ -24,6 +24,8 @@ class cGUIInstAnimation;
 class cGUIInstNull;
 class cGUIObjMessage;
 class cGUIObjPolygon;
+class cMenuKeyConfigSubMenuCategoryList;
+class cMenuKeyConfigSubMenuKeyList;
 class rGUI;
 class uGUIArisenCard;
 class uGUIBase;
@@ -45,6 +47,8 @@ using u32 = unsigned int;
 
 class uGUIPopCmd01 : public uGUIPopBase
 {
+    friend class cMenuKeyConfigSubMenuCategoryList;
+    friend class cMenuKeyConfigSubMenuKeyList;
     friend class uGUIArisenCard;
     friend class uGUICharacter;
     friend class uGUIItemBaggageEx;

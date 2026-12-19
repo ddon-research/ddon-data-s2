@@ -63,9 +63,8 @@ inline nGUI::WrapPoint::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 
 nGUI::WrapPoint::MyDTI nGUI::WrapPoint::DTI("nGUI::WrapPoint", &::MtObject::DTI, 16ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nGUI::WrapPoint::MyDTI::newInstance() const {
-    DDON_STUB("nGUI::WrapPoint::MyDTI::newInstance")
-    return nullptr;
+MtObject* nGUI::WrapPoint::MyDTI::newInstance() const {
+    return new (16u) ::nGUI::WrapPoint;
 }
 
 const MtDTI& nGUI::Language::getDTI() const {

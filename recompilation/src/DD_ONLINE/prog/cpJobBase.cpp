@@ -54,8 +54,8 @@ const MtDTI& cpJobBase::getDTI() const {
 }
 
 cpJobBase::~cpJobBase() {
-    DDON_STUB("cpJobBase::~cpJobBase")
-    /* stub */
+    // Approximate from the ELF
+    return;
 }
 
 void cpJobBase::setup() {

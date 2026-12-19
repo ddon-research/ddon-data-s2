@@ -241,6 +241,7 @@ class uGUIQuickPartyCancel;
 class uGUIRetry;
 class uGUIRimStone;
 class uGUIServerSelectBase;
+class uGUIWarehouseSelect;
 
 // Declarations
 class sMenu;
@@ -257,6 +258,7 @@ class sMenu : public cSystem
     friend class cMenuClanInfoDisp;
     friend class cMenuKeyConfig;
     friend class cMenuMyPawnList;
+    friend class cMenuPawnSearch;
     friend class cMenuReadyCheck;
     friend class cMenuRentalPawnList;
     friend class cNetGameServer;
@@ -296,6 +298,7 @@ class sMenu : public cSystem
     friend class uGUIRetry;
     friend class uGUIRimStone;
     friend class uGUIServerSelectBase;
+    friend class uGUIWarehouseSelect;
 public:
     class MyDTI;
 public:

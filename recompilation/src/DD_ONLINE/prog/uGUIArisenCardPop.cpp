@@ -710,38 +710,9 @@ __attribute__((weak)) void uGUIArisenCardPop::sleepSlider() {
     /* stub */
 }
 
-void uGUIArisenCardPop::updateEmotion() {
-    // Approximate from the ELF
-    if (mpCard == nullptr) {
-        return;
-    }
-    if (mScrollList.mpVCtrl != nullptr) {
-        u32 t0 = static_cast<sGUIExt*>(sGUI::getInstance())->getEmotionNo(mCategoryNo, static_cast<u32>(mScrollList.mpVCtrl->getCurrentPos()), mIsMan);
-        mMotionNo = t0;
-        if (mpCard != nullptr) {
-            s32 t1 = mSlider.getSliderPos();
-            f32 t2 = rCharacterEdit::fromSlider(static_cast<u32>(t1), 0.0f, static_cast<float>(mpCard->getMotionMaxFrame(t0)), 20u);
-            u16 t3 = rCharacterEdit::toU16(t2, 0.01f);
-            mFrameNo = t3;
-            mpCard->setMotion(mMotionNo, t3, -1.0f);
-        } else {
-            mFrameNo = 0;
-            static_cast<uGUIArisenCard*>(nullptr)->uGUIArisenCard::setMotion(t0, 0u, -1.0f);
-        }
-    } else {
-        u32 t0 = static_cast<sGUIExt*>(sGUI::getInstance())->getEmotionNo(mCategoryNo, 0u, mIsMan);
-        mMotionNo = t0;
-        if (mpCard != nullptr) {
-            s32 t1 = mSlider.getSliderPos();
-            f32 t2 = rCharacterEdit::fromSlider(static_cast<u32>(t1), 0.0f, static_cast<float>(mpCard->getMotionMaxFrame(t0)), 20u);
-            u16 t3 = rCharacterEdit::toU16(t2, 0.01f);
-            mFrameNo = t3;
-            mpCard->setMotion(mMotionNo, t3, -1.0f);
-        } else {
-            mFrameNo = 0;
-            static_cast<uGUIArisenCard*>(nullptr)->uGUIArisenCard::setMotion(t0, 0u, -1.0f);
-        }
-    }
+__attribute__((weak)) void uGUIArisenCardPop::updateEmotion() {
+    DDON_STUB("uGUIArisenCardPop::updateEmotion")
+    /* stub */
 }
 
 bool uGUIArisenCardPop::requestBGServer() {
@@ -800,8 +771,7 @@ inline uGUIArisenCardPop::cScrollListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtD
 
 uGUIArisenCardPop::cScrollListInfo::MyDTI uGUIArisenCardPop::cScrollListInfo::DTI("uGUIArisenCardPop::cScrollListInfo", &::uGUIBase::cScrollListInfoBase::DTI, 48ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIArisenCardPop::cScrollListInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUIArisenCardPop::cScrollListInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIArisenCardPop::cScrollListInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIArisenCardPop::cScrollListInfo;
 }
 

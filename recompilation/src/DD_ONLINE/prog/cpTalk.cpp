@@ -5,7 +5,6 @@
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtRandom.h"
 #include "../../MT/MtString.h"
@@ -155,9 +154,21 @@ __attribute__((weak)) void cpTalk::finishTalk() {
     /* stub */
 }
 
-cpTalk::cpTalk() {
-    DDON_STUB("cpTalk::cpTalk")
-    /* stub */
+cpTalk::cpTalk() : mMessageNo(0u), mNpcId(-1), mFunction(0u), mStatus(0u), mFaceMotFrame(0.0f), mpTalkUnit(static_cast<uDDOModel*>(nullptr)), mShopId(-1), mShopListId(0u) {
+    // Approximate from the ELF
+    mPrivateVoice = false;
+    mReqNoBase = 0;
+    mRno1 = 0;
+    mVoicePitch = 0;
+    mRno0 = 0;
+    mpSituation = nullptr;
+    mpVoice = nullptr;
+    mSetTalkMotNo = -1;
+    mOwnerUnitQuestId = 0;
+    mIsTalkedSituationTalk = false;
+    mDisableTimer = 0.0f;
+    mIsWaitMotion = false;
+    mVoiceHandle = 0;
 }
 
 cpTalk::~cpTalk() {
@@ -229,8 +240,8 @@ inline cpTalk::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id,
 
 cpTalk::MyDTI cpTalk::DTI("cpTalk", &::cpComponent::DTI, 264ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpTalk::MyDTI::newInstance() const {
-    DDON_STUB("cpTalk::MyDTI::newInstance")
-    return nullptr;
+__attribute__((flatten)) MtObject* cpTalk::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) cpTalk;
 }
 

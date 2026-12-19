@@ -29,6 +29,7 @@ class sCraftManager;
 class sItemManager;
 class uGUIBase;
 class uGUICraft;
+class uGUIServerUITimeEvent;
 class uHuman;
 class uUIMockUp;
 
@@ -1001,6 +1002,7 @@ public:
         friend class sItemManager;
         friend class uGUIBase;
         friend class uGUICraft;
+        friend class uGUIServerUITimeEvent;
         friend class uHuman;
         friend class uUIMockUp;
     public:

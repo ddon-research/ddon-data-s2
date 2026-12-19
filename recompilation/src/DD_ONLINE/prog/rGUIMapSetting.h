@@ -24,6 +24,7 @@ class MtPropertyList;
 class MtRect;
 class MtStream;
 class MtUI;
+class cGUIFloorManager;
 
 // Declarations
 class rGUIMapSetting;
@@ -39,6 +40,7 @@ using u32 = unsigned int;
 
 class rGUIMapSetting : public cResource
 {
+    friend class cGUIFloorManager;
 public:
     class MyDTI;
     class cData;

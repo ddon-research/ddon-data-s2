@@ -79,6 +79,10 @@ inline void* MtDtiSelecter::operator new(size_t sz, void* p_addr) {
 #include "MtAllocator.h"
 #include "MtMemoryAllocator.h"
 
+inline void* MtDtiSelecter::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::MtDtiSelecter::DTI)->memAlloc(sz, align, ::MtDtiSelecter::DTI.::MtDTI::mID);
+}
+
 inline void MtDtiSelecter::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::MtDtiSelecter::DTI)->memFree(p_addr);
 }

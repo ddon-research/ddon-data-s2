@@ -180,9 +180,12 @@ bool uEffectEmitter::getGroupFlagBit(u32 No) const {
     return ((static_cast<unsigned long>(mGroupFlag) >> static_cast<unsigned long>(No & 31u)) & 1ul) != 0;
 }
 
-__attribute__((weak)) void uEffectEmitter::setGroupFlagBit(bool Flag, u32 No) {
-    DDON_STUB("uEffectEmitter::setGroupFlagBit")
-    /* stub */
+void uEffectEmitter::setGroupFlagBit(bool Flag, u32 No) {
+    if (Flag) {
+        mGroupFlag = mGroupFlag | static_cast<u32>(1ul << (No & 31u));
+    } else {
+        mGroupFlag = mGroupFlag & (static_cast<u32>(1ul << (No & 31u)) ^ 0xFFFFFFFFu);
+    }
 }
 
 bool uEffectEmitter::getMaterialFlagBit(u32 No) const {
@@ -190,9 +193,12 @@ bool uEffectEmitter::getMaterialFlagBit(u32 No) const {
     return ((static_cast<unsigned long>(mMaterialFlag) >> static_cast<unsigned long>(No & 31u)) & 1ul) != 0;
 }
 
-__attribute__((weak)) void uEffectEmitter::setMaterialFlagBit(bool Flag, u32 No) {
-    DDON_STUB("uEffectEmitter::setMaterialFlagBit")
-    /* stub */
+void uEffectEmitter::setMaterialFlagBit(bool Flag, u32 No) {
+    if (Flag) {
+        mMaterialFlag = mMaterialFlag | static_cast<u32>(1ul << (No & 31u));
+    } else {
+        mMaterialFlag = mMaterialFlag & (static_cast<u32>(1ul << (No & 31u)) ^ 0xFFFFFFFFu);
+    }
 }
 
 u32 uEffectEmitter::getParentConstType() const {

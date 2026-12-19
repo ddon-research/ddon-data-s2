@@ -1719,17 +1719,24 @@ void uGUIItemBase01::updateShareWaitPopup() {
     mCloseButton.uGUIBase::cReferenceUICloseBtn::update();
 }
 
-__attribute__((weak)) void uGUIItemBase01::updateOnlineShop() {
-    if (isEndPopup()) {
-        uGUISystemMsg* pUnit = mpUnitSystemMsg;
-        if (pUnit != nullptr && pUnit->getChoicePos(-1) == 0) {
-            mpWaitPopBase = new (16u) uGUIGPShop;
-            if (mpWaitPopBase != nullptr) {
-                sUnit::getInstance()->addBottom(static_cast<MOVE_LINE>(0x12), mpWaitPopBase, sUnitExt::GPT_UI_SUB);
-                static_cast<uGUIGPShop*>(mpWaitPopBase)->setStartType(static_cast<uGUIGPShop::SHOPMENU_TYPE>(0));
+void uGUIItemBase01::updateOnlineShop() {
+    if (!isEndPopup()) {
+        return;
+    }
+    uGUISystemMsg* pUnit = getPopSystemMsg();
+    if (pUnit != nullptr) {
+        if (pUnit->getChoicePos(-1) == 0) {
+            uGUIGPShop* t0 = new (16u) uGUIGPShop;
+            if ((mpWaitPopBase = static_cast<uGUIBase*>(t0)) != nullptr) {
+                sUnit::getInstance()->addBottom(LINE_18, static_cast<cUnit*>(t0), sUnitExt::GPT_UI_SUB);
+                static_cast<uGUIGPShop*>(mpWaitPopBase)->setStartType(uGUIGPShop::SHOPMENU_CHARGE);
                 mpWaitPopBase->mEndType = 0;
             }
+            setFlowId(5u);
+        } else {
+            setFlowId(5u);
         }
+    } else {
         setFlowId(5u);
     }
 }

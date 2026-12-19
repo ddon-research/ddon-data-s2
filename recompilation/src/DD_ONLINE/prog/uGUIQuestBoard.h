@@ -215,6 +215,10 @@ inline void* uGUIQuestBoard::cListInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGUIQuestBoard::cListInfo::cListInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->mpData = nullptr;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
@@ -237,6 +241,10 @@ inline void uGUIQuestBoard::adjustTab() {
     } else {
         this->::uGUIQuestBoardBase::mMain.mTab.::uGUIBase::cReferenceUITab::setFocus(0u, true, true);
     }
+}
+
+inline void* uGUIQuestBoard::cListInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIQuestBoard::cListInfo::DTI)->memAlloc(sz, align, ::uGUIQuestBoard::cListInfo::DTI.::MtDTI::getID());
 }
 
 inline void uGUIQuestBoard::cListInfo::operator delete(void* p_addr) {

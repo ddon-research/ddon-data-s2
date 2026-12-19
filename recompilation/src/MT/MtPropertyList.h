@@ -148,3 +148,11 @@ inline void MtPropertyList::add(const MtProperty& prop) {
 inline void MtPropertyList::operator<<(const MtProperty& prop) {
     add(prop);
 }
+
+// Included after the classes: the generic bodies below need these complete.
+#include "MtAllocator.h"
+#include "MtMemoryAllocator.h"
+
+inline void* MtPropertyList::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::MtPropertyList::DTI)->memAlloc(sz, align, ::MtPropertyList::DTI.::MtDTI::mID);
+}

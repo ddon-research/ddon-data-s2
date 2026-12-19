@@ -18,7 +18,6 @@
 #include "cGUIUtility.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
-#include "nDDOUtility.h"
 #include "nQuest.h"
 #include "rArchiveListArray.h"
 #include "../../XFramework/rGUI.h"
@@ -146,9 +145,40 @@ bool uGUIMissionResult::loadResource() {
     return loadGMDarc(getArcTag(0u), "RES_ID_MISSIONRESULT_RES_GMD", 0u);
 }
 
-__attribute__((weak)) void uGUIMissionResult::setup() {
-    DDON_STUB("uGUIMissionResult::setup")
-    /* stub */
+void uGUIMissionResult::setup() {
+    // Approximate from the ELF
+    this->uGUIBase::setup();
+    if (!mIsEndLoadResource) {
+        return;
+    }
+    setPriority(static_cast<sGUIExt*>(sGUI::getInstance())->issuePriority(11u), true);
+    setPlay(true);
+    unsigned int t0 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16);
+    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 16) = t0 & 0xFFFFBFFFu;
+    if ((t0 & 18439u) == 18434) {
+        callbackChangeVisibleTrueToFalse();
+        setupResultData();
+        initResultWindow();
+        initResultController();
+        uGUIPopDetail01* t1 = new (16u) uGUIPopDetail01(static_cast<uGUIBase*>(this), false);
+        mpGUIPopDetail = t1;
+        t1->mIsDraw = false;
+        *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t1) + 5320) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t1) + 5320)) | 1;
+        sUnit* t2 = sUnit::getInstance();
+        t2->addBottom(static_cast<MOVE_LINE>(t2->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUIPopDetail), getUnitGroup());
+    } else {
+        setupResultData();
+        initResultWindow();
+        initResultController();
+        uGUIPopDetail01* t1 = new (16u) uGUIPopDetail01(static_cast<uGUIBase*>(this), false);
+        mpGUIPopDetail = t1;
+        t1->mIsDraw = false;
+        *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t1) + 5320) = (*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t1) + 5320)) | 1;
+        sUnit* t2 = sUnit::getInstance();
+        t2->addBottom(static_cast<MOVE_LINE>(t2->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUIPopDetail), getUnitGroup());
+    }
+    mpGUIPopDetail->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIMissionResult::updateInit);
 }
 
 void uGUIMissionResult::kill() {
@@ -452,9 +482,33 @@ u32 uGUIMissionResult::evHLItemMove(cControl::Message* msg) {
     }
 }
 
-__attribute__((weak)) u32 uGUIMissionResult::evHLItemMoveMouse(cControl::Message* msg) {
-    DDON_STUB("uGUIMissionResult::evHLItemMoveMouse")
-    return {};
+u32 uGUIMissionResult::evHLItemMoveMouse(cControl::Message* msg) {
+    // Approximate from the ELF
+    if (mNowTab == 0) {
+        if (mpVLCmnCtrl != nullptr) {
+            if (msg != nullptr) {
+                if (msg->reason == nGUIExt::MOUSE_LCLICK) {
+                    if (static_cast<unsigned int>(msg->click_vol) <= 2) {
+                        mpVLCmnCtrl->setCurrentPos(msg->click_vol, false);
+                        setInputEvent(66u);
+                        return 1;
+                    } else {
+                        return 0;
+                    }
+                } else {
+                    setInputEvent(69u);
+                    return 1;
+                }
+            } else {
+                setInputEvent(69u);
+                return 1;
+            }
+        } else {
+            return 0;
+        }
+    } else {
+        return 0;
+    }
 }
 
 u32 uGUIMissionResult::evFinishCtrlExit(cControl::Message* msg) {
@@ -739,9 +793,8 @@ inline uGUIMissionResult::cResultScrollInfo::MyDTI::MyDTI(MT_CTSTR class_name, M
 
 uGUIMissionResult::cResultScrollInfo::MyDTI uGUIMissionResult::cResultScrollInfo::DTI("uGUIMissionResult::cResultScrollInfo", &::uGUIBase::cScrollListInfoBase::DTI, 56ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIMissionResult::cResultScrollInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUIMissionResult::cResultScrollInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIMissionResult::cResultScrollInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIMissionResult::cResultScrollInfo;
 }
 
 template MtTypedArray<uGUIMissionResult::cChargeEffectInfo>::~MtTypedArray();

@@ -636,9 +636,77 @@ void uGUIBazaar::createPriceSetConfirm() {
     }
 }
 
-__attribute__((weak)) void uGUIBazaar::createBuyConfirm() {
-    DDON_STUB("uGUIBazaar::createBuyConfirm")
-    /* stub */
+void uGUIBazaar::createBuyConfirm() {
+    // Approximate from the ELF
+    s32 listNum = sBazaarManager::getInstance()->mItemInfoCtrl.mItemInfo.mLength;
+    s32 selectNo = sBazaarManager::getInstance()->mItemInfoCtrl.getSelectNo();
+    if (listNum > 0) {
+        if (selectNo < listNum) {
+            MtObject* t0 = sBazaarManager::getInstance()->mItemInfoCtrl.mItemInfo.mpArray[static_cast<unsigned int>(selectNo)];
+            if (t0 != nullptr) {
+                if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 16)) != 0) {
+                    uGUISystemMsg* t1 = new (16u) uGUISystemMsg(0u, 0u, false);
+                    if ((mpGUISystemMsg = t1) != nullptr) {
+                        rItemList::rItemParam* prItemParam = static_cast<sBazaarManager::cBazaarItemInfoData*>(t0)->getItemParam();
+                        if (prItemParam != nullptr) {
+                            t1->setMsgAnalyzerWork(0u, static_cast<s32>(prItemParam->getItemId()));
+                            mpGUISystemMsg->setMsgAnalyzerWork(1u, *reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(t0) + 34));
+                            mpGUISystemMsg->setMsgAnalyzerWork(2u, static_cast<s32>((*reinterpret_cast<unsigned short*>(reinterpret_cast<char*>(t0) + 34)) * (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 36))));
+                            MT_CTSTR pStr = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 47u);
+                            MT_CTSTR pYes = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 1u);
+                            MT_CTSTR pNo = static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 2u);
+                            uGUISystemMsg* pGUI = mpGUISystemMsg;
+                            pGUI->setText(pStr, -1);
+                            if (pYes != nullptr) {
+                                pGUI->addChoiceInfo(pYes, 0u, nHuman::JOB_ID_NONE, -1, true);
+                                if (pNo != nullptr) {
+                                    pGUI->addChoiceInfo(pNo, 0u, nHuman::JOB_ID_NONE, -1, true);
+                                    mpGUISystemMsg->mMode = 2;
+                                    mpGUISystemMsg->setDefaultChoicePos(0, -1);
+                                    mpGUISystemMsg->setCancelChoicePos(1, -1);
+                                    mpGUISystemMsg->mMsgAnalyzeAutoClear = false;
+                                    f32 t2 = static_cast<cGUIInstNull*>(mpInstSystemMsg)->mPosition.y;
+                                    f32 t3 = static_cast<cGUIInstNull*>(mpInstSystemMsg)->mPosition.z;
+                                    mpGUISystemMsg->mPos.x = static_cast<cGUIInstNull*>(mpInstSystemMsg)->mPosition.x;
+                                    mpGUISystemMsg->mPos.y = t2;
+                                    mpGUISystemMsg->mPos.z = t3;
+                                    mpGUISystemMsg->mPos.pad_ = 0.0f;
+                                    sUnit* t4 = sUnit::getInstance();
+                                    t4->addBottom(static_cast<MOVE_LINE>(t4->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+                                } else {
+                                    mpGUISystemMsg->mMode = 2;
+                                    mpGUISystemMsg->setDefaultChoicePos(0, -1);
+                                    mpGUISystemMsg->setCancelChoicePos(1, -1);
+                                    mpGUISystemMsg->mMsgAnalyzeAutoClear = false;
+                                    f32 t2 = static_cast<cGUIInstNull*>(mpInstSystemMsg)->mPosition.y;
+                                    f32 t3 = static_cast<cGUIInstNull*>(mpInstSystemMsg)->mPosition.z;
+                                    mpGUISystemMsg->mPos.x = static_cast<cGUIInstNull*>(mpInstSystemMsg)->mPosition.x;
+                                    mpGUISystemMsg->mPos.y = t2;
+                                    mpGUISystemMsg->mPos.z = t3;
+                                    mpGUISystemMsg->mPos.pad_ = 0.0f;
+                                    sUnit* t4 = sUnit::getInstance();
+                                    t4->addBottom(static_cast<MOVE_LINE>(t4->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+                                }
+                            } else {
+                                mpGUISystemMsg->mMode = 2;
+                                mpGUISystemMsg->setDefaultChoicePos(0, -1);
+                                mpGUISystemMsg->setCancelChoicePos(1, -1);
+                                mpGUISystemMsg->mMsgAnalyzeAutoClear = false;
+                                f32 t2 = static_cast<cGUIInstNull*>(mpInstSystemMsg)->mPosition.y;
+                                f32 t3 = static_cast<cGUIInstNull*>(mpInstSystemMsg)->mPosition.z;
+                                mpGUISystemMsg->mPos.x = static_cast<cGUIInstNull*>(mpInstSystemMsg)->mPosition.x;
+                                mpGUISystemMsg->mPos.y = t2;
+                                mpGUISystemMsg->mPos.z = t3;
+                                mpGUISystemMsg->mPos.pad_ = 0.0f;
+                                sUnit* t4 = sUnit::getInstance();
+                                t4->addBottom(static_cast<MOVE_LINE>(t4->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void uGUIBazaar::createExhibitCancelConfirm() {

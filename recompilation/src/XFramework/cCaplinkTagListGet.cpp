@@ -59,9 +59,30 @@ void* nCaplink::TagListGetReqCtx::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nCaplink::TagListGetReqCtx::DTI)->memAlloc(sz, align, ::nCaplink::TagListGetReqCtx::DTI.mID);
 }
 
-nCaplink::TagListGetReqCtx::TagListGetReqCtx(MT_CTSTR from_datetime) {
-    DDON_STUB("nCaplink::TagListGetReqCtx::TagListGetReqCtx")
-    /* stub */
+nCaplink::TagListGetReqCtx::TagListGetReqCtx(MT_CTSTR from_datetime) : nCaplink::HttpRequestContext(27) {
+    // Approximate from the ELF
+    mFromDatetime.value = nullptr;
+    if (from_datetime != "") {
+        if (from_datetime != nullptr) {
+            size_t t0 = ::strlen(from_datetime);
+            if (static_cast<unsigned int>(t0) != 0) {
+                void* t1 = (::MtString::mpAllocator)->memAlloc(static_cast<size_t>(static_cast<unsigned int>(t0)) + 12, 16u);
+                mFromDatetime.value = static_cast<MtString::STRING*>(t1);
+                mFromDatetime.value->ref = 1;
+                mFromDatetime.value->length = static_cast<unsigned int>(t0);
+                ::strcpy(reinterpret_cast<char*>(mFromDatetime.value->str), from_datetime);
+                mTagInfoTbl.mAutoDelete = true;
+            } else {
+                mFromDatetime.value = nullptr;
+                mTagInfoTbl.mAutoDelete = true;
+            }
+        } else {
+            mFromDatetime.value = nullptr;
+            mTagInfoTbl.mAutoDelete = true;
+        }
+    } else {
+        mTagInfoTbl.mAutoDelete = true;
+    }
 }
 
 __attribute__((weak)) void nCaplink::TagListGetReqCtx::update() {

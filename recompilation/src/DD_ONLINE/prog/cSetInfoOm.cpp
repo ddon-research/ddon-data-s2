@@ -1796,7 +1796,8 @@ inline cSetInfoOmDoor::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 
 cSetInfoOmDoor::MyDTI cSetInfoOmDoor::DTI("cSetInfoOmDoor", &::cSetInfoOm::DTI, 160ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cSetInfoOmDoor::MyDTI::newInstance() const {
+MtObject* cSetInfoOmDoor::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cSetInfoOmDoor;
 }
 
@@ -2830,9 +2831,9 @@ inline cSetInfoOmNav::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 
 cSetInfoOmNav::MyDTI cSetInfoOmNav::DTI("cSetInfoOmNav", &::cSetInfoOm::DTI, 128ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cSetInfoOmNav::MyDTI::newInstance() const {
-    DDON_STUB("cSetInfoOmNav::MyDTI::newInstance")
-    return nullptr;
+MtObject* cSetInfoOmNav::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) cSetInfoOmNav;
 }
 
 const MtDTI& cSetInfoOmOldDoor::getDTI() const {
@@ -3904,7 +3905,8 @@ inline cSetInfoOmWarp::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 
 cSetInfoOmWarp::MyDTI cSetInfoOmWarp::DTI("cSetInfoOmWarp", &::cSetInfoOm::DTI, 184ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cSetInfoOmWarp::MyDTI::newInstance() const {
+MtObject* cSetInfoOmWarp::MyDTI::newInstance() const {
+    // Approximate from the ELF
     return new (16u) cSetInfoOmWarp;
 }
 

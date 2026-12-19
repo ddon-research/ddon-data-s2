@@ -291,26 +291,9 @@ __attribute__((weak)) void cHumanActEmotionBase::move() {
     /* stub */
 }
 
-void cHumanActEmotionBase::final() {
-    // Approximate from the ELF
-    this->cAction::final();
-    uHuman* t0 = mpHuman;
-    if (t0 != nullptr) {
-        f32 t1 = t0->getComAdjustParam(1u);
-        t0->setDefaultRotateSpeed(0.017453294f * t1);
-        mpHuman->mIsBeforeAttackHit = false;
-        mpHuman->mIsBeforeGuarded = false;
-        mpHuman->mIsRecevedDamage = false;
-        mpHuman->mCanNextCustmSkillLevel = false;
-        if (mpHuman != nullptr) {
-            mpHuman->mActionWorkFlag = false;
-            mpHuman->setFingerMotion();
-        } else {
-            static_cast<uHuman*>(nullptr)->uHuman::setFingerMotion();
-        }
-    } else {
-        static_cast<uHuman*>(nullptr)->uHuman::setFingerMotion();
-    }
+__attribute__((weak)) void cHumanActEmotionBase::final() {
+    DDON_STUB("cHumanActEmotionBase::final")
+    /* stub */
 }
 
 void cHumanActEmotionBase::setEmotionFingerMot() {
@@ -402,26 +385,9 @@ void cHumanActEmotionLoop::move() {
     mpHuman->calcSetSitEmoHandPos();
 }
 
-void cHumanActEmotionLoop::final() {
-    // Approximate from the ELF
-    this->cAction::final();
-    uHuman* t0 = mpHuman;
-    if (t0 != nullptr) {
-        f32 t1 = t0->getComAdjustParam(1u);
-        t0->setDefaultRotateSpeed(0.017453294f * t1);
-        mpHuman->mIsBeforeAttackHit = false;
-        mpHuman->mIsBeforeGuarded = false;
-        mpHuman->mIsRecevedDamage = false;
-        mpHuman->mCanNextCustmSkillLevel = false;
-        if (mpHuman != nullptr) {
-            mpHuman->mActionWorkFlag = false;
-            mpHuman->setFingerMotion();
-        } else {
-            static_cast<uHuman*>(nullptr)->uHuman::setFingerMotion();
-        }
-    } else {
-        static_cast<uHuman*>(nullptr)->uHuman::setFingerMotion();
-    }
+__attribute__((weak)) void cHumanActEmotionLoop::final() {
+    DDON_STUB("cHumanActEmotionLoop::final")
+    /* stub */
 }
 
 inline cHumanActEmotionLoop::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -581,43 +547,9 @@ __attribute__((weak)) void cHumanActEmotionRabbitJump::move() {
     /* stub */
 }
 
-void cHumanActEmotionRabbitJump::final() {
-    // Approximate from the ELF
-    if (mpModel->getChargeCtrlPtr()->mMaxChargeLevel == mpModel->getChargeCtrlPtr()->mNowChargeLevel) {
-        if (!mIsCalledSe) {
-            mIsCalledSe = true;
-            uHuman* t0 = mpHuman;
-            if (t0->isMaster()) {
-                if ((t0->uDDOModel::mUnitId & 8u) != 0) {
-                    sSound* t1 = sSound::getInstance();
-                    rSoundRequest* t2 = mpHuman->mpMotionSe->getRequest(0u);
-                    static_cast<sSoundExt*>(t1)->requestSeEx(t2, 290u, static_cast<MtObject*>(mpHuman), static_cast<const uCoord*>(mpHuman), -1);
-                }
-            }
-        }
-    }
-    if (mpModel->getChargeCtrlPtr() != nullptr) {
-        mpModel->getChargeCtrlPtr()->endCharge();
-    }
-    mpHuman->recoverCommandTblList();
-    this->cAction::final();
-    uHuman* t3 = mpHuman;
-    if (t3 != nullptr) {
-        f32 t4 = t3->getComAdjustParam(1u);
-        t3->setDefaultRotateSpeed(0.017453294f * t4);
-        mpHuman->mIsBeforeAttackHit = false;
-        mpHuman->mIsBeforeGuarded = false;
-        mpHuman->mIsRecevedDamage = false;
-        mpHuman->mCanNextCustmSkillLevel = false;
-        if (mpHuman != nullptr) {
-            mpHuman->mActionWorkFlag = false;
-            mpHuman->setFingerMotion();
-        } else {
-            static_cast<uHuman*>(nullptr)->uHuman::setFingerMotion();
-        }
-    } else {
-        static_cast<uHuman*>(nullptr)->uHuman::setFingerMotion();
-    }
+__attribute__((weak)) void cHumanActEmotionRabbitJump::final() {
+    DDON_STUB("cHumanActEmotionRabbitJump::final")
+    /* stub */
 }
 
 inline cHumanActEmotionRabbitJump::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

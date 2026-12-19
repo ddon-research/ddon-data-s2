@@ -59,9 +59,11 @@ void* nCaplink::ContentListGetReqCtx::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nCaplink::ContentListGetReqCtx::DTI)->memAlloc(sz, align, ::nCaplink::ContentListGetReqCtx::DTI.mID);
 }
 
-nCaplink::ContentListGetReqCtx::ContentListGetReqCtx(s32 offset, s32 count) {
-    DDON_STUB("nCaplink::ContentListGetReqCtx::ContentListGetReqCtx")
-    /* stub */
+nCaplink::ContentListGetReqCtx::ContentListGetReqCtx(s32 offset, s32 count) : nCaplink::HttpRequestContext(32) {
+    // Approximate from the ELF
+    mOffset = offset;
+    mCount = count;
+    mContentInfoTbl.mAutoDelete = true;
 }
 
 __attribute__((weak)) void nCaplink::ContentListGetReqCtx::update() {

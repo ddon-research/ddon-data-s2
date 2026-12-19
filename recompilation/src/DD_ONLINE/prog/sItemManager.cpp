@@ -2224,8 +2224,12 @@ void* sItemManager::cEquipList::operator new(size_t sz, u32 align) {
 }
 
 sItemManager::cEquipList::cEquipList() {
-    DDON_STUB("sItemManager::cEquipList::cEquipList")
-    /* stub */
+    // Approximate from the ELF
+    mPawnId = 0;
+    mStorageType = 1;
+    mEquipList.mAutoDelete = true;
+    mServerEquipList.mAutoDelete = true;
+    mpPacket = nullptr;
 }
 
 __attribute__((noinline)) sItemManager::cEquipList::~cEquipList() {
@@ -2291,9 +2295,9 @@ inline sItemManager::cEquipList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, si
 
 sItemManager::cEquipList::MyDTI sItemManager::cEquipList::DTI("sItemManager::cEquipList", &::MtObject::DTI, 88ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sItemManager::cEquipList::MyDTI::newInstance() const {
-    DDON_STUB("sItemManager::cEquipList::MyDTI::newInstance")
-    return nullptr;
+MtObject* sItemManager::cEquipList::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) sItemManager::cEquipList;
 }
 
 const MtDTI& sItemManager::cEquipList::cEquipData::getDTI() const {

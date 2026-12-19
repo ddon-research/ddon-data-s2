@@ -488,10 +488,7 @@ inline void AHShapeCone::operator delete(void* p_addr) {
 }
 
 inline AHShapeCone::AHShapeCone() {
-    this->mCenterPos.x = ::MtVector3::Zero.x;
-    this->mCenterPos.y = ::MtVector3::Zero.y;
-    this->mCenterPos.z = ::MtVector3::Zero.z;
-    this->mCenterPos.pad_ = 0.0f;
+    this->mCenterPos = ::MtVector3::Zero;
     this->mHeight = 300.0f;
     this->mTopRadius = 250.0f;
     this->mBottomRadius = 100.0f;
@@ -506,10 +503,7 @@ inline void AHShapeCylinder::operator delete(void* p_addr) {
 }
 
 inline AHShapeCylinder::AHShapeCylinder() {
-    this->mCenterPos.x = ::MtVector3::Zero.x;
-    this->mCenterPos.y = ::MtVector3::Zero.y;
-    this->mCenterPos.z = ::MtVector3::Zero.z;
-    this->mCenterPos.pad_ = 0.0f;
+    this->mCenterPos = ::MtVector3::Zero;
     this->mHeight = 300.0f;
     this->mRadius = 200.0f;
 }
@@ -535,10 +529,7 @@ inline void AHShapeSphere::operator delete(void* p_addr) {
 }
 
 inline AHShapeSphere::AHShapeSphere() {
-    this->mCenterPos.x = ::MtVector3::Zero.x;
-    this->mCenterPos.y = ::MtVector3::Zero.y;
-    this->mCenterPos.z = ::MtVector3::Zero.z;
-    this->mCenterPos.pad_ = 0.0f;
+    this->mCenterPos = ::MtVector3::Zero;
     this->mRadius = 100.0f;
 }
 

@@ -660,8 +660,23 @@ inline void* uGUIArisenCard::cScrollSkillList::operator new(size_t sz, void* p_a
     return p_addr;
 }
 
+inline uGUIArisenCard::cScrollSkillList::cScrollSkillList() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->mIsCustomSkill = false;
+    this->mIconNo = 0;
+    this->mLv = 0;
+    this->mJobId = 0;
+    this->mSkillNo = 0;
+}
+
 inline void* uGUIArisenCard::cScrollAbilityList::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline uGUIArisenCard::cScrollAbilityList::cScrollAbilityList() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->mCost = 0;
+    this->mIconNo = 0;
+    this->mSkillNo = 0;
+    this->mLv = 0;
 }
 
 inline void* uGUIArisenCard::cScrollHistoryInfoList::operator new(size_t sz, void* p_addr) {
@@ -720,8 +735,16 @@ inline void uGUIArisenCard::cScrollDispAbilityList::operator delete(void* p_addr
     ::MtMemoryAllocator::getAllocator(::uGUIArisenCard::cScrollDispAbilityList::DTI)->memFree(p_addr);
 }
 
+inline void* uGUIArisenCard::cScrollSkillList::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIArisenCard::cScrollSkillList::DTI)->memAlloc(sz, align, ::uGUIArisenCard::cScrollSkillList::DTI.::MtDTI::getID());
+}
+
 inline void uGUIArisenCard::cScrollSkillList::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIArisenCard::cScrollSkillList::DTI)->memFree(p_addr);
+}
+
+inline void* uGUIArisenCard::cScrollAbilityList::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIArisenCard::cScrollAbilityList::DTI)->memAlloc(sz, align, ::uGUIArisenCard::cScrollAbilityList::DTI.::MtDTI::getID());
 }
 
 inline void uGUIArisenCard::cScrollAbilityList::operator delete(void* p_addr) {

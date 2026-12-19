@@ -26,7 +26,9 @@ class uGUIClanScoutBase;
 class uGUIClanSearch;
 class uGUIClanSearchBase;
 class uGUIClanStatusBase;
+class uGUINewspaper;
 class uGUIPSStore;
+class uGUIPhoto;
 class uGUIRimStone;
 
 // Declarations
@@ -52,7 +54,9 @@ class cGUIControlMgr : public cUIObject
     friend class uGUIClanSearch;
     friend class uGUIClanSearchBase;
     friend class uGUIClanStatusBase;
+    friend class uGUINewspaper;
     friend class uGUIPSStore;
+    friend class uGUIPhoto;
     friend class uGUIRimStone;
 public:
     enum CONTROL_TYPE

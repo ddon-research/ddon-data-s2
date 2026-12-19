@@ -31,8 +31,23 @@ class rGUI;
 class rSoundRequest;
 class sGUIExt;
 class sScenario;
+class uGUIAreaMaster;
 class uGUIBazaar;
+class uGUIBoxGachaInfo;
+class uGUICaplinkFriendList;
+class uGUICaplinkMenuBase;
+class uGUICaplinkProfileEdit;
+class uGUICaplinkTrophyReceive;
+class uGUIGameMenu;
 class uGUIItemBase01;
+class uGUINewspaper;
+class uGUIOption;
+class uGUIQuestBoard;
+class uGUIQuestDelivery;
+class uGUIQuestList;
+class uGUIRetry;
+class uGUIRimWarp;
+class uGUISkill;
 
 // Declarations
 class uGUISystemMsg;
@@ -51,8 +66,23 @@ class uGUISystemMsg : public uGUIBase
     friend class cGUIUtility;
     friend class sGUIExt;
     friend class sScenario;
+    friend class uGUIAreaMaster;
     friend class uGUIBazaar;
+    friend class uGUIBoxGachaInfo;
+    friend class uGUICaplinkFriendList;
+    friend class uGUICaplinkMenuBase;
+    friend class uGUICaplinkProfileEdit;
+    friend class uGUICaplinkTrophyReceive;
+    friend class uGUIGameMenu;
     friend class uGUIItemBase01;
+    friend class uGUINewspaper;
+    friend class uGUIOption;
+    friend class uGUIQuestBoard;
+    friend class uGUIQuestDelivery;
+    friend class uGUIQuestList;
+    friend class uGUIRetry;
+    friend class uGUIRimWarp;
+    friend class uGUISkill;
 public:
     enum EXIT_FUNC_TYPE
     {

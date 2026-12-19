@@ -847,9 +847,16 @@ MtUI* uSoundSubMixer::CurrentSubMixer::CurrentFader::createUI(MtProperty& prop) 
     return this->rSoundSubMixer::Fader::createUI(prop);
 }
 
-__attribute__((weak)) f32 uSoundSubMixer::CurrentSubMixer::CurrentFader::getVol() {
-    DDON_STUB("uSoundSubMixer::CurrentSubMixer::CurrentFader::getVol")
-    return {};
+f32 uSoundSubMixer::CurrentSubMixer::CurrentFader::getVol() {
+    // Approximate from the ELF
+    if (mpSoundSubMixer != nullptr) {
+        if (mSubMixerIndex < mpSoundSubMixer->mCurrentSubMixerNum) {
+            if (static_cast<unsigned int>(mFaderIndex) < static_cast<unsigned int>(mpSoundSubMixer->mFaderNum)) {
+                return *static_cast<rSoundSubMixer*>(mpSoundSubMixer->mCalcFaderSubMixers.getBuffer()[static_cast<unsigned long>(mFaderIndex) >> 5])->mpaVol[static_cast<unsigned char>(mSubMixerIndex + (mFaderIndex * 8))];
+            }
+        }
+    }
+    return rSoundSubMixer::Fader::DEFAULT_VOL;
 }
 
 void uSoundSubMixer::CurrentSubMixer::CurrentFader::setVol(f32 vol) {

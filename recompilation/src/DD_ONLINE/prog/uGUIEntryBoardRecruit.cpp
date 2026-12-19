@@ -445,14 +445,28 @@ u32 uGUIEntryBoardRecruit::evCtrlStart(cControl::Message* msg) {
     return 1;
 }
 
-__attribute__((weak)) u32 uGUIEntryBoardRecruit::evCtrlNumBoxMoveL(cControl::Message* msg) {
-    DDON_STUB("uGUIEntryBoardRecruit::evCtrlNumBoxMoveL")
-    return {};
+u32 uGUIEntryBoardRecruit::evCtrlNumBoxMoveL(cControl::Message* msg) {
+    // Approximate from the ELF
+    if (mpVCtrl != nullptr) {
+        if (static_cast<unsigned int>(mpVCtrl->getCurrentPos()) <= 5) {
+            if (((44ul >> static_cast<unsigned long>(mpVCtrl->getCurrentPos() & 31)) & 1ul) != 0) {
+                setInputEvent(70u);
+            }
+        }
+    }
+    return 1;
 }
 
-__attribute__((weak)) u32 uGUIEntryBoardRecruit::evCtrlNumBoxMoveR(cControl::Message* msg) {
-    DDON_STUB("uGUIEntryBoardRecruit::evCtrlNumBoxMoveR")
-    return {};
+u32 uGUIEntryBoardRecruit::evCtrlNumBoxMoveR(cControl::Message* msg) {
+    // Approximate from the ELF
+    if (mpVCtrl != nullptr) {
+        if (static_cast<unsigned int>(mpVCtrl->getCurrentPos()) <= 5) {
+            if (((44ul >> static_cast<unsigned long>(mpVCtrl->getCurrentPos() & 31)) & 1ul) != 0) {
+                setInputEvent(71u);
+            }
+        }
+    }
+    return 1;
 }
 
 inline uGUIEntryBoardRecruit::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

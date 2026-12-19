@@ -116,9 +116,66 @@ bool uCharacterSelect::moveLoadArc() {
     return t0;
 }
 
-__attribute__((weak)) void uCharacterSelect::moveLoadUnit() {
-    DDON_STUB("uCharacterSelect::moveLoadUnit")
-    /* stub */
+void uCharacterSelect::moveLoadUnit() {
+    // Approximate from the ELF
+    if (mProc != 2) {
+        if (mProc == 1) {
+            if (mpModel != nullptr) {
+                mpModel->setDisp(false);
+                mpModel->updateBody(true);
+                sArchiveManager* t0 = sArchiveManager::getInstance();
+                ARC_TAGID t1 = rArchiveListArray::convTagId("character_edit_select");
+                cResource* pRes = t0->createRes(t1, rArchiveListArray::convSearchId("RES_ID_CHARACTER_EDIT_LMT"), 1u, false);
+                if (pRes != nullptr) {
+                    mpModel->setMotionList(static_cast<rMotionList*>(pRes), 0u);
+                    pRes->release();
+                }
+                setAction(static_cast<u32>(!isMale() * 5), true);
+                this->uCharacterEditBase::moveLoadUnit();
+            } else {
+                setAction(static_cast<u32>(!isMale() * 5), true);
+                this->uCharacterEditBase::moveLoadUnit();
+            }
+        } else {
+            if (mProc == 0) {
+                if (mpGUI != nullptr) {
+                    mpGUI->kill();
+                    mpGUI = nullptr;
+                    uGUICharacterSelect* t2 = new (16u) uGUICharacterSelect;
+                    mpGUI = t2;
+                    sUnit::getInstance()->addBottom(LINE_18, static_cast<cUnit*>(t2), sUnitExt::GPT_UI_SUB);
+                    uGUICharacterSelect* t3 = mpGUI;
+                    if (t3 != nullptr) {
+                        t3->mppCharacterData = mppCharData;
+                        t3->mpCharacterDataNum = mpCharaNum;
+                        t3->mIsWakeup = true;
+                        t3->wakeup();
+                    }
+                    this->uCharacterEditBase::moveLoadUnit();
+                } else {
+                    uGUICharacterSelect* t2 = new (16u) uGUICharacterSelect;
+                    mpGUI = t2;
+                    sUnit::getInstance()->addBottom(LINE_18, static_cast<cUnit*>(t2), sUnitExt::GPT_UI_SUB);
+                    uGUICharacterSelect* t3 = mpGUI;
+                    if (t3 != nullptr) {
+                        t3->mppCharacterData = mppCharData;
+                        t3->mpCharacterDataNum = mpCharaNum;
+                        t3->mIsWakeup = true;
+                        t3->wakeup();
+                    }
+                    this->uCharacterEditBase::moveLoadUnit();
+                }
+            } else {
+                this->uCharacterEditBase::moveLoadUnit();
+            }
+        }
+    } else {
+        if (mpCamera != nullptr) {
+            mpCamera->mCameraRiviseSpeed = 0.25f;
+        }
+        sGame::getInstance()->fadeIn(30.0f, 0u);
+        this->uCharacterEditBase::moveLoadUnit();
+    }
 }
 
 __attribute__((weak)) void uCharacterSelect::moveMain() {

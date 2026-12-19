@@ -22,6 +22,7 @@ class sItemManager;
 class uGUIBase;
 class uGUIItemBase01;
 class uGUIPopDetail01;
+class uGUIUseItemBase;
 class uUIMockUp;
 
 // Declarations
@@ -41,6 +42,8 @@ using u8 = unsigned char;
 
 class cCraftParam : public MtObject
 {
+    friend class cGUIUtility;
+    friend class cItemParam;
     friend class uGUIBase;
 public:
     class MyDTI;
@@ -93,6 +96,7 @@ class cItemParam : public MtObject
     friend class uGUIBase;
     friend class uGUIItemBase01;
     friend class uGUIPopDetail01;
+    friend class uGUIUseItemBase;
     friend class uUIMockUp;
 public:
     enum

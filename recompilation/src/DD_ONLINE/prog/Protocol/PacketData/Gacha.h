@@ -237,6 +237,13 @@ inline void* CDataGachaInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline CDataGachaInfo::CDataGachaInfo() {
+    this->m_unId = 0;
+    this->m_ucWeightDispType = 0;
+    this->m_llEnd = 0;
+    this->m_llBegin = 0;
+}
+
 inline void* CDataGachaItemInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }

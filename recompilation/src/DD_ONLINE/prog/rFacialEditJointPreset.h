@@ -129,18 +129,9 @@ inline void cFacialEditJointPreset::operator delete(void* p_addr) {
 
 inline cFacialEditJointPreset::cFacialEditJointPreset() {
     this->mJntNo = 0;
-    this->mTrans.x = ::MtVector3::Zero.x;
-    this->mTrans.y = ::MtVector3::Zero.y;
-    this->mTrans.z = ::MtVector3::Zero.z;
-    this->mTrans.pad_ = 0.0f;
-    this->mRot.x = ::MtVector3::Zero.x;
-    this->mRot.y = ::MtVector3::Zero.y;
-    this->mRot.z = ::MtVector3::Zero.z;
-    this->mRot.pad_ = 0.0f;
-    this->mScale.x = ::MtVector3::One.x;
-    this->mScale.y = ::MtVector3::One.y;
-    this->mScale.z = ::MtVector3::One.z;
-    this->mScale.pad_ = 0.0f;
+    this->mTrans = ::MtVector3::Zero;
+    this->mRot = ::MtVector3::Zero;
+    this->mScale = ::MtVector3::One;
 }
 
 inline void* rFacialEditJointPreset::operator new(size_t sz, u32 align) {

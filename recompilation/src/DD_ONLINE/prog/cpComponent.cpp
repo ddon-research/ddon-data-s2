@@ -65,9 +65,9 @@ MT_CTSTR cpComponent::getName() {
     return mName.ptr();
 }
 
-__attribute__((weak)) void cpComponent::setName(const MtString& name) {
-    DDON_STUB("cpComponent::setName")
-    /* stub */
+void cpComponent::setName(const MtString& name) {
+    // Approximate from the ELF
+    mName = name;
 }
 
 void cpComponent::setOwner(MtObject* pOwner) {

@@ -1,9 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include "sInputText.h"
-#include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtPropertyList.h"
 #include "../../XFramework/cSystem.h"
@@ -17,9 +15,8 @@ const MtDTI& sInputText::getDTI() const {
     return sInputText::DTI;
 }
 
-sInputText::sInputText() {
-    DDON_STUB("sInputText::sInputText")
-    /* stub */
+sInputText::sInputText() : mMode(static_cast<sInputText::MODE>(0)), mCharCountMax(1u), mKeyboardHook(static_cast<cInputTextKeyboardHook*>(nullptr)), mCaretReset(false), mIsPassword(false), mCaretTimer(0u), mDeltaTime(0u), mCaretBlinkTime(0u), mPrevTimer(0ul) {
+    // Approximate from the ELF
 }
 
 sInputText::~sInputText() {
@@ -97,8 +94,8 @@ sInputText::MyDTI sInputText::DTI("sInputText", &::cSystem::DTI, 65200ul, 0u, 0u
 
 sInputText* sInputText::mpInstance;
 
-__attribute__((weak)) MtObject* sInputText::MyDTI::newInstance() const {
-    DDON_STUB("sInputText::MyDTI::newInstance")
-    return nullptr;
+__attribute__((flatten)) MtObject* sInputText::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) sInputText;
 }
 

@@ -9904,6 +9904,15 @@ inline nUserSession::CPacket_C2S_ACHIEVEMENT_GET_RECEIVABLE_REWARD_LIST_REQ::CPa
 inline nUserSession::CPacket_C2S_ACHIEVEMENT_GET_REWARD_LIST_REQ::CPacket_C2S_ACHIEVEMENT_GET_REWARD_LIST_REQ() {
 }
 
+inline nUserSession::CPacket_C2S_ACTIVATE_JOB_ORDER_REQ::CPacket_C2S_ACTIVATE_JOB_ORDER_REQ() {
+    this->m_ucRewardLv = 0;
+    this->m_bIsReceived = false;
+    this->m_usError = 0;
+    this->m_ucJobID = 0;
+    this->m_ucRewardType = 0;
+    this->m_unRewardNo = 0;
+}
+
 inline nUserSession::CPacket_C2S_APPLY_FRIEND_REQ::CPacket_C2S_APPLY_FRIEND_REQ() {
 }
 
@@ -9950,6 +9959,15 @@ inline nUserSession::CPacket_C2S_BOX_GACHA_RESET_REQ::CPacket_C2S_BOX_GACHA_RESE
 }
 
 inline nUserSession::CPacket_C2S_BUY_AREA_QUEST_HINT_REQ::CPacket_C2S_BUY_AREA_QUEST_HINT_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_BUY_SHOP_GOODS_REQ::CPacket_C2S_BUY_SHOP_GOODS_REQ() {
+    this->m_usError = 0;
+    this->m_unGoodsIndex = 0;
+    this->m_unNum = 0;
+    this->m_ucStorageType = 0;
+    this->m_unPrice = 0;
+    this->m_bIsReceived = false;
 }
 
 inline nUserSession::CPacket_C2S_CANCEL_CRAFT_REQ::CPacket_C2S_CANCEL_CRAFT_REQ() {
@@ -10090,6 +10108,14 @@ inline nUserSession::CPacket_C2S_CLAN_SCOUT_ENTRY_SEARCH_REQ::CPacket_C2S_CLAN_S
 inline nUserSession::CPacket_C2S_CLAN_SETTING_UPDATE_REQ::CPacket_C2S_CLAN_SETTING_UPDATE_REQ() {
 }
 
+inline nUserSession::CPacket_C2S_CLAN_SET_MEMBER_RANK_REQ::CPacket_C2S_CLAN_SET_MEMBER_RANK_REQ() {
+    this->m_usError = 0;
+    this->m_bIsReceived = false;
+    this->m_unPermission = 0;
+    this->m_unCharacterID = 0;
+    this->m_unRank = 0;
+}
+
 inline nUserSession::CPacket_C2S_CLAN_SHOP_BUY_BUFF_ITEM_REQ::CPacket_C2S_CLAN_SHOP_BUY_BUFF_ITEM_REQ() {
 }
 
@@ -10115,6 +10141,14 @@ inline nUserSession::CPacket_C2S_COG_LOGIN_SKIP_FLAG_REQ::CPacket_C2S_COG_LOGIN_
 }
 
 inline nUserSession::CPacket_C2S_COMMUNITY_CHARACTER_STATUS_GET_REQ::CPacket_C2S_COMMUNITY_CHARACTER_STATUS_GET_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_CRAFT_SKILL_UP_REQ::CPacket_C2S_CRAFT_SKILL_UP_REQ() {
+    this->m_usError = 0;
+    this->m_bIsReceived = false;
+    this->m_unSkillLevel = 0;
+    this->m_unPawnID = 0;
+    this->m_unSkillType = 0;
 }
 
 inline nUserSession::CPacket_C2S_CYCLE_CONTENTS_PLAY_END_REQ::CPacket_C2S_CYCLE_CONTENTS_PLAY_END_REQ() {
@@ -10175,6 +10209,23 @@ inline nUserSession::CPacket_C2S_END_DISTRIBUTION_QUEST_CANCEL_REQ::CPacket_C2S_
 }
 
 inline nUserSession::CPacket_C2S_END_RETURN_PREPARE_NOTICE::CPacket_C2S_END_RETURN_PREPARE_NOTICE() {
+}
+
+inline nUserSession::CPacket_C2S_ENEMY_BREAK_REGION_NTC::CPacket_C2S_ENEMY_BREAK_REGION_NTC() {
+    this->m_usError = 0;
+    this->m_unSetId = 0;
+    this->m_unRegionNo = 0;
+    this->m_bIsReceived = false;
+}
+
+inline nUserSession::CPacket_C2S_ENEMY_GROUP_ENTRY_NOTICE::CPacket_C2S_ENEMY_GROUP_ENTRY_NOTICE() {
+    this->m_usError = 0;
+    this->m_bIsReceived = false;
+}
+
+inline nUserSession::CPacket_C2S_ENEMY_GROUP_LEAVE_NOTICE::CPacket_C2S_ENEMY_GROUP_LEAVE_NOTICE() {
+    this->m_usError = 0;
+    this->m_bIsReceived = false;
 }
 
 inline nUserSession::CPacket_C2S_ENTRY_BOARD_ITEM_EXTEND_TIMEOUT_REQ::CPacket_C2S_ENTRY_BOARD_ITEM_EXTEND_TIMEOUT_REQ() {
@@ -10288,6 +10339,14 @@ inline nUserSession::CPacket_C2S_GET_CRAFT_LOCKED_ELEMENT_LIST_REQ::CPacket_C2S_
 inline nUserSession::CPacket_C2S_GET_CRAFT_PRODUCT_INFO_REQ::CPacket_C2S_GET_CRAFT_PRODUCT_INFO_REQ() {
 }
 
+inline nUserSession::CPacket_C2S_GET_CRAFT_PRODUCT_REQ::CPacket_C2S_GET_CRAFT_PRODUCT_REQ() {
+    this->m_usError = 0;
+    this->m_ucDebugFlag = 0;
+    this->m_bIsReceived = false;
+    this->m_unCraftMainPawnID = 0;
+    this->m_unStorageType = 0;
+}
+
 inline nUserSession::CPacket_C2S_GET_CRAFT_PROGRESS_LIST_REQ::CPacket_C2S_GET_CRAFT_PROGRESS_LIST_REQ() {
 }
 
@@ -10328,6 +10387,12 @@ inline nUserSession::CPacket_C2S_GET_DISPEL_ITEM_LIST_REQ::CPacket_C2S_GET_DISPE
 }
 
 inline nUserSession::CPacket_C2S_GET_DISPEL_ITEM_SETTING_REQ::CPacket_C2S_GET_DISPEL_ITEM_SETTING_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_GET_DROP_ITEM_LIST_REQ::CPacket_C2S_GET_DROP_ITEM_LIST_REQ() {
+    this->m_usError = 0;
+    this->m_unId = 0;
+    this->m_bIsReceived = false;
 }
 
 inline nUserSession::CPacket_C2S_GET_END_CONTENTS_GROUP_REQ::CPacket_C2S_GET_END_CONTENTS_GROUP_REQ() {
@@ -10681,6 +10746,14 @@ inline nUserSession::CPacket_C2S_JOIN_PARTY_RENTED_PAWN_REQ::CPacket_C2S_JOIN_PA
 inline nUserSession::CPacket_C2S_LEARN_NORMAL_SKILL_REQ::CPacket_C2S_LEARN_NORMAL_SKILL_REQ() {
 }
 
+inline nUserSession::CPacket_C2S_LEARN_PAWN_NORMAL_SKILL_REQ::CPacket_C2S_LEARN_PAWN_NORMAL_SKILL_REQ() {
+    this->m_usError = 0;
+    this->m_unPawnID = 0;
+    this->m_ucJob = 0;
+    this->m_unSkillNo = 0;
+    this->m_bIsReceived = false;
+}
+
 inline nUserSession::CPacket_C2S_LIGHT_QUEST_GP_COMPLETE_REQ::CPacket_C2S_LIGHT_QUEST_GP_COMPLETE_REQ() {
 }
 
@@ -10891,6 +10964,22 @@ inline nUserSession::CPacket_C2S_QUICK_PARTY_REFUSE_NTC::CPacket_C2S_QUICK_PARTY
 inline nUserSession::CPacket_C2S_RANKING_BOARD_LIST_REQ::CPacket_C2S_RANKING_BOARD_LIST_REQ() {
 }
 
+inline nUserSession::CPacket_C2S_RANKING_DATA_RANK_BY_QUEST_SCHEDULE_ID_REQ::CPacket_C2S_RANKING_DATA_RANK_BY_QUEST_SCHEDULE_ID_REQ() {
+    this->m_usError = 0;
+    this->m_ucNum = 0;
+    this->m_bIsReceived = false;
+    this->m_unId = 0;
+    this->m_unRank = 0;
+}
+
+inline nUserSession::CPacket_C2S_RANKING_DATA_RANK_REQ::CPacket_C2S_RANKING_DATA_RANK_REQ() {
+    this->m_usError = 0;
+    this->m_ucNum = 0;
+    this->m_bIsReceived = false;
+    this->m_unId = 0;
+    this->m_unRank = 0;
+}
+
 inline nUserSession::CPacket_C2S_REGISTER_FAVORITE_FRIEND_REQ::CPacket_C2S_REGISTER_FAVORITE_FRIEND_REQ() {
 }
 
@@ -10930,6 +11019,15 @@ inline nUserSession::CPacket_C2S_REPORT_SITE_GET_ADDRESS_REQ::CPacket_C2S_REPORT
 inline nUserSession::CPacket_C2S_RESET_CRAFTPOINT_REQ::CPacket_C2S_RESET_CRAFTPOINT_REQ() {
 }
 
+inline nUserSession::CPacket_C2S_SERVER_UI_COMMAND_REQ::CPacket_C2S_SERVER_UI_COMMAND_REQ() {
+    this->m_usError = 0;
+    this->m_bIsReceived = false;
+    this->m_unArgNum1 = 0;
+    this->m_unArgNum2 = 0;
+    this->m_unId = 0;
+    this->m_unCommand = 0;
+}
+
 inline nUserSession::CPacket_C2S_SET_CHARACTER_BIN_SAVEDATA_REQ::CPacket_C2S_SET_CHARACTER_BIN_SAVEDATA_REQ() {
 }
 
@@ -10946,6 +11044,14 @@ inline nUserSession::CPacket_C2S_SET_OFF_ABILITY_REQ::CPacket_C2S_SET_OFF_ABILIT
 }
 
 inline nUserSession::CPacket_C2S_SET_OFF_PAWN_ABILITY_REQ::CPacket_C2S_SET_OFF_PAWN_ABILITY_REQ() {
+}
+
+inline nUserSession::CPacket_C2S_SET_OFF_PAWN_SKILL_REQ::CPacket_C2S_SET_OFF_PAWN_SKILL_REQ() {
+    this->m_usError = 0;
+    this->m_bIsReceived = false;
+    this->m_ucJob = 0;
+    this->m_ucSlotNo = 0;
+    this->m_unPawnID = 0;
 }
 
 inline nUserSession::CPacket_C2S_SET_OFF_SKILL_REQ::CPacket_C2S_SET_OFF_SKILL_REQ() {
@@ -11027,6 +11133,14 @@ inline nUserSession::CPacket_C2S_USER_LIST_MAX_NUM_REQ::CPacket_C2S_USER_LIST_MA
 }
 
 inline nUserSession::CPacket_C2S_WARP_END_NTC::CPacket_C2S_WARP_END_NTC() {
+}
+
+inline nUserSession::CPacket_C2S_WARP_REQ::CPacket_C2S_WARP_REQ() {
+    this->m_usError = 0;
+    this->m_bIsReceived = false;
+    this->m_unPrice = 0;
+    this->m_unCurrentPointID = 0;
+    this->m_unDestPointID = 0;
 }
 
 inline nUserSession::CPacket_C2S_WEATHER_FORECAST_GET_REQ::CPacket_C2S_WEATHER_FORECAST_GET_REQ() {

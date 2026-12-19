@@ -173,9 +173,71 @@ __attribute__((weak)) void cCycleQuestManagerBase::routineInterrupt() {
     /* stub */
 }
 
-__attribute__((weak)) void cCycleQuestManagerBase::routineResult() {
-    DDON_STUB("cCycleQuestManagerBase::routineResult")
-    /* stub */
+void cCycleQuestManagerBase::routineResult() {
+    // Approximate from the ELF
+    static_cast<sGUIExt*>(sGUI::getInstance())->killSingletonMenu();
+    switch (mR1) {
+        case 0:
+        {
+            initResult();
+            mR1 = 1;
+            break;
+        }
+        case 1:
+        {
+            if (moveWaitResult()) {
+                if (mpGUIResult != nullptr) {
+                    mpGUIResult->kill();
+                    mpGUIResult = nullptr;
+                    uGUIMissionResult* t0 = new (16u) uGUIMissionResult;
+                    if ((mpGUIResult = t0) != nullptr) {
+                        sUnit::getInstance()->addBottom(LINE_18, static_cast<cUnit*>(t0), sUnitExt::GPT_UI_SUB);
+                        mR1 = 2;
+                    } else {
+                        mR1 = 2;
+                    }
+                } else {
+                    uGUIMissionResult* t0 = new (16u) uGUIMissionResult;
+                    if ((mpGUIResult = t0) != nullptr) {
+                        sUnit::getInstance()->addBottom(LINE_18, static_cast<cUnit*>(t0), sUnitExt::GPT_UI_SUB);
+                        mR1 = 2;
+                    } else {
+                        mR1 = 2;
+                    }
+                }
+            }
+            break;
+        }
+        case 2:
+        {
+            if (drawResult()) {
+                mR1 = 3;
+            }
+            break;
+        }
+        case 3:
+        {
+            mR1 = 4;
+            break;
+        }
+        case 4:
+        {
+            mPlaySituationQuestId.mQuestId = nQuest::INVALID_QUEST_ID.mQuestId;
+            mPlayCycleContentsScheduleId.mScheduleId = nQuest::INVALID_SCHEDULE_ID.mScheduleId;
+            cArea* t1 = sArea::getInstance()->mpArea[2];
+            s32 t2 = getReturnStageNo();
+            static_cast<aStage*>(t1)->requestStageJump(t2, getReturnStartPosNo(), 0u, false);
+            sQuestManagerExt::getInstance()->requestRestoreBgm(false);
+            sEventManager::getInstance()->mIsContinuation = false;
+            mR0 = 10;
+            mR1 = 0;
+            break;
+        }
+        default:
+        {
+            break;
+        }
+    }
 }
 
 __attribute__((weak)) void cCycleQuestManagerBase::mainInit() {

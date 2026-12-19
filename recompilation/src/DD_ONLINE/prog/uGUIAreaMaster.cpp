@@ -604,31 +604,18 @@ __attribute__((weak)) void uGUIAreaMaster::updatePawnExpedition() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIAreaMaster::makeYesNoDialog() {
-    mpGUISystemMsg = new (16u) uGUISystemMsg(uGUISystemMsg::ERRTYPE_NONE, 0u, false);
-    constexpr u32 t2 = 0x1d64;
-    // workaround
-    *reinterpret_cast<u32*>(reinterpret_cast<u8*>(mpGUISystemMsg) + t2) = uGUISystemMsg::MODE_YON;
-    
-    mpGUISystemMsg->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(
-                                      static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 1u),
-                                  0u, static_cast<nHuman::JOB_ENUM>(255u), -1, true);
-    mpGUISystemMsg->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(
-                                      static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 2u),
-                                  0u, static_cast<nHuman::JOB_ENUM>(255u), -1, true);
-    mpGUISystemMsg->setDefaultChoicePos(uGUISystemMsg::INSTYON_NO, -1);
-    mpGUISystemMsg->setCancelChoicePos(uGUISystemMsg::INSTYON_NO, -1);
-    
-    sUnit* t3 = sUnit::getInstance();
-    t3->addBottom(static_cast<MOVE_LINE>(t3->getNextMoveLineId(getMoveLine())),
-                  mpGUISystemMsg, getUnitGroup());
-    
-    uGUISystemMsg* const t1 = mpGUISystemMsg;
-    constexpr u32 t5 = 0x69c;
-    constexpr u32 t6 = 0x6a0;
-    // workaround
-    *reinterpret_cast<u32*>(reinterpret_cast<u8*>(t1) + t5) =
-        getBasePointerPriority() - *reinterpret_cast<const u32*>(reinterpret_cast<const u8*>(this) + t6);
+void uGUIAreaMaster::makeYesNoDialog() {
+    uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
+    mpGUISystemMsg = t0;
+    t0->mMode = 2;
+    t0->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 1u), 0u, nHuman::JOB_ID_NONE, -1, true);
+    uGUISystemMsg* t1 = mpGUISystemMsg;
+    t1->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 2u), 0u, nHuman::JOB_ID_NONE, -1, true);
+    mpGUISystemMsg->setDefaultChoicePos(1, -1);
+    mpGUISystemMsg->setCancelChoicePos(1, -1);
+    sUnit* t2 = sUnit::getInstance();
+    t2->addBottom(static_cast<MOVE_LINE>(t2->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+    mpGUISystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
 }
 
 __attribute__((weak)) void uGUIAreaMaster::makeNotice(MT_CTSTR msg) {
@@ -771,7 +758,7 @@ __attribute__((weak)) void uGUIAreaMaster::hideListItem(uGUIBase::cScrollListIte
     /* stub */
 }
 
-void uGUIAreaMaster::setDrawMap(bool isDraw) {
+__attribute__((weak)) void uGUIAreaMaster::setDrawMap(bool isDraw) {
     // Approximate from the ELF
     if (mpGUIMap != nullptr) {
         mMap.mIsDrawMap = isDraw;
@@ -820,9 +807,69 @@ __attribute__((weak)) bool uGUIAreaMaster::setupQuestMap() {
     return {};
 }
 
-__attribute__((weak)) void uGUIAreaMaster::setupSpotMap() {
-    DDON_STUB("uGUIAreaMaster::setupSpotMap")
-    /* stub */
+void uGUIAreaMaster::setupSpotMap() {
+    // Approximate from the ELF
+    if (mList.mListCtrl.mListPos < mList.mListCtrl.mInfoArray.mLength) {
+        if (mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)] != nullptr) {
+            if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)]) + 32)) > 1) {
+                return;
+            } else {
+                if (mpSpotRes != nullptr) {
+                    unsigned int v0_11 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)]) + 72);
+                    u32 v0_12 = mpSpotRes->getDataNum();
+                    if (v0_12 != 0) {
+                        for (unsigned int i0_3 = 0;;) {
+                            cAreaMasterSpotData* t0 = mpSpotRes->getData(i0_3);
+                            if (t0 != nullptr) {
+                                if (t0->mSpotId == v0_11) {
+                                    if (!t0->mPosHide) {
+                                        static_cast<sGUIExt*>(sGUI::getInstance())->setMapMapType(1u, 0u);
+                                        s32 t1 = t0->mStageNoMap;
+                                        if (t1 > 0) {
+                                            if (!static_cast<sAreaExt*>(sArea::getInstance())->isField(t1)) {
+                                                if (static_cast<int>(sMarker::getInstance()->getDispFieldAreaNumFromStageNo(static_cast<u32>(t1))) > 1) {
+                                                    static_cast<sGUIExt*>(sGUI::getInstance())->setMapMapType(3u, static_cast<u32>(t1));
+                                                }
+                                            }
+                                        }
+                                        static_cast<sGUIExt*>(sGUI::getInstance())->mMap.mIsFollowPlPos = false;
+                                        static_cast<sGUIExt*>(sGUI::getInstance())->mMap.mIsPosFocus = true;
+                                        static_cast<sGUIExt*>(sGUI::getInstance())->mMap.mIsKeepPosFocus = true;
+                                        f32 t2 = t0->mPosY;
+                                        f32 t3 = t0->mPosZ;
+                                        static_cast<sGUIExt*>(sGUI::getInstance())->mMap.mPosFocus.x = t0->mPosX;
+                                        static_cast<sGUIExt*>(sGUI::getInstance())->mMap.mPosFocus.y = t2;
+                                        static_cast<sGUIExt*>(sGUI::getInstance())->mMap.mPosFocus.z = t3;
+                                        static_cast<sGUIExt*>(sGUI::getInstance())->mMap.mPosFocus.pad_ = 0.0f;
+                                        uGUIMapMini* t4 = mpGUIMap;
+                                        if (t4 != nullptr) {
+                                            t4->mFuncF = t4->mFuncF | 4u;
+                                            t4->mLandType = static_cast<s32>(sGame::getInstance()->getLandIdFromStage(t1));
+                                            mpGUIMap->changeLandType();
+                                        }
+                                        setDrawMap(true);
+                                        return;
+                                    } else {
+                                        break;
+                                    }
+                                }
+                            }
+                            if ((i0_3 + 1u) < v0_12) {
+                                i0_3 += 1u;
+                            } else {
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+        } else {
+            return;
+        }
+    } else {
+        return;
+    }
+    setDrawMap(false);
 }
 
 __attribute__((weak)) void uGUIAreaMaster::setupLargeMap() {
@@ -1323,9 +1370,55 @@ u32 uGUIAreaMaster::evCtrlClose(cControl::Message* msg) {
     return 0;
 }
 
-__attribute__((weak)) u32 uGUIAreaMaster::evCtrlCheck(cControl::Message* msg) {
-    DDON_STUB("uGUIAreaMaster::evCtrlCheck")
-    return {};
+u32 uGUIAreaMaster::evCtrlCheck(cControl::Message* msg) {
+    // Approximate from the ELF
+    if ((mFlowId - 9u) <= 1u) {
+        if (mList.mListCtrl.mListPos < mList.mListCtrl.mInfoArray.mLength) {
+            if (mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)] != nullptr) {
+                if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)]) + 32)) <= 1) {
+                    if (mpSpotRes != nullptr) {
+                        unsigned int v0_10 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mList.mListCtrl.mInfoArray.mpArray[static_cast<int>(mList.mListCtrl.mListPos)]) + 72);
+                        u32 v0_11 = mpSpotRes->getDataNum();
+                        if (v0_11 == 0) {
+                            return 0;
+                        } else {
+                            unsigned int i0_3 = 0;
+                            const cAreaMasterSpotData* pSpotData;
+                            for (;;) {
+                                pSpotData = mpSpotRes->getData(i0_3);
+                                if (pSpotData != nullptr) {
+                                    if (pSpotData->mSpotId == v0_10) {
+                                        break;
+                                    }
+                                }
+                                if ((i0_3 + 1u) >= v0_11) {
+                                    return 0;
+                                } else {
+                                    i0_3 += 1u;
+                                }
+                            }
+                            if (pSpotData->mPosHide) {
+                                return 0;
+                            }
+                        }
+                    } else {
+                        return 0;
+                    }
+                } else {
+                    return 0;
+                }
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    }
+    if (msg != nullptr) {
+        msg->changeSE = 4;
+    }
+    setInputEvent(69u);
+    return 0;
 }
 
 u32 uGUIAreaMaster::evCtrlAdjustCursor(cControl::Message* msg) {
@@ -1571,9 +1664,8 @@ inline uGUIAreaMaster::cDetailInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps,
 
 uGUIAreaMaster::cDetailInfo::MyDTI uGUIAreaMaster::cDetailInfo::DTI("uGUIAreaMaster::cDetailInfo", &::uGUIBase::cScrollListInfoBase::DTI, 72ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIAreaMaster::cDetailInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUIAreaMaster::cDetailInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIAreaMaster::cDetailInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIAreaMaster::cDetailInfo;
 }
 
 const MtDTI& uGUIAreaMaster::cListInfo::getDTI() const {
@@ -1597,9 +1689,8 @@ inline uGUIAreaMaster::cPointInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, 
 
 uGUIAreaMaster::cPointInfo::MyDTI uGUIAreaMaster::cPointInfo::DTI("uGUIAreaMaster::cPointInfo", &::uGUIBase::cScrollListInfoBase::DTI, 56ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIAreaMaster::cPointInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUIAreaMaster::cPointInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIAreaMaster::cPointInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIAreaMaster::cPointInfo;
 }
 
 const MtDTI& uGUIAreaMaster::cSuppliesHeaderInfo::getDTI() const {
@@ -1610,9 +1701,8 @@ inline uGUIAreaMaster::cSuppliesHeaderInfo::MyDTI::MyDTI(MT_CTSTR class_name, Mt
 
 uGUIAreaMaster::cSuppliesHeaderInfo::MyDTI uGUIAreaMaster::cSuppliesHeaderInfo::DTI("uGUIAreaMaster::cSuppliesHeaderInfo", &::uGUIBase::cScrollListInfoBase::DTI, 48ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIAreaMaster::cSuppliesHeaderInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUIAreaMaster::cSuppliesHeaderInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIAreaMaster::cSuppliesHeaderInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIAreaMaster::cSuppliesHeaderInfo;
 }
 
 const MtDTI& uGUIAreaMaster::cSuppliesInfo::getDTI() const {
@@ -1623,9 +1713,8 @@ inline uGUIAreaMaster::cSuppliesInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* p
 
 uGUIAreaMaster::cSuppliesInfo::MyDTI uGUIAreaMaster::cSuppliesInfo::DTI("uGUIAreaMaster::cSuppliesInfo", &::uGUIBase::cScrollListInfoBase::DTI, 48ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIAreaMaster::cSuppliesInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUIAreaMaster::cSuppliesInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIAreaMaster::cSuppliesInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIAreaMaster::cSuppliesInfo;
 }
 
 template MtTypedArray<nQuest::cGUIAreaMasterData>::~MtTypedArray();

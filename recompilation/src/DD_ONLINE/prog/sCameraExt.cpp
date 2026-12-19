@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include "sCameraExt.h"
 #include "../../MT/MtAllocator.h"
+#include "../../MT/MtColor.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtEaseCurve.h"
 #include "../../MT/MtMath.h"

@@ -137,6 +137,9 @@ inline void* MtGeomOBB::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline MtGeomOBB::MtGeomOBB() : MtGeomConvex(static_cast<MtGeometry::Type>(8)) {
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "MtAllocator.h"
 #include "MtMemoryAllocator.h"

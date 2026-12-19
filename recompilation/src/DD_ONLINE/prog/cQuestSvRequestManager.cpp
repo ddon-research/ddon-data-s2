@@ -267,9 +267,9 @@ void cQuestSvRequestManager::cancelQuestProgress() {
     }
 }
 
-cQuestSvRequestManager::cQuestSvRequestManager() {
-    DDON_STUB("cQuestSvRequestManager::cQuestSvRequestManager")
-    /* stub */
+cQuestSvRequestManager::cQuestSvRequestManager() : mQuesetRequestElapsedTime(0.0f) {
+    mpQuestProgressReq = nullptr;
+    mQuestSvRequestQueue.mAutoDelete = true;
 }
 
 cQuestSvRequestManager::~cQuestSvRequestManager() {
@@ -313,9 +313,8 @@ inline cQuestSvRequestManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 
 cQuestSvRequestManager::MyDTI cQuestSvRequestManager::DTI("cQuestSvRequestManager", &::cQuestFunctionManagerBase::DTI, 56ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cQuestSvRequestManager::MyDTI::newInstance() const {
-    DDON_STUB("cQuestSvRequestManager::MyDTI::newInstance")
-    return nullptr;
+MtObject* cQuestSvRequestManager::MyDTI::newInstance() const {
+    return new (16u) cQuestSvRequestManager;
 }
 
 template MtTypedArray<cQuestSvRequest>::~MtTypedArray();

@@ -194,9 +194,9 @@ bool uBaseModel::isPartsDisp(u32 no) const {
     return ((static_cast<unsigned long>(mPartsDisp[no >> 5]) >> static_cast<unsigned long>(no & 31u)) & 1ul) != 0;
 }
 
-__attribute__((weak)) void uBaseModel::setPartsDisp(bool disp, u32 no) {
-    DDON_STUB("uBaseModel::setPartsDisp")
-    /* stub */
+void uBaseModel::setPartsDisp(bool disp, u32 no) {
+    // Approximate from the ELF
+    mPartsDisp[no >> 5] = static_cast<unsigned int>(static_cast<unsigned long>(mPartsDisp[no >> 5] & (static_cast<unsigned int>(1ul << (no & 31u)) ^ 0xFFFFFFFFu)) | (static_cast<unsigned long>(disp) << static_cast<unsigned long>(no & 31u)));
 }
 
 void uBaseModel::setPartsDispAll(bool disp) {

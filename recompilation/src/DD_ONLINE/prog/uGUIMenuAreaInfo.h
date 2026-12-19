@@ -20,6 +20,7 @@ class cGUIInstNull;
 class cGUIObjMessage;
 class rGUI;
 class uGUIAreaMaster;
+class uGUIClanStatus;
 class uGUIPopCmd01;
 
 // Declarations
@@ -36,6 +37,7 @@ using u32 = unsigned int;
 
 class uGUIMenuAreaInfo : public uGUIBase
 {
+    friend class uGUIClanStatus;
 public:
     enum
     {
@@ -372,8 +374,29 @@ inline void* uGUIMenuAreaInfo::cListInfo::operator new(size_t sz, void* p_addr) 
     return p_addr;
 }
 
+inline uGUIMenuAreaInfo::cListInfo::cListInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->mIsReceivedSupplies = false;
+    this->mIsCanRankUp = false;
+    this->mIsSelectEnable = false;
+    this->mClanPointBorder = 0;
+    this->mWeekPoint = 0;
+    this->mClanPoint = 0;
+    this->mCurrentPoint = 0;
+    this->mNextPoint = 0;
+    this->mRank = 0;
+    this->mIndex = 0;
+    this->mAreaId = 0;
+    this->mLandId = 0;
+    this->::uGUIBase::cScrollListInfoBase::mItemType = 2;
+}
+
 inline void* uGUIMenuAreaInfo::cHeaderInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline uGUIMenuAreaInfo::cHeaderInfo::cHeaderInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->mLandId = 0;
+    this->::uGUIBase::cScrollListInfoBase::mItemType = 1;
 }
 
 // Included after the classes: the generic bodies below need these complete.
@@ -404,8 +427,16 @@ inline void uGUIMenuAreaInfo::cHeaderItem::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIMenuAreaInfo::cHeaderItem::DTI)->memFree(p_addr);
 }
 
+inline void* uGUIMenuAreaInfo::cListInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIMenuAreaInfo::cListInfo::DTI)->memAlloc(sz, align, ::uGUIMenuAreaInfo::cListInfo::DTI.::MtDTI::getID());
+}
+
 inline void uGUIMenuAreaInfo::cListInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIMenuAreaInfo::cListInfo::DTI)->memFree(p_addr);
+}
+
+inline void* uGUIMenuAreaInfo::cHeaderInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIMenuAreaInfo::cHeaderInfo::DTI)->memAlloc(sz, align, ::uGUIMenuAreaInfo::cHeaderInfo::DTI.::MtDTI::getID());
 }
 
 inline void uGUIMenuAreaInfo::cHeaderInfo::operator delete(void* p_addr) {

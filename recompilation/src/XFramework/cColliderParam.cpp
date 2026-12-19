@@ -2,7 +2,6 @@
 #include <new>
 #include "cColliderParam.h"
 #include "../MT/MtDTI.h"
-#include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
@@ -45,9 +44,8 @@ inline cColliderGeometryParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 
 cColliderGeometryParam::MyDTI cColliderGeometryParam::DTI("cColliderGeometryParam", &::nCollision::cAllocaterIntermediate::DTI, 16ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cColliderGeometryParam::MyDTI::newInstance() const {
-    DDON_STUB("cColliderGeometryParam::MyDTI::newInstance")
-    return nullptr;
+MtObject* cColliderGeometryParam::MyDTI::newInstance() const {
+    return new (16u) cColliderGeometryParam;
 }
 
 __attribute__((weak)) void cColliderNodeParam::usage() {

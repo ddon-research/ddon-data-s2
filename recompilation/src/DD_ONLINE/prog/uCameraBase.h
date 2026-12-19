@@ -466,14 +466,8 @@ inline void cCameraInfo::operator delete(void* p_addr) {
 }
 
 inline cCameraInfo::cCameraInfo() {
-    this->mCameraPos.x = ::MtVector3::Zero.x;
-    this->mCameraPos.y = ::MtVector3::Zero.y;
-    this->mCameraPos.z = ::MtVector3::Zero.z;
-    this->mCameraPos.pad_ = 0.0f;
-    this->mTargetPos.x = ::MtVector3::Zero.x;
-    this->mTargetPos.y = ::MtVector3::Zero.y;
-    this->mTargetPos.z = ::MtVector3::Zero.z;
-    this->mTargetPos.pad_ = 0.0f;
+    this->mCameraPos = ::MtVector3::Zero;
+    this->mTargetPos = ::MtVector3::Zero;
     this->mRoll = 0.0f;
     this->mFov = 0.0f;
 }

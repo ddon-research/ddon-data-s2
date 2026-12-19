@@ -147,23 +147,6 @@ inline void* cLanternParam::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline cLanternParam::cLanternParam() {
-    this->mLightColor.x = 1.0f;
-    this->mLightColor.y = 1.0f;
-    this->mLightColor.z = 1.0f;
-    this->mLightColor.pad_ = 0.0f;
-    this->mLightAttenuationStart = 300.0f;
-    this->mLightAttenuationEnd = 1500.0f;
-    this->mShadowLightOffset.z = 0.0f;
-    this->mShadowLightOffset.pad_ = 0.0f;
-    this->mShadowLightOffset.x = 0.0f;
-    this->mShadowLightOffset.y = 0.0f;
-    this->mLightOffset.z = 0.0f;
-    this->mLightOffset.pad_ = 0.0f;
-    this->mLightOffset.x = 0.0f;
-    this->mLightOffset.y = 0.0f;
-}
-
 inline void* uLantern::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -178,6 +161,20 @@ inline void* cLanternParam::operator new(size_t sz, u32 align) {
 
 inline void cLanternParam::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cLanternParam::DTI)->memFree(p_addr);
+}
+
+inline cLanternParam::cLanternParam() {
+    this->mLightColor = static_cast<MtVector3>(1.0f);
+    this->mLightAttenuationStart = 300.0f;
+    this->mLightAttenuationEnd = 1500.0f;
+    this->mShadowLightOffset.z = 0.0f;
+    this->mShadowLightOffset.pad_ = 0.0f;
+    this->mShadowLightOffset.x = 0.0f;
+    this->mShadowLightOffset.y = 0.0f;
+    this->mLightOffset.z = 0.0f;
+    this->mLightOffset.pad_ = 0.0f;
+    this->mLightOffset.x = 0.0f;
+    this->mLightOffset.y = 0.0f;
 }
 
 inline MtAllocator* uLantern::getAllocator() {

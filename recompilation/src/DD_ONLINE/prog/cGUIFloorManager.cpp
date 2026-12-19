@@ -120,39 +120,156 @@ __attribute__((weak)) const MtFloat2& cGUIFloorManager::getCenter(u32 idx) {
     __builtin_unreachable();
 }
 
-__attribute__((weak)) u32 cGUIFloorManager::getTextureNumX(u32 idx) {
-    DDON_STUB("cGUIFloorManager::getTextureNumX")
-    return {};
+u32 cGUIFloorManager::getTextureNumX(u32 idx) {
+    // Approximate from the ELF
+    if (idx != 0xFFFFFFFFu) {
+        if (idx < mParamArray.mLength) {
+            if (mParamArray.getBuffer()[static_cast<int>(idx)] != nullptr) {
+                if (static_cast<cParam*>(mParamArray.getBuffer()[static_cast<int>(idx)])->mpRes != nullptr) {
+                    return static_cast<cParam*>(mParamArray.getBuffer()[static_cast<int>(idx)])->mpRes->mTextureNumX;
+                }
+            }
+        }
+    } else {
+        if (mParamArray.mLength != 0) {
+            if (mpCurrentRes != nullptr) {
+                return mpCurrentRes->mTextureNumX;
+            }
+        }
+    }
+    return 0;
 }
 
-__attribute__((weak)) u32 cGUIFloorManager::getTextureNumY(u32 idx) {
-    DDON_STUB("cGUIFloorManager::getTextureNumY")
-    return {};
+u32 cGUIFloorManager::getTextureNumY(u32 idx) {
+    // Approximate from the ELF
+    if (idx != 0xFFFFFFFFu) {
+        if (idx < mParamArray.mLength) {
+            if (mParamArray.getBuffer()[static_cast<int>(idx)] != nullptr) {
+                if (static_cast<cParam*>(mParamArray.getBuffer()[static_cast<int>(idx)])->mpRes != nullptr) {
+                    return static_cast<cParam*>(mParamArray.getBuffer()[static_cast<int>(idx)])->mpRes->mTextureNumY;
+                }
+            }
+        }
+    } else {
+        if (mParamArray.mLength != 0) {
+            if (mpCurrentRes != nullptr) {
+                return mpCurrentRes->mTextureNumY;
+            }
+        }
+    }
+    return 0;
 }
 
-__attribute__((weak)) f32 cGUIFloorManager::getFoundationScale(u32 idx) {
-    DDON_STUB("cGUIFloorManager::getFoundationScale")
-    return {};
+f32 cGUIFloorManager::getFoundationScale(u32 idx) {
+    // Approximate from the ELF
+    if (idx != 0xFFFFFFFFu) {
+        if (idx < mParamArray.mLength) {
+            if (mParamArray.getBuffer()[static_cast<int>(idx)] != nullptr) {
+                if (static_cast<cParam*>(mParamArray.getBuffer()[static_cast<int>(idx)])->mpRes != nullptr) {
+                    return static_cast<cParam*>(mParamArray.getBuffer()[static_cast<int>(idx)])->mpRes->mFoundationScale;
+                }
+            }
+        }
+    } else {
+        if (mParamArray.mLength != 0) {
+            if (mpCurrentRes != nullptr) {
+                return mpCurrentRes->mFoundationScale;
+            }
+        }
+    }
+    return 0.0f;
 }
 
-__attribute__((weak)) f32 cGUIFloorManager::getOffsetPosX(u32 idx) {
-    DDON_STUB("cGUIFloorManager::getOffsetPosX")
-    return {};
+f32 cGUIFloorManager::getOffsetPosX(u32 idx) {
+    // Approximate from the ELF
+    if (idx != 0xFFFFFFFFu) {
+        if (idx < mParamArray.mLength) {
+            if (mParamArray.getBuffer()[static_cast<int>(idx)] != nullptr) {
+                if (static_cast<cParam*>(mParamArray.getBuffer()[static_cast<int>(idx)])->mpRes != nullptr) {
+                    return static_cast<cParam*>(mParamArray.getBuffer()[static_cast<int>(idx)])->mpRes->mOffsetPosX;
+                }
+            }
+        }
+    } else {
+        if (mParamArray.mLength != 0) {
+            if (mpCurrentRes != nullptr) {
+                return mpCurrentRes->mOffsetPosX;
+            }
+        }
+    }
+    return 0.0f;
 }
 
-__attribute__((weak)) f32 cGUIFloorManager::getOffsetPosY(u32 idx) {
-    DDON_STUB("cGUIFloorManager::getOffsetPosY")
-    return {};
+f32 cGUIFloorManager::getOffsetPosY(u32 idx) {
+    // Approximate from the ELF
+    if (idx != 0xFFFFFFFFu) {
+        if (idx < mParamArray.mLength) {
+            if (mParamArray.getBuffer()[static_cast<int>(idx)] != nullptr) {
+                if (static_cast<cParam*>(mParamArray.getBuffer()[static_cast<int>(idx)])->mpRes != nullptr) {
+                    return static_cast<cParam*>(mParamArray.getBuffer()[static_cast<int>(idx)])->mpRes->mOffsetPosY;
+                }
+            }
+        }
+    } else {
+        if (mParamArray.mLength != 0) {
+            if (mpCurrentRes != nullptr) {
+                return mpCurrentRes->mOffsetPosY;
+            }
+        }
+    }
+    return 0.0f;
 }
 
-__attribute__((weak)) s32 cGUIFloorManager::getFloorBaseId(u32 idx, bool bOfs) {
-    DDON_STUB("cGUIFloorManager::getFloorBaseId")
-    return {};
+s32 cGUIFloorManager::getFloorBaseId(u32 idx, bool bOfs) {
+    // Approximate from the ELF
+    if (idx != 0xFFFFFFFFu) {
+        if (idx < mParamArray.mLength) {
+            if (mParamArray.getBuffer()[static_cast<int>(idx)] != nullptr) {
+                if (static_cast<cParam*>(mParamArray.getBuffer()[static_cast<int>(idx)])->mpRes != nullptr) {
+                    if (bOfs) {
+                        return static_cast<cParam*>(mParamArray.getBuffer()[static_cast<int>(idx)])->mpRes->mFloorBaseId + static_cast<cParam*>(mParamArray.getBuffer()[static_cast<int>(idx)])->mFloorBaseIdOfs;
+                    } else {
+                        return static_cast<cParam*>(mParamArray.getBuffer()[static_cast<int>(idx)])->mpRes->mFloorBaseId;
+                    }
+                } else {
+                    return 0;
+                }
+            } else {
+                return 0;
+            }
+        } else {
+            return 0;
+        }
+    } else {
+        if (mParamArray.mLength != 0) {
+            if (mpCurrentRes != nullptr) {
+                if (bOfs) {
+                }
+                return mpCurrentRes->mFloorBaseId;
+            }
+        }
+        return 0;
+    }
 }
 
-__attribute__((weak)) u32 cGUIFloorManager::getHouseTopNum(u32 idx) {
-    DDON_STUB("cGUIFloorManager::getHouseTopNum")
-    return {};
+u32 cGUIFloorManager::getHouseTopNum(u32 idx) {
+    // Approximate from the ELF
+    if (idx != 0xFFFFFFFFu) {
+        if (idx < mParamArray.mLength) {
+            if (mParamArray.getBuffer()[static_cast<int>(idx)] != nullptr) {
+                if (static_cast<cParam*>(mParamArray.getBuffer()[static_cast<int>(idx)])->mpRes != nullptr) {
+                    return static_cast<cParam*>(mParamArray.getBuffer()[static_cast<int>(idx)])->mpRes->getHouseTopNum();
+                }
+            }
+        }
+    } else {
+        if (mParamArray.mLength != 0) {
+            if (mpCurrentRes != nullptr) {
+                return mpCurrentRes->getHouseTopNum();
+            }
+        }
+    }
+    return 0;
 }
 
 s32 cGUIFloorManager::getFloorGroupNo(u32 idx) {

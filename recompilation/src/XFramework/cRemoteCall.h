@@ -16,10 +16,13 @@ class MtStream;
 class MtUI;
 namespace nNetwork { class RpcNetSystem_AnsDetour; }
 namespace nNetwork { class RpcNetSystem_Config; }
+namespace nNetwork { class RpcNetSystem_HealthCheck; }
 namespace nNetwork { class RpcNetSystem_LinkState; }
 namespace nNetwork { class RpcNetSystem_Match; }
 namespace nNetwork { class RpcNetSystem_RouteKey; }
+namespace nNetwork { class RpcNetSystem_RouteKeyAck; }
 namespace nNetwork { class RpcNetSystem_Terminate; }
+namespace nNetwork { class RpcNetSystem_TryConnect; }
 namespace nNetwork { class TagChecker; }
 
 // Declarations
@@ -38,10 +41,13 @@ class cRemoteCall : public MtObject
 {
     friend class nNetwork::RpcNetSystem_AnsDetour;
     friend class nNetwork::RpcNetSystem_Config;
+    friend class nNetwork::RpcNetSystem_HealthCheck;
     friend class nNetwork::RpcNetSystem_LinkState;
     friend class nNetwork::RpcNetSystem_Match;
     friend class nNetwork::RpcNetSystem_RouteKey;
+    friend class nNetwork::RpcNetSystem_RouteKeyAck;
     friend class nNetwork::RpcNetSystem_Terminate;
+    friend class nNetwork::RpcNetSystem_TryConnect;
     friend class nNetwork::TagChecker;
 public:
     enum
@@ -128,6 +134,10 @@ inline cRemoteCall::MyType::MyType() {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline void* cRemoteCall::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cRemoteCall::DTI)->memAlloc(sz, align, ::cRemoteCall::DTI.::MtDTI::mID);
+}
 
 inline void cRemoteCall::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cRemoteCall::DTI)->memFree(p_addr);

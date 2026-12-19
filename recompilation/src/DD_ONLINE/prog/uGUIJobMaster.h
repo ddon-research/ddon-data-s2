@@ -571,8 +571,22 @@ inline void* uGUIJobMaster::cListInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGUIJobMaster::cListInfo::cListInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->mIsUpdate = false;
+    this->mIsComplete = false;
+    this->mId = 0;
+    this->mLv = 0;
+    this->mpOrder = nullptr;
+    this->::uGUIBase::cScrollListInfoBase::mItemType = 2;
+}
+
 inline void* uGUIJobMaster::cListHeaderInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline uGUIJobMaster::cListHeaderInfo::cListHeaderInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->mType = 0;
+    this->::uGUIBase::cScrollListInfoBase::mItemType = 1;
 }
 
 // Included after the classes: the generic bodies below need these complete.
@@ -619,8 +633,16 @@ inline void uGUIJobMaster::cRelease::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIJobMaster::cRelease::DTI)->memFree(p_addr);
 }
 
+inline void* uGUIJobMaster::cListInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIJobMaster::cListInfo::DTI)->memAlloc(sz, align, ::uGUIJobMaster::cListInfo::DTI.::MtDTI::getID());
+}
+
 inline void uGUIJobMaster::cListInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIJobMaster::cListInfo::DTI)->memFree(p_addr);
+}
+
+inline void* uGUIJobMaster::cListHeaderInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIJobMaster::cListHeaderInfo::DTI)->memAlloc(sz, align, ::uGUIJobMaster::cListHeaderInfo::DTI.::MtDTI::getID());
 }
 
 inline void uGUIJobMaster::cListHeaderInfo::operator delete(void* p_addr) {

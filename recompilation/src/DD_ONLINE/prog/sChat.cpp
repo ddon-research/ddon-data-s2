@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <_pthread.h>
+#include <sce_atomic.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -168,9 +169,33 @@ bool sChat::checkFilter(s32 filterGroup, s32 filterBit) {
     return ((static_cast<unsigned long>(static_cast<unsigned int>(filterBit)) >> static_cast<unsigned long>(static_cast<unsigned int>(filterGroup) & 31)) & 1ul) != 0;
 }
 
-__attribute__((weak)) void sChat::clearTellChat() {
-    DDON_STUB("sChat::clearTellChat")
-    /* stub */
+void sChat::clearTellChat() {
+    mTellCharacter.m_unCharacterID = 0;
+    if (mTellCharacter.m_CharacterName.m_wstrFirstName.value != nullptr) {
+        if ("" != mTellCharacter.m_CharacterName.m_wstrFirstName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mTellCharacter.m_CharacterName.m_wstrFirstName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mTellCharacter.m_CharacterName.m_wstrFirstName.value));
+            }
+            mTellCharacter.m_CharacterName.m_wstrFirstName.value = nullptr;
+        }
+    }
+    if (mTellCharacter.m_CharacterName.m_wstrLastName.value != nullptr) {
+        if ("" != mTellCharacter.m_CharacterName.m_wstrLastName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mTellCharacter.m_CharacterName.m_wstrLastName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mTellCharacter.m_CharacterName.m_wstrLastName.value));
+            }
+            mTellCharacter.m_CharacterName.m_wstrLastName.value = nullptr;
+        }
+    }
+    if (mTellCharacter.m_wstrClanName.value != nullptr) {
+        if ("" != mTellCharacter.m_wstrClanName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mTellCharacter.m_wstrClanName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mTellCharacter.m_wstrClanName.value));
+            }
+            mTellCharacter.m_wstrClanName.value = nullptr;
+        }
+    }
+    clearTellCharacterHistory();
 }
 
 void sChat::setTellChat(u32 characterId, MT_CTSTR firstName, MT_CTSTR lastName, MT_CTSTR clanName) {

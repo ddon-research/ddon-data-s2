@@ -762,9 +762,8 @@ inline uGUIPSStore::cStationListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* p
 
 uGUIPSStore::cStationListInfo::MyDTI uGUIPSStore::cStationListInfo::DTI("uGUIPSStore::cStationListInfo", &::uGUIBase::cScrollListInfoBase::DTI, 80ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIPSStore::cStationListInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUIPSStore::cStationListInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIPSStore::cStationListInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIPSStore::cStationListInfo;
 }
 
 const MtDTI& uGUIPSStore::cHistoryListInfo::getDTI() const {

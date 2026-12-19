@@ -362,9 +362,9 @@ inline cWeatherScriptCmds::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t s
 
 cWeatherScriptCmds::MyDTI cWeatherScriptCmds::DTI("cWeatherScriptCmds", &::cWeatherObjectRes::DTI, 136ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cWeatherScriptCmds::MyDTI::newInstance() const {
-    DDON_STUB("cWeatherScriptCmds::MyDTI::newInstance")
-    return nullptr;
+MtObject* cWeatherScriptCmds::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) cWeatherScriptCmds;
 }
 
 const MtDTI& cWeatherScriptIO::getDTI() const {

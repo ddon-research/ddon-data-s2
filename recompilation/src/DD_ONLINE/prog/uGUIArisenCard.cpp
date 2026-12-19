@@ -40,6 +40,8 @@
 #include "../../XFramework/rGUI.h"
 #include "../../XFramework/rGUIMessage.h"
 #include "rItemList.h"
+#include "../../XFramework/rRenderTargetTexture.h"
+#include "../../XFramework/rTexture.h"
 #include "sContextManager.h"
 #include "../../XFramework/sGUI.h"
 #include "sGUIExt.h"
@@ -525,32 +527,25 @@ u32 uGUIArisenCard::evCtrlOrbPage(cControl::Message* pMsg) {
 }
 
 __attribute__((weak)) void uGUIArisenCard::initMockup() {
-    mpMockup = new (16u) uUIMockUp();
-    if (mpMockup == nullptr) {
+    uUIMockUp* t0 = new (16u) uUIMockUp;
+    if ((mpMockup = t0) == nullptr) {
         return;
     }
-    
-    // workaround
-    *reinterpret_cast<bool*>(reinterpret_cast<u8*>(mpMockup) + 0x1cac) = mIsChatSubMenu;
-    mpMockup->setEnableRotate();
-    mpMockup->useEmotion();
-    mpMockup->setDisp(false);
-    
+    t0->mIsChatSubMenu = isChatSubMenu();
+    t0->mIsEnableRotate = false;
+    t0->mIsUseEmotion = true;
+    t0->setDisp(false);
     sUnit* t1 = sUnit::getInstance();
-    u32 t2 = t1->getNextMoveLineId(getMoveLine());
-    uUIMockUp* t3 = mpMockup;
-    u64 t4 = getUnitGroup();
-    t1->addBottom(static_cast<MOVE_LINE>(t2), t3, t4);
-    
-    if (getResource() != nullptr) {
-        nGUI::TEXTURE* ptex = getResource()->getTextureFromId(0x48u);
+    t1->addBottom(static_cast<MOVE_LINE>(t1->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpMockup), getUnitGroup());
+    if (mpResource != nullptr) {
+        nGUI::TEXTURE* ptex = mpResource->getTextureFromId(72u);
         if (ptex != nullptr) {
-            // workaround
-            mpMockup->setRenderTargetTexture(*reinterpret_cast<rRenderTargetTexture* const*>(reinterpret_cast<const u8*>(ptex) + 0x28));
+            mpMockup->setRenderTargetTexture(static_cast<rRenderTargetTexture*>(ptex->pTexture));
         }
+        mpMockup->mIsHideEnable = true;
+    } else {
+        mpMockup->mIsHideEnable = true;
     }
-    // workaround
-    *reinterpret_cast<bool*>(reinterpret_cast<u8*>(mpMockup) + 0x1cae) = true;
 }
 
 __attribute__((weak)) void uGUIArisenCard::initItemDetail() {
@@ -1521,9 +1516,8 @@ inline uGUIArisenCard::cScrollSkillList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI
 
 uGUIArisenCard::cScrollSkillList::MyDTI uGUIArisenCard::cScrollSkillList::DTI("uGUIArisenCard::cScrollSkillList", &::uGUIBase::cScrollListInfoBase::DTI, 56ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIArisenCard::cScrollSkillList::MyDTI::newInstance() const {
-    DDON_STUB("uGUIArisenCard::cScrollSkillList::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIArisenCard::cScrollSkillList::MyDTI::newInstance() const {
+    return new (16u) uGUIArisenCard::cScrollSkillList;
 }
 
 const MtDTI& uGUIArisenCard::cScrollAbilityList::getDTI() const {
@@ -1534,9 +1528,8 @@ inline uGUIArisenCard::cScrollAbilityList::MyDTI::MyDTI(MT_CTSTR class_name, MtD
 
 uGUIArisenCard::cScrollAbilityList::MyDTI uGUIArisenCard::cScrollAbilityList::DTI("uGUIArisenCard::cScrollAbilityList", &::uGUIBase::cScrollListInfoBase::DTI, 56ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIArisenCard::cScrollAbilityList::MyDTI::newInstance() const {
-    DDON_STUB("uGUIArisenCard::cScrollAbilityList::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIArisenCard::cScrollAbilityList::MyDTI::newInstance() const {
+    return new (16u) uGUIArisenCard::cScrollAbilityList;
 }
 
 const MtDTI& uGUIArisenCard::cScrollHistoryInfoList::getDTI() const {

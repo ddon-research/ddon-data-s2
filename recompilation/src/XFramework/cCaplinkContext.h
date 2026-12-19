@@ -57,6 +57,7 @@ namespace nCaplink { class NotifyDeviceSettingModifyReqCtx; }
 namespace nCaplink { class NotifyDeviceSettingReqCtx; }
 namespace nCaplink { class NotifyTimeGetReqCtx; }
 namespace nCaplink { class NotifyTimeModifyReqCtx; }
+namespace nCaplink { class Object; }
 namespace nCaplink { class ReportReqCtx; }
 namespace nCaplink { class ResourcePresetListGetReqCtx; }
 namespace nCaplink { class TagListGetReqCtx; }
@@ -131,6 +132,7 @@ namespace nCaplink {
 namespace nCaplink {
     class ContextListener : public ::MtObject
     {
+        friend class nCaplink::Object;
         friend class ::sCaplinkManager;
     public:
         enum

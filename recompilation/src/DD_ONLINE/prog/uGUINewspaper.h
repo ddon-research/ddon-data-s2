@@ -1295,12 +1295,26 @@ inline void* uGUINewspaper::cScrollRankingItemList::operator new(size_t sz, void
     return p_addr;
 }
 
+inline uGUINewspaper::cScrollRankingItemList::cScrollRankingItemList() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+}
+
 inline void* uGUINewspaper::cScrollRewardDetailInfoList::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGUINewspaper::cScrollRewardDetailInfoList::cScrollRewardDetailInfoList() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->mItemId = 0;
+    this->mpRewardInfo = nullptr;
+}
+
 inline void* uGUINewspaper::cScrollRewardSummaryInfoList::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline uGUINewspaper::cScrollRewardSummaryInfoList::cScrollRewardSummaryInfoList() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->mIsMyMark = false;
+    this->mUnderParam = -1;
+    this->mOverParam = -1;
 }
 
 // Included after the classes: the generic bodies below need these complete.
@@ -1359,12 +1373,24 @@ inline void uGUINewspaper::cScrollRewardDetailItemList::operator delete(void* p_
     ::MtMemoryAllocator::getAllocator(::uGUINewspaper::cScrollRewardDetailItemList::DTI)->memFree(p_addr);
 }
 
+inline void* uGUINewspaper::cScrollRankingItemList::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUINewspaper::cScrollRankingItemList::DTI)->memAlloc(sz, align, ::uGUINewspaper::cScrollRankingItemList::DTI.::MtDTI::getID());
+}
+
 inline void uGUINewspaper::cScrollRankingItemList::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUINewspaper::cScrollRankingItemList::DTI)->memFree(p_addr);
 }
 
+inline void* uGUINewspaper::cScrollRewardDetailInfoList::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUINewspaper::cScrollRewardDetailInfoList::DTI)->memAlloc(sz, align, ::uGUINewspaper::cScrollRewardDetailInfoList::DTI.::MtDTI::getID());
+}
+
 inline void uGUINewspaper::cScrollRewardDetailInfoList::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUINewspaper::cScrollRewardDetailInfoList::DTI)->memFree(p_addr);
+}
+
+inline void* uGUINewspaper::cScrollRewardSummaryInfoList::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUINewspaper::cScrollRewardSummaryInfoList::DTI)->memAlloc(sz, align, ::uGUINewspaper::cScrollRewardSummaryInfoList::DTI.::MtDTI::getID());
 }
 
 inline void uGUINewspaper::cScrollRewardSummaryInfoList::operator delete(void* p_addr) {

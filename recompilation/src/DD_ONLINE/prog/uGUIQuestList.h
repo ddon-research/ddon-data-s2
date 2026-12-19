@@ -743,8 +743,22 @@ inline void* uGUIQuestList::cListInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGUIQuestList::cListInfo::cListInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->mpData = nullptr;
+    this->mMemberIndex = -1;
+    this->mIsMyQuest = false;
+    this->mIsActive = false;
+    this->mIsWaitOrder = false;
+}
+
 inline void* uGUIQuestList::cDetailInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline uGUIQuestList::cDetailInfo::cDetailInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->mIsReward = false;
+    this->mpObjPointerTarget = nullptr;
+    this->mpInstPointerTarget = nullptr;
 }
 
 // Included after the classes: the generic bodies below need these complete.
@@ -784,8 +798,16 @@ inline void uGUIQuestList::cListItem::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIQuestList::cListItem::DTI)->memFree(p_addr);
 }
 
+inline void* uGUIQuestList::cListInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIQuestList::cListInfo::DTI)->memAlloc(sz, align, ::uGUIQuestList::cListInfo::DTI.::MtDTI::getID());
+}
+
 inline void uGUIQuestList::cListInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIQuestList::cListInfo::DTI)->memFree(p_addr);
+}
+
+inline void* uGUIQuestList::cDetailInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIQuestList::cDetailInfo::DTI)->memAlloc(sz, align, ::uGUIQuestList::cDetailInfo::DTI.::MtDTI::getID());
 }
 
 inline void uGUIQuestList::cDetailInfo::operator delete(void* p_addr) {

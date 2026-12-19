@@ -15,6 +15,7 @@
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cUnit.h"
 #include "cpComponent.h"
+#include "cpRootComponent.h"
 #include "cpSoftBody.h"
 #include "../../XFramework/nDrawMaterial.h"
 #include "rArchiveListArray.h"
@@ -182,13 +183,14 @@ void uArmor::updatePtr() {
     mpSimSoftBody = nullptr;
 }
 
-__attribute__((weak)) void uArmor::createComponent() {
-    uDDOModel::createComponent();
-    cpComponent* pComp = new (16u) cpSoftBody;
-    if (pComp != nullptr) {
-        pComp->setParent(mComponentMgr.getRootComponent());
-        pComp->setOwner(this);
+void uArmor::createComponent() {
+    this->uDDOModel::createComponent();
+    cpSoftBody* t0 = new (16u) cpSoftBody;
+    if (t0 == nullptr) {
+        return;
     }
+    t0->setParent(mComponentMgr.getRootComponent());
+    t0->setOwner(static_cast<MtObject*>(this));
 }
 
 __attribute__((weak)) void uArmor::callbackUpdateMatrix() {

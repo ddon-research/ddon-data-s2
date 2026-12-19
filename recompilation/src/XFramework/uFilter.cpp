@@ -737,50 +737,35 @@ bool uGodRaysFilter::isUsePoint() {
     return static_cast<bool>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 146)) & 1);
 }
 
-__attribute__((weak)) void uGodRaysFilter::setUsePoint(bool b) {
-    DDON_STUB("uGodRaysFilter::setUsePoint")
-    /* stub */
-}
+static auto ddon_emit_0x01b5ee10 __attribute__((used)) = &uGodRaysFilter::setUsePoint;
 
 bool uGodRaysFilter::isUseLDR() {
     // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 146)) & 2) >> 1);
 }
 
-__attribute__((weak)) void uGodRaysFilter::setUseLDR(bool b) {
-    DDON_STUB("uGodRaysFilter::setUseLDR")
-    /* stub */
-}
+static auto ddon_emit_0x01b5ed40 __attribute__((used)) = &uGodRaysFilter::setUseLDR;
 
 bool uGodRaysFilter::isCutoff() {
     // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 146)) & 4) >> 2);
 }
 
-__attribute__((weak)) void uGodRaysFilter::setCutoff(bool b) {
-    DDON_STUB("uGodRaysFilter::setCutoff")
-    /* stub */
-}
+static auto ddon_emit_0x01b5ed10 __attribute__((used)) = &uGodRaysFilter::setCutoff;
 
 u32 uGodRaysFilter::getIterativeNum() {
     // Approximate from the ELF
     return ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 144)) >> 8) & 255u;
 }
 
-__attribute__((weak)) void uGodRaysFilter::setIterativeNum(u32 IterativeNum) {
-    DDON_STUB("uGodRaysFilter::setIterativeNum")
-    /* stub */
-}
+static auto ddon_emit_0x01b5edc0 __attribute__((used)) = &uGodRaysFilter::setIterativeNum;
 
 bool uGodRaysFilter::isGray() {
     // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 146)) & 16) >> 4);
 }
 
-__attribute__((weak)) void uGodRaysFilter::setGray(bool b) {
-    DDON_STUB("uGodRaysFilter::setGray")
-    /* stub */
-}
+static auto ddon_emit_0x01b5ede0 __attribute__((used)) = &uGodRaysFilter::setGray;
 
 bool uGodRaysFilter::isOcclusionAlphaEnable() {
     // Approximate from the ELF
@@ -1062,10 +1047,7 @@ void uRadialBlurFilter::createProperty(MtPropertyList& s) {
     s << MtProperty(static_cast<MtObject*>(this), "mOcclusionBlurWidthOffset", &mParam.mOcclusionBlurWidthOffset, 0u, 0u);
 }
 
-__attribute__((weak)) void uRadialBlurFilter::setMode(u32 m) {
-    DDON_STUB("uRadialBlurFilter::setMode")
-    /* stub */
-}
+static auto ddon_emit_0x01b5e9c0 __attribute__((used)) = &uRadialBlurFilter::setMode;
 
 u32 uRadialBlurFilter::getMode() {
     // Approximate from the ELF
@@ -1077,15 +1059,9 @@ u32 uRadialBlurFilter::getSamples() {
     return ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 160)) >> 8) & 255u;
 }
 
-__attribute__((weak)) void uRadialBlurFilter::setSamples(u32 n) {
-    DDON_STUB("uRadialBlurFilter::setSamples")
-    /* stub */
-}
+static auto ddon_emit_0x01b5e9e0 __attribute__((used)) = &uRadialBlurFilter::setSamples;
 
-__attribute__((weak)) void uRadialBlurFilter::setBlendStateType(u32 t) {
-    DDON_STUB("uRadialBlurFilter::setBlendStateType")
-    /* stub */
-}
+static auto ddon_emit_0x01b5e9a0 __attribute__((used)) = &uRadialBlurFilter::setBlendStateType;
 
 u32 uRadialBlurFilter::getBlendStateType() {
     // Approximate from the ELF
@@ -1125,20 +1101,14 @@ bool uRadialBlurFilter::isOcclusionBlurWidthEnable() {
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 255)) & 2) >> 1);
 }
 
-__attribute__((weak)) void uRadialBlurFilter::setOcclusionBlurWidthEnable(bool b) {
-    DDON_STUB("uRadialBlurFilter::setOcclusionBlurWidthEnable")
-    /* stub */
-}
+static auto ddon_emit_0x01b5ea90 __attribute__((used)) = &uRadialBlurFilter::setOcclusionBlurWidthEnable;
 
 bool uRadialBlurFilter::isOcclusionAlphaEnable() {
     // Approximate from the ELF
     return static_cast<bool>(static_cast<unsigned long>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(this) + 255)) & 4) >> 2);
 }
 
-__attribute__((weak)) void uRadialBlurFilter::setOcclusionAlphaEnable(bool b) {
-    DDON_STUB("uRadialBlurFilter::setOcclusionAlphaEnable")
-    /* stub */
-}
+static auto ddon_emit_0x01b5eac0 __attribute__((used)) = &uRadialBlurFilter::setOcclusionAlphaEnable;
 
 __attribute__((weak)) void uRadialBlurFilter::drawRadialBlur(cDraw* pdraw, uFilter* pOwner, const uRadialBlurFilter::RadialBlurParam& Param, f32 Transparency) {
     DDON_STUB("uRadialBlurFilter::drawRadialBlur")

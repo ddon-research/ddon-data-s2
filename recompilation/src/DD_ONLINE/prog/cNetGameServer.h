@@ -201,6 +201,7 @@ class cMenuGetClanBaseInfo;
 class cMenuGetCraftRecipeToServer;
 class cMenuGetMyClan;
 class cMenuGetMyScoutEntry;
+class cMenuGetOrbGainExtendParam;
 class cMenuLeaveGroupChat;
 class cMenuLostPawnRevive;
 class cMenuMail;
@@ -2529,6 +2530,7 @@ class cNetGameServer : public MtObject
     friend class cMenuGetCraftRecipeToServer;
     friend class cMenuGetMyClan;
     friend class cMenuGetMyScoutEntry;
+    friend class cMenuGetOrbGainExtendParam;
     friend class cMenuLeaveGroupChat;
     friend class cMenuLostPawnRevive;
     friend class cMenuMail;
@@ -5582,10 +5584,12 @@ inline void cSeedGameSvConnection::setLoginWithSessionKeyPrivate(bool NewValue) 
 }
 
 // Included after the classes: the generic bodies below need these complete.
+#include "Protocol/UserSession/C2S.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "Protocol/UserSession/S2C.h"
 #include "aStage.h"
+#include "cPacket.h"
 #include "../../XFramework/sArea.h"
 #include "sCraftManager.h"
 #include "../../XFramework/sMain.h"
@@ -5923,4 +5927,169 @@ inline void cPawnVoiceData::operator delete(void* p_addr) {
 
 inline void cSeedGameSvConnection::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cSeedGameSvConnection::DTI)->memFree(p_addr);
+}
+
+inline s32 cSeedGameSvConnection::Send_C2S_ENEMY_GROUP_ENTRY_NOTICE(const CStageLayoutID& in_LayoutId) {
+    nUserSession::CPacket_C2S_ENEMY_GROUP_ENTRY_NOTICE sendStream;
+    CPacket sendPacket;
+    if (sendStream.::nUserSession::CPacket_C2S_ENEMY_GROUP_ENTRY_NOTICE::WritePacket(&sendPacket, in_LayoutId) != 0) {
+        this->::cSeedServerConnection::Send(reinterpret_cast<char*>(sendPacket.::CPacketBase::m_pReader), static_cast<DWORD>(sendPacket.::CPacketBase::m_pWriter - sendPacket.::CPacketBase::m_pReader));
+        return 1;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 cSeedGameSvConnection::Send_C2S_ENEMY_GROUP_LEAVE_NOTICE(const CStageLayoutID& in_LayoutId) {
+    nUserSession::CPacket_C2S_ENEMY_GROUP_LEAVE_NOTICE sendStream;
+    CPacket sendPacket;
+    if (sendStream.::nUserSession::CPacket_C2S_ENEMY_GROUP_LEAVE_NOTICE::WritePacket(&sendPacket, in_LayoutId) != 0) {
+        this->::cSeedServerConnection::Send(reinterpret_cast<char*>(sendPacket.::CPacketBase::m_pReader), static_cast<DWORD>(sendPacket.::CPacketBase::m_pWriter - sendPacket.::CPacketBase::m_pReader));
+        return 1;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 cSeedGameSvConnection::Send_C2S_ENEMY_BREAK_REGION_NTC(const CStageLayoutID& in_LayoutId, u32 in_SetId, u32 in_RegionNo) {
+    nUserSession::CPacket_C2S_ENEMY_BREAK_REGION_NTC sendStream;
+    CPacket sendPacket;
+    if (sendStream.::nUserSession::CPacket_C2S_ENEMY_BREAK_REGION_NTC::WritePacket(&sendPacket, in_LayoutId, in_SetId, in_RegionNo) != 0) {
+        this->::cSeedServerConnection::Send(reinterpret_cast<char*>(sendPacket.::CPacketBase::m_pReader), static_cast<DWORD>(sendPacket.::CPacketBase::m_pWriter - sendPacket.::CPacketBase::m_pReader));
+        return 1;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 cSeedGameSvConnection::Send_C2S_GET_DROP_ITEM_LIST_REQ(const CStageLayoutID& in_LayoutId, u32 in_Id) {
+    nUserSession::CPacket_C2S_GET_DROP_ITEM_LIST_REQ sendStream;
+    CPacket sendPacket;
+    if (sendStream.::nUserSession::CPacket_C2S_GET_DROP_ITEM_LIST_REQ::WritePacket(&sendPacket, in_LayoutId, in_Id) != 0) {
+        this->::cSeedServerConnection::Send(reinterpret_cast<char*>(sendPacket.::CPacketBase::m_pReader), static_cast<DWORD>(sendPacket.::CPacketBase::m_pWriter - sendPacket.::CPacketBase::m_pReader));
+        return 1;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 cSeedGameSvConnection::Send_C2S_WARP_REQ(u32 in_CurrentPointID, u32 in_DestPointID, u32 in_Price) {
+    nUserSession::CPacket_C2S_WARP_REQ sendStream;
+    CPacket sendPacket;
+    if (sendStream.::nUserSession::CPacket_C2S_WARP_REQ::WritePacket(&sendPacket, in_CurrentPointID, in_DestPointID, in_Price) != 0) {
+        this->::cSeedServerConnection::Send(reinterpret_cast<char*>(sendPacket.::CPacketBase::m_pReader), static_cast<DWORD>(sendPacket.::CPacketBase::m_pWriter - sendPacket.::CPacketBase::m_pReader));
+        return 1;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 cSeedGameSvConnection::Send_C2S_LEARN_PAWN_NORMAL_SKILL_REQ(u32 in_PawnID, u8 in_Job, u32 in_SkillNo) {
+    nUserSession::CPacket_C2S_LEARN_PAWN_NORMAL_SKILL_REQ sendStream;
+    CPacket sendPacket;
+    if (sendStream.::nUserSession::CPacket_C2S_LEARN_PAWN_NORMAL_SKILL_REQ::WritePacket(&sendPacket, in_PawnID, in_Job, in_SkillNo) != 0) {
+        this->::cSeedServerConnection::Send(reinterpret_cast<char*>(sendPacket.::CPacketBase::m_pReader), static_cast<DWORD>(sendPacket.::CPacketBase::m_pWriter - sendPacket.::CPacketBase::m_pReader));
+        return 1;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 cSeedGameSvConnection::Send_C2S_SET_OFF_PAWN_SKILL_REQ(u32 in_PawnID, u8 in_Job, u8 in_SlotNo) {
+    nUserSession::CPacket_C2S_SET_OFF_PAWN_SKILL_REQ sendStream;
+    CPacket sendPacket;
+    if (sendStream.::nUserSession::CPacket_C2S_SET_OFF_PAWN_SKILL_REQ::WritePacket(&sendPacket, in_PawnID, in_Job, in_SlotNo) != 0) {
+        this->::cSeedServerConnection::Send(reinterpret_cast<char*>(sendPacket.::CPacketBase::m_pReader), static_cast<DWORD>(sendPacket.::CPacketBase::m_pWriter - sendPacket.::CPacketBase::m_pReader));
+        return 1;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 cSeedGameSvConnection::Send_C2S_BUY_SHOP_GOODS_REQ(u32 in_GoodsIndex, u32 in_Num, u8 in_StorageType, u32 in_Price) {
+    nUserSession::CPacket_C2S_BUY_SHOP_GOODS_REQ sendStream;
+    CPacket sendPacket;
+    if (sendStream.::nUserSession::CPacket_C2S_BUY_SHOP_GOODS_REQ::WritePacket(&sendPacket, in_GoodsIndex, in_Num, in_StorageType, in_Price) != 0) {
+        this->::cSeedServerConnection::Send(reinterpret_cast<char*>(sendPacket.::CPacketBase::m_pReader), static_cast<DWORD>(sendPacket.::CPacketBase::m_pWriter - sendPacket.::CPacketBase::m_pReader));
+        return 1;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 cSeedGameSvConnection::Send_C2S_ACTIVATE_JOB_ORDER_REQ(u8 in_JobID, u8 in_RewardType, u32 in_RewardNo, u8 in_RewardLv) {
+    nUserSession::CPacket_C2S_ACTIVATE_JOB_ORDER_REQ sendStream;
+    CPacket sendPacket;
+    if (sendStream.::nUserSession::CPacket_C2S_ACTIVATE_JOB_ORDER_REQ::WritePacket(&sendPacket, in_JobID, in_RewardType, in_RewardNo, in_RewardLv) != 0) {
+        this->::cSeedServerConnection::Send(reinterpret_cast<char*>(sendPacket.::CPacketBase::m_pReader), static_cast<DWORD>(sendPacket.::CPacketBase::m_pWriter - sendPacket.::CPacketBase::m_pReader));
+        return 1;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 cSeedGameSvConnection::Send_C2S_GET_CRAFT_PRODUCT_REQ(u32 in_CraftMainPawnID, u32 in_StorageType, u8 in_DebugFlag) {
+    nUserSession::CPacket_C2S_GET_CRAFT_PRODUCT_REQ sendStream;
+    CPacket sendPacket;
+    if (sendStream.::nUserSession::CPacket_C2S_GET_CRAFT_PRODUCT_REQ::WritePacket(&sendPacket, in_CraftMainPawnID, in_StorageType, in_DebugFlag) != 0) {
+        this->::cSeedServerConnection::Send(reinterpret_cast<char*>(sendPacket.::CPacketBase::m_pReader), static_cast<DWORD>(sendPacket.::CPacketBase::m_pWriter - sendPacket.::CPacketBase::m_pReader));
+        return 1;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 cSeedGameSvConnection::Send_C2S_CRAFT_SKILL_UP_REQ(u32 in_PawnID, u32 in_SkillType, u32 in_SkillLevel) {
+    nUserSession::CPacket_C2S_CRAFT_SKILL_UP_REQ sendStream;
+    CPacket sendPacket;
+    if (sendStream.::nUserSession::CPacket_C2S_CRAFT_SKILL_UP_REQ::WritePacket(&sendPacket, in_PawnID, in_SkillType, in_SkillLevel) != 0) {
+        this->::cSeedServerConnection::Send(reinterpret_cast<char*>(sendPacket.::CPacketBase::m_pReader), static_cast<DWORD>(sendPacket.::CPacketBase::m_pWriter - sendPacket.::CPacketBase::m_pReader));
+        return 1;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 cSeedGameSvConnection::Send_C2S_CLAN_SET_MEMBER_RANK_REQ(u32 in_CharacterID, u32 in_Rank, u32 in_Permission) {
+    nUserSession::CPacket_C2S_CLAN_SET_MEMBER_RANK_REQ sendStream;
+    CPacket sendPacket;
+    if (sendStream.::nUserSession::CPacket_C2S_CLAN_SET_MEMBER_RANK_REQ::WritePacket(&sendPacket, in_CharacterID, in_Rank, in_Permission) != 0) {
+        this->::cSeedServerConnection::Send(reinterpret_cast<char*>(sendPacket.::CPacketBase::m_pReader), static_cast<DWORD>(sendPacket.::CPacketBase::m_pWriter - sendPacket.::CPacketBase::m_pReader));
+        return 1;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 cSeedGameSvConnection::Send_C2S_RANKING_DATA_RANK_REQ(u32 in_Id, u32 in_Rank, u8 in_Num) {
+    nUserSession::CPacket_C2S_RANKING_DATA_RANK_REQ sendStream;
+    CPacket sendPacket;
+    if (sendStream.::nUserSession::CPacket_C2S_RANKING_DATA_RANK_REQ::WritePacket(&sendPacket, in_Id, in_Rank, in_Num) != 0) {
+        this->::cSeedServerConnection::Send(reinterpret_cast<char*>(sendPacket.::CPacketBase::m_pReader), static_cast<DWORD>(sendPacket.::CPacketBase::m_pWriter - sendPacket.::CPacketBase::m_pReader));
+        return 1;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 cSeedGameSvConnection::Send_C2S_RANKING_DATA_RANK_BY_QUEST_SCHEDULE_ID_REQ(u32 in_Id, u32 in_Rank, u8 in_Num) {
+    nUserSession::CPacket_C2S_RANKING_DATA_RANK_BY_QUEST_SCHEDULE_ID_REQ sendStream;
+    CPacket sendPacket;
+    if (sendStream.::nUserSession::CPacket_C2S_RANKING_DATA_RANK_BY_QUEST_SCHEDULE_ID_REQ::WritePacket(&sendPacket, in_Id, in_Rank, in_Num) != 0) {
+        this->::cSeedServerConnection::Send(reinterpret_cast<char*>(sendPacket.::CPacketBase::m_pReader), static_cast<DWORD>(sendPacket.::CPacketBase::m_pWriter - sendPacket.::CPacketBase::m_pReader));
+        return 1;
+    } else {
+        return 0;
+    }
+}
+
+inline s32 cSeedGameSvConnection::Send_C2S_SERVER_UI_COMMAND_REQ(u32 in_Id, u32 in_Command, u32 in_ArgNum1, u32 in_ArgNum2) {
+    nUserSession::CPacket_C2S_SERVER_UI_COMMAND_REQ sendStream;
+    CPacket sendPacket;
+    if (sendStream.::nUserSession::CPacket_C2S_SERVER_UI_COMMAND_REQ::WritePacket(&sendPacket, in_Id, in_Command, in_ArgNum1, in_ArgNum2) != 0) {
+        this->::cSeedServerConnection::Send(reinterpret_cast<char*>(sendPacket.::CPacketBase::m_pReader), static_cast<DWORD>(sendPacket.::CPacketBase::m_pWriter - sendPacket.::CPacketBase::m_pReader));
+        return 1;
+    } else {
+        return 0;
+    }
 }

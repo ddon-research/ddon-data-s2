@@ -3,7 +3,6 @@
 #include <string.h>
 #include "cRemoteCall.h"
 #include "../MT/MtDTI.h"
-#include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
@@ -23,8 +22,8 @@ cRemoteCall::cRemoteCall() {
 }
 
 cRemoteCall::~cRemoteCall() {
-    DDON_STUB("cRemoteCall::~cRemoteCall")
-    /* stub */
+    // Approximate from the ELF
+    return;
 }
 
 void cRemoteCall::createProperty(MtPropertyList& s) {
@@ -59,8 +58,7 @@ inline cRemoteCall::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u3
 
 cRemoteCall::MyDTI cRemoteCall::DTI("cRemoteCall", &::MtObject::DTI, 16ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cRemoteCall::MyDTI::newInstance() const {
-    // workaround
-    return new (MtMemoryAllocator::getAllocator(cRemoteCall::DTI)->memAlloc(sizeof(cRemoteCall), 16u, cRemoteCall::DTI.getID())) cRemoteCall;
+MtObject* cRemoteCall::MyDTI::newInstance() const {
+    return new (16u) cRemoteCall;
 }
 

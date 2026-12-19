@@ -77,6 +77,7 @@ class uGUIClanScout;
 class uGUIClanStatus;
 class uGUICommunityList;
 class uGUIDialogTextBox;
+class uGUIEntryBoard;
 class uGUIEntryBoardRecruit;
 class uGUIFreeGroupChat;
 class uGUIGPShop;
@@ -268,11 +269,13 @@ class cMenuBase : public MtObject
     friend class cMenuMyPawnList;
     friend class cMenuPartyMemberList;
     friend class cMenuPawnDelete;
+    friend class cMenuPawnSearch;
     friend class cMenuPawnSetPartner;
     friend class cMenuQuickMatchCancel;
     friend class cMenuQuickMatchRetry;
     friend class cMenuRentalPawnList;
     friend class cMenuServerList;
+    friend class cMenuSubMenu;
     friend class cMenuSupportList;
     friend class cMenuSupportMenu;
     friend class cMenuUILargeSetting;
@@ -283,6 +286,7 @@ class cMenuBase : public MtObject
     friend class uGUIClanScout;
     friend class uGUIClanStatus;
     friend class uGUICommunityList;
+    friend class uGUIEntryBoard;
     friend class uGUIEntryBoardRecruit;
     friend class uGUIFreeGroupChat;
     friend class uGUIGameMenu;
@@ -10507,6 +10511,10 @@ inline void cMenuKeyConfigCopyCategory::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cMenuKeyConfigCopyCategory::DTI)->memFree(p_addr);
 }
 
+inline void* cMenuKeyConfigRenameCategory::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cMenuKeyConfigRenameCategory::DTI)->memAlloc(sz, align, ::cMenuKeyConfigRenameCategory::DTI.::MtDTI::getID());
+}
+
 inline void cMenuKeyConfigRenameCategory::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cMenuKeyConfigRenameCategory::DTI)->memFree(p_addr);
 }
@@ -10533,6 +10541,10 @@ inline void* cMenuKeyConfigSubMenuKeyList::operator new(size_t sz, u32 align) {
 
 inline void cMenuKeyConfigSubMenuKeyList::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cMenuKeyConfigSubMenuKeyList::DTI)->memFree(p_addr);
+}
+
+inline void* cMenuKeyJobLink::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cMenuKeyJobLink::DTI)->memAlloc(sz, align, ::cMenuKeyJobLink::DTI.::MtDTI::getID());
 }
 
 inline void cMenuKeyJobLink::operator delete(void* p_addr) {

@@ -1,8 +1,10 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <sce_atomic.h>
 #include <string.h>
 #include "uControlNpc.h"
 #include "Protocol/PacketData/Common.h"
+#include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
@@ -113,9 +115,17 @@ __attribute__((weak)) s32 uControlNpc::getNpcId() {
     return {};
 }
 
-__attribute__((weak)) MT_CTSTR uControlNpc::getName() {
-    DDON_STUB("uControlNpc::getName")
-    return {};
+MT_CTSTR uControlNpc::getName() {
+    if (mUnitName.value != nullptr) {
+        if ("" != mUnitName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mUnitName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mUnitName.value));
+            }
+            mUnitName.value = nullptr;
+        }
+    }
+    mUnitName.format("CtrlNpc[%04d]", mNpcId);
+    return mUnitName.ptr();
 }
 
 bool uControlNpc::isDispClassName() {

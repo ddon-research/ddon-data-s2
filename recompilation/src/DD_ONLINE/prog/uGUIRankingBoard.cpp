@@ -422,9 +422,87 @@ __attribute__((weak)) void uGUIRankingBoard::eventChangeType() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIRankingBoard::eventAdjustTab() {
-    DDON_STUB("uGUIRankingBoard::eventAdjustTab")
-    /* stub */
+void uGUIRankingBoard::eventAdjustTab() {
+    // Approximate from the ELF
+    if (mFlowId != 6) {
+        return;
+    }
+    cHorizontalList* t0 = mpTabCtrl;
+    if (t0 != nullptr) {
+        if (static_cast<unsigned int>(t0->getCurrentPos()) <= 1) {
+            mRank.mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t0->getCurrentPos()), true, true);
+            if (mpTabCtrl != nullptr) {
+                if (mpTabCtrl->getCurrentPos() != static_cast<int>(mReqTab)) {
+                    mReqTab = static_cast<u32>(mpTabCtrl->getCurrentPos());
+                    mReqPage = 0;
+                    if (mpPageCtrl != nullptr) {
+                        mpPageCtrl->setCurrentPos(0, false);
+                    }
+                    mRank.mListCtrl.setSliderPos(0.0f, true);
+                    if (mReqTab == 0) {
+                        mRequestFlag = mRequestFlag | 2u;
+                        requestServer();
+                    }
+                }
+            } else {
+                if (mReqTab != 0) {
+                    mReqTab = 0;
+                    mReqPage = 0;
+                    if (mpPageCtrl != nullptr) {
+                        mpPageCtrl->setCurrentPos(0, false);
+                    }
+                    mRank.mListCtrl.setSliderPos(0.0f, true);
+                    if (mReqTab == 0) {
+                        mRequestFlag = mRequestFlag | 2u;
+                        requestServer();
+                    }
+                }
+            }
+        } else {
+            if (mpTabCtrl->getCurrentPos() != static_cast<int>(mReqTab)) {
+                mReqTab = static_cast<u32>(mpTabCtrl->getCurrentPos());
+                mReqPage = 0;
+                if (mpPageCtrl != nullptr) {
+                    mpPageCtrl->setCurrentPos(0, false);
+                }
+                mRank.mListCtrl.setSliderPos(0.0f, true);
+                if (mReqTab == 0) {
+                    mRequestFlag = mRequestFlag | 2u;
+                    requestServer();
+                }
+            }
+        }
+    } else {
+        mRank.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+        if (mpTabCtrl != nullptr) {
+            if (mpTabCtrl->getCurrentPos() != static_cast<int>(mReqTab)) {
+                mReqTab = static_cast<u32>(mpTabCtrl->getCurrentPos());
+                mReqPage = 0;
+                if (mpPageCtrl != nullptr) {
+                    mpPageCtrl->setCurrentPos(0, false);
+                }
+                mRank.mListCtrl.setSliderPos(0.0f, true);
+                if (mReqTab == 0) {
+                    mRequestFlag = mRequestFlag | 2u;
+                    requestServer();
+                }
+            }
+        } else {
+            if (mReqTab != 0) {
+                mReqTab = 0;
+                mReqPage = 0;
+                if (mpPageCtrl != nullptr) {
+                    mpPageCtrl->setCurrentPos(0, false);
+                }
+                mRank.mListCtrl.setSliderPos(0.0f, true);
+                if (mReqTab == 0) {
+                    mRequestFlag = mRequestFlag | 2u;
+                    requestServer();
+                }
+            }
+        }
+    }
+    setFlowId(5u);
 }
 
 __attribute__((weak)) u32 uGUIRankingBoard::evCtrlDecide(cControl::Message* msg) {
@@ -518,8 +596,7 @@ inline uGUIRankingBoard::cRankingInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* 
 
 uGUIRankingBoard::cRankingInfo::MyDTI uGUIRankingBoard::cRankingInfo::DTI("uGUIRankingBoard::cRankingInfo", &::uGUIBase::cScrollListInfoBase::DTI, 48ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIRankingBoard::cRankingInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUIRankingBoard::cRankingInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIRankingBoard::cRankingInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIRankingBoard::cRankingInfo;
 }
 

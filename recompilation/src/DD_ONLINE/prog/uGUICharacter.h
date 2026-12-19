@@ -1220,6 +1220,16 @@ inline void* uGUICharacter::cSkillInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGUICharacter::cSkillInfo::cSkillInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->mIsCustom = false;
+    this->mNeedJp = 0;
+    this->mLv = 0;
+    this->mNeedLv = 0;
+    this->mIndex = 0;
+    this->mId = 0;
+    this->::uGUIBase::cScrollListInfoBase::mItemType = 1;
+}
+
 inline uGUICharacter::stVariable::stVariable() {
 }
 
@@ -1313,12 +1323,34 @@ inline void* uGUICharacter::cResistInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGUICharacter::cResistInfo::cResistInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->mIsAbility = false;
+    this->mVal = 0;
+    this->mId = 0;
+    this->mMsgId = 0;
+}
+
 inline void* uGUICharacter::cSkillHeaderInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGUICharacter::cSkillHeaderInfo::cSkillHeaderInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->mType = 0;
+    this->::uGUIBase::cScrollListInfoBase::mItemType = 0;
+}
+
 inline void* uGUICharacter::cJobInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline uGUICharacter::cJobInfo::cJobInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->mJobId = 0;
+    this->mLv = 0;
+    this->mIsPPRelease = false;
+    this->mIsPPMode = false;
+    this->mPP = 0;
+    this->mExp = 0;
+    this->mJp = 0;
 }
 
 // Included after the classes: the generic bodies below need these complete.
@@ -1331,6 +1363,10 @@ inline void* uGUICharacter::operator new(size_t sz, u32 align) {
 
 inline void uGUICharacter::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUICharacter::DTI)->memFree(p_addr);
+}
+
+inline void* uGUICharacter::cSkillInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUICharacter::cSkillInfo::DTI)->memAlloc(sz, align, ::uGUICharacter::cSkillInfo::DTI.::MtDTI::getID());
 }
 
 inline void uGUICharacter::cSkillInfo::operator delete(void* p_addr) {
@@ -1369,12 +1405,24 @@ inline void uGUICharacter::cSkillHeaderItem::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUICharacter::cSkillHeaderItem::DTI)->memFree(p_addr);
 }
 
+inline void* uGUICharacter::cResistInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUICharacter::cResistInfo::DTI)->memAlloc(sz, align, ::uGUICharacter::cResistInfo::DTI.::MtDTI::getID());
+}
+
 inline void uGUICharacter::cResistInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUICharacter::cResistInfo::DTI)->memFree(p_addr);
 }
 
+inline void* uGUICharacter::cSkillHeaderInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUICharacter::cSkillHeaderInfo::DTI)->memAlloc(sz, align, ::uGUICharacter::cSkillHeaderInfo::DTI.::MtDTI::getID());
+}
+
 inline void uGUICharacter::cSkillHeaderInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUICharacter::cSkillHeaderInfo::DTI)->memFree(p_addr);
+}
+
+inline void* uGUICharacter::cJobInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUICharacter::cJobInfo::DTI)->memAlloc(sz, align, ::uGUICharacter::cJobInfo::DTI.::MtDTI::getID());
 }
 
 inline void uGUICharacter::cJobInfo::operator delete(void* p_addr) {

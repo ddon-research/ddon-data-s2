@@ -8,32 +8,72 @@ class CDataCharacterListElement;
 class CDataClanHistoryElement;
 class CDataClanScoutEntryInviteInfo;
 class CDataClanSearchResult;
+class CDataCommunityCharacterBaseInfo;
 class MtAllocator;
 class MtDataWriter;
 class cAISvUserProcess;
 class cAIUserProcessContainer;
 class cGUIExtNetMgr;
 class cGUIUtility;
+class cItemParam;
+class cMenuApplyClan;
+class cMenuApplyFriend;
+class cMenuApproveClan;
+class cMenuApproveFriend;
+class cMenuApproveInvitedClan;
+class cMenuCancelFriend;
+class cMenuClanApproveDirectInvite;
+class cMenuClanChangeMaster;
+class cMenuClanDirectInvite;
+class cMenuClanExpelMember;
+class cMenuClanSetMemberRank;
+class cMenuEditCommentEntryBoardItem;
+class cMenuEditFavoritePawn;
+class cMenuEntryBoardInvite;
+class cMenuEntryBoardItem;
+class cMenuFavoriteFriend;
+class cMenuInviteClan;
+class cMenuInviteGroupChat;
+class cMenuJoinEntryBoardItem;
+class cMenuKickGroupChat;
+class cMenuLeaveEntryBoardItem;
 class cMenuLostPawnRevive;
+class cMenuQuickMatch;
+class cMenuRemoveFriend;
 class cMenuSubMenu;
 class cNetGameServer;
 class cScenario;
+namespace nCaplink { class ChatGroupListGetReqCtx; }
 namespace nCaplink { class ChatGroupMemberLeaveReqCtx; }
+namespace nCaplink { class ChatGroupMemberListGetReqCtx; }
 namespace nCaplink { class ChatGroupRemoveReqCtx; }
 namespace nCaplink { class ChatGroupResignReqCtx; }
 namespace nCaplink { class ChatLastIdReqCtx; }
+namespace nCaplink { class ChatListGetReqCtx; }
 namespace nCaplink { class ChatReadReqCtx; }
+namespace nCaplink { class ChatSendAns; }
 namespace nCaplink { class ContentAchievementGetReqCtx; }
 namespace nCaplink { class ContentAchievementListGetReqCtx; }
 namespace nCaplink { class ContentAchievementRelationGetReqCtx; }
+namespace nCaplink { class ContentInviteListGetReqCtx; }
 namespace nCaplink { class ContentInviteTotalGetReqCtx; }
 namespace nCaplink { class ContextListener; }
 namespace nCaplink { class FriendAttributeReqCtx; }
 namespace nCaplink { class FriendEntryCancelReqCtx; }
+namespace nCaplink { class FriendEntryRecvListGetReqCtx; }
 namespace nCaplink { class FriendEntryReplyReqCtx; }
+namespace nCaplink { class FriendListGetReqCtx; }
 namespace nCaplink { class FriendReleaseReqCtx; }
+namespace nCaplink { class FriendTagContentListGetReqCtx; }
+namespace nCaplink { class FriendTagFreeListGetReqCtx; }
+namespace nCaplink { class LoginAns; }
+namespace nCaplink { class LoginCogKeyAns; }
+namespace nCaplink { class ReauthAns; }
+namespace nCaplink { class TagListGetReqCtx; }
 namespace nCaplink { class UserIgnoreRemoveReqCtx; }
+namespace nCaplink { class UserProfileContentListGetReqCtx; }
 namespace nCaplink { class UserProfileGetReqCtx; }
+namespace nCaplink { class UserSearchReqCtx; }
 namespace nUserSession { class CPacket_S2C_CLAN_JOIN_DISAPPROVE_NTC; }
 namespace nUserSession { class CPacket_S2C_CLAN_SCOUT_ENTRY_INVITE_NTC; }
 namespace nUserSession { class CPacket_S2C_CLAN_SHOP_BUY_ITEM_NTC; }
@@ -43,15 +83,22 @@ namespace nUserSession { class CPacket_S2C_MAIL_SEND_NTC; }
 namespace nUserSession { class CPacket_S2C_SEND_TELL_MSG_NOTICE; }
 namespace nUserSession { class CPacket_S2C_SYSTEM_MAIL_SEND_NTC; }
 class rItemList;
+class rStageCustomParts;
+class rStageCustomPartsEx;
 class sAI;
 class sBrowser;
 class sCaplinkManager;
+class sChat;
+class sCraftManager;
 class sMain;
+class sNetworkExt;
 class sResource;
 class sSavedataExt;
 class sSceneExt;
+class uControlNpc;
 class uGUIAnnounce;
 class uGUIBase;
+class uGUIBazaarItemSearch;
 class uGUICaplinkChat;
 class uGUICaplinkFriendList;
 class uGUICaplinkProfile;
@@ -64,6 +111,7 @@ class uGUIGaugeNpc;
 class uGUIKeyConfig;
 class uGUINewspaper;
 class uGUIPlace;
+class uGUIPointer;
 class uGUIPresetEquip;
 class uGUIShopTitle;
 class uGUISkill;
@@ -74,6 +122,7 @@ class MtString;
 template <int _size> class MtStringEx;
 
 // Type aliases from DWARF
+using CCommunityCharacterBaseInfo = CDataCommunityCharacterBaseInfo;
 using MT_CHAR = char;
 using MT_CTSTR = const MT_CHAR*;
 using MT_STR = MT_CHAR*;
@@ -83,6 +132,7 @@ using u8 = unsigned char;
 
 // Functions the classes below befriend, declared first
 namespace nDDOIO { void writeData(MtDataWriter& w, const MtString& data); }
+namespace nNet { void clearBaseInfo(CCommunityCharacterBaseInfo& info); }
 
 class MtString
 {
@@ -94,27 +144,67 @@ class MtString
     friend class cAIUserProcessContainer;
     friend class cGUIExtNetMgr;
     friend class cGUIUtility;
+    friend class cItemParam;
+    friend class cMenuApplyClan;
+    friend class cMenuApplyFriend;
+    friend class cMenuApproveClan;
+    friend class cMenuApproveFriend;
+    friend class cMenuApproveInvitedClan;
+    friend class cMenuCancelFriend;
+    friend class cMenuClanApproveDirectInvite;
+    friend class cMenuClanChangeMaster;
+    friend class cMenuClanDirectInvite;
+    friend class cMenuClanExpelMember;
+    friend class cMenuClanSetMemberRank;
+    friend class cMenuEditCommentEntryBoardItem;
+    friend class cMenuEditFavoritePawn;
+    friend class cMenuEntryBoardInvite;
+    friend class cMenuEntryBoardItem;
+    friend class cMenuFavoriteFriend;
+    friend class cMenuInviteClan;
+    friend class cMenuInviteGroupChat;
+    friend class cMenuJoinEntryBoardItem;
+    friend class cMenuKickGroupChat;
+    friend class cMenuLeaveEntryBoardItem;
     friend class cMenuLostPawnRevive;
+    friend class cMenuQuickMatch;
+    friend class cMenuRemoveFriend;
     friend class cMenuSubMenu;
     friend class cNetGameServer;
     friend class cScenario;
+    friend class nCaplink::ChatGroupListGetReqCtx;
     friend class nCaplink::ChatGroupMemberLeaveReqCtx;
+    friend class nCaplink::ChatGroupMemberListGetReqCtx;
     friend class nCaplink::ChatGroupRemoveReqCtx;
     friend class nCaplink::ChatGroupResignReqCtx;
     friend class nCaplink::ChatLastIdReqCtx;
+    friend class nCaplink::ChatListGetReqCtx;
     friend class nCaplink::ChatReadReqCtx;
+    friend class nCaplink::ChatSendAns;
     friend class nCaplink::ContentAchievementGetReqCtx;
     friend class nCaplink::ContentAchievementListGetReqCtx;
     friend class nCaplink::ContentAchievementRelationGetReqCtx;
+    friend class nCaplink::ContentInviteListGetReqCtx;
     friend class nCaplink::ContentInviteTotalGetReqCtx;
     friend class nCaplink::ContextListener;
     friend class nCaplink::FriendAttributeReqCtx;
     friend class nCaplink::FriendEntryCancelReqCtx;
+    friend class nCaplink::FriendEntryRecvListGetReqCtx;
     friend class nCaplink::FriendEntryReplyReqCtx;
+    friend class nCaplink::FriendListGetReqCtx;
     friend class nCaplink::FriendReleaseReqCtx;
+    friend class nCaplink::FriendTagContentListGetReqCtx;
+    friend class nCaplink::FriendTagFreeListGetReqCtx;
+    friend class nCaplink::LoginAns;
+    friend class nCaplink::LoginCogKeyAns;
+    friend class nCaplink::ReauthAns;
+    friend class nCaplink::TagListGetReqCtx;
     friend class nCaplink::UserIgnoreRemoveReqCtx;
+    friend class nCaplink::UserProfileContentListGetReqCtx;
     friend class nCaplink::UserProfileGetReqCtx;
+    friend class nCaplink::UserSearchReqCtx;
     friend void nDDOIO::writeData(MtDataWriter& w, const MtString& data);
+    friend void nNet::clearBaseInfo(CCommunityCharacterBaseInfo& info);
     friend class nUserSession::CPacket_S2C_CLAN_JOIN_DISAPPROVE_NTC;
     friend class nUserSession::CPacket_S2C_CLAN_SCOUT_ENTRY_INVITE_NTC;
     friend class nUserSession::CPacket_S2C_CLAN_SHOP_BUY_ITEM_NTC;
@@ -124,16 +214,24 @@ class MtString
     friend class nUserSession::CPacket_S2C_SEND_TELL_MSG_NOTICE;
     friend class nUserSession::CPacket_S2C_SYSTEM_MAIL_SEND_NTC;
     friend class rItemList;
+    friend class rStageCustomParts;
+    friend class rStageCustomPartsEx;
     friend class sAI;
     friend class sBrowser;
+    friend class sChat;
+    friend class sCraftManager;
     friend class sMain;
+    friend class sNetworkExt;
     friend class sResource;
     friend class sSavedataExt;
     friend class sSceneExt;
+    friend class uControlNpc;
     friend class uGUIAnnounce;
     friend class uGUIBase;
+    friend class uGUIBazaarItemSearch;
     friend class uGUIGaugeNpc;
     friend class uGUINewspaper;
+    friend class uGUIPointer;
     friend class uGUIPresetEquip;
     friend class uGUISkill;
     friend class via::module::http_patch::ClientManager;

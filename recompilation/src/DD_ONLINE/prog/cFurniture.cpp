@@ -37,8 +37,13 @@ void* cFurniture::operator new(size_t sz, u32 align) {
 }
 
 cFurniture::cFurniture() {
-    DDON_STUB("cFurniture::cFurniture")
-    /* stub */
+    // Approximate from the ELF
+    this->mRno = 0;
+    mIsSetup = false;
+    mResult = 0;
+    mpFurnitureLayout = nullptr;
+    mpFurnitureItem = nullptr;
+    mpFurnitureData = nullptr;
 }
 
 cFurniture::~cFurniture() {
@@ -246,9 +251,9 @@ inline cFurniture::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 
 cFurniture::MyDTI cFurniture::DTI("cFurniture", &::MtObject::DTI, 104ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cFurniture::MyDTI::newInstance() const {
-    DDON_STUB("cFurniture::MyDTI::newInstance")
-    return nullptr;
+MtObject* cFurniture::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) cFurniture;
 }
 
 const MtDTI& cFurniture::Info::getDTI() const {

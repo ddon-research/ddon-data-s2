@@ -146,8 +146,8 @@ const MtDTI& sShlManager::cShlLimitCtrl::getDTI() const {
 }
 
 sShlManager::cShlLimitCtrl::~cShlLimitCtrl() {
-    DDON_STUB("sShlManager::cShlLimitCtrl::~cShlLimitCtrl")
-    /* stub */
+    // Approximate from the ELF
+    return;
 }
 
 inline sShlManager::cShlLimitCtrl::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -163,8 +163,8 @@ const MtDTI& sShlManager::cShlLimitCnt::getDTI() const {
 }
 
 sShlManager::cShlLimitCnt::~cShlLimitCnt() {
-    DDON_STUB("sShlManager::cShlLimitCnt::~cShlLimitCnt")
-    /* stub */
+    // Approximate from the ELF
+    return;
 }
 
 inline sShlManager::cShlLimitCnt::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

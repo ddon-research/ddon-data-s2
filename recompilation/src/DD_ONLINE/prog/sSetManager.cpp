@@ -668,9 +668,22 @@ __attribute__((weak)) void sSetManager::setGatherEnemyList(CDataStageLayoutID Ga
     /* stub */
 }
 
-__attribute__((weak)) void sSetManager::initQuestList() {
-    DDON_STUB("sSetManager::initQuestList")
-    /* stub */
+void sSetManager::initQuestList() {
+    // Approximate from the ELF
+    const u32 questNum = sQuestManagerExt::getInstance()->getQuestListSetNum();
+    if (questNum != 0) {
+        for (unsigned int i0_3 = 0;;) {
+            u32 t0 = sQuestManagerExt::getInstance()->getQuestListSetQuestId(i0_3);
+            if (t0 != nQuest::INVALID_QUEST_ID.nQuest::QUEST_ID::operator unsigned int()) {
+                addQuestList(t0);
+            }
+            if (questNum != (i0_3 + 1u)) {
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
 }
 
 void sSetManager::clearQuestList() {

@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <sce_atomic.h>
 #include <string.h>
 #include "cCaplinkChatSend.h"
 #include "../MT/MtAllocator.h"
@@ -17,9 +18,19 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void nCaplink::ChatSendAns::init() {
-    DDON_STUB("nCaplink::ChatSendAns::init")
-    /* stub */
+void nCaplink::ChatSendAns::init() {
+    this->::nCaplink::ContextListener::init();
+    mChatId = 0;
+    if (mChatMessage.value == nullptr) {
+        return;
+    }
+    if ("" == mChatMessage.ptr()) {
+        return;
+    }
+    if (::sceAtomicAdd32Relaxed(&mChatMessage.value->ref, -1) == 1) {
+        (::MtString::mpAllocator)->memFree(static_cast<void*>(mChatMessage.value));
+    }
+    mChatMessage.value = nullptr;
 }
 
 const MtDTI& nCaplink::ChatSendReqCtx::getDTI() const {

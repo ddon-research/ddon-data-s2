@@ -27,9 +27,8 @@ inline nCaplink::cAchievementExtendedInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtD
 
 nCaplink::cAchievementExtendedInfo::MyDTI nCaplink::cAchievementExtendedInfo::DTI("cAchievementExtendedInfo", &::MtObject::DTI, 16ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nCaplink::cAchievementExtendedInfo::MyDTI::newInstance() const {
-    DDON_STUB("nCaplink::cAchievementExtendedInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* nCaplink::cAchievementExtendedInfo::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::cAchievementExtendedInfo;
 }
 
 const MtDTI& nCaplink::cAchievementListInfo::getDTI() const {
@@ -3238,9 +3237,8 @@ inline nCaplink::cFreeTagAliveInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps,
 
 nCaplink::cFreeTagAliveInfo::MyDTI nCaplink::cFreeTagAliveInfo::DTI("cFreeTagAliveInfo", &::MtObject::DTI, 16ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nCaplink::cFreeTagAliveInfo::MyDTI::newInstance() const {
-    DDON_STUB("nCaplink::cFreeTagAliveInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* nCaplink::cFreeTagAliveInfo::MyDTI::newInstance() const {
+    return new (16u) ::nCaplink::cFreeTagAliveInfo;
 }
 
 const MtDTI& nCaplink::cFreeTagInfo::getDTI() const {

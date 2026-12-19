@@ -28,9 +28,33 @@ cTexturePNG::~cTexturePNG() {
     mpTex = nullptr;
 }
 
-__attribute__((weak)) void cTexturePNG::set(void* ppng, size_t size) {
-    DDON_STUB("cTexturePNG::set")
-    /* stub */
+void cTexturePNG::set(void* ppng, size_t size) {
+    // Approximate from the ELF
+    if (mpTex != nullptr) {
+        mpTex->release();
+        mpTex = nullptr;
+        rTexturePNG* t0 = new (16u) rTexturePNG;
+        mpTex = t0;
+        if (t0->loadPngOnMemory(ppng, size)) {
+            mpTex->mState = mpTex->mState | 1u;
+        } else {
+            if (mpTex != nullptr) {
+                delete mpTex;
+                mpTex = nullptr;
+            }
+        }
+    } else {
+        rTexturePNG* t0 = new (16u) rTexturePNG;
+        mpTex = t0;
+        if (t0->loadPngOnMemory(ppng, size)) {
+            mpTex->mState = mpTex->mState | 1u;
+        } else {
+            if (mpTex != nullptr) {
+                delete mpTex;
+                mpTex = nullptr;
+            }
+        }
+    }
 }
 
 inline cTexturePNG::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

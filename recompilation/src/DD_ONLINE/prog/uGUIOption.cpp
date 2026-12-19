@@ -1177,14 +1177,94 @@ __attribute__((weak)) void uGUIOption::saveOptionData() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIOption::createInitializeDialog() {
-    DDON_STUB("uGUIOption::createInitializeDialog")
-    /* stub */
+void uGUIOption::createInitializeDialog() {
+    // Approximate from the ELF
+    if (mpGUISystemMsg != nullptr) {
+        mpGUISystemMsg->mEndType = 0;
+        mpGUISystemMsg->end();
+        mpGUISystemMsg = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+        uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
+        if ((mpGUISystemMsg = t0) != nullptr) {
+            t0->mSerialNo = 0;
+            t0->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsg, 176u), -1);
+            uGUISystemMsg* t1 = mpGUISystemMsg;
+            t1->mMode = 2;
+            t1->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsg, 177u), 0u, nHuman::JOB_ID_NONE, -1, true);
+            uGUISystemMsg* t2 = mpGUISystemMsg;
+            t2->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsg, 178u), 0u, nHuman::JOB_ID_NONE, -1, true);
+            mpGUISystemMsg->setDefaultChoicePos(1, -1);
+            mpGUISystemMsg->setCancelChoicePos(1, -1);
+            mpGUISystemMsg->mPointerPosPrio = 8;
+            sUnit* t3 = sUnit::getInstance();
+            t3->addBottom(static_cast<MOVE_LINE>(t3->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+        }
+    } else {
+        mpGUISystemMsg = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+        uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
+        if ((mpGUISystemMsg = t0) != nullptr) {
+            t0->mSerialNo = 0;
+            t0->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsg, 176u), -1);
+            uGUISystemMsg* t1 = mpGUISystemMsg;
+            t1->mMode = 2;
+            t1->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsg, 177u), 0u, nHuman::JOB_ID_NONE, -1, true);
+            uGUISystemMsg* t2 = mpGUISystemMsg;
+            t2->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsg, 178u), 0u, nHuman::JOB_ID_NONE, -1, true);
+            mpGUISystemMsg->setDefaultChoicePos(1, -1);
+            mpGUISystemMsg->setCancelChoicePos(1, -1);
+            mpGUISystemMsg->mPointerPosPrio = 8;
+            sUnit* t3 = sUnit::getInstance();
+            t3->addBottom(static_cast<MOVE_LINE>(t3->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+        }
+    }
 }
 
 __attribute__((weak)) void uGUIOption::createExitDialog() {
-    DDON_STUB("uGUIOption::createExitDialog")
-    /* stub */
+    // Approximate from the ELF
+    if (mpGUISystemMsg != nullptr) {
+        mpGUISystemMsg->mEndType = 0;
+        mpGUISystemMsg->end();
+        mpGUISystemMsg = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+        uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
+        if ((mpGUISystemMsg = t0) != nullptr) {
+            t0->mSerialNo = 1;
+            t0->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsg, 161u), -1);
+            uGUISystemMsg* t1 = mpGUISystemMsg;
+            t1->mMode = 1;
+            t1->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsg, 162u), 0u, nHuman::JOB_ID_NONE, -1, true);
+            uGUISystemMsg* t2 = mpGUISystemMsg;
+            t2->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsg, 163u), 0u, nHuman::JOB_ID_NONE, -1, true);
+            uGUISystemMsg* t3 = mpGUISystemMsg;
+            t3->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsg, 164u), 0u, nHuman::JOB_ID_NONE, -1, true);
+            mpGUISystemMsg->setDefaultChoicePos(2, -1);
+            mpGUISystemMsg->setCancelChoicePos(2, -1);
+            mpGUISystemMsg->mPointerPosPrio = 8;
+            sUnit* t4 = sUnit::getInstance();
+            t4->addBottom(static_cast<MOVE_LINE>(t4->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+        }
+    } else {
+        mpGUISystemMsg = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+        uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
+        if ((mpGUISystemMsg = t0) != nullptr) {
+            t0->mSerialNo = 1;
+            t0->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsg, 161u), -1);
+            uGUISystemMsg* t1 = mpGUISystemMsg;
+            t1->mMode = 1;
+            t1->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsg, 162u), 0u, nHuman::JOB_ID_NONE, -1, true);
+            uGUISystemMsg* t2 = mpGUISystemMsg;
+            t2->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsg, 163u), 0u, nHuman::JOB_ID_NONE, -1, true);
+            uGUISystemMsg* t3 = mpGUISystemMsg;
+            t3->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsg, 164u), 0u, nHuman::JOB_ID_NONE, -1, true);
+            mpGUISystemMsg->setDefaultChoicePos(2, -1);
+            mpGUISystemMsg->setCancelChoicePos(2, -1);
+            mpGUISystemMsg->mPointerPosPrio = 8;
+            sUnit* t4 = sUnit::getInstance();
+            t4->addBottom(static_cast<MOVE_LINE>(t4->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+        }
+    }
 }
 
 __attribute__((weak)) void uGUIOption::scrollPageNull() {

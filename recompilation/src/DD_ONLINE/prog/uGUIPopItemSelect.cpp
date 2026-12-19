@@ -685,8 +685,7 @@ inline uGUIPopItemSelect::cListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps
 
 uGUIPopItemSelect::cListInfo::MyDTI uGUIPopItemSelect::cListInfo::DTI("uGUIPopItemSelect::cListInfo", &::uGUIBase::cScrollListInfoBase::DTI, 56ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIPopItemSelect::cListInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUIPopItemSelect::cListInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIPopItemSelect::cListInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIPopItemSelect::cListInfo;
 }
 

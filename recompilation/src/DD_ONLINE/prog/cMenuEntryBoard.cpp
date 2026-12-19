@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <sce_atomic.h>
 #include <string.h>
 #include "cMenuEntryBoard.h"
 #include "Protocol/PacketData/Common.h"
@@ -116,9 +117,20 @@ __attribute__((weak)) nMenu::MENU_RET cMenuEditCommentEntryBoardItem::moveEditCo
     return {};
 }
 
-__attribute__((weak)) void cMenuEditCommentEntryBoardItem::exitMenu() {
-    DDON_STUB("cMenuEditCommentEntryBoardItem::exitMenu")
-    /* stub */
+void cMenuEditCommentEntryBoardItem::exitMenu() {
+    if (mpDlTextBox != nullptr) {
+        mpDlTextBox->kill();
+        mpDlTextBox = nullptr;
+    }
+    if (mComment.value != nullptr) {
+        if ("" != mComment.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mComment.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mComment.value));
+            }
+            mComment.value = nullptr;
+        }
+    }
+    this->cMenuBase::exitMenu();
 }
 
 void cMenuEditCommentEntryBoardItem::updatePtr() {
@@ -144,9 +156,16 @@ const MtDTI& cMenuEntryBoardInvite::getDTI() const {
     return cMenuEntryBoardInvite::DTI;
 }
 
-__attribute__((weak)) void cMenuEntryBoardInvite::initEntryBoardInvite(s32 type, u32 characterId, MtString& firstName, MtString& lastName) {
-    DDON_STUB("cMenuEntryBoardInvite::initEntryBoardInvite")
-    /* stub */
+void cMenuEntryBoardInvite::initEntryBoardInvite(s32 type, u32 characterId, MtString& firstName, MtString& lastName) {
+    // Approximate from the ELF
+    initMenu();
+    mType = type;
+    mCharacterId = characterId;
+    mFirstName = firstName;
+    mLastName = lastName;
+    mInviteIndex = 0;
+    mMenuRno[0] = 0;
+    setupDialogFlow(7u);
 }
 
 __attribute__((weak)) nMenu::MENU_RET cMenuEntryBoardInvite::moveEntryBoardInvite() {
@@ -154,9 +173,24 @@ __attribute__((weak)) nMenu::MENU_RET cMenuEntryBoardInvite::moveEntryBoardInvit
     return {};
 }
 
-__attribute__((weak)) void cMenuEntryBoardInvite::exitMenu() {
-    DDON_STUB("cMenuEntryBoardInvite::exitMenu")
-    /* stub */
+void cMenuEntryBoardInvite::exitMenu() {
+    if (mFirstName.value != nullptr) {
+        if ("" != mFirstName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mFirstName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mFirstName.value));
+            }
+            mFirstName.value = nullptr;
+        }
+    }
+    if (mLastName.value != nullptr) {
+        if ("" != mLastName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mLastName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mLastName.value));
+            }
+            mLastName.value = nullptr;
+        }
+    }
+    this->cMenuBase::exitMenu();
 }
 
 inline cMenuEntryBoardInvite::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -181,9 +215,25 @@ __attribute__((weak)) nMenu::MENU_RET cMenuEntryBoardItem::moveEntryBoardItem() 
     return {};
 }
 
-__attribute__((weak)) void cMenuEntryBoardItem::exitMenu() {
-    DDON_STUB("cMenuEntryBoardItem::exitMenu")
-    /* stub */
+void cMenuEntryBoardItem::exitMenu() {
+    mpBoardInfo = nullptr;
+    if (mPassword.value != nullptr) {
+        if ("" != mPassword.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mPassword.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mPassword.value));
+            }
+            mPassword.value = nullptr;
+        }
+    }
+    if (mComment.value != nullptr) {
+        if ("" != mComment.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mComment.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mComment.value));
+            }
+            mComment.value = nullptr;
+        }
+    }
+    this->cMenuBase::exitMenu();
 }
 
 void cMenuEntryBoardItem::checkMenuPartsParam(cMenuSupportMenu* pMenu, nMenu::MENU_PARTS* pParts, s32 menuId) {
@@ -600,9 +650,20 @@ __attribute__((weak)) nMenu::MENU_RET cMenuJoinEntryBoardItem::moveJoinEntryBoar
     return {};
 }
 
-__attribute__((weak)) void cMenuJoinEntryBoardItem::exitMenu() {
-    DDON_STUB("cMenuJoinEntryBoardItem::exitMenu")
-    /* stub */
+void cMenuJoinEntryBoardItem::exitMenu() {
+    if (mPassword.value != nullptr) {
+        if ("" != mPassword.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mPassword.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mPassword.value));
+            }
+            mPassword.value = nullptr;
+        }
+    }
+    if (mpDlTextBox != nullptr) {
+        mpDlTextBox->kill();
+        mpDlTextBox = nullptr;
+    }
+    this->cMenuBase::exitMenu();
 }
 
 void cMenuJoinEntryBoardItem::updatePtr() {
@@ -639,9 +700,16 @@ __attribute__((weak)) nMenu::MENU_RET cMenuLeaveEntryBoardItem::moveLeaveEntryBo
     return {};
 }
 
-__attribute__((weak)) void cMenuLeaveEntryBoardItem::exitMenu() {
-    DDON_STUB("cMenuLeaveEntryBoardItem::exitMenu")
-    /* stub */
+void cMenuLeaveEntryBoardItem::exitMenu() {
+    if (mBoardTitle.value != nullptr) {
+        if ("" != mBoardTitle.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mBoardTitle.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mBoardTitle.value));
+            }
+            mBoardTitle.value = nullptr;
+        }
+    }
+    this->cMenuBase::exitMenu();
 }
 
 inline cMenuLeaveEntryBoardItem::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

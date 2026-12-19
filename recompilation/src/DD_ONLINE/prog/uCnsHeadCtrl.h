@@ -33,6 +33,7 @@ using u32 = unsigned int;
 
 class uCnsHeadCtrl : public uConstraint
 {
+    friend class cpHeadCtrl;
 public:
     class MyDTI;
 public:

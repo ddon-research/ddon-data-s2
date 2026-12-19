@@ -417,6 +417,10 @@ inline void* cAISvDynamicPathFinding::TraceManagement::Trace::operator new(size_
     return p_addr;
 }
 
+inline cAISvDynamicPathFinding::TraceManagement::Trace::Trace() {
+    this->mpAddr = nullptr;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
@@ -449,6 +453,10 @@ inline cAISvDynamicPathFinding::UnitManagement::Unit::Unit() {
 
 inline void* cAISvDynamicPathFinding::TraceManagement::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::cAISvDynamicPathFinding::TraceManagement::DTI)->memAlloc(sz, align, ::cAISvDynamicPathFinding::TraceManagement::DTI.::MtDTI::mID);
+}
+
+inline void* cAISvDynamicPathFinding::TraceManagement::Trace::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cAISvDynamicPathFinding::TraceManagement::Trace::DTI)->memAlloc(sz, align, ::cAISvDynamicPathFinding::TraceManagement::Trace::DTI.::MtDTI::mID);
 }
 
 inline void cAISvDynamicPathFinding::TraceManagement::Trace::operator delete(void* p_addr) {

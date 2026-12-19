@@ -296,6 +296,10 @@ inline void* nNetwork::SearchKeyPtr::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline nNetwork::SearchKeyPtr::SearchKeyPtr() {
+    this->mpKey = nullptr;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
@@ -310,6 +314,10 @@ inline void nNetwork::SearchFilterPtr::operator delete(void* p_addr) {
 
 inline void nNetwork::SearchKeyListPtr::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nNetwork::SearchKeyListPtr::DTI)->memFree(p_addr);
+}
+
+inline void* nNetwork::SearchKeyPtr::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nNetwork::SearchKeyPtr::DTI)->memAlloc(sz, align, ::nNetwork::SearchKeyPtr::DTI.::MtDTI::mID);
 }
 
 inline void nNetwork::SearchKeyPtr::operator delete(void* p_addr) {

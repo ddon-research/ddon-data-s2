@@ -129,14 +129,8 @@ inline void cFatAdjust::operator delete(void* p_addr) {
 
 inline cFatAdjust::cFatAdjust() {
     this->mThreshold = 0.5f;
-    this->mRot.x = ::MtVector3::Zero.x;
-    this->mRot.y = ::MtVector3::Zero.y;
-    this->mRot.z = ::MtVector3::Zero.z;
-    this->mRot.pad_ = 0.0f;
-    this->mTrans.x = ::MtVector3::Zero.x;
-    this->mTrans.y = ::MtVector3::Zero.y;
-    this->mTrans.z = ::MtVector3::Zero.z;
-    this->mTrans.pad_ = 0.0f;
+    this->mRot = ::MtVector3::Zero;
+    this->mTrans = ::MtVector3::Zero;
 }
 
 inline void* rFatAdjust::operator new(size_t sz, u32 align) {

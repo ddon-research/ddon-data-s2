@@ -15,6 +15,7 @@ class MtProperty;
 class MtPropertyList;
 class MtStream;
 class MtUI;
+namespace cAcquirement { class cCustomSkillData; }
 namespace cAcquirement { class cSkillDataBase; }
 class cQuestResourceManager;
 class sGUIExt;
@@ -36,6 +37,7 @@ using u32 = unsigned int;
 
 class rGUIMessage : public cResource
 {
+    friend class cAcquirement::cCustomSkillData;
     friend class cAcquirement::cSkillDataBase;
     friend class cQuestResourceManager;
     friend class sGUIExt;

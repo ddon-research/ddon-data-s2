@@ -145,18 +145,9 @@ __attribute__((weak)) void uGUIBoxGachaInfo::setupListItem(uGUIBoxGachaInfo::cLi
     /* stub */
 }
 
-void uGUIBoxGachaInfo::hideListItem(uGUIBase::cScrollListItemBase* pItemBase) {
-    // Approximate from the ELF
-    if (pItemBase == nullptr) {
-        return;
-    }
-    cListItem* pItem = static_cast<cListItem*>(pItemBase);
-    if (pItem->mpInstItemlistNull != nullptr) {
-        pItem->mpInstItemlistNull->setVisible(false);
-        pItem->mpInstItemlistNull->setExecute(false);
-    } else {
-        static_cast<cGUIInstance*>(nullptr)->cGUIInstance::setExecute(false);
-    }
+__attribute__((weak)) void uGUIBoxGachaInfo::hideListItem(uGUIBase::cScrollListItemBase* pItemBase) {
+    DDON_STUB("uGUIBoxGachaInfo::hideListItem")
+    /* stub */
 }
 
 __attribute__((weak)) void uGUIBoxGachaInfo::refreshInfo() {
@@ -680,9 +671,61 @@ __attribute__((weak)) void uGUIBoxGachaInfo::setupDialogResetMes() {
     }
 }
 
-__attribute__((weak)) void uGUIBoxGachaInfo::setupDialogGPShop() {
-    DDON_STUB("uGUIBoxGachaInfo::setupDialogGPShop")
-    /* stub */
+void uGUIBoxGachaInfo::setupDialogGPShop() {
+    // Approximate from the ELF
+    if (mpGUISystemMsg != nullptr) {
+        mpGUISystemMsg->mEndType = 0;
+        mpGUISystemMsg->end();
+        mpGUISystemMsg = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+        uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
+        if ((mpGUISystemMsg = t0) != nullptr) {
+            t0->mSerialNo = 4;
+            t0->mMode = 1;
+            u32 price = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGachaPrice();
+            u32 stone = sItemManager::getInstance()->getGp();
+            uGUISystemMsg* t1 = mpGUISystemMsg;
+            t1->setText(getGMDMsgValNum(85u, 0u, static_cast<s32>(price), static_cast<s32>(stone), -1), -1);
+            mpGUISystemMsg->setMsgAnalyzeWorkText(0u, static_cast<s32>(price), -1);
+            mpGUISystemMsg->setMsgAnalyzeWorkText(1u, static_cast<s32>(stone), -1);
+            uGUISystemMsg* t2 = mpGUISystemMsg;
+            t2->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 86u), 0u, nHuman::JOB_ID_NONE, -1, true);
+            uGUISystemMsg* t3 = mpGUISystemMsg;
+            t3->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+            mpGUISystemMsg->setDefaultChoicePos(0, -1);
+            mpGUISystemMsg->setCancelChoicePos(1, -1);
+            mpGUISystemMsg->mPointerPosPrio = 8;
+            sUnit* t4 = sUnit::getInstance();
+            t4->addBottom(static_cast<MOVE_LINE>(t4->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+            mpGUISystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+            mIsOpenDialog = true;
+        }
+    } else {
+        mpGUISystemMsg = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+        uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
+        if ((mpGUISystemMsg = t0) != nullptr) {
+            t0->mSerialNo = 4;
+            t0->mMode = 1;
+            u32 price = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getGachaPrice();
+            u32 stone = sItemManager::getInstance()->getGp();
+            uGUISystemMsg* t1 = mpGUISystemMsg;
+            t1->setText(getGMDMsgValNum(85u, 0u, static_cast<s32>(price), static_cast<s32>(stone), -1), -1);
+            mpGUISystemMsg->setMsgAnalyzeWorkText(0u, static_cast<s32>(price), -1);
+            mpGUISystemMsg->setMsgAnalyzeWorkText(1u, static_cast<s32>(stone), -1);
+            uGUISystemMsg* t2 = mpGUISystemMsg;
+            t2->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 86u), 0u, nHuman::JOB_ID_NONE, -1, true);
+            uGUISystemMsg* t3 = mpGUISystemMsg;
+            t3->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+            mpGUISystemMsg->setDefaultChoicePos(0, -1);
+            mpGUISystemMsg->setCancelChoicePos(1, -1);
+            mpGUISystemMsg->mPointerPosPrio = 8;
+            sUnit* t4 = sUnit::getInstance();
+            t4->addBottom(static_cast<MOVE_LINE>(t4->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+            mpGUISystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+            mIsOpenDialog = true;
+        }
+    }
 }
 
 __attribute__((weak)) void uGUIBoxGachaInfo::setupDialogSettlement() {
@@ -695,9 +738,390 @@ __attribute__((weak)) bool uGUIBoxGachaInfo::updateDialog() {
     return {};
 }
 
-__attribute__((weak)) void uGUIBoxGachaInfo::setupPlayDialog() {
-    DDON_STUB("uGUIBoxGachaInfo::setupPlayDialog")
-    /* stub */
+void uGUIBoxGachaInfo::setupPlayDialog() {
+    // Approximate from the ELF
+    if (static_cast<unsigned int>(mInfoIndex) < mLotList.mListCtrl.mInfoArray.mLength) {
+        MtObject* t0 = mLotList.mListCtrl.mInfoArray.getBuffer()[mInfoIndex];
+        if (t0 != nullptr) {
+            if (mpGUISystemMsg != nullptr) {
+                mpGUISystemMsg->mEndType = 0;
+                mpGUISystemMsg->end();
+                mpGUISystemMsg = nullptr;
+                static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+                uGUISystemMsg* t1 = new (16u) uGUISystemMsg(0u, 0u, false);
+                if ((mpGUISystemMsg = t1) != nullptr) {
+                    t1->mSerialNo = 1;
+                    t1->mMode = 1;
+                    t1->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 74u), -1);
+                    if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 72)) != 0xFFFFFFFFu) {
+                        uGUISystemMsg* t2 = mpGUISystemMsg;
+                        if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 72)) != 0) {
+                            t2->addChoiceInfo(getGMDMsgValNum(38u, 0u, static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 72)), -1, -1), 0u, nHuman::JOB_ID_NONE, -1, true);
+                            mpGUISystemMsg->setMsgAnalyzeWorkChoiceMsg(0u, static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 72)), 0, -1);
+                        } else {
+                            t2->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 61u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                        }
+                        if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 156)) != 0xFFFFFFFFu) {
+                            uGUISystemMsg* t3 = mpGUISystemMsg;
+                            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 156)) != 0) {
+                                t3->addChoiceInfo(getGMDMsgValNum(38u, 0u, static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 156)), -1, -1), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                mpGUISystemMsg->setMsgAnalyzeWorkChoiceMsg(0u, static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 156)), 1, -1);
+                            } else {
+                                t3->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 61u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                            }
+                            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 240)) != 0xFFFFFFFFu) {
+                                uGUISystemMsg* t4 = mpGUISystemMsg;
+                                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 240)) != 0) {
+                                    t4->addChoiceInfo(getGMDMsgValNum(38u, 0u, static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 240)), -1, -1), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                    mpGUISystemMsg->setMsgAnalyzeWorkChoiceMsg(0u, static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 240)), 2, -1);
+                                    uGUISystemMsg* t5 = mpGUISystemMsg;
+                                    t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                    mpGUISystemMsg->setDefaultChoicePos(0, -1);
+                                    mpGUISystemMsg->setCancelChoicePos(3, -1);
+                                    mpGUISystemMsg->mPointerPosPrio = 8;
+                                    sUnit* t6 = sUnit::getInstance();
+                                    t6->addBottom(static_cast<MOVE_LINE>(t6->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+                                } else {
+                                    t4->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 61u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                    uGUISystemMsg* t5 = mpGUISystemMsg;
+                                    t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                    mpGUISystemMsg->setDefaultChoicePos(0, -1);
+                                    mpGUISystemMsg->setCancelChoicePos(3, -1);
+                                    mpGUISystemMsg->mPointerPosPrio = 8;
+                                    sUnit* t6 = sUnit::getInstance();
+                                    t6->addBottom(static_cast<MOVE_LINE>(t6->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+                                }
+                                mpGUISystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+                                mIsOpenDialog = true;
+                                mChoice = 3;
+                            } else {
+                                uGUISystemMsg* t5 = mpGUISystemMsg;
+                                t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                mpGUISystemMsg->setDefaultChoicePos(0, -1);
+                                mpGUISystemMsg->setCancelChoicePos(2, -1);
+                                mpGUISystemMsg->mPointerPosPrio = 8;
+                                sUnit* t6 = sUnit::getInstance();
+                                t6->addBottom(static_cast<MOVE_LINE>(t6->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+                                mpGUISystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+                                mIsOpenDialog = true;
+                                mChoice = 2;
+                            }
+                        } else {
+                            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 240)) != 0xFFFFFFFFu) {
+                                uGUISystemMsg* t4 = mpGUISystemMsg;
+                                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 240)) != 0) {
+                                    t4->addChoiceInfo(getGMDMsgValNum(38u, 0u, static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 240)), -1, -1), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                    mpGUISystemMsg->setMsgAnalyzeWorkChoiceMsg(0u, static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 240)), 1, -1);
+                                    uGUISystemMsg* t5 = mpGUISystemMsg;
+                                    t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                    mpGUISystemMsg->setDefaultChoicePos(0, -1);
+                                    mpGUISystemMsg->setCancelChoicePos(2, -1);
+                                    mpGUISystemMsg->mPointerPosPrio = 8;
+                                    sUnit* t6 = sUnit::getInstance();
+                                    t6->addBottom(static_cast<MOVE_LINE>(t6->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+                                } else {
+                                    t4->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 61u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                    uGUISystemMsg* t5 = mpGUISystemMsg;
+                                    t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                    mpGUISystemMsg->setDefaultChoicePos(0, -1);
+                                    mpGUISystemMsg->setCancelChoicePos(2, -1);
+                                    mpGUISystemMsg->mPointerPosPrio = 8;
+                                    sUnit* t6 = sUnit::getInstance();
+                                    t6->addBottom(static_cast<MOVE_LINE>(t6->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+                                }
+                                mpGUISystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+                                mIsOpenDialog = true;
+                                mChoice = 2;
+                            } else {
+                                uGUISystemMsg* t5 = mpGUISystemMsg;
+                                t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                mpGUISystemMsg->setDefaultChoicePos(0, -1);
+                                mpGUISystemMsg->setCancelChoicePos(1, -1);
+                                mpGUISystemMsg->mPointerPosPrio = 8;
+                                sUnit* t6 = sUnit::getInstance();
+                                t6->addBottom(static_cast<MOVE_LINE>(t6->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+                                mpGUISystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+                                mIsOpenDialog = true;
+                                mChoice = 1;
+                            }
+                        }
+                    } else {
+                        if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 156)) != 0xFFFFFFFFu) {
+                            uGUISystemMsg* t3 = mpGUISystemMsg;
+                            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 156)) != 0) {
+                                t3->addChoiceInfo(getGMDMsgValNum(38u, 0u, static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 156)), -1, -1), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                mpGUISystemMsg->setMsgAnalyzeWorkChoiceMsg(0u, static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 156)), 0, -1);
+                            } else {
+                                t3->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 61u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                            }
+                            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 240)) != 0xFFFFFFFFu) {
+                                uGUISystemMsg* t4 = mpGUISystemMsg;
+                                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 240)) != 0) {
+                                    t4->addChoiceInfo(getGMDMsgValNum(38u, 0u, static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 240)), -1, -1), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                    mpGUISystemMsg->setMsgAnalyzeWorkChoiceMsg(0u, static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 240)), 1, -1);
+                                    uGUISystemMsg* t5 = mpGUISystemMsg;
+                                    t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                    mpGUISystemMsg->setDefaultChoicePos(0, -1);
+                                    mpGUISystemMsg->setCancelChoicePos(2, -1);
+                                    mpGUISystemMsg->mPointerPosPrio = 8;
+                                    sUnit* t6 = sUnit::getInstance();
+                                    t6->addBottom(static_cast<MOVE_LINE>(t6->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+                                } else {
+                                    t4->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 61u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                    uGUISystemMsg* t5 = mpGUISystemMsg;
+                                    t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                    mpGUISystemMsg->setDefaultChoicePos(0, -1);
+                                    mpGUISystemMsg->setCancelChoicePos(2, -1);
+                                    mpGUISystemMsg->mPointerPosPrio = 8;
+                                    sUnit* t6 = sUnit::getInstance();
+                                    t6->addBottom(static_cast<MOVE_LINE>(t6->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+                                }
+                                mpGUISystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+                                mIsOpenDialog = true;
+                                mChoice = 2;
+                            } else {
+                                uGUISystemMsg* t5 = mpGUISystemMsg;
+                                t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                mpGUISystemMsg->setDefaultChoicePos(0, -1);
+                                mpGUISystemMsg->setCancelChoicePos(1, -1);
+                                mpGUISystemMsg->mPointerPosPrio = 8;
+                                sUnit* t6 = sUnit::getInstance();
+                                t6->addBottom(static_cast<MOVE_LINE>(t6->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+                                mpGUISystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+                                mIsOpenDialog = true;
+                                mChoice = 1;
+                            }
+                        } else {
+                            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 240)) != 0xFFFFFFFFu) {
+                                uGUISystemMsg* t4 = mpGUISystemMsg;
+                                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 240)) != 0) {
+                                    t4->addChoiceInfo(getGMDMsgValNum(38u, 0u, static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 240)), -1, -1), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                    mpGUISystemMsg->setMsgAnalyzeWorkChoiceMsg(0u, static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 240)), 0, -1);
+                                    uGUISystemMsg* t5 = mpGUISystemMsg;
+                                    t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                    mpGUISystemMsg->setDefaultChoicePos(0, -1);
+                                    mpGUISystemMsg->setCancelChoicePos(1, -1);
+                                    mpGUISystemMsg->mPointerPosPrio = 8;
+                                    sUnit* t6 = sUnit::getInstance();
+                                    t6->addBottom(static_cast<MOVE_LINE>(t6->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+                                } else {
+                                    t4->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 61u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                    uGUISystemMsg* t5 = mpGUISystemMsg;
+                                    t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                    mpGUISystemMsg->setDefaultChoicePos(0, -1);
+                                    mpGUISystemMsg->setCancelChoicePos(1, -1);
+                                    mpGUISystemMsg->mPointerPosPrio = 8;
+                                    sUnit* t6 = sUnit::getInstance();
+                                    t6->addBottom(static_cast<MOVE_LINE>(t6->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+                                }
+                                mpGUISystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+                                mIsOpenDialog = true;
+                                mChoice = 1;
+                            } else {
+                                uGUISystemMsg* t5 = mpGUISystemMsg;
+                                t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                mpGUISystemMsg->setDefaultChoicePos(0, -1);
+                                mpGUISystemMsg->setCancelChoicePos(0, -1);
+                                mpGUISystemMsg->mPointerPosPrio = 8;
+                                sUnit* t6 = sUnit::getInstance();
+                                t6->addBottom(static_cast<MOVE_LINE>(t6->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+                                mpGUISystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+                                mIsOpenDialog = true;
+                                mChoice = 0;
+                            }
+                        }
+                    }
+                }
+            } else {
+                mpGUISystemMsg = nullptr;
+                static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+                uGUISystemMsg* t1 = new (16u) uGUISystemMsg(0u, 0u, false);
+                if ((mpGUISystemMsg = t1) != nullptr) {
+                    t1->mSerialNo = 1;
+                    t1->mMode = 1;
+                    t1->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 74u), -1);
+                    if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 72)) != 0xFFFFFFFFu) {
+                        uGUISystemMsg* t2 = mpGUISystemMsg;
+                        if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 72)) != 0) {
+                            t2->addChoiceInfo(getGMDMsgValNum(38u, 0u, static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 72)), -1, -1), 0u, nHuman::JOB_ID_NONE, -1, true);
+                            mpGUISystemMsg->setMsgAnalyzeWorkChoiceMsg(0u, static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 72)), 0, -1);
+                        } else {
+                            t2->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 61u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                        }
+                        if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 156)) != 0xFFFFFFFFu) {
+                            uGUISystemMsg* t3 = mpGUISystemMsg;
+                            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 156)) != 0) {
+                                t3->addChoiceInfo(getGMDMsgValNum(38u, 0u, static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 156)), -1, -1), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                mpGUISystemMsg->setMsgAnalyzeWorkChoiceMsg(0u, static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 156)), 1, -1);
+                            } else {
+                                t3->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 61u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                            }
+                            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 240)) != 0xFFFFFFFFu) {
+                                uGUISystemMsg* t4 = mpGUISystemMsg;
+                                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 240)) != 0) {
+                                    t4->addChoiceInfo(getGMDMsgValNum(38u, 0u, static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 240)), -1, -1), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                    mpGUISystemMsg->setMsgAnalyzeWorkChoiceMsg(0u, static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 240)), 2, -1);
+                                    uGUISystemMsg* t5 = mpGUISystemMsg;
+                                    t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                    mpGUISystemMsg->setDefaultChoicePos(0, -1);
+                                    mpGUISystemMsg->setCancelChoicePos(3, -1);
+                                    mpGUISystemMsg->mPointerPosPrio = 8;
+                                    sUnit* t6 = sUnit::getInstance();
+                                    t6->addBottom(static_cast<MOVE_LINE>(t6->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+                                } else {
+                                    t4->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 61u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                    uGUISystemMsg* t5 = mpGUISystemMsg;
+                                    t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                    mpGUISystemMsg->setDefaultChoicePos(0, -1);
+                                    mpGUISystemMsg->setCancelChoicePos(3, -1);
+                                    mpGUISystemMsg->mPointerPosPrio = 8;
+                                    sUnit* t6 = sUnit::getInstance();
+                                    t6->addBottom(static_cast<MOVE_LINE>(t6->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+                                }
+                                mpGUISystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+                                mIsOpenDialog = true;
+                                mChoice = 3;
+                            } else {
+                                uGUISystemMsg* t5 = mpGUISystemMsg;
+                                t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                mpGUISystemMsg->setDefaultChoicePos(0, -1);
+                                mpGUISystemMsg->setCancelChoicePos(2, -1);
+                                mpGUISystemMsg->mPointerPosPrio = 8;
+                                sUnit* t6 = sUnit::getInstance();
+                                t6->addBottom(static_cast<MOVE_LINE>(t6->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+                                mpGUISystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+                                mIsOpenDialog = true;
+                                mChoice = 2;
+                            }
+                        } else {
+                            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 240)) != 0xFFFFFFFFu) {
+                                uGUISystemMsg* t4 = mpGUISystemMsg;
+                                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 240)) != 0) {
+                                    t4->addChoiceInfo(getGMDMsgValNum(38u, 0u, static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 240)), -1, -1), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                    mpGUISystemMsg->setMsgAnalyzeWorkChoiceMsg(0u, static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 240)), 1, -1);
+                                    uGUISystemMsg* t5 = mpGUISystemMsg;
+                                    t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                    mpGUISystemMsg->setDefaultChoicePos(0, -1);
+                                    mpGUISystemMsg->setCancelChoicePos(2, -1);
+                                    mpGUISystemMsg->mPointerPosPrio = 8;
+                                    sUnit* t6 = sUnit::getInstance();
+                                    t6->addBottom(static_cast<MOVE_LINE>(t6->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+                                } else {
+                                    t4->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 61u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                    uGUISystemMsg* t5 = mpGUISystemMsg;
+                                    t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                    mpGUISystemMsg->setDefaultChoicePos(0, -1);
+                                    mpGUISystemMsg->setCancelChoicePos(2, -1);
+                                    mpGUISystemMsg->mPointerPosPrio = 8;
+                                    sUnit* t6 = sUnit::getInstance();
+                                    t6->addBottom(static_cast<MOVE_LINE>(t6->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+                                }
+                                mpGUISystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+                                mIsOpenDialog = true;
+                                mChoice = 2;
+                            } else {
+                                uGUISystemMsg* t5 = mpGUISystemMsg;
+                                t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                mpGUISystemMsg->setDefaultChoicePos(0, -1);
+                                mpGUISystemMsg->setCancelChoicePos(1, -1);
+                                mpGUISystemMsg->mPointerPosPrio = 8;
+                                sUnit* t6 = sUnit::getInstance();
+                                t6->addBottom(static_cast<MOVE_LINE>(t6->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+                                mpGUISystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+                                mIsOpenDialog = true;
+                                mChoice = 1;
+                            }
+                        }
+                    } else {
+                        if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 156)) != 0xFFFFFFFFu) {
+                            uGUISystemMsg* t3 = mpGUISystemMsg;
+                            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 156)) != 0) {
+                                t3->addChoiceInfo(getGMDMsgValNum(38u, 0u, static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 156)), -1, -1), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                mpGUISystemMsg->setMsgAnalyzeWorkChoiceMsg(0u, static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 156)), 0, -1);
+                            } else {
+                                t3->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 61u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                            }
+                            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 240)) != 0xFFFFFFFFu) {
+                                uGUISystemMsg* t4 = mpGUISystemMsg;
+                                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 240)) != 0) {
+                                    t4->addChoiceInfo(getGMDMsgValNum(38u, 0u, static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 240)), -1, -1), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                    mpGUISystemMsg->setMsgAnalyzeWorkChoiceMsg(0u, static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 240)), 1, -1);
+                                    uGUISystemMsg* t5 = mpGUISystemMsg;
+                                    t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                    mpGUISystemMsg->setDefaultChoicePos(0, -1);
+                                    mpGUISystemMsg->setCancelChoicePos(2, -1);
+                                    mpGUISystemMsg->mPointerPosPrio = 8;
+                                    sUnit* t6 = sUnit::getInstance();
+                                    t6->addBottom(static_cast<MOVE_LINE>(t6->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+                                } else {
+                                    t4->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 61u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                    uGUISystemMsg* t5 = mpGUISystemMsg;
+                                    t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                    mpGUISystemMsg->setDefaultChoicePos(0, -1);
+                                    mpGUISystemMsg->setCancelChoicePos(2, -1);
+                                    mpGUISystemMsg->mPointerPosPrio = 8;
+                                    sUnit* t6 = sUnit::getInstance();
+                                    t6->addBottom(static_cast<MOVE_LINE>(t6->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+                                }
+                                mpGUISystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+                                mIsOpenDialog = true;
+                                mChoice = 2;
+                            } else {
+                                uGUISystemMsg* t5 = mpGUISystemMsg;
+                                t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                mpGUISystemMsg->setDefaultChoicePos(0, -1);
+                                mpGUISystemMsg->setCancelChoicePos(1, -1);
+                                mpGUISystemMsg->mPointerPosPrio = 8;
+                                sUnit* t6 = sUnit::getInstance();
+                                t6->addBottom(static_cast<MOVE_LINE>(t6->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+                                mpGUISystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+                                mIsOpenDialog = true;
+                                mChoice = 1;
+                            }
+                        } else {
+                            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 240)) != 0xFFFFFFFFu) {
+                                uGUISystemMsg* t4 = mpGUISystemMsg;
+                                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 240)) != 0) {
+                                    t4->addChoiceInfo(getGMDMsgValNum(38u, 0u, static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 240)), -1, -1), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                    mpGUISystemMsg->setMsgAnalyzeWorkChoiceMsg(0u, static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 240)), 0, -1);
+                                    uGUISystemMsg* t5 = mpGUISystemMsg;
+                                    t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                    mpGUISystemMsg->setDefaultChoicePos(0, -1);
+                                    mpGUISystemMsg->setCancelChoicePos(1, -1);
+                                    mpGUISystemMsg->mPointerPosPrio = 8;
+                                    sUnit* t6 = sUnit::getInstance();
+                                    t6->addBottom(static_cast<MOVE_LINE>(t6->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+                                } else {
+                                    t4->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 61u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                    uGUISystemMsg* t5 = mpGUISystemMsg;
+                                    t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                    mpGUISystemMsg->setDefaultChoicePos(0, -1);
+                                    mpGUISystemMsg->setCancelChoicePos(1, -1);
+                                    mpGUISystemMsg->mPointerPosPrio = 8;
+                                    sUnit* t6 = sUnit::getInstance();
+                                    t6->addBottom(static_cast<MOVE_LINE>(t6->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+                                }
+                                mpGUISystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+                                mIsOpenDialog = true;
+                                mChoice = 1;
+                            } else {
+                                uGUISystemMsg* t5 = mpGUISystemMsg;
+                                t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                                mpGUISystemMsg->setDefaultChoicePos(0, -1);
+                                mpGUISystemMsg->setCancelChoicePos(0, -1);
+                                mpGUISystemMsg->mPointerPosPrio = 8;
+                                sUnit* t6 = sUnit::getInstance();
+                                t6->addBottom(static_cast<MOVE_LINE>(t6->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+                                mpGUISystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+                                mIsOpenDialog = true;
+                                mChoice = 0;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void uGUIBoxGachaInfo::updatePriceInfo() {

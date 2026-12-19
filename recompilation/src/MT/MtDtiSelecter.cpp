@@ -2,7 +2,6 @@
 #include <new>
 #include "MtDtiSelecter.h"
 #include "MtDTI.h"
-#include "MtMemoryAllocator.h"
 #include "MtObject.h"
 #include "MtProperty.h"
 #include "MtPropertyList.h"
@@ -72,8 +71,7 @@ inline MtDtiSelecter::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 
 MtDtiSelecter::MyDTI MtDtiSelecter::DTI("MtDtiSelecter", &::MtObject::DTI, 16ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* MtDtiSelecter::MyDTI::newInstance() const {
-    // workaround
-    return new (MtMemoryAllocator::getAllocator(MtDtiSelecter::DTI)->memAlloc(sizeof(MtDtiSelecter), 16u, MtDtiSelecter::DTI.getID())) MtDtiSelecter;
+MtObject* MtDtiSelecter::MyDTI::newInstance() const {
+    return new (16u) MtDtiSelecter;
 }
 

@@ -17,6 +17,7 @@ class MtObject;
 class cGUIObjMessage;
 class rGUI;
 class uGUIBase;
+class uGUIUseItemBase;
 
 // Declarations
 class uGUIPopNumber01;
@@ -31,6 +32,7 @@ using u32 = unsigned int;
 
 class uGUIPopNumber01 : public uGUIPopBase
 {
+    friend class uGUIUseItemBase;
 public:
     enum END
     {

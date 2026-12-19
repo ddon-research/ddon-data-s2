@@ -1480,9 +1480,34 @@ cWeaponResTable* sGame::getWepResData(rWeaponResTable* pWepResTable, u32 tagId, 
     }
 }
 
-__attribute__((weak)) cWepCateResTbl* sGame::getWepCateResData(u32 category) {
-    DDON_STUB("sGame::getWepCateResData")
-    return nullptr;
+cWepCateResTbl* sGame::getWepCateResData(u32 category) {
+    // Approximate from the ELF
+    cWepCateResTbl* v2_0;
+    if (mpWepCateResTbl == nullptr) {
+        v2_0 = nullptr;
+    } else {
+        u32 v0_10 = mpWepCateResTbl->getDataNum();
+        if (v0_10 == 0) {
+            v2_0 = nullptr;
+        } else {
+            for (unsigned int i0_3 = 0;;) {
+                cWepCateResTbl* v1_0 = mpWepCateResTbl->getData(i0_3);
+                if (v1_0 != nullptr) {
+                    if (v1_0->mCategory == category) {
+                        v2_0 = v1_0;
+                        break;
+                    }
+                }
+                if ((i0_3 + 1u) < v0_10) {
+                    i0_3 += 1u;
+                } else {
+                    v2_0 = v1_0;
+                    break;
+                }
+            }
+        }
+    }
+    return v2_0;
 }
 
 __attribute__((weak)) void sGame::createAreaInfoResource() {

@@ -418,6 +418,14 @@ inline void* uGUIPSStore::cStationListInfo::operator new(size_t sz, void* p_addr
     return p_addr;
 }
 
+inline uGUIPSStore::cStationListInfo::cStationListInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->mItemID = 0;
+    this->mItemBaseIndex = 0;
+    this->mStack = 0;
+    this->mButtonTop = 0.0f;
+    this->mpItemName = nullptr;
+}
+
 inline void* uGUIPSStore::cHistoryListInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -451,6 +459,10 @@ inline void* uGUIPSStore::cHistoryListItem::operator new(size_t sz, u32 align) {
 
 inline void uGUIPSStore::cHistoryListItem::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIPSStore::cHistoryListItem::DTI)->memFree(p_addr);
+}
+
+inline void* uGUIPSStore::cStationListInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIPSStore::cStationListInfo::DTI)->memAlloc(sz, align, ::uGUIPSStore::cStationListInfo::DTI.::MtDTI::getID());
 }
 
 inline void uGUIPSStore::cStationListInfo::operator delete(void* p_addr) {

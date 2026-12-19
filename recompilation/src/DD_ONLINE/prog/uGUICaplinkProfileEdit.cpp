@@ -844,8 +844,7 @@ inline uGUICaplinkProfileEdit::cListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDT
 
 uGUICaplinkProfileEdit::cListInfo::MyDTI uGUICaplinkProfileEdit::cListInfo::DTI("uGUICaplinkProfileEdit::cListInfo", &::uGUIBase::cScrollListInfoBase::DTI, 56ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUICaplinkProfileEdit::cListInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUICaplinkProfileEdit::cListInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICaplinkProfileEdit::cListInfo::MyDTI::newInstance() const {
+    return new (16u) uGUICaplinkProfileEdit::cListInfo;
 }
 

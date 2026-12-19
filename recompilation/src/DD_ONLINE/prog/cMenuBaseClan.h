@@ -2645,6 +2645,10 @@ inline void* cMenuClanInfoDisp::operator new(size_t sz, void* p_addr) {
 inline cMenuClanInfoDisp::cMenuClanInfoDisp() {
 }
 
+inline CClanParam* cMenuClanInfoDisp::getClanParam() {
+    return this->mpClanParam;
+}
+
 inline void* cMenuClanInfoManager::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }

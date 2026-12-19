@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <sce_atomic.h>
 #include <stdio.h>
 #include <string.h>
 #include "rStageCustomParts.h"
@@ -352,10 +353,12 @@ __attribute__((weak)) bool rStageCustomParts::Info::save(MtDataWriter& w) {
 
 void rStageCustomParts::Info::clear() {
     mModel[0] = 0;
-    for (u32 i = 0; i < 3; i++) {
-        mScrSbc[i][0] = 0;
-        mEffSbc[i][0] = 0;
-    }
+    mScrSbc[0][0] = 0;
+    mEffSbc[0][0] = 0;
+    mScrSbc[1][0] = 0;
+    mEffSbc[1][0] = 0;
+    mScrSbc[2][0] = 0;
+    mEffSbc[2][0] = 0;
     mLight[0] = 0;
     mNaviMesh[0] = 0;
     mEpv[0] = 0;
@@ -367,8 +370,17 @@ void rStageCustomParts::Info::clear() {
     mEpvIndexAlways = 0;
     mEpvIndexDay = 1;
     mEpvIndexNight = 2;
-    mColor = MtColor::White;
-    mComment = "";
+    mColor.rgba = MtColor::White.rgba;
+    if (mComment.value == nullptr) {
+        return;
+    }
+    if ("" == mComment.ptr()) {
+        return;
+    }
+    if (sceAtomicAdd32Relaxed(&mComment.value->ref, -1) == 1) {
+        (MtString::mpAllocator)->memFree(static_cast<void*>(mComment.value));
+    }
+    mComment.value = nullptr;
 }
 
 void rStageCustomParts::Info::setModelName(const MtString& name) {

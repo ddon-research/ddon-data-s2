@@ -5,7 +5,6 @@
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtString.h"
 #include "aStage.h"
@@ -52,6 +51,21 @@ void* uGUIPhoto::operator new(size_t sz, u32 align) {
 __attribute__((weak)) bool uGUIPhoto::isNoStartPhoto() {
     DDON_STUB("uGUIPhoto::isNoStartPhoto")
     return {};
+}
+
+uGUIPhoto::uGUIPhoto() : uGUIBase(1u, false), mpFrameGMDRes(static_cast<rGUIMessage*>(nullptr)), mpGMDRes(static_cast<rGUIMessage*>(nullptr)), mpGUIRes(static_cast<rGUI*>(nullptr)), mMode(0u), mOldFrame(0u), mFrameNum(0u) {
+    // Approximate from the ELF
+    mIsStopCameraOperation = false;
+    mSelectFrame = 9999;
+    mViewFrame = 9999;
+    mpInstNullCopyRight = nullptr;
+    mpInstNullOverWrite = nullptr;
+    mpInstNullLeftTop = nullptr;
+    mpInstNullRightBottom = nullptr;
+    mEndType = 1;
+    setArcTag(rArchiveListArray::convTagId("uGUIPhoto"), 0u, false);
+    mpCheckExitGUIFunc = static_cast<bool(uGUIBase::*)()>(&::uGUIPhoto::isExitMyPhoto);
+    mOpenSeNo = 37;
 }
 
 __attribute__((noinline)) uGUIPhoto::~uGUIPhoto() {
@@ -182,9 +196,22 @@ u32 uGUIPhoto::evCtrlMouseDecideFrame(cControl::Message* pMsg) {
     return 1;
 }
 
-__attribute__((weak)) u32 uGUIPhoto::evCtrlMouseSelectFrame(cControl::Message* pMsg) {
-    DDON_STUB("uGUIPhoto::evCtrlMouseSelectFrame")
-    return {};
+u32 uGUIPhoto::evCtrlMouseSelectFrame(cControl::Message* pMsg) {
+    // Approximate from the ELF
+    if (mControls.mControl[1].mpScrollList != nullptr) {
+        if (mControls.mControl[1].mpScrollList->getCtrl() != nullptr) {
+            if (mControls.mControl[1].mpScrollList->getCtrl()->getCurrentPos() != mControls.mControl[1].mpScrollList->getCtrl()->mOldPos) {
+                setInputEvent(71u);
+            }
+        }
+    } else {
+        if (mControls.mControl[1].mpCtrl != nullptr) {
+            if (mControls.mControl[1].mpCtrl->getCurrentPos() != mControls.mControl[1].mpCtrl->mOldPos) {
+                setInputEvent(71u);
+            }
+        }
+    }
+    return 1;
 }
 
 __attribute__((weak)) void uGUIPhoto::initCommon() {
@@ -278,8 +305,8 @@ bool uGUIPhoto::isForceSamplerLinear(cGUIObject* pObj) const {
     }
 }
 
-__attribute__((weak)) MtObject* uGUIPhoto::MyDTI::newInstance() const {
-    DDON_STUB("uGUIPhoto::MyDTI::newInstance")
-    return nullptr;
+__attribute__((flatten)) MtObject* uGUIPhoto::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) uGUIPhoto;
 }
 

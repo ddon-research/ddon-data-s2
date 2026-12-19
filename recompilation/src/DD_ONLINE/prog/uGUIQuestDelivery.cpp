@@ -504,9 +504,8 @@ inline uGUIQuestDelivery::cListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps
 
 uGUIQuestDelivery::cListInfo::MyDTI uGUIQuestDelivery::cListInfo::DTI("uGUIQuestDelivery::cListInfo", &::uGUIBase::cScrollListInfoBase::DTI, 48ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIQuestDelivery::cListInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUIQuestDelivery::cListInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIQuestDelivery::cListInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIQuestDelivery::cListInfo;
 }
 
 template MtTypedArray<uGUIQuestDelivery::cDeliveryItem>::~MtTypedArray();

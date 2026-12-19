@@ -87,8 +87,8 @@ const MtDTI& uShlTarasukuLight::getDTI() const {
 }
 
 uShlTarasukuLight::~uShlTarasukuLight() {
-    DDON_STUB("uShlTarasukuLight::~uShlTarasukuLight")
-    /* stub */
+    // Approximate from the ELF
+    return;
 }
 
 __attribute__((weak)) void uShlTarasukuLight::updateSub() {

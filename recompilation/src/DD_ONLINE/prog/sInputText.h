@@ -149,6 +149,10 @@ inline bool sInputText::isImeOn() const {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void* sInputText::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::sInputText::DTI)->memAlloc(sz, align, ::sInputText::DTI.::MtDTI::getID());
+}
+
 inline void sInputText::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::sInputText::DTI)->memFree(p_addr);
 }

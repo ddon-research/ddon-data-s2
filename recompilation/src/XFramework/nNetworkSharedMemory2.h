@@ -373,6 +373,9 @@ inline void* nNetwork::nSharedMemory2::CNode::operator new(size_t sz, void* p_ad
     return p_addr;
 }
 
+inline nNetwork::nSharedMemory2::CNode::CNode() {
+}
+
 inline void* nNetwork::nSharedMemory2::CProtocol::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -400,6 +403,10 @@ inline void* nNetwork::nSharedMemory2::Object::operator new(size_t sz, void* p_a
 
 inline void nNetwork::nSharedMemory2::CConsistentHash::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nNetwork::nSharedMemory2::CConsistentHash::DTI)->memFree(p_addr);
+}
+
+inline void* nNetwork::nSharedMemory2::CNode::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nNetwork::nSharedMemory2::CNode::DTI)->memAlloc(sz, align, ::nNetwork::nSharedMemory2::CNode::DTI.::MtDTI::mID);
 }
 
 inline void nNetwork::nSharedMemory2::CNode::operator delete(void* p_addr) {

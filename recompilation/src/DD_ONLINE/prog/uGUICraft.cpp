@@ -526,9 +526,72 @@ __attribute__((weak)) void uGUICraft::setupMainPawnStatus(bool isProgress) {
     /* stub */
 }
 
-__attribute__((weak)) void uGUICraft::setupMakeItem() {
-    DDON_STUB("uGUICraft::setupMakeItem")
-    /* stub */
+void uGUICraft::setupMakeItem() {
+    // Approximate from the ELF
+    mRecipeType = 0;
+    cGUIObjMessage* t0 = mMain.mpObjMsgGuide;
+    setObjectMessage(static_cast<cGUIObject*>(t0), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 51u), 0u, false);
+    setObjectMessage(static_cast<cGUIObject*>(mMain.mpObjMsgHeader00), "", 0u, false);
+    cGUIObjMessage* t1 = mMain.mpObjMsgHeader01;
+    setObjectMessage(static_cast<cGUIObject*>(t1), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 151u), 0u, false);
+    setObjectMessage(static_cast<cGUIObject*>(mMain.mpObjMsgHeader02), "", 0u, false);
+    cGUIObjMessage* t2 = mMain.mpObjMsgHeader03;
+    setObjectMessage(static_cast<cGUIObject*>(t2), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 177u), 0u, false);
+    mMakeItem.mMakeTab.setTabMessage(0u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 48u));
+    mMakeItem.mMakeTab.setTabMessage(1u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 49u));
+    mMakeItem.mMakeTab.setTabMessage(2u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 134u));
+    mMakeItem.mMakeTab.setTabMessage(3u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 133u));
+    mMakeItem.mMakeTab.setTabMessage(4u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 0u));
+    mMakeItem.mMakeTab.setTabMessage(4u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 201u));
+    mMakeItem.mMakeTab.setVisible(true);
+    mMakeItem.mUpGradeTab.setVisible(false);
+    mPawnSel.mTab.setVisible(false);
+    if (mpTabCtrl != nullptr) {
+        mpTabCtrl->resetItemNum(5, static_cast<const u32*>(nullptr), static_cast<s32>(mTempTabPos));
+        mMakeItem.mMakeTab.setupMouseTouchList(static_cast<cControl*>(mpTabCtrl), -1);
+        cHorizontalList* t3 = mpTabCtrl;
+        if (t3 != nullptr) {
+            t3->mCtrlF = t3->mCtrlF & 0xFFFFFFF7u;
+            s32 t4 = t3->getCurrentPos();
+            if (static_cast<unsigned int>(t4) <= 4) {
+                mMakeItem.mMakeTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t4), true, true);
+            }
+            mTempTabPos = static_cast<u32>(t4);
+            setObjectMessage(static_cast<cGUIObject*>(mMakeItem.mpObjMsgNotice), "", 0u, false);
+            setupMakeCategory();
+            setupMainPawnStatus(false);
+            if (mpDecideCtrl != nullptr) {
+                mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF & 0xFFFFFFF7u;
+            }
+            if (mpCheckCtrl != nullptr) {
+                mpCheckCtrl->mCtrlF = mpCheckCtrl->mCtrlF & 0xFFFFFFF7u;
+            }
+        } else {
+            mMakeItem.mMakeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+            mTempTabPos = 0;
+            setObjectMessage(static_cast<cGUIObject*>(mMakeItem.mpObjMsgNotice), "", 0u, false);
+            setupMakeCategory();
+            setupMainPawnStatus(false);
+            if (mpDecideCtrl != nullptr) {
+                mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF & 0xFFFFFFF7u;
+            }
+            if (mpCheckCtrl != nullptr) {
+                mpCheckCtrl->mCtrlF = mpCheckCtrl->mCtrlF & 0xFFFFFFF7u;
+            }
+        }
+    } else {
+        mMakeItem.mMakeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+        mTempTabPos = 0;
+        setObjectMessage(static_cast<cGUIObject*>(mMakeItem.mpObjMsgNotice), "", 0u, false);
+        setupMakeCategory();
+        setupMainPawnStatus(false);
+        if (mpDecideCtrl != nullptr) {
+            mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF & 0xFFFFFFF7u;
+        }
+        if (mpCheckCtrl != nullptr) {
+            mpCheckCtrl->mCtrlF = mpCheckCtrl->mCtrlF & 0xFFFFFFF7u;
+        }
+    }
 }
 
 __attribute__((weak)) void uGUICraft::setupMakeCategory() {
@@ -708,9 +771,27 @@ void uGUICraft::updateCharaSelect() {
     }
 }
 
-__attribute__((weak)) void uGUICraft::setupFilter() {
-    DDON_STUB("uGUICraft::setupFilter")
-    /* stub */
+void uGUICraft::setupFilter() {
+    // Approximate from the ELF
+    uGUIPopFilter* t0 = new (16u) uGUIPopFilter("");
+    if ((mpPopFilter = t0) != nullptr) {
+        t0->setWindowTitle(14);
+        mpPopFilter->addJobIcon(static_cast<s32>(mFilter.mJobBit), 15, true, 19, uGUIPopFilter::TITLE_U);
+        mpPopFilter->addCheckBox(20, mFilter.mUseItemRank, 16, uGUIPopFilter::TITLE_U);
+        mpPopFilter->addReferenceMaxMin(static_cast<s32>(mFilter.mItemRankMax), static_cast<s32>(mFilter.mItemRankMin), 99, 1, -1, 26, 25, uGUIPopFilter::TITLE_U);
+        mpPopFilter->addCheckBox(21, mFilter.mUseEquipLevel, 17, uGUIPopFilter::TITLE_U);
+        mpPopFilter->addReferenceMaxMin(static_cast<s32>(mFilter.mEquipLevelMax), static_cast<s32>(mFilter.mEquipLevelMin), 99, 1, -1, 26, 25, uGUIPopFilter::TITLE_U);
+        mpPopFilter->addReference(uGUIPopFilter::REF_PULLDOWN, static_cast<s32>(mFilter.mSex), 18, uGUIPopFilter::TITLE_U, 0, 0, 0, uGUIPopFilter::ATTR_NONE);
+        mpPopFilter->addPullDownList(8u, 22);
+        mpPopFilter->addPullDownList(8u, 23);
+        mpPopFilter->addPullDownList(8u, 24);
+        sUnit* t1 = sUnit::getInstance();
+        t1->addBottom(static_cast<MOVE_LINE>(t1->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpPopFilter), getUnitGroup());
+    } else {
+        sUnit* t1 = sUnit::getInstance();
+        t1->addBottom(static_cast<MOVE_LINE>(t1->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpPopFilter), getUnitGroup());
+    }
+    mpPopFilter->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
 }
 
 __attribute__((weak)) void uGUICraft::updateFilter() {
@@ -751,9 +832,195 @@ __attribute__((weak)) void uGUICraft::setupCreateNumSelect() {
     t4->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
 }
 
-__attribute__((weak)) void uGUICraft::setupUpGradeItem() {
-    DDON_STUB("uGUICraft::setupUpGradeItem")
-    /* stub */
+void uGUICraft::setupUpGradeItem() {
+    // Approximate from the ELF
+    mRecipeType = 1;
+    if ((mFlowNow - 20u) <= 1u) {
+        cGUIObjMessage* t0 = mMain.mpObjMsgGuide;
+        setObjectMessage(static_cast<cGUIObject*>(t0), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 53u), 0u, false);
+        mOrder.mSelect = 1;
+        setObjectMessage(static_cast<cGUIObject*>(mMain.mpObjMsgHeader00), "", 0u, false);
+        cGUIObjMessage* t3 = mMain.mpObjMsgHeader01;
+        setObjectMessage(static_cast<cGUIObject*>(t3), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 151u), 0u, false);
+        setObjectMessage(static_cast<cGUIObject*>(mMain.mpObjMsgHeader02), "", 0u, false);
+        cGUIObjMessage* t4 = mMain.mpObjMsgHeader03;
+        setObjectMessage(static_cast<cGUIObject*>(t4), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 136u), 0u, false);
+        mMakeItem.mUpGradeTab.setTabMessage(0u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 48u));
+        mMakeItem.mUpGradeTab.setTabMessage(1u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 49u));
+        mMakeItem.mUpGradeTab.setVisible(true);
+        mMakeItem.mMakeTab.setVisible(false);
+        mPawnSel.mTab.setVisible(false);
+        if (mpTabCtrl != nullptr) {
+            mpTabCtrl->resetItemNum(2, static_cast<const u32*>(nullptr), static_cast<s32>(mTempTabPos));
+            mMakeItem.mUpGradeTab.setupMouseTouchList(static_cast<cControl*>(mpTabCtrl), -1);
+            cHorizontalList* t5 = mpTabCtrl;
+            if (t5 != nullptr) {
+                t5->mCtrlF = t5->mCtrlF & 0xFFFFFFF7u;
+                s32 t6 = t5->getCurrentPos();
+                if (static_cast<unsigned int>(t6) <= 1) {
+                    mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t6), true, true);
+                }
+                mTempTabPos = static_cast<u32>(t6);
+                setObjectMessage(static_cast<cGUIObject*>(mMakeItem.mpObjMsgNotice), "", 0u, false);
+                setupUpGradeCategory();
+                setupMainPawnStatus(false);
+                if (mpDecideCtrl != nullptr) {
+                    mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF & 0xFFFFFFF7u;
+                }
+                if (mpCheckCtrl != nullptr) {
+                    mpCheckCtrl->mCtrlF = mpCheckCtrl->mCtrlF & 0xFFFFFFF7u;
+                }
+            } else {
+                mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                mTempTabPos = 0;
+                setObjectMessage(static_cast<cGUIObject*>(mMakeItem.mpObjMsgNotice), "", 0u, false);
+                setupUpGradeCategory();
+                setupMainPawnStatus(false);
+                if (mpDecideCtrl != nullptr) {
+                    mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF & 0xFFFFFFF7u;
+                }
+                if (mpCheckCtrl != nullptr) {
+                    mpCheckCtrl->mCtrlF = mpCheckCtrl->mCtrlF & 0xFFFFFFF7u;
+                }
+            }
+        } else {
+            mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+            mTempTabPos = 0;
+            setObjectMessage(static_cast<cGUIObject*>(mMakeItem.mpObjMsgNotice), "", 0u, false);
+            setupUpGradeCategory();
+            setupMainPawnStatus(false);
+            if (mpDecideCtrl != nullptr) {
+                mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF & 0xFFFFFFF7u;
+            }
+            if (mpCheckCtrl != nullptr) {
+                mpCheckCtrl->mCtrlF = mpCheckCtrl->mCtrlF & 0xFFFFFFF7u;
+            }
+        }
+    } else {
+        if ((mFlowNow - 31u) <= 1u) {
+            cGUIObjMessage* t1 = mMain.mpObjMsgGuide;
+            setObjectMessage(static_cast<cGUIObject*>(t1), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 54u), 0u, false);
+            mOrder.mSelect = 1;
+            setObjectMessage(static_cast<cGUIObject*>(mMain.mpObjMsgHeader00), "", 0u, false);
+            cGUIObjMessage* t3 = mMain.mpObjMsgHeader01;
+            setObjectMessage(static_cast<cGUIObject*>(t3), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 151u), 0u, false);
+            setObjectMessage(static_cast<cGUIObject*>(mMain.mpObjMsgHeader02), "", 0u, false);
+            cGUIObjMessage* t4 = mMain.mpObjMsgHeader03;
+            setObjectMessage(static_cast<cGUIObject*>(t4), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 136u), 0u, false);
+            mMakeItem.mUpGradeTab.setTabMessage(0u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 48u));
+            mMakeItem.mUpGradeTab.setTabMessage(1u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 49u));
+            mMakeItem.mUpGradeTab.setVisible(true);
+            mMakeItem.mMakeTab.setVisible(false);
+            mPawnSel.mTab.setVisible(false);
+            if (mpTabCtrl != nullptr) {
+                mpTabCtrl->resetItemNum(2, static_cast<const u32*>(nullptr), static_cast<s32>(mTempTabPos));
+                mMakeItem.mUpGradeTab.setupMouseTouchList(static_cast<cControl*>(mpTabCtrl), -1);
+                cHorizontalList* t5 = mpTabCtrl;
+                if (t5 != nullptr) {
+                    t5->mCtrlF = t5->mCtrlF & 0xFFFFFFF7u;
+                    s32 t6 = t5->getCurrentPos();
+                    if (static_cast<unsigned int>(t6) <= 1) {
+                        mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t6), true, true);
+                    }
+                    mTempTabPos = static_cast<u32>(t6);
+                    setObjectMessage(static_cast<cGUIObject*>(mMakeItem.mpObjMsgNotice), "", 0u, false);
+                    setupUpGradeCategory();
+                    setupMainPawnStatus(false);
+                    if (mpDecideCtrl != nullptr) {
+                        mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF & 0xFFFFFFF7u;
+                    }
+                    if (mpCheckCtrl != nullptr) {
+                        mpCheckCtrl->mCtrlF = mpCheckCtrl->mCtrlF & 0xFFFFFFF7u;
+                    }
+                } else {
+                    mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                    mTempTabPos = 0;
+                    setObjectMessage(static_cast<cGUIObject*>(mMakeItem.mpObjMsgNotice), "", 0u, false);
+                    setupUpGradeCategory();
+                    setupMainPawnStatus(false);
+                    if (mpDecideCtrl != nullptr) {
+                        mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF & 0xFFFFFFF7u;
+                    }
+                    if (mpCheckCtrl != nullptr) {
+                        mpCheckCtrl->mCtrlF = mpCheckCtrl->mCtrlF & 0xFFFFFFF7u;
+                    }
+                }
+            } else {
+                mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                mTempTabPos = 0;
+                setObjectMessage(static_cast<cGUIObject*>(mMakeItem.mpObjMsgNotice), "", 0u, false);
+                setupUpGradeCategory();
+                setupMainPawnStatus(false);
+                if (mpDecideCtrl != nullptr) {
+                    mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF & 0xFFFFFFF7u;
+                }
+                if (mpCheckCtrl != nullptr) {
+                    mpCheckCtrl->mCtrlF = mpCheckCtrl->mCtrlF & 0xFFFFFFF7u;
+                }
+            }
+        } else {
+            cGUIObjMessage* t2 = mMain.mpObjMsgGuide;
+            setObjectMessage(static_cast<cGUIObject*>(t2), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 52u), 0u, false);
+            mOrder.mSelect = 1;
+            setObjectMessage(static_cast<cGUIObject*>(mMain.mpObjMsgHeader00), "", 0u, false);
+            cGUIObjMessage* t3 = mMain.mpObjMsgHeader01;
+            setObjectMessage(static_cast<cGUIObject*>(t3), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 151u), 0u, false);
+            setObjectMessage(static_cast<cGUIObject*>(mMain.mpObjMsgHeader02), "", 0u, false);
+            cGUIObjMessage* t4 = mMain.mpObjMsgHeader03;
+            setObjectMessage(static_cast<cGUIObject*>(t4), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 136u), 0u, false);
+            mMakeItem.mUpGradeTab.setTabMessage(0u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 48u));
+            mMakeItem.mUpGradeTab.setTabMessage(1u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 49u));
+            mMakeItem.mUpGradeTab.setVisible(true);
+            mMakeItem.mMakeTab.setVisible(false);
+            mPawnSel.mTab.setVisible(false);
+            if (mpTabCtrl != nullptr) {
+                mpTabCtrl->resetItemNum(2, static_cast<const u32*>(nullptr), static_cast<s32>(mTempTabPos));
+                mMakeItem.mUpGradeTab.setupMouseTouchList(static_cast<cControl*>(mpTabCtrl), -1);
+                cHorizontalList* t5 = mpTabCtrl;
+                if (t5 != nullptr) {
+                    t5->mCtrlF = t5->mCtrlF & 0xFFFFFFF7u;
+                    s32 t6 = t5->getCurrentPos();
+                    if (static_cast<unsigned int>(t6) <= 1) {
+                        mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t6), true, true);
+                    }
+                    mTempTabPos = static_cast<u32>(t6);
+                    setObjectMessage(static_cast<cGUIObject*>(mMakeItem.mpObjMsgNotice), "", 0u, false);
+                    setupUpGradeCategory();
+                    setupMainPawnStatus(false);
+                    if (mpDecideCtrl != nullptr) {
+                        mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF & 0xFFFFFFF7u;
+                    }
+                    if (mpCheckCtrl != nullptr) {
+                        mpCheckCtrl->mCtrlF = mpCheckCtrl->mCtrlF & 0xFFFFFFF7u;
+                    }
+                } else {
+                    mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                    mTempTabPos = 0;
+                    setObjectMessage(static_cast<cGUIObject*>(mMakeItem.mpObjMsgNotice), "", 0u, false);
+                    setupUpGradeCategory();
+                    setupMainPawnStatus(false);
+                    if (mpDecideCtrl != nullptr) {
+                        mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF & 0xFFFFFFF7u;
+                    }
+                    if (mpCheckCtrl != nullptr) {
+                        mpCheckCtrl->mCtrlF = mpCheckCtrl->mCtrlF & 0xFFFFFFF7u;
+                    }
+                }
+            } else {
+                mMakeItem.mUpGradeTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                mTempTabPos = 0;
+                setObjectMessage(static_cast<cGUIObject*>(mMakeItem.mpObjMsgNotice), "", 0u, false);
+                setupUpGradeCategory();
+                setupMainPawnStatus(false);
+                if (mpDecideCtrl != nullptr) {
+                    mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF & 0xFFFFFFF7u;
+                }
+                if (mpCheckCtrl != nullptr) {
+                    mpCheckCtrl->mCtrlF = mpCheckCtrl->mCtrlF & 0xFFFFFFF7u;
+                }
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void uGUICraft::setupUpGradeCategory() {
@@ -1441,9 +1708,45 @@ void uGUICraft::setupExamClear() {
     }
 }
 
-__attribute__((weak)) void uGUICraft::setupPointPawnSelect() {
-    DDON_STUB("uGUICraft::setupPointPawnSelect")
-    /* stub */
+void uGUICraft::setupPointPawnSelect() {
+    // Approximate from the ELF
+    setInstanceVisible(static_cast<cGUIInstance*>(mPawnList.mpInstNull), false);
+    cGUIObjMessage* t0 = mMain.mpObjMsgGuide;
+    setObjectMessage(static_cast<cGUIObject*>(t0), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 156u), 0u, false);
+    cGUIObjMessage* t1 = mMain.mpObjMsgHeader00;
+    setObjectMessage(static_cast<cGUIObject*>(t1), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 28u), 0u, false);
+    cGUIObjMessage* t2 = mMain.mpObjMsgHeader01;
+    setObjectMessage(static_cast<cGUIObject*>(t2), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 29u), 0u, false);
+    cGUIObjMessage* t3 = mMain.mpObjMsgHeader02;
+    setObjectMessage(static_cast<cGUIObject*>(t3), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 30u), 0u, false);
+    cGUIObjMessage* t4 = mMain.mpObjMsgHeader03;
+    setObjectMessage(static_cast<cGUIObject*>(t4), static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 142u), 0u, false);
+    if (mMain.mpObjNullHeader != nullptr) {
+        mMain.mpObjNullHeader->setVisible(true);
+    }
+    mPawnSel.mTab.setTabMessage(0u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 26u));
+    mPawnSel.mTab.setTabMessage(1u, static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 27u));
+    mPawnSel.mTab.setVisible(true);
+    mMakeItem.mMakeTab.setVisible(false);
+    mMakeItem.mUpGradeTab.setVisible(false);
+    if (mpTabCtrl != nullptr) {
+        mpTabCtrl->resetItemNum(2, static_cast<const u32*>(nullptr), 0);
+        mPawnSel.mTab.setupMouseTouchList(static_cast<cControl*>(mpTabCtrl), -1);
+        if (mpTabCtrl != nullptr) {
+            if (static_cast<unsigned int>(mpTabCtrl->getCurrentPos()) <= 1) {
+                mPawnSel.mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(mpTabCtrl->getCurrentPos()), true, true);
+            }
+        } else {
+            mPawnSel.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+        }
+    } else {
+        mPawnSel.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+    }
+    clearPawnSelectList();
+    if (mpDecideCtrl == nullptr) {
+        return;
+    }
+    mpDecideCtrl->mCtrlF = mpDecideCtrl->mCtrlF & 0xFFFFFFF7u;
 }
 
 __attribute__((weak)) void uGUICraft::setupPointPawnSelectList() {
@@ -2273,9 +2576,48 @@ u32 uGUICraft::evCtrlAdjustTab(cControl::Message* msg) {
     return 1;
 }
 
-__attribute__((weak)) u32 uGUICraft::evCtrlLeft(cControl::Message* msg) {
-    DDON_STUB("uGUICraft::evCtrlLeft")
-    return {};
+u32 uGUICraft::evCtrlLeft(cControl::Message* msg) {
+    // Approximate from the ELF
+    if (mFlowNow == 46) {
+        if (mpListCtrl != nullptr) {
+            if (static_cast<unsigned int>(mpListCtrl->getCurrentPos()) <= 4) {
+                if (mPoint.mItem[static_cast<unsigned int>(mpListCtrl->getCurrentPos())].mNumBox.mCurrentNum != 0) {
+                    if (msg != nullptr) {
+                        msg->changeSE = 2;
+                    }
+                    setInputEvent(78u);
+                } else {
+                    if (msg != nullptr) {
+                        msg->changeSE = 20;
+                    }
+                    setInputEvent(2u);
+                }
+            } else {
+                if (msg != nullptr) {
+                    msg->changeSE = 2;
+                }
+                setInputEvent(78u);
+            }
+        } else {
+            if (mPoint.mItem[0].mNumBox.mCurrentNum != 0) {
+                if (msg != nullptr) {
+                    msg->changeSE = 2;
+                }
+                setInputEvent(78u);
+            } else {
+                if (msg != nullptr) {
+                    msg->changeSE = 20;
+                }
+                setInputEvent(2u);
+            }
+        }
+    } else {
+        if (msg != nullptr) {
+            msg->changeSE = 2;
+        }
+        setInputEvent(78u);
+    }
+    return 0;
 }
 
 u32 uGUICraft::evCtrlRight(cControl::Message* msg) {
@@ -2395,9 +2737,8 @@ inline uGUICraft::cListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t
 
 uGUICraft::cListInfo::MyDTI uGUICraft::cListInfo::DTI("uGUICraft::cListInfo", &::uGUIBase::cScrollListInfoBase::DTI, 64ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUICraft::cListInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUICraft::cListInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICraft::cListInfo::MyDTI::newInstance() const {
+    return new (16u) uGUICraft::cListInfo;
 }
 
 const MtDTI& uGUICraft::cCreateRecipeSort::getDTI() const {
@@ -2421,8 +2762,8 @@ inline uGUICraft::cAddListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 
 uGUICraft::cAddListInfo::MyDTI uGUICraft::cAddListInfo::DTI("uGUICraft::cAddListInfo", &::uGUIBase::cScrollListInfoBase::DTI, 64ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUICraft::cAddListInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUICraft::cAddListInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICraft::cAddListInfo::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) uGUICraft::cAddListInfo;
 }
 

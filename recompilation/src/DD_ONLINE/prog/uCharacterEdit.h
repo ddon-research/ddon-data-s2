@@ -60,6 +60,7 @@ class rSndPitchLimit;
 class rSoundRequest;
 class rWeatherParamInfoTbl;
 class rWeatherStageInfo;
+class uCharacterSelect;
 class uEditSaveLoadFlow;
 class uGUICharacterEdit;
 class uGUICharacterEditPopCard;
@@ -348,6 +349,7 @@ public:
 class uCharacterEditCameraBase : public uFreeCamera
 {
     friend class uCharacterEdit;
+    friend class uCharacterSelect;
 public:
     enum CAMERA_MOVE
     {

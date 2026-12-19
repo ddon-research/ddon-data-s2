@@ -128,13 +128,8 @@ inline nNetwork::RpcNetSystem_HealthCheck::MyDTI::MyDTI(MT_CTSTR class_name, MtD
 
 nNetwork::RpcNetSystem_HealthCheck::MyDTI nNetwork::RpcNetSystem_HealthCheck::DTI("nNetwork::RpcNetSystem_HealthCheck", &::cRemoteCall::DTI, 16ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nNetwork::RpcNetSystem_HealthCheck::MyDTI::newInstance() const {
-    void* t1 = MtMemoryAllocator::getAllocator(nNetwork::RpcNetSystem_HealthCheck::DTI)->memAlloc(sizeof(nNetwork::RpcNetSystem_HealthCheck), 16u, nNetwork::RpcNetSystem_HealthCheck::DTI.getID());
-    // workaround
-    new (t1) cRemoteCall();
-    nNetwork::RpcNetSystem_HealthCheck* t2 = new (t1) nNetwork::RpcNetSystem_HealthCheck(*static_cast<nNetwork::RpcNetSystem_HealthCheck*>(t1));
-    t2->setAttribute();
-    return t2;
+MtObject* nNetwork::RpcNetSystem_HealthCheck::MyDTI::newInstance() const {
+    return new (16u) ::nNetwork::RpcNetSystem_HealthCheck;
 }
 
 const MtDTI& nNetwork::RpcNetSystem_LinkState::getDTI() const {
@@ -248,9 +243,8 @@ inline nNetwork::RpcNetSystem_RouteKeyAck::MyDTI::MyDTI(MT_CTSTR class_name, MtD
 
 nNetwork::RpcNetSystem_RouteKeyAck::MyDTI nNetwork::RpcNetSystem_RouteKeyAck::DTI("nNetwork::RpcNetSystem_RouteKeyAck", &::cRemoteCall::DTI, 16ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nNetwork::RpcNetSystem_RouteKeyAck::MyDTI::newInstance() const {
-    DDON_STUB("nNetwork::RpcNetSystem_RouteKeyAck::MyDTI::newInstance")
-    return nullptr;
+MtObject* nNetwork::RpcNetSystem_RouteKeyAck::MyDTI::newInstance() const {
+    return new (16u) ::nNetwork::RpcNetSystem_RouteKeyAck;
 }
 
 const MtDTI& nNetwork::RpcNetSystem_Terminate::getDTI() const {
@@ -305,8 +299,7 @@ inline nNetwork::RpcNetSystem_TryConnect::MyDTI::MyDTI(MT_CTSTR class_name, MtDT
 
 nNetwork::RpcNetSystem_TryConnect::MyDTI nNetwork::RpcNetSystem_TryConnect::DTI("nNetwork::RpcNetSystem_TryConnect", &::cRemoteCall::DTI, 16ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nNetwork::RpcNetSystem_TryConnect::MyDTI::newInstance() const {
-    DDON_STUB("nNetwork::RpcNetSystem_TryConnect::MyDTI::newInstance")
-    return nullptr;
+MtObject* nNetwork::RpcNetSystem_TryConnect::MyDTI::newInstance() const {
+    return new (16u) ::nNetwork::RpcNetSystem_TryConnect;
 }
 

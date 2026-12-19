@@ -15,6 +15,7 @@ class MtObject;
 class MtPropertyList;
 class aStage;
 class cArea;
+class cCycleQuestManagerBase;
 class cFSMBase;
 class cFSMOrder;
 class cFSMUnit;
@@ -72,6 +73,7 @@ namespace nDDOUtility { void requestOnTutorialFlg(s32 questTarget); }
 class sArea : public cSystem
 {
     friend class aStage;
+    friend class cCycleQuestManagerBase;
     friend class cFSMBase;
     friend class cFSMOrder;
     friend class cFSMUnit;

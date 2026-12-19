@@ -252,6 +252,7 @@ public:
 
 class cZoneMultiStackNode : public cAIObject
 {
+    friend class cZoneMultiStack;
 public:
     class MyDTI;
 public:

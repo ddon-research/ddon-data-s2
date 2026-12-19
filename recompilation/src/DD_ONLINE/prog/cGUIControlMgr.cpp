@@ -400,19 +400,52 @@ __attribute__((weak)) void cGUIControlMgr::disablePadControl(u32 MgrId) {
     /* stub */
 }
 
-__attribute__((weak)) bool cGUIControlMgr::isEnablePadControl(u32 MgrId) {
-    DDON_STUB("cGUIControlMgr::isEnablePadControl")
-    return {};
+bool cGUIControlMgr::isEnablePadControl(u32 MgrId) {
+    // Approximate from the ELF
+    if (MgrId <= 15u) {
+        if (mControl[MgrId].mpScrollList != nullptr) {
+            if (mControl[MgrId].mpScrollList->getCtrl() != nullptr) {
+                return (mControl[MgrId].mpScrollList->getCtrl()->mCtrlF & 8u) == 0;
+            }
+        } else {
+            if (mControl[MgrId].mpCtrl != nullptr) {
+                return (mControl[MgrId].mpCtrl->mCtrlF & 8u) == 0;
+            }
+        }
+    }
+    return false;
 }
 
-__attribute__((weak)) s32 cGUIControlMgr::getCurrentPos(u32 MgrId) const {
-    DDON_STUB("cGUIControlMgr::getCurrentPos")
-    return {};
+s32 cGUIControlMgr::getCurrentPos(u32 MgrId) const {
+    // Approximate from the ELF
+    if (MgrId <= 15u) {
+        if (mControl[MgrId].mpScrollList != nullptr) {
+            if (mControl[MgrId].mpScrollList->getCtrl() != nullptr) {
+                return mControl[MgrId].mpScrollList->getCtrl()->getCurrentPos();
+            }
+        } else {
+            if (mControl[MgrId].mpCtrl != nullptr) {
+                return mControl[MgrId].mpCtrl->getCurrentPos();
+            }
+        }
+    }
+    return 0;
 }
 
-__attribute__((weak)) s32 cGUIControlMgr::getOldPos(u32 MgrId) const {
-    DDON_STUB("cGUIControlMgr::getOldPos")
-    return {};
+s32 cGUIControlMgr::getOldPos(u32 MgrId) const {
+    // Approximate from the ELF
+    if (MgrId <= 15u) {
+        if (mControl[MgrId].mpScrollList != nullptr) {
+            if (mControl[MgrId].mpScrollList->getCtrl() != nullptr) {
+                return mControl[MgrId].mpScrollList->getCtrl()->getOldPos();
+            }
+        } else {
+            if (mControl[MgrId].mpCtrl != nullptr) {
+                return mControl[MgrId].mpCtrl->getOldPos();
+            }
+        }
+    }
+    return 0;
 }
 
 void cGUIControlMgr::setCurrentPos(u32 MgrId, s32 Pos) {
@@ -480,9 +513,89 @@ u32 cGUIControlMgr::addControl(uGUIBase::cScrollList* pScrollList, u32 MgrId, u3
     }
 }
 
-__attribute__((weak)) void cGUIControlMgr::manageChildControl(u32 MgrId) {
-    DDON_STUB("cGUIControlMgr::manageChildControl")
-    /* stub */
+void cGUIControlMgr::manageChildControl(u32 MgrId) {
+    // Approximate from the ELF
+    if (mControl[MgrId].mParentMgrId <= 15) {
+        if (mControl[mControl[MgrId].mParentMgrId].mpScrollList != nullptr) {
+            if (mControl[mControl[MgrId].mParentMgrId].mpScrollList->getCtrl() != nullptr) {
+                if (mControl[mControl[MgrId].mParentMgrId].mpScrollList->getCtrl()->getCurrentPos() == mControl[MgrId].mMovePos) {
+                    if ((mControl[mControl[MgrId].mParentMgrId].mpScrollList->getCtrl()->mCtrlF & 8u) != 0) {
+                        if (mControl[MgrId].mpScrollList != nullptr) {
+                            if (mControl[MgrId].mpScrollList->getCtrl() != nullptr) {
+                                mControl[MgrId].mpScrollList->getCtrl()->mCtrlF = mControl[MgrId].mpScrollList->getCtrl()->mCtrlF | 8u;
+                            }
+                        } else {
+                            if (mControl[MgrId].mpCtrl != nullptr) {
+                                mControl[MgrId].mpCtrl->mCtrlF = mControl[MgrId].mpCtrl->mCtrlF | 8u;
+                            }
+                        }
+                    } else {
+                        if (mControl[MgrId].mpScrollList != nullptr) {
+                            if (mControl[MgrId].mpScrollList->getCtrl() != nullptr) {
+                                mControl[MgrId].mpScrollList->getCtrl()->mCtrlF = mControl[MgrId].mpScrollList->getCtrl()->mCtrlF & 0xFFFFFFF7u;
+                            }
+                        } else {
+                            if (mControl[MgrId].mpCtrl != nullptr) {
+                                mControl[MgrId].mpCtrl->mCtrlF = mControl[MgrId].mpCtrl->mCtrlF & 0xFFFFFFF7u;
+                            }
+                        }
+                    }
+                    if (!mControl[MgrId].mIsChildActive) {
+                        initStartChild(MgrId);
+                    }
+                } else {
+                    if (mControl[MgrId].mpScrollList != nullptr) {
+                        if (mControl[MgrId].mpScrollList->getCtrl() != nullptr) {
+                            mControl[MgrId].mpScrollList->getCtrl()->mCtrlF = mControl[MgrId].mpScrollList->getCtrl()->mCtrlF | 8u;
+                        }
+                    } else {
+                        if (mControl[MgrId].mpCtrl != nullptr) {
+                            mControl[MgrId].mpCtrl->mCtrlF = mControl[MgrId].mpCtrl->mCtrlF | 8u;
+                        }
+                    }
+                }
+            }
+        } else {
+            if (mControl[mControl[MgrId].mParentMgrId].mpCtrl != nullptr) {
+                if (mControl[mControl[MgrId].mParentMgrId].mpCtrl->getCurrentPos() == mControl[MgrId].mMovePos) {
+                    if ((mControl[mControl[MgrId].mParentMgrId].mpCtrl->mCtrlF & 8u) != 0) {
+                        if (mControl[MgrId].mpScrollList != nullptr) {
+                            if (mControl[MgrId].mpScrollList->getCtrl() != nullptr) {
+                                mControl[MgrId].mpScrollList->getCtrl()->mCtrlF = mControl[MgrId].mpScrollList->getCtrl()->mCtrlF | 8u;
+                            }
+                        } else {
+                            if (mControl[MgrId].mpCtrl != nullptr) {
+                                mControl[MgrId].mpCtrl->mCtrlF = mControl[MgrId].mpCtrl->mCtrlF | 8u;
+                            }
+                        }
+                    } else {
+                        if (mControl[MgrId].mpScrollList != nullptr) {
+                            if (mControl[MgrId].mpScrollList->getCtrl() != nullptr) {
+                                mControl[MgrId].mpScrollList->getCtrl()->mCtrlF = mControl[MgrId].mpScrollList->getCtrl()->mCtrlF & 0xFFFFFFF7u;
+                            }
+                        } else {
+                            if (mControl[MgrId].mpCtrl != nullptr) {
+                                mControl[MgrId].mpCtrl->mCtrlF = mControl[MgrId].mpCtrl->mCtrlF & 0xFFFFFFF7u;
+                            }
+                        }
+                    }
+                    if (!mControl[MgrId].mIsChildActive) {
+                        initStartChild(MgrId);
+                    }
+                } else {
+                    if (mControl[MgrId].mpScrollList != nullptr) {
+                        if (mControl[MgrId].mpScrollList->getCtrl() != nullptr) {
+                            mControl[MgrId].mpScrollList->getCtrl()->mCtrlF = mControl[MgrId].mpScrollList->getCtrl()->mCtrlF | 8u;
+                        }
+                    } else {
+                        if (mControl[MgrId].mpCtrl != nullptr) {
+                            mControl[MgrId].mpCtrl->mCtrlF = mControl[MgrId].mpCtrl->mCtrlF | 8u;
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void cGUIControlMgr::initStartChild(u32 MgrId) {

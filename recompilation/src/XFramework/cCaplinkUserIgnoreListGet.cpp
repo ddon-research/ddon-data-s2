@@ -59,9 +59,11 @@ void* nCaplink::UserIgnoreListGetReqCtx::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nCaplink::UserIgnoreListGetReqCtx::DTI)->memAlloc(sz, align, ::nCaplink::UserIgnoreListGetReqCtx::DTI.mID);
 }
 
-nCaplink::UserIgnoreListGetReqCtx::UserIgnoreListGetReqCtx(s32 offset, s32 count) {
-    DDON_STUB("nCaplink::UserIgnoreListGetReqCtx::UserIgnoreListGetReqCtx")
-    /* stub */
+nCaplink::UserIgnoreListGetReqCtx::UserIgnoreListGetReqCtx(s32 offset, s32 count) : nCaplink::HttpRequestContext(10) {
+    // Approximate from the ELF
+    mOffset = offset;
+    mCount = count;
+    mIgnoreUserInfoTbl.mAutoDelete = true;
 }
 
 __attribute__((weak)) void nCaplink::UserIgnoreListGetReqCtx::update() {

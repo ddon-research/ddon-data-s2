@@ -943,6 +943,10 @@ inline void* nCollision::cObjectBase::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline nCollision::cObjectBase::cObjectBase() {
+    this->mFlgActive = true;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
@@ -985,6 +989,10 @@ inline void* nCollision::cMotionSequenceSupport::operator new(size_t sz, u32 ali
 
 inline void nCollision::cMotionSequenceSupport::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nCollision::cMotionSequenceSupport::DTI)->memFree(p_addr);
+}
+
+inline void* nCollision::cObjectBase::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nCollision::cObjectBase::DTI)->memAlloc(sz, align, ::nCollision::cObjectBase::DTI.::MtDTI::mID);
 }
 
 inline void nCollision::cObjectBase::operator delete(void* p_addr) {

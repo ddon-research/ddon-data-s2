@@ -59,9 +59,40 @@ void* nCaplink::ChatGroupListGetReqCtx::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nCaplink::ChatGroupListGetReqCtx::DTI)->memAlloc(sz, align, ::nCaplink::ChatGroupListGetReqCtx::DTI.mID);
 }
 
-nCaplink::ChatGroupListGetReqCtx::ChatGroupListGetReqCtx(MT_CTSTR datetime, s32 offset, s32 count) {
-    DDON_STUB("nCaplink::ChatGroupListGetReqCtx::ChatGroupListGetReqCtx")
-    /* stub */
+nCaplink::ChatGroupListGetReqCtx::ChatGroupListGetReqCtx(MT_CTSTR datetime, s32 offset, s32 count) : nCaplink::HttpRequestContext(48) {
+    // Approximate from the ELF
+    mGroupName.value = nullptr;
+    mDatetime.value = nullptr;
+    mKeyword.value = nullptr;
+    if (datetime != "") {
+        if (datetime != nullptr) {
+            size_t t0 = ::strlen(datetime);
+            if (static_cast<unsigned int>(t0) != 0) {
+                void* t1 = (::MtString::mpAllocator)->memAlloc(static_cast<size_t>(static_cast<unsigned int>(t0)) + 12, 16u);
+                mDatetime.value = static_cast<MtString::STRING*>(t1);
+                mDatetime.value->ref = 1;
+                mDatetime.value->length = static_cast<unsigned int>(t0);
+                ::strcpy(reinterpret_cast<char*>(mDatetime.value->str), datetime);
+                mOffset = offset;
+                mCount = count;
+                mChatGroupInfoTbl.mAutoDelete = true;
+            } else {
+                mDatetime.value = nullptr;
+                mOffset = offset;
+                mCount = count;
+                mChatGroupInfoTbl.mAutoDelete = true;
+            }
+        } else {
+            mDatetime.value = nullptr;
+            mOffset = offset;
+            mCount = count;
+            mChatGroupInfoTbl.mAutoDelete = true;
+        }
+    } else {
+        mOffset = offset;
+        mCount = count;
+        mChatGroupInfoTbl.mAutoDelete = true;
+    }
 }
 
 __attribute__((weak)) void nCaplink::ChatGroupListGetReqCtx::update() {

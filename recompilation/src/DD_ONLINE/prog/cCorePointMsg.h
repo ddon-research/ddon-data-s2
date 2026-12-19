@@ -10,6 +10,7 @@
 // Forward declarations
 class MtAllocator;
 class MtDTI;
+class cContextInstChar;
 
 // Declarations
 class cCorePointMsg;
@@ -27,6 +28,7 @@ using u32 = unsigned int;
 
 class cCorePointMsg : public MtObject
 {
+    friend class cContextInstChar;
 public:
     class MyDTI;
 public:

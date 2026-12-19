@@ -2149,8 +2149,8 @@ inline sCollision::cSbcMoveResetReserveInfoAll::MyDTI::MyDTI(MT_CTSTR class_name
 
 sCollision::cSbcMoveResetReserveInfoAll::MyDTI sCollision::cSbcMoveResetReserveInfoAll::DTI("sCollision::cSbcMoveResetReserveInfoAll", &::MtObject::DTI, 16ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* sCollision::cSbcMoveResetReserveInfoAll::MyDTI::newInstance() const {
-    return new (MtMemoryAllocator::getAllocator(cSbcMoveResetReserveInfoAll::DTI)->memAlloc(sizeof(cSbcMoveResetReserveInfoAll), 16u, cSbcMoveResetReserveInfoAll::DTI.getID())) cSbcMoveResetReserveInfoAll;
+MtObject* sCollision::cSbcMoveResetReserveInfoAll::MyDTI::newInstance() const {
+    return new (16u) sCollision::cSbcMoveResetReserveInfoAll;
 }
 
 const MtDTI& sCollision::SbcObject::getDTI() const {
@@ -3165,9 +3165,51 @@ void sCollision::NodeList::removeWorkBuffer() {
     mContinuousPassiveNodeBVH.removeWorkBuffer();
 }
 
-__attribute__((weak)) nCollision::cCollisionNodeGroup* sCollision::NodeList::createNewCollisionNodeGroupForPassive() {
-    DDON_STUB("sCollision::NodeList::createNewCollisionNodeGroupForPassive")
-    return nullptr;
+nCollision::cCollisionNodeGroup* sCollision::NodeList::createNewCollisionNodeGroupForPassive() {
+    // Approximate from the ELF
+    u32 t0 = mNodeGroupNoUseArray.mLength;
+    nCollision::cCollisionNodeGroup* v2_10;
+    if (t0 != 0) {
+        nCollision::cCollisionNodeGroup* pNewNodeGroup = static_cast<nCollision::cCollisionNodeGroup*>(mNodeGroupNoUseArray.mpArray[t0 - 1u]);
+        pNewNodeGroup->clearGroup();
+        if (mNodeGroupNoUseArray.mAutoDelete) {
+            if (mNodeGroupNoUseArray.mpArray[t0 - 1u] != nullptr) {
+                delete mNodeGroupNoUseArray.mpArray[t0 - 1u];
+            }
+        }
+        u32 v0_0 = mNodeGroupNoUseArray.mLength;
+        if (t0 < v0_0) {
+            for (u32 v0_3 = t0;;) {
+                mNodeGroupNoUseArray.mpArray[v0_3 - 1u] = mNodeGroupNoUseArray.mpArray[v0_3];
+                if (v0_0 != (v0_3 + 1u)) {
+                    v0_3 = v0_3 + 1u;
+                } else {
+                    break;
+                }
+            }
+        }
+        mNodeGroupNoUseArray.mLength = v0_0 - 1u;
+        v2_10 = pNewNodeGroup;
+    } else {
+        v2_10 = new (16u) nCollision::cCollisionNodeGroup;
+    }
+    u32 t2 = mNodeGroupArray.mLength;
+    u32 t3 = mNodeGroupArray.mBufsiz;
+    if (t2 < t3) {
+        mNodeGroupArray.mLength = t2 + 1u;
+        mNodeGroupArray.mpArray[t2] = static_cast<MtObject*>(v2_10);
+    } else {
+        void* t4 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t3 + 32u) * 8, 16u);
+        memset(t4, 0, static_cast<size_t>(t3 + 32u) * 8);
+        memcpy(t4, static_cast<const void*>(mNodeGroupArray.mpArray), static_cast<size_t>(mNodeGroupArray.mLength) * 8);
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mNodeGroupArray.mpArray));
+        mNodeGroupArray.mpArray = static_cast<MtObject* *>(t4);
+        mNodeGroupArray.mBufsiz = t3 + 32u;
+        u32 t5 = mNodeGroupArray.mLength;
+        mNodeGroupArray.mLength = t5 + 1u;
+        mNodeGroupArray.mpArray[t5] = static_cast<MtObject*>(v2_10);
+    }
+    return v2_10;
 }
 
 __attribute__((weak)) void sCollision::NodeList::executeTargetActiveNodeContact(uintptr TargetActiveNodePtrData) {

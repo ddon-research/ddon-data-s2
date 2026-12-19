@@ -108,8 +108,8 @@ void* cKeyCustomManager::operator new(size_t sz, u32 align) {
 }
 
 cKeyCustomManager::cKeyCustomManager() {
-    DDON_STUB("cKeyCustomManager::cKeyCustomManager")
-    /* stub */
+    // Approximate from the ELF
+    mCustomArray.mAutoDelete = true;
 }
 
 cKeyCustomManager::~cKeyCustomManager() {
@@ -171,9 +171,9 @@ inline cKeyCustomManager::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 
 cKeyCustomManager::MyDTI cKeyCustomManager::DTI("cKeyCustomManager", &::MtObject::DTI, 48ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cKeyCustomManager::MyDTI::newInstance() const {
-    DDON_STUB("cKeyCustomManager::MyDTI::newInstance")
-    return nullptr;
+MtObject* cKeyCustomManager::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) cKeyCustomManager;
 }
 
 template MtTypedArray<cKeyCustom>::~MtTypedArray();

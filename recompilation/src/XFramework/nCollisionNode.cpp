@@ -1198,8 +1198,7 @@ inline nCollision::cObjectBase::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 
 nCollision::cObjectBase::MyDTI nCollision::cObjectBase::DTI("nCollision::cObjectBase", &::MtObject::DTI, 16ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nCollision::cObjectBase::MyDTI::newInstance() const {
-    DDON_STUB("nCollision::cObjectBase::MyDTI::newInstance")
-    return nullptr;
+MtObject* nCollision::cObjectBase::MyDTI::newInstance() const {
+    return new (16u) ::nCollision::cObjectBase;
 }
 

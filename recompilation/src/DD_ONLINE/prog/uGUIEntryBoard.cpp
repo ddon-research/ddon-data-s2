@@ -157,14 +157,56 @@ u32 uGUIEntryBoard::evCtrlTopBtn(cControl::Message* msg) {
     return 0;
 }
 
-__attribute__((weak)) u32 uGUIEntryBoard::evCtrlClick(cControl::Message* msg) {
-    DDON_STUB("uGUIEntryBoard::evCtrlClick")
-    return {};
+u32 uGUIEntryBoard::evCtrlClick(cControl::Message* msg) {
+    // Approximate from the ELF
+    if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(sMenu::getInstance()) + 31208)) == 0) {
+        if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(sMenu::getInstance()) + 31216)) != 0) {
+            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(sMenu::getInstance()) + 31216)) + 2776)) != 2) {
+                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(sMenu::getInstance()) + 31216)) + 2776)) == 1) {
+                    setInputEvent(69u);
+                } else {
+                    setInputEvent(4u);
+                }
+            }
+        } else {
+            setInputEvent(4u);
+        }
+    } else {
+        if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(sMenu::getInstance()) + 31208)) + 2776)) != 2) {
+            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(sMenu::getInstance()) + 31208)) + 2776)) == 1) {
+                setInputEvent(69u);
+            } else {
+                setInputEvent(4u);
+            }
+        }
+    }
+    return 0;
 }
 
-__attribute__((weak)) u32 uGUIEntryBoard::evCtrlClickSelect(cControl::Message* msg) {
-    DDON_STUB("uGUIEntryBoard::evCtrlClickSelect")
-    return {};
+u32 uGUIEntryBoard::evCtrlClickSelect(cControl::Message* msg) {
+    // Approximate from the ELF
+    if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(sMenu::getInstance()) + 31208)) == 0) {
+        if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(sMenu::getInstance()) + 31216)) != 0) {
+            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(sMenu::getInstance()) + 31216)) + 2776)) != 2) {
+                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(sMenu::getInstance()) + 31216)) + 2776)) == 1) {
+                    setInputEvent(69u);
+                } else {
+                    setInputEvent(70u);
+                }
+            }
+        } else {
+            setInputEvent(70u);
+        }
+    } else {
+        if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(sMenu::getInstance()) + 31208)) + 2776)) != 2) {
+            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(sMenu::getInstance()) + 31208)) + 2776)) == 1) {
+                setInputEvent(69u);
+            } else {
+                setInputEvent(70u);
+            }
+        }
+    }
+    return 0;
 }
 
 u32 uGUIEntryBoard::evCtrlPageMove(cControl::Message* msg) {
@@ -177,9 +219,20 @@ __attribute__((weak)) u32 uGUIEntryBoard::evCtrlBtnClick(cControl::Message* msg)
     return {};
 }
 
-__attribute__((weak)) u32 uGUIEntryBoard::evCtrlWindowClick(cControl::Message* msg) {
-    DDON_STUB("uGUIEntryBoard::evCtrlWindowClick")
-    return {};
+u32 uGUIEntryBoard::evCtrlWindowClick(cControl::Message* msg) {
+    // Approximate from the ELF
+    if (sMenu::getInstance()->mMenuEntryBoardItem.mpGUIMenu == nullptr) {
+        if (sMenu::getInstance()->mMenuEntryBoardItem.mpRefGUI != nullptr) {
+            if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(sMenu::getInstance()->mMenuEntryBoardItem.mpRefGUI) + 2776)) == 1) {
+                setInputEvent(69u);
+            }
+        }
+    } else {
+        if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(sMenu::getInstance()->mMenuEntryBoardItem.mpGUIMenu) + 2776)) == 1) {
+            setInputEvent(69u);
+        }
+    }
+    return 0;
 }
 
 inline uGUIEntryBoard::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

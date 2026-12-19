@@ -174,7 +174,7 @@ inline MtFileStream::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u
 
 MtFileStream::MyDTI MtFileStream::DTI("MtFileStream", &::MtStream::DTI, 16ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* MtFileStream::MyDTI::newInstance() const {
+MtObject* MtFileStream::MyDTI::newInstance() const {
     return new (16u) MtFileStream;
 }
 

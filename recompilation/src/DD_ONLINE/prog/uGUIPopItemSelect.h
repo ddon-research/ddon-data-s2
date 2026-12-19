@@ -293,6 +293,12 @@ inline void* uGUIPopItemSelect::cListInfo::operator new(size_t sz, void* p_addr)
     return p_addr;
 }
 
+inline uGUIPopItemSelect::cListInfo::cListInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->mpParam = nullptr;
+    this->mBagType = static_cast<nCharacterData::ITEM_BAG_TYPE>(1);
+    this->mIsEnable = false;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
@@ -311,6 +317,10 @@ inline void* uGUIPopItemSelect::cListItem::operator new(size_t sz, u32 align) {
 
 inline void uGUIPopItemSelect::cListItem::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIPopItemSelect::cListItem::DTI)->memFree(p_addr);
+}
+
+inline void* uGUIPopItemSelect::cListInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIPopItemSelect::cListInfo::DTI)->memAlloc(sz, align, ::uGUIPopItemSelect::cListInfo::DTI.::MtDTI::getID());
 }
 
 inline void uGUIPopItemSelect::cListInfo::operator delete(void* p_addr) {

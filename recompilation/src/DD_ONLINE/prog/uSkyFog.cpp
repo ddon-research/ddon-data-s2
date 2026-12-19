@@ -94,10 +94,7 @@ cDayNightColorFogParam::cDayNightColorFogParam() {
     mHeightStart = 100.0f;
     mHeightEnd = 0.0f;
     mHeightDensity = 1.0f;
-    mHeightColor.x = MtVector3::One.x;
-    mHeightColor.y = MtVector3::One.y;
-    mHeightColor.z = MtVector3::One.z;
-    mHeightColor.pad_ = 0.0f;
+    mHeightColor = MtVector3::One;
     mStart = 1000.0f;
     mEnd = 30000.0f;
     mDensity = 1.0f;

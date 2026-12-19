@@ -158,6 +158,10 @@ inline void* uNpc::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline bool uNpc::isPartnerPawn() const {
+    return this->mIsPartnerPawn;
+}
+
 inline void uNpc::setPartnerPawn() {
     this->mIsPartnerPawn = true;
 }

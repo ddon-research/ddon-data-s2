@@ -102,15 +102,6 @@ inline void* cEmScaleTable::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
-inline cEmScaleTable::cEmScaleTable() {
-    this->mBoneNo = 0;
-    this->mFrame = 0.0f;
-    this->mScale.x = 1.0f;
-    this->mScale.y = 1.0f;
-    this->mScale.z = 1.0f;
-    this->mScale.pad_ = 0.0f;
-}
-
 inline void* rEmScaleTable::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -133,6 +124,12 @@ inline void* cEmScaleTable::operator new(size_t sz, u32 align) {
 
 inline void cEmScaleTable::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cEmScaleTable::DTI)->memFree(p_addr);
+}
+
+inline cEmScaleTable::cEmScaleTable() {
+    this->mBoneNo = 0;
+    this->mFrame = 0.0f;
+    this->mScale = static_cast<MtVector3>(1.0f);
 }
 
 inline void* rEmScaleTable::operator new(size_t sz, u32 align) {

@@ -1185,6 +1185,11 @@ inline void* nCaplink::cAchievementExtendedInfo::operator new(size_t sz, void* p
     return p_addr;
 }
 
+inline nCaplink::cAchievementExtendedInfo::cAchievementExtendedInfo() {
+    this->mId = -1;
+    this->mCount = -1;
+}
+
 inline void* nCaplink::cAchievementListInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -1311,6 +1316,9 @@ inline nCaplink::cContentTagInfo::cContentTagInfo() {
 
 inline void* nCaplink::cFreeTagAliveInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline nCaplink::cFreeTagAliveInfo::cFreeTagAliveInfo() {
 }
 
 inline void* nCaplink::cFreeTagInfo::operator new(size_t sz, void* p_addr) {

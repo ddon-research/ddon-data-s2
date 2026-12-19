@@ -91,9 +91,14 @@ void uGUICharacterEditPopCard::move() {
 __attribute__((weak)) void uGUICharacterEditPopCard::updatePtr() {
 }
 
-__attribute__((weak)) nNet::PAWN_SHARE_RANGE uGUICharacterEditPopCard::getShareRange() const {
-    DDON_STUB("uGUICharacterEditPopCard::getShareRange")
-    return {};
+nNet::PAWN_SHARE_RANGE uGUICharacterEditPopCard::getShareRange() const {
+    // Approximate from the ELF
+    if (mRefPulldown.mCursorIdx > -1) {
+        if (static_cast<unsigned int>(mRefPulldown.mCursorIdx) <= 4) {
+            return static_cast<nNet::PAWN_SHARE_RANGE>(ShareRanges[mRefPulldown.mCursorIdx]);
+        }
+    }
+    return nNet::PAWN_SHARE_RANGE_ANYONE;
 }
 
 void uGUICharacterEditPopCard::updateInit() {
@@ -295,9 +300,25 @@ u32 uGUICharacterEditPopCard::evCtrlMouseClick(cControl::Message* msg) {
     return 0;
 }
 
-__attribute__((weak)) s32 uGUICharacterEditPopCard::getSMenuCursorY() {
-    DDON_STUB("uGUICharacterEditPopCard::getSMenuCursorY")
-    return {};
+s32 uGUICharacterEditPopCard::getSMenuCursorY() {
+    static const s32 menu_cursor_values[5] = {
+        0,
+        1,
+        2,
+        3,
+        4,
+    };
+    // Approximate from the ELF
+    s32 ret = uGUIBase::DISABLE_IDX;
+    sMenu* t0 = sMenu::getInstance();
+    if (t0->mPawnManager.isMove()) {
+        if (mRefPulldown.mCursorIdx > -1) {
+            if (static_cast<unsigned int>(mRefPulldown.mCursorIdx) <= 4) {
+                return menu_cursor_values[mRefPulldown.mCursorIdx];
+            }
+        }
+    }
+    return ret;
 }
 
 inline uGUICharacterEditPopCard::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

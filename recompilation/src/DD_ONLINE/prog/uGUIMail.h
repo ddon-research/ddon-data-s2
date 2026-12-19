@@ -432,6 +432,10 @@ inline void* uGUIMail::cScrollItemList::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGUIMail::cScrollItemList::cScrollItemList() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->mIndex = 0;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
@@ -470,6 +474,10 @@ inline void* uGUIMail::cScrollDispList::operator new(size_t sz, u32 align) {
 
 inline void uGUIMail::cScrollDispList::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIMail::cScrollDispList::DTI)->memFree(p_addr);
+}
+
+inline void* uGUIMail::cScrollItemList::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIMail::cScrollItemList::DTI)->memAlloc(sz, align, ::uGUIMail::cScrollItemList::DTI.::MtDTI::getID());
 }
 
 inline void uGUIMail::cScrollItemList::operator delete(void* p_addr) {

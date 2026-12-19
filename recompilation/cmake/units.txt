@@ -770,6 +770,7 @@ DD_ONLINE/prog/cpPawnThink.placed.cpp
 DD_ONLINE/prog/cpPivotCtrl.cpp
 DD_ONLINE/prog/cpReaction.cpp
 DD_ONLINE/prog/cpRegionStatusCtrl.cpp
+DD_ONLINE/prog/cpResetCtrl.cpp
 DD_ONLINE/prog/cpReturnTerritory.cpp
 DD_ONLINE/prog/cpRigidBody.cpp
 DD_ONLINE/prog/cpRootComponent.cpp
@@ -1547,7 +1548,6 @@ DD_ONLINE/prog/uGUIEntryBoardRecruit.placed.cpp
 DD_ONLINE/prog/uGUIEventSkip.cpp
 DD_ONLINE/prog/uGUIExHint.cpp
 DD_ONLINE/prog/uGUIFKeyPalette.cpp
-DD_ONLINE/prog/uGUIFKeyPalette.placed.cpp
 DD_ONLINE/prog/uGUIFreeGroupChat.cpp
 DD_ONLINE/prog/uGUIFreeGroupChat.placed.cpp
 DD_ONLINE/prog/uGUIGPConfirm.cpp
@@ -1693,6 +1693,8 @@ DD_ONLINE/prog/uGUIServerSelect.cpp
 DD_ONLINE/prog/uGUIServerSelect.placed.cpp
 DD_ONLINE/prog/uGUIServerUIBase.cpp
 DD_ONLINE/prog/uGUIServerUIDialog.cpp
+DD_ONLINE/prog/uGUIServerUITimeEvent.cpp
+DD_ONLINE/prog/uGUIServerUITimeEvent.placed.cpp
 DD_ONLINE/prog/uGUIShakeEnemy.cpp
 DD_ONLINE/prog/uGUIShakeStick.cpp
 DD_ONLINE/prog/uGUIShopBuy.cpp
@@ -1747,6 +1749,7 @@ XFramework/uPhysics.cpp
 DD_ONLINE/prog/uPlayer.cpp
 XFramework/uRagdoll.cpp
 DD_ONLINE/prog/uRagdollExt.cpp
+DD_ONLINE/prog/uResetFlag.cpp
 DD_ONLINE/prog/uResidingCallDraw.cpp
 XFramework/uRigidBody.cpp
 DD_ONLINE/prog/uRigidBodyExt.cpp

@@ -59,6 +59,7 @@ namespace nGUI { struct PARAM_WORK; }
 namespace nGUI { struct PROCESS_WORK; }
 namespace nGUI { struct SWITCH_CONDITION; }
 class rGUI;
+class uGUIArisenCard;
 class uGUIBase;
 class uGUIJobSelect;
 class uGUINpcWindow;
@@ -83,6 +84,7 @@ class uGUI : public uCoord
 {
     friend class cGUIInstAnimation;
     friend class cGUIInstRoot;
+    friend class uGUIArisenCard;
     friend class uGUIBase;
     friend class uGUIJobSelect;
     friend class uGUINpcWindow;

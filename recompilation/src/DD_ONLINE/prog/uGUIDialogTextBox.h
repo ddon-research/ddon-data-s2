@@ -15,6 +15,7 @@ class MtDTI;
 class MtObject;
 class MtString;
 class rGUI;
+class uGUICaplinkFriendList;
 
 // Declarations
 class uGUIDialogTextBox;
@@ -29,6 +30,7 @@ using u32 = unsigned int;
 
 class uGUIDialogTextBox : public uGUIBase
 {
+    friend class uGUICaplinkFriendList;
 public:
     enum POS_V
     {

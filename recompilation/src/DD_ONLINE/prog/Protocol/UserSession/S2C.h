@@ -345,6 +345,7 @@ class cMenuEntryBoardItemList;
 class cMenuServerList;
 class cNetGameServer;
 class cSeedGameSvConnection;
+class cServerUIClientControl;
 namespace nSessionManager { class cNetSessionManager; }
 class sCraftManager;
 class sNetworkExt;
@@ -1329,6 +1330,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_ACHIEVEMENT_GET_FURNITURE_REWARD_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -1373,6 +1375,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_ACHIEVEMENT_GET_PROGRESS_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -1417,6 +1420,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_ACHIEVEMENT_GET_RECEIVABLE_REWARD_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -1461,6 +1465,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_ACHIEVEMENT_GET_REWARD_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -2782,6 +2787,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_BOX_GACHA_DRAW_INFO_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -2828,6 +2834,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_BOX_GACHA_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -2872,6 +2879,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_BOX_GACHA_RESET_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -3126,6 +3134,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_CANCEL_PRIORITY_QUEST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -3169,6 +3178,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_CHANGE_CAP_TO_GP_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -4446,6 +4456,7 @@ namespace nUserSession {
     class CPacket_S2C_CHARACTER_SEARCH_RES : public ::CPacketDataBase
     {
         friend class ::cMenuCharacterList;
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -5112,6 +5123,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_CLAN_GET_HISTORY_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -5201,6 +5213,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_CLAN_GET_JOIN_REQUESTED_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -5245,6 +5258,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_CLAN_GET_MEMBER_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -6509,6 +6523,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_CLAN_SCOUT_ENTRY_GET_INVITE_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -6726,6 +6741,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_CLAN_SCOUT_ENTRY_SEARCH_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
         friend class ::uGUIClanScout;
     public:
         class MyDTI;
@@ -6772,6 +6788,7 @@ namespace nUserSession {
     class CPacket_S2C_CLAN_SEARCH_RES : public ::CPacketDataBase
     {
         friend class ::cMenuClanList;
+        friend class ::cSeedGameSvConnection;
         friend class ::uGUIClanSearch;
     public:
         class MyDTI;
@@ -7758,6 +7775,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_CRAFT_SKILL_ANALYZE_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -8402,6 +8420,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_DEBUG_GET_QUEST_FLAG_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -8446,6 +8465,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_DEBUG_GET_QUEST_LAYOUT_FLAG_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -9270,6 +9290,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_END_DISTRIBUTION_QUEST_CANCEL_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -10283,6 +10304,7 @@ namespace nUserSession {
     class CPacket_S2C_ENTRY_BOARD_ITEM_LIST_RES : public ::CPacketDataBase
     {
         friend class ::cMenuEntryBoardItemList;
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -10544,6 +10566,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_ENTRY_BOARD_ITEM_RESERVE_NOTICE : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -10844,6 +10867,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_EXCHANGE_DISPEL_ITEM_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -11628,6 +11652,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GACHA_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -11970,6 +11995,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_ABILITY_COST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -12013,6 +12039,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_ACQUIRABLE_ABILITY_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -12057,6 +12084,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_ACQUIRABLE_NORMAL_SKILL_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -12101,6 +12129,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_ACQUIRABLE_SKILL_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -12145,6 +12174,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_ALL_JOB_ORB_ELEMENT_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -12373,6 +12403,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_AREA_BONUS_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -12417,6 +12448,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_AREA_INFO_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -12568,6 +12600,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_AREA_QUEST_HINT_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -12701,6 +12734,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_AREA_SUPPLY_INFO_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -12788,6 +12822,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_AREA_WARP_POINT_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -12876,6 +12911,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_AVAILABLE_BACKGROUND_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
         friend class ::uGUIArisenCardPop;
     public:
         class MyDTI;
@@ -13050,6 +13086,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_CAP_TO_GP_CHANGE_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
         friend class ::uGUIGPShop;
     public:
         class MyDTI;
@@ -13737,6 +13774,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_CRAFT_LOCKED_ELEMENT_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -13875,6 +13913,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_CRAFT_PROGRESS_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
         friend class ::sCraftManager;
     public:
         class MyDTI;
@@ -14172,6 +14211,7 @@ namespace nUserSession {
     class CPacket_S2C_GET_CYCLE_CONTENTS_BORDER_REWARD_LIST_RES : public ::CPacketDataBase
     {
         friend class ::cNetGameServer;
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -14218,6 +14258,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_CYCLE_CONTENTS_NEWS_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -14356,6 +14397,7 @@ namespace nUserSession {
     class CPacket_S2C_GET_CYCLE_CONTENTS_RANKING_REWARD_LIST_RES : public ::CPacketDataBase
     {
         friend class ::cNetGameServer;
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -14402,6 +14444,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_CYCLE_CONTENTS_REWARD_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -14540,6 +14583,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_DISPEL_ITEM_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -14584,6 +14628,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_DISPEL_ITEM_SETTING_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -14775,6 +14820,7 @@ namespace nUserSession {
     class CPacket_S2C_GET_END_CONTENTS_GROUP_RES : public ::CPacketDataBase
     {
         friend class ::cEndContentsManager;
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -15016,6 +15062,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_FAVORITE_WARP_POINT_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -15062,6 +15109,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_FREE_RENTAL_PAWN_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -15304,6 +15352,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_GP_DETAIL_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -15621,6 +15670,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_ITEM_STORAGE_INFO_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -15810,6 +15860,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_LEADER_AREA_RELEASE_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -15855,6 +15906,7 @@ namespace nUserSession {
     class CPacket_S2C_GET_LEARNED_ABILITY_LIST_RES : public ::CPacketDataBase
     {
         friend class ::cGUIExtNetMgr;
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -15900,6 +15952,7 @@ namespace nUserSession {
     class CPacket_S2C_GET_LEARNED_NORMAL_SKILL_LIST_RES : public ::CPacketDataBase
     {
         friend class ::cGUIExtNetMgr;
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -15945,6 +15998,7 @@ namespace nUserSession {
     class CPacket_S2C_GET_LEARNED_SKILL_LIST_RES : public ::CPacketDataBase
     {
         friend class ::cGUIExtNetMgr;
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -16034,6 +16088,7 @@ namespace nUserSession {
     class CPacket_S2C_GET_LIGHT_QUEST_LIST_RES : public ::CPacketDataBase
     {
         friend class ::cNetGameServer;
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -16308,6 +16363,7 @@ namespace nUserSession {
     class CPacket_S2C_GET_LOT_QUEST_LIST_RES : public ::CPacketDataBase
     {
         friend class ::cNetGameServer;
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -16482,6 +16538,7 @@ namespace nUserSession {
     class CPacket_S2C_GET_MAIN_QUEST_LIST_RES : public ::CPacketDataBase
     {
         friend class ::cNetGameServer;
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -16526,6 +16583,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_MATCHING_PROFILE_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -16860,6 +16918,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_ITEM_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -16947,6 +17006,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_NOT_RECV_CYCLE_CONTENTS_REWARD_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
         friend class ::sQuestManagerExt;
     public:
         class MyDTI;
@@ -17493,6 +17553,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_PAWN_ABILITY_COST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -17777,6 +17838,7 @@ namespace nUserSession {
     class CPacket_S2C_GET_PAWN_LEARNED_ABILITY_LIST_RES : public ::CPacketDataBase
     {
         friend class ::cGUIExtNetMgr;
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -17824,6 +17886,7 @@ namespace nUserSession {
     class CPacket_S2C_GET_PAWN_LEARNED_NORMAL_SKILL_LIST_RES : public ::CPacketDataBase
     {
         friend class ::cGUIExtNetMgr;
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -17871,6 +17934,7 @@ namespace nUserSession {
     class CPacket_S2C_GET_PAWN_LEARNED_SKILL_LIST_RES : public ::CPacketDataBase
     {
         friend class ::cGUIExtNetMgr;
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -18012,6 +18076,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_PAWN_RELEASE_ORB_ELEMENT_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -18059,6 +18124,7 @@ namespace nUserSession {
     class CPacket_S2C_GET_PAWN_SET_ABILITY_LIST_RES : public ::CPacketDataBase
     {
         friend class ::cGUIExtNetMgr;
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -18105,6 +18171,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_PAWN_SET_SKILL_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -18197,6 +18264,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_PAWN_TOTAL_SCORE_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -18243,6 +18311,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_PENALTY_HEAL_STAY_PRICE_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -18377,6 +18446,7 @@ namespace nUserSession {
     class CPacket_S2C_GET_PRESET_ABILITY_LIST_RES : public ::CPacketDataBase
     {
         friend class ::cGUIExtNetMgr;
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -18421,6 +18491,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_PRIORITY_QUEST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -18465,6 +18536,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_QUEST_COMPLETE_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -18597,6 +18669,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_QUEST_PARTY_BONUS_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -18643,6 +18716,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_QUEST_SCHEDULE_INFO_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -18774,6 +18848,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_RECOMMENDED_QUEST_INFO_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -18996,6 +19071,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_RELEASE_ORB_ELEMENT_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -19349,6 +19425,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_REWARD_BOX_ITEM_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -19435,6 +19512,7 @@ namespace nUserSession {
     class CPacket_S2C_GET_REWARD_BOX_LIST_RES : public ::CPacketDataBase
     {
         friend class ::cNetGameServer;
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -19480,6 +19558,7 @@ namespace nUserSession {
     class CPacket_S2C_GET_SCREEN_SHOT_CATEGORY_RES : public ::CPacketDataBase
     {
         friend class ::cNetGameServer;
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -19525,6 +19604,7 @@ namespace nUserSession {
     class CPacket_S2C_GET_SERVER_LIST_RES : public ::CPacketDataBase
     {
         friend class ::cMenuServerList;
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -19570,6 +19650,7 @@ namespace nUserSession {
     class CPacket_S2C_GET_SET_ABILITY_LIST_RES : public ::CPacketDataBase
     {
         friend class ::cGUIExtNetMgr;
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -19655,6 +19736,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_SET_QUEST_INFO_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -19752,6 +19834,7 @@ namespace nUserSession {
     class CPacket_S2C_GET_SET_QUEST_LIST_RES : public ::CPacketDataBase
     {
         friend class ::cNetGameServer;
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -19798,6 +19881,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_SET_QUEST_OPEN_DATE_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -19842,6 +19926,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_SET_SKILL_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -19886,6 +19971,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_SHOP_GOODS_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -19975,6 +20061,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_SPOT_INFO_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -20063,6 +20150,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_STAY_PRICE_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -20152,6 +20240,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_TIME_LIMITED_QUEST_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -20197,6 +20286,7 @@ namespace nUserSession {
     class CPacket_S2C_GET_TUTORIAL_QUEST_LIST_RES : public ::CPacketDataBase
     {
         friend class ::cNetGameServer;
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -20382,6 +20472,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GET_WARP_POINT_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -20515,6 +20606,7 @@ namespace nUserSession {
     class CPacket_S2C_GET_WORLD_MANAGE_QUEST_LIST_RES : public ::CPacketDataBase
     {
         friend class ::cNetGameServer;
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -20689,6 +20781,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GP_COURSE_GET_AVAILABLE_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
         friend class ::uGUIGPShop;
     public:
         class MyDTI;
@@ -20734,6 +20827,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GP_COURSE_GET_VALID_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -21179,6 +21273,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GP_SHOP_DISPLAY_BUY_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -21229,6 +21324,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GP_SHOP_DISPLAY_GET_LINEUP_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -21273,6 +21369,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GP_SHOP_DISPLAY_GET_TYPE_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
         friend class ::uGUIGPShop;
     public:
         class MyDTI;
@@ -21318,6 +21415,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GP_SHOP_GET_BUY_HISTORY_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -21405,6 +21503,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_GP_SHOP_GET_COURSE_LINEUP_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -22196,6 +22295,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_JOB_VALUE_SHOP_BUY_ITEM_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -22243,6 +22343,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_JOB_VALUE_SHOP_GET_LINEUP_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -22930,6 +23031,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_LIGHT_QUEST_GP_COMPLETE_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -22976,6 +23078,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_LOADING_GET_INFO_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -23684,6 +23787,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_MAIL_GET_TEXT_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -24453,6 +24557,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_OPEN_UI_NTC : public ::CPacketDataBase
     {
+        friend class ::cServerUIClientControl;
     public:
         class MyDTI;
     public:
@@ -26975,6 +27080,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_PAWN_EXPEDITION_GET_SALLY_REWARD_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -27916,6 +28022,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_PLAY_ENTRY_CANCEL_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -29948,6 +30055,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_RANKING_BOARD_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -29992,6 +30100,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_RANKING_DATA_CHARACTER_ID_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -30038,6 +30147,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_RANKING_DATA_RANK_BY_QUEST_SCHEDULE_ID_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -30086,6 +30196,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_RANKING_DATA_RANK_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -33061,6 +33172,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_SET_PRIORITY_QUEST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -33321,6 +33433,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_STAMP_BONUS_CHECK_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -33368,6 +33481,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_STAMP_BONUS_GET_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -33965,6 +34079,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_SUPPORT_POINT_GET_RATE_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -34009,6 +34124,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_SUPPORT_POINT_USE_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -34541,6 +34657,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_TRANING_ROOM_GET_ENEMY_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -36105,6 +36222,7 @@ namespace nUserSession {
 namespace nUserSession {
     class CPacket_S2C_WEATHER_FORECAST_GET_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedGameSvConnection;
     public:
         class MyDTI;
     public:
@@ -36684,6 +36802,10 @@ inline nUserSession::CPacket_S2C_CHANGE_CAP_TO_GP_RES::CPacket_S2C_CHANGE_CAP_TO
     this->m_unCAP = 0;
     this->m_unResult = 0;
     this->m_unChangeListID = 0;
+}
+
+inline u32 nUserSession::CPacket_S2C_CHANGE_CAP_TO_GP_RES::Result() const {
+    return this->m_unResult;
 }
 
 inline u32 nUserSession::CPacket_S2C_CHANGE_CAP_TO_GP_RES::CAP() const {
@@ -38970,6 +39092,10 @@ inline nUserSession::CPacket_S2C_GET_CAP_TO_GP_CHANGE_LIST_RES::CPacket_S2C_GET_
     this->m_bIsReceived = false;
 }
 
+inline u32 nUserSession::CPacket_S2C_GET_CAP_TO_GP_CHANGE_LIST_RES::Result() const {
+    return this->m_unResult;
+}
+
 inline void* nUserSession::CPacket_S2C_GET_CHARACTER_ACHIEVEMENT_INFO_NTC::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -39492,6 +39618,10 @@ inline void* nUserSession::CPacket_S2C_GET_GP_DETAIL_RES::operator new(size_t sz
 
 inline nUserSession::CPacket_S2C_GET_GP_DETAIL_RES::CPacket_S2C_GET_GP_DETAIL_RES() : m_usError(static_cast<u16>(0)), m_unResult(0u) {
     this->m_bIsReceived = false;
+}
+
+inline u32 nUserSession::CPacket_S2C_GET_GP_DETAIL_RES::Result() const {
+    return this->m_unResult;
 }
 
 inline void* nUserSession::CPacket_S2C_GET_GP_PERIOD_RES::operator new(size_t sz, void* p_addr) {
@@ -40721,12 +40851,20 @@ inline nUserSession::CPacket_S2C_GP_COURSE_GET_AVAILABLE_LIST_RES::CPacket_S2C_G
     this->m_bIsReceived = false;
 }
 
+inline u32 nUserSession::CPacket_S2C_GP_COURSE_GET_AVAILABLE_LIST_RES::Result() const {
+    return this->m_unResult;
+}
+
 inline void* nUserSession::CPacket_S2C_GP_COURSE_GET_VALID_LIST_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
 inline nUserSession::CPacket_S2C_GP_COURSE_GET_VALID_LIST_RES::CPacket_S2C_GP_COURSE_GET_VALID_LIST_RES() : m_usError(static_cast<u16>(0)), m_unResult(0u) {
     this->m_bIsReceived = false;
+}
+
+inline u32 nUserSession::CPacket_S2C_GP_COURSE_GET_VALID_LIST_RES::Result() const {
+    return this->m_unResult;
 }
 
 inline void* nUserSession::CPacket_S2C_GP_COURSE_GET_VERSION_RES::operator new(size_t sz, void* p_addr) {
@@ -40839,12 +40977,20 @@ inline u32 nUserSession::CPacket_S2C_GP_SHOP_DISPLAY_BUY_RES::Result() const {
     return this->m_unResult;
 }
 
+inline bool nUserSession::CPacket_S2C_GP_SHOP_DISPLAY_BUY_RES::isReceived() const {
+    return this->m_bIsReceived;
+}
+
 inline void* nUserSession::CPacket_S2C_GP_SHOP_DISPLAY_GET_LINEUP_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
 inline nUserSession::CPacket_S2C_GP_SHOP_DISPLAY_GET_LINEUP_RES::CPacket_S2C_GP_SHOP_DISPLAY_GET_LINEUP_RES() : m_usError(static_cast<u16>(0)), m_unResult(0u) {
     this->m_bIsReceived = false;
+}
+
+inline u32 nUserSession::CPacket_S2C_GP_SHOP_DISPLAY_GET_LINEUP_RES::Result() const {
+    return this->m_unResult;
 }
 
 inline void* nUserSession::CPacket_S2C_GP_SHOP_DISPLAY_GET_TYPE_RES::operator new(size_t sz, void* p_addr) {
@@ -40855,12 +41001,20 @@ inline nUserSession::CPacket_S2C_GP_SHOP_DISPLAY_GET_TYPE_RES::CPacket_S2C_GP_SH
     this->m_bIsReceived = false;
 }
 
+inline u32 nUserSession::CPacket_S2C_GP_SHOP_DISPLAY_GET_TYPE_RES::Result() const {
+    return this->m_unResult;
+}
+
 inline void* nUserSession::CPacket_S2C_GP_SHOP_GET_BUY_HISTORY_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
 inline nUserSession::CPacket_S2C_GP_SHOP_GET_BUY_HISTORY_RES::CPacket_S2C_GP_SHOP_GET_BUY_HISTORY_RES() : m_usError(static_cast<u16>(0)), m_unResult(0u) {
     this->m_bIsReceived = false;
+}
+
+inline u32 nUserSession::CPacket_S2C_GP_SHOP_GET_BUY_HISTORY_RES::Result() const {
+    return this->m_unResult;
 }
 
 inline void* nUserSession::CPacket_S2C_GP_SHOP_GET_CAP_CHARGE_URL_RES::operator new(size_t sz, void* p_addr) {
@@ -40877,6 +41031,10 @@ inline void* nUserSession::CPacket_S2C_GP_SHOP_GET_COURSE_LINEUP_RES::operator n
 
 inline nUserSession::CPacket_S2C_GP_SHOP_GET_COURSE_LINEUP_RES::CPacket_S2C_GP_SHOP_GET_COURSE_LINEUP_RES() : m_usError(static_cast<u16>(0)), m_unResult(0u) {
     this->m_bIsReceived = false;
+}
+
+inline u32 nUserSession::CPacket_S2C_GP_SHOP_GET_COURSE_LINEUP_RES::Result() const {
+    return this->m_unResult;
 }
 
 inline void* nUserSession::CPacket_S2C_GP_SHOP_GET_ITEM_LINEUP_RES::operator new(size_t sz, void* p_addr) {
@@ -42114,6 +42272,10 @@ inline nUserSession::CPacket_S2C_PAWN_DUNGEON_PLAY_START_NOTICE::CPacket_S2C_PAW
 
 inline void* nUserSession::CPacket_S2C_PAWN_DUNGEON_REWARD_LIST_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline nUserSession::CPacket_S2C_PAWN_DUNGEON_REWARD_LIST_RES::CPacket_S2C_PAWN_DUNGEON_REWARD_LIST_RES() : m_usError(static_cast<u16>(0)), m_nResult(0) {
+    this->m_bIsReceived = false;
 }
 
 inline void* nUserSession::CPacket_S2C_PAWN_DUNGEON_REWARD_SELECT_RES::operator new(size_t sz, void* p_addr) {
@@ -43693,6 +43855,10 @@ inline nUserSession::CPacket_S2C_STAMP_BONUS_CHECK_RES::CPacket_S2C_STAMP_BONUS_
     this->m_ucisRecieveBonusTotal = 0;
 }
 
+inline s32 nUserSession::CPacket_S2C_STAMP_BONUS_CHECK_RES::Result() const {
+    return this->m_nResult;
+}
+
 inline void* nUserSession::CPacket_S2C_STAMP_BONUS_GET_LIST_RES::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -44341,6 +44507,10 @@ inline void* nUserSession::CPacket_S2C_WEATHER_FORECAST_GET_RES::operator new(si
 
 inline nUserSession::CPacket_S2C_WEATHER_FORECAST_GET_RES::CPacket_S2C_WEATHER_FORECAST_GET_RES() : m_usError(static_cast<u16>(0)), m_nResult(0), m_unIntervalGameHour(0u), m_unGameDayToEarthMin(0u) {
     this->m_bIsReceived = false;
+}
+
+inline s32 nUserSession::CPacket_S2C_WEATHER_FORECAST_GET_RES::Result() const {
+    return this->m_nResult;
 }
 
 inline void* nUserSession::CPacket_S2C_WEATHER_LOOP_SCHEDULE_NTC::operator new(size_t sz, void* p_addr) {

@@ -337,9 +337,39 @@ void cpObjCollisionBase::setResource(rObjCollision* pRes, u32 bank) {
     }
 }
 
-__attribute__((weak)) void cpObjCollisionBase::setAttackParam(rAttackParam* pRes, u32 bank) {
-    DDON_STUB("cpObjCollisionBase::setAttackParam")
-    /* stub */
+void cpObjCollisionBase::setAttackParam(rAttackParam* pRes, u32 bank) {
+    // Approximate from the ELF
+    if (bank <= 15u) {
+        if (mpAttackParam[bank] != nullptr) {
+            sObjCollision::getInstance()->releaseAttackParamTable(mpAttackParam[bank]);
+            if (mpAttackParam[bank] != nullptr) {
+                mpAttackParam[bank]->cResource::release();
+                mpAttackParam[bank] = nullptr;
+            }
+        }
+        mpAttackParam[bank] = pRes;
+        if (pRes != nullptr) {
+            u32 v0_10 = pRes->getDataNum();
+            if (static_cast<int>(v0_10) > 0) {
+                for (unsigned int i0_3 = 0;;) {
+                    cAttackParam* t0 = pRes->getData(i0_3);
+                    if (t0 != nullptr) {
+                        t0->mIndex = static_cast<unsigned short>(i0_3);
+                    }
+                    if (v0_10 != (i0_3 + 1u)) {
+                        i0_3 += 1u;
+                    } else {
+                        break;
+                    }
+                }
+            }
+            if (mpAttackParam[bank] != nullptr) {
+                sObjCollision::getInstance()->registAttackParamTable(mpAttackParam[bank], true);
+                mpAttackParam[bank]->cResource::addRef();
+                return;
+            }
+        }
+    }
 }
 
 u32 cpObjCollisionBase::objAdjust(MtVector3& NewPos, MtVector3& OldPos) {

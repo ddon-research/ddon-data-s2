@@ -85,8 +85,44 @@ namespace nPS4 {
 inline nPS4::GeometryShaderObject::GeometryShaderObject() {
 }
 
+inline const sce::Gnmx::GsShader* nPS4::GeometryShaderObject::getGsCode() const {
+    return this->mpGs;
+}
+
+inline const sce::Gnmx::InputResourceOffsets* nPS4::GeometryShaderObject::getInputResourceOffsets() const {
+    return &this->mInputResourceOffsets;
+}
+
 inline nPS4::PixelShaderObject::PixelShaderObject() {
 }
 
+inline const sce::Gnmx::PsShader* nPS4::PixelShaderObject::getPsCode() const {
+    return this->mpPs;
+}
+
+inline const sce::Gnmx::InputResourceOffsets* nPS4::PixelShaderObject::getInputResourceOffsets() const {
+    return &this->mInputResourceOffsets;
+}
+
 inline nPS4::VertexShaderObject::VertexShaderObject() {
+}
+
+inline const sce::Gnmx::VsShader* nPS4::VertexShaderObject::getVsCode() const {
+    return this->mpVs;
+}
+
+inline const sce::Gnmx::EsShader* nPS4::VertexShaderObject::getEsCode() const {
+    return this->mpEs;
+}
+
+inline const void* nPS4::VertexShaderObject::getFetchShader() const {
+    return this->mpFetchShader;
+}
+
+inline u32 nPS4::VertexShaderObject::getShaderModifier() const {
+    return this->mShaderModifier;
+}
+
+inline const sce::Gnmx::InputResourceOffsets* nPS4::VertexShaderObject::getInputResourceOffsets() const {
+    return &this->mInputResourceOffsets;
 }

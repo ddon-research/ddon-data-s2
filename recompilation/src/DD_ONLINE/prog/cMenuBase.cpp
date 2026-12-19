@@ -320,9 +320,14 @@ const MtDTI& cMenuApplyFriend::getDTI() const {
     return cMenuApplyFriend::DTI;
 }
 
-__attribute__((weak)) void cMenuApplyFriend::initApplyFriend(u32 charId, MtString& friendFirstName, MtString& friendLastName) {
-    DDON_STUB("cMenuApplyFriend::initApplyFriend")
-    /* stub */
+void cMenuApplyFriend::initApplyFriend(u32 charId, MtString& friendFirstName, MtString& friendLastName) {
+    // Approximate from the ELF
+    initMenu();
+    mMenuRno[0] = 0;
+    mCharacterId = charId;
+    mFriendFirstName = friendFirstName;
+    mFriendLastName = friendLastName;
+    setupDialogFlow(3u);
 }
 
 __attribute__((weak)) nMenu::MENU_RET cMenuApplyFriend::moveApplyFriend() {
@@ -330,9 +335,24 @@ __attribute__((weak)) nMenu::MENU_RET cMenuApplyFriend::moveApplyFriend() {
     return {};
 }
 
-__attribute__((weak)) void cMenuApplyFriend::exitMenu() {
-    DDON_STUB("cMenuApplyFriend::exitMenu")
-    /* stub */
+void cMenuApplyFriend::exitMenu() {
+    if (mFriendFirstName.value != nullptr) {
+        if ("" != mFriendFirstName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mFriendFirstName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mFriendFirstName.value));
+            }
+            mFriendFirstName.value = nullptr;
+        }
+    }
+    if (mFriendLastName.value != nullptr) {
+        if ("" != mFriendLastName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mFriendLastName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mFriendLastName.value));
+            }
+            mFriendLastName.value = nullptr;
+        }
+    }
+    this->cMenuBase::exitMenu();
 }
 
 inline cMenuApplyFriend::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -348,9 +368,15 @@ const MtDTI& cMenuApproveFriend::getDTI() const {
     return cMenuApproveFriend::DTI;
 }
 
-__attribute__((weak)) void cMenuApproveFriend::initApproveFriend(u32 type, u32 reqId, MtString& charFirstName, MtString& charLastName) {
-    DDON_STUB("cMenuApproveFriend::initApproveFriend")
-    /* stub */
+void cMenuApproveFriend::initApproveFriend(u32 type, u32 reqId, MtString& charFirstName, MtString& charLastName) {
+    // Approximate from the ELF
+    initMenu();
+    mMenuRno[0] = 0;
+    mType = type;
+    mReqId = reqId;
+    mCharFirstName = charFirstName;
+    mCharLastName = charLastName;
+    setupDialogFlow(3u);
 }
 
 __attribute__((weak)) nMenu::MENU_RET cMenuApproveFriend::moveApproveFriend() {
@@ -358,9 +384,24 @@ __attribute__((weak)) nMenu::MENU_RET cMenuApproveFriend::moveApproveFriend() {
     return {};
 }
 
-__attribute__((weak)) void cMenuApproveFriend::exitMenu() {
-    DDON_STUB("cMenuApproveFriend::exitMenu")
-    /* stub */
+void cMenuApproveFriend::exitMenu() {
+    if (mCharFirstName.value != nullptr) {
+        if ("" != mCharFirstName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mCharFirstName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mCharFirstName.value));
+            }
+            mCharFirstName.value = nullptr;
+        }
+    }
+    if (mCharLastName.value != nullptr) {
+        if ("" != mCharLastName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mCharLastName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mCharLastName.value));
+            }
+            mCharLastName.value = nullptr;
+        }
+    }
+    this->cMenuBase::exitMenu();
 }
 
 inline cMenuApproveFriend::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -1037,9 +1078,17 @@ bool cMenuBase::isUseGUI() {
     return mUseGUIMenu;
 }
 
-__attribute__((weak)) bool cMenuBase::isGUIWindowActive() const {
-    DDON_STUB("cMenuBase::isGUIWindowActive")
-    return {};
+bool cMenuBase::isGUIWindowActive() const {
+    // Approximate from the ELF
+    if (mpGUIMenu == nullptr) {
+        if (mpRefGUI != nullptr) {
+            return mpRefGUI->isWindowActive();
+        } else {
+            return false;
+        }
+    } else {
+        return mpGUIMenu->isWindowActive();
+    }
 }
 
 void cMenuBase::setGUIWindowActive(bool isActive) {
@@ -1585,9 +1634,16 @@ nMenu::MENU_RET cMenuCancelFriend::moveCancelFriend() {
     }
 }
 
-__attribute__((weak)) void cMenuCancelFriend::exitMenu() {
-    DDON_STUB("cMenuCancelFriend::exitMenu")
-    /* stub */
+void cMenuCancelFriend::exitMenu() {
+    if (mCharName.value != nullptr) {
+        if ("" != mCharName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mCharName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mCharName.value));
+            }
+            mCharName.value = nullptr;
+        }
+    }
+    this->cMenuBase::exitMenu();
 }
 
 inline cMenuCancelFriend::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -2310,9 +2366,16 @@ nMenu::MENU_RET cMenuEditFavoritePawn::moveEditFavoritePawn() {
     }
 }
 
-__attribute__((weak)) void cMenuEditFavoritePawn::exitMenu() {
-    DDON_STUB("cMenuEditFavoritePawn::exitMenu")
-    /* stub */
+void cMenuEditFavoritePawn::exitMenu() {
+    if (mPawnName.value != nullptr) {
+        if ("" != mPawnName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mPawnName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mPawnName.value));
+            }
+            mPawnName.value = nullptr;
+        }
+    }
+    this->cMenuBase::exitMenu();
 }
 
 inline cMenuEditFavoritePawn::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -2341,9 +2404,15 @@ const MtDTI& cMenuFavoriteFriend::getDTI() const {
     return cMenuFavoriteFriend::DTI;
 }
 
-__attribute__((weak)) void cMenuFavoriteFriend::initFavoriteFriend(u32 friendNo, MtString& charFirstName, MtString& charLastName, bool nowFavorite) {
-    DDON_STUB("cMenuFavoriteFriend::initFavoriteFriend")
-    /* stub */
+void cMenuFavoriteFriend::initFavoriteFriend(u32 friendNo, MtString& charFirstName, MtString& charLastName, bool nowFavorite) {
+    // Approximate from the ELF
+    initMenu();
+    mMenuRno[0] = 0;
+    mFriendNo = friendNo;
+    mCharFirstName = charFirstName;
+    mCharLastName = charLastName;
+    mType = nowFavorite;
+    setupDialogFlow(3u);
 }
 
 __attribute__((weak)) nMenu::MENU_RET cMenuFavoriteFriend::moveFavoriteFriend() {
@@ -2351,9 +2420,24 @@ __attribute__((weak)) nMenu::MENU_RET cMenuFavoriteFriend::moveFavoriteFriend() 
     return {};
 }
 
-__attribute__((weak)) void cMenuFavoriteFriend::exitMenu() {
-    DDON_STUB("cMenuFavoriteFriend::exitMenu")
-    /* stub */
+void cMenuFavoriteFriend::exitMenu() {
+    if (mCharFirstName.value != nullptr) {
+        if ("" != mCharFirstName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mCharFirstName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mCharFirstName.value));
+            }
+            mCharFirstName.value = nullptr;
+        }
+    }
+    if (mCharLastName.value != nullptr) {
+        if ("" != mCharLastName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mCharLastName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mCharLastName.value));
+            }
+            mCharLastName.value = nullptr;
+        }
+    }
+    this->cMenuBase::exitMenu();
 }
 
 inline cMenuFavoriteFriend::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -2874,9 +2958,30 @@ void cMenuGetOrbGainExtendParam::initGetOrbGainExtendParam() {
     mMenuRno[0] = 0;
 }
 
-__attribute__((weak)) nMenu::MENU_RET cMenuGetOrbGainExtendParam::moveGetOrbGainExtendParam() {
-    DDON_STUB("cMenuGetOrbGainExtendParam::moveGetOrbGainExtendParam")
-    return {};
+nMenu::MENU_RET cMenuGetOrbGainExtendParam::moveGetOrbGainExtendParam() {
+    // Approximate from the ELF
+    moveMenu();
+    if (mMenuRno[0] != 3) {
+        if (mMenuRno[0] != 2) {
+            if (static_cast<unsigned int>(mMenuRno[0]) <= 1) {
+                mMenuRno[0] = 2;
+                static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getOrbGainExtendParam();
+                return nMenu::MENU_RET_CONTINUE;
+            }
+        } else {
+            if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mStatus[384] != sNetworkExt::NET_STAT_SUCCESS) {
+                if (static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mStatus[384] == sNetworkExt::NET_STAT_ERROR) {
+                    mMenuRno[0] = 3;
+                }
+                return nMenu::MENU_RET_CONTINUE;
+            }
+        }
+    } else {
+        if (static_cast<sNetworkExt*>(sNetwork::getInstance())->isDispErrorDialog()) {
+            return nMenu::MENU_RET_CONTINUE;
+        }
+    }
+    return nMenu::MENU_RET_EXIT;
 }
 
 inline cMenuGetOrbGainExtendParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -3160,9 +3265,13 @@ const MtDTI& cMenuInviteGroupChat::getDTI() const {
     return cMenuInviteGroupChat::DTI;
 }
 
-__attribute__((weak)) void cMenuInviteGroupChat::initInviteGroupChat(u32 charId, MtString& friendFirstName, MtString& friendLastName) {
-    DDON_STUB("cMenuInviteGroupChat::initInviteGroupChat")
-    /* stub */
+void cMenuInviteGroupChat::initInviteGroupChat(u32 charId, MtString& friendFirstName, MtString& friendLastName) {
+    // Approximate from the ELF
+    initMenu();
+    mMenuRno[0] = 0;
+    mCharacterId = charId;
+    mFirstName = friendFirstName;
+    mLastName = friendLastName;
 }
 
 __attribute__((weak)) nMenu::MENU_RET cMenuInviteGroupChat::moveInviteGroupChat() {
@@ -3170,9 +3279,24 @@ __attribute__((weak)) nMenu::MENU_RET cMenuInviteGroupChat::moveInviteGroupChat(
     return {};
 }
 
-__attribute__((weak)) void cMenuInviteGroupChat::exitMenu() {
-    DDON_STUB("cMenuInviteGroupChat::exitMenu")
-    /* stub */
+void cMenuInviteGroupChat::exitMenu() {
+    if (mFirstName.value != nullptr) {
+        if ("" != mFirstName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mFirstName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mFirstName.value));
+            }
+            mFirstName.value = nullptr;
+        }
+    }
+    if (mLastName.value != nullptr) {
+        if ("" != mLastName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mLastName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mLastName.value));
+            }
+            mLastName.value = nullptr;
+        }
+    }
+    this->cMenuBase::exitMenu();
 }
 
 inline cMenuInviteGroupChat::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -3527,8 +3651,7 @@ const MtDTI& cMenuKeyConfigRenameCategory::getDTI() const {
 }
 
 cMenuKeyConfigRenameCategory::cMenuKeyConfigRenameCategory() {
-    DDON_STUB("cMenuKeyConfigRenameCategory::cMenuKeyConfigRenameCategory")
-    /* stub */
+    // Approximate from the ELF
 }
 
 cMenuKeyConfigRenameCategory::~cMenuKeyConfigRenameCategory() {
@@ -3548,9 +3671,9 @@ inline cMenuKeyConfigRenameCategory::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps
 
 cMenuKeyConfigRenameCategory::MyDTI cMenuKeyConfigRenameCategory::DTI("cMenuKeyConfigRenameCategory", &::cMenuBase::DTI, 232ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cMenuKeyConfigRenameCategory::MyDTI::newInstance() const {
-    DDON_STUB("cMenuKeyConfigRenameCategory::MyDTI::newInstance")
-    return nullptr;
+MtObject* cMenuKeyConfigRenameCategory::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) cMenuKeyConfigRenameCategory;
 }
 
 const MtDTI& cMenuKeyConfigSubMenu::getDTI() const {
@@ -3589,9 +3712,9 @@ void cMenuKeyConfigSubMenuCategoryList::onShow(uGUIPopCmd01& subMenu) {
 
 void cMenuKeyConfigSubMenuCategoryList::onDecide(uGUIPopCmd01& subMenu) {
     // Approximate from the ELF
-    if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&subMenu) + 3216)) != 0) {
-        if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&subMenu) + 3216)) + 3096)) <= 1u) {
-            mItemIndex = static_cast<ITEM_INDEX>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&subMenu) + 3216)) + 3096));
+    if (subMenu.mpCtrl != nullptr) {
+        if (static_cast<unsigned int>(subMenu.mpCtrl->getCurrentPos()) <= 1) {
+            mItemIndex = static_cast<ITEM_INDEX>(subMenu.mpCtrl->getCurrentPos());
         }
     } else {
         mItemIndex = ITEM_RENAME;
@@ -3637,9 +3760,9 @@ void cMenuKeyConfigSubMenuKeyList::onShow(uGUIPopCmd01& subMenu) {
 
 void cMenuKeyConfigSubMenuKeyList::onDecide(uGUIPopCmd01& subMenu) {
     // Approximate from the ELF
-    if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&subMenu) + 3216)) != 0) {
-        if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&subMenu) + 3216)) + 3096)) <= 2u) {
-            mItemIndex = static_cast<ITEM_INDEX>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(&subMenu) + 3216)) + 3096));
+    if (subMenu.mpCtrl != nullptr) {
+        if (static_cast<unsigned int>(subMenu.mpCtrl->getCurrentPos()) <= 2) {
+            mItemIndex = static_cast<ITEM_INDEX>(subMenu.mpCtrl->getCurrentPos());
         }
     } else {
         mItemIndex = ITEM_BLANK;
@@ -3660,8 +3783,9 @@ const MtDTI& cMenuKeyJobLink::getDTI() const {
 }
 
 cMenuKeyJobLink::cMenuKeyJobLink() {
-    DDON_STUB("cMenuKeyJobLink::cMenuKeyJobLink")
-    /* stub */
+    // Approximate from the ELF
+    mBaseKeyCustomManagers = nullptr;
+    mKeyJobLinks = nullptr;
 }
 
 __attribute__((weak)) void cMenuKeyJobLink::init(MT_CTSTR windowTitle, MT_CTSTR decideButtonTitle, MT_CTSTR pulldownNameFormat, u8(*keyJobLinks)[10], const nMenuKeyConfig::KeyCustomManagers* keyCustomManagers) {
@@ -3693,18 +3817,22 @@ inline cMenuKeyJobLink::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size
 
 cMenuKeyJobLink::MyDTI cMenuKeyJobLink::DTI("cMenuKeyJobLink", &::cMenuBase::DTI, 296ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cMenuKeyJobLink::MyDTI::newInstance() const {
-    DDON_STUB("cMenuKeyJobLink::MyDTI::newInstance")
-    return nullptr;
+MtObject* cMenuKeyJobLink::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) cMenuKeyJobLink;
 }
 
 const MtDTI& cMenuKickGroupChat::getDTI() const {
     return cMenuKickGroupChat::DTI;
 }
 
-__attribute__((weak)) void cMenuKickGroupChat::initKickGroupChat(u32 charId, MtString& friendFirstName, MtString& friendLastName) {
-    DDON_STUB("cMenuKickGroupChat::initKickGroupChat")
-    /* stub */
+void cMenuKickGroupChat::initKickGroupChat(u32 charId, MtString& friendFirstName, MtString& friendLastName) {
+    // Approximate from the ELF
+    initMenu();
+    mMenuRno[0] = 0;
+    mCharacterId = charId;
+    mFirstName = friendFirstName;
+    mLastName = friendLastName;
 }
 
 __attribute__((weak)) nMenu::MENU_RET cMenuKickGroupChat::moveKickGroupChat() {
@@ -3712,9 +3840,24 @@ __attribute__((weak)) nMenu::MENU_RET cMenuKickGroupChat::moveKickGroupChat() {
     return {};
 }
 
-__attribute__((weak)) void cMenuKickGroupChat::exitMenu() {
-    DDON_STUB("cMenuKickGroupChat::exitMenu")
-    /* stub */
+void cMenuKickGroupChat::exitMenu() {
+    if (mFirstName.value != nullptr) {
+        if ("" != mFirstName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mFirstName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mFirstName.value));
+            }
+            mFirstName.value = nullptr;
+        }
+    }
+    if (mLastName.value != nullptr) {
+        if ("" != mLastName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mLastName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mLastName.value));
+            }
+            mLastName.value = nullptr;
+        }
+    }
+    this->cMenuBase::exitMenu();
 }
 
 inline cMenuKickGroupChat::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -4035,9 +4178,16 @@ nMenu::MENU_RET cMenuLostPawnRevive::moveLostPawnRevive() {
     return nMenu::MENU_RET_CONTINUE;
 }
 
-__attribute__((weak)) void cMenuLostPawnRevive::exitMenu() {
-    DDON_STUB("cMenuLostPawnRevive::exitMenu")
-    /* stub */
+void cMenuLostPawnRevive::exitMenu() {
+    if (mPawnName.value != nullptr) {
+        if ("" != mPawnName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mPawnName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mPawnName.value));
+            }
+            mPawnName.value = nullptr;
+        }
+    }
+    this->cMenuBase::exitMenu();
 }
 
 inline cMenuLostPawnRevive::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -4068,8 +4218,23 @@ __attribute__((weak)) void cMenuMail::createSortList() {
     /* stub */
 }
 
-__attribute__((weak)) CMailInfo* cMenuMail::getMailInfo(s32 tab, s32 cursor) {
-    DDON_STUB("cMenuMail::getMailInfo")
+CMailInfo* cMenuMail::getMailInfo(s32 tab, s32 cursor) {
+    // Approximate from the ELF
+    if (tab == 2) {
+        if (static_cast<unsigned int>(cursor + (mMenuCursor[5] * 200)) < static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mSysMailList.mLength) {
+            return static_cast<CMailInfo*>(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mSysMailList.mpArray[cursor + (mMenuCursor[5] * 200)]);
+        }
+    } else {
+        if (tab == 0) {
+            if (static_cast<unsigned int>(cursor + (mMenuCursor[1] * 200)) < mSortListCount) {
+                return static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getMailInfo(mSortList[static_cast<unsigned int>(cursor + (mMenuCursor[1] * 200))], static_cast<s32*>(nullptr));
+            }
+        } else {
+            if (static_cast<unsigned int>(cursor + (mMenuCursor[3] * 200)) < static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mMailList.mLength) {
+                return static_cast<CMailInfo*>(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mMailList.mpArray[cursor + (mMenuCursor[3] * 200)]);
+            }
+        }
+    }
     return nullptr;
 }
 
@@ -5388,9 +5553,92 @@ const MtDTI& cMenuPawnSearch::getDTI() const {
     return cMenuPawnSearch::DTI;
 }
 
-__attribute__((weak)) void cMenuPawnSearch::initPawnSearch() {
-    DDON_STUB("cMenuPawnSearch::initPawnSearch")
-    /* stub */
+void cMenuPawnSearch::initPawnSearch() {
+    // Approximate from the ELF
+    initMenu();
+    mMenuRno[0] = 0;
+    mSearchSetting.setDefaultData();
+    mSearchSetting.initSearchFilter(3);
+    mUserSearchSetting.setDefaultData();
+    mUserSearchSetting.initSearchFilter(3);
+    cNetGameServer* v0_10 = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer();
+    if (v0_10->mRegisterdPawnList.mLength != 0) {
+        u32 v0_0 = v0_10->mRegisterdPawnList.mLength;
+        unsigned int i0_3 = 0;
+        u32 v1_0;
+        for (;;) {
+            if (v0_10->mRegisterdPawnList.mpArray[i0_3] == nullptr) {
+                v1_0 = v0_0;
+            } else {
+                delete v0_10->mRegisterdPawnList.mpArray[i0_3];
+                v1_0 = v0_10->mRegisterdPawnList.mLength;
+            }
+            if ((i0_3 + 1u) < v1_0) {
+                v0_0 = v1_0;
+                i0_3 += 1u;
+            } else {
+                break;
+            }
+        }
+    }
+    if (v0_10->mRegisterdPawnList.mpArray != nullptr) {
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(v0_10->mRegisterdPawnList.mpArray));
+    }
+    v0_10->mRegisterdPawnList.mpArray = nullptr;
+    v0_10->mRegisterdPawnList.mBufsiz = 0;
+    v0_10->mRegisterdPawnList.mLength = 0;
+    mpCategoryMenu = setupSupportMenu(8u, true, true);
+    cMenuSupportList* t0 = setupSupportList(256u, 10u, 11u);
+    if ((mpSearchList = t0) != nullptr) {
+        t0->addBelowMenu(10);
+        mpSearchList->createList(static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->mRegisterdPawnList.mLength);
+    }
+    cMenuSupportMenu* v3_3 = mpCategoryMenu;
+    mpMenu = v3_3;
+    const MtDTI& t1 = v3_3->getDTI();
+    MT_CTSTR v3_1 = cMenuSupportList::DTI.mName;
+    for (const MtDTI* v3_0 = &t1;;) {
+        if (v3_1 != v3_0->mName) {
+            if (v3_0->mpParent != nullptr) {
+                v3_0 = v3_0->mpParent;
+            } else {
+                mpList = nullptr;
+                break;
+            }
+        } else {
+            mpList = static_cast<cMenuSupportList*>(v3_3);
+            break;
+        }
+    }
+    mExcludeList.mAutoDelete = true;
+    CDataCommunityCharacterBaseInfo* t2 = new (16u) CDataCommunityCharacterBaseInfo;
+    if (t2 != nullptr) {
+        t2->m_unCharacterID = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCharacterId();
+        u32 t3 = mExcludeList.mLength;
+        u32 t4 = mExcludeList.mBufsiz;
+        if (t3 < t4) {
+            mExcludeList.mLength = t3 + 1u;
+            mExcludeList.mpArray[t3] = static_cast<MtObject*>(t2);
+        } else {
+            void* t5 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t4 + 32u) * 8, 16u);
+            memset(t5, 0, static_cast<size_t>(t4 + 32u) * 8);
+            memcpy(t5, static_cast<const void*>(mExcludeList.mpArray), static_cast<size_t>(mExcludeList.mLength) * 8);
+            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mExcludeList.mpArray));
+            mExcludeList.mpArray = static_cast<MtObject* *>(t5);
+            mExcludeList.mBufsiz = t4 + 32u;
+            u32 t6 = mExcludeList.mLength;
+            mExcludeList.mLength = t6 + 1u;
+            mExcludeList.mpArray[t6] = static_cast<MtObject*>(t2);
+        }
+    }
+    mList.mAutoDelete = true;
+    mpRefGUI = nullptr;
+    mUseGUIMenu = false;
+    if (sMenu::getInstance()->mPawnManager.mpGUIMenu == nullptr) {
+        setRefGUI(sMenu::getInstance()->mPawnManager.mpRefGUI, true);
+    } else {
+        setRefGUI(sMenu::getInstance()->mPawnManager.mpGUIMenu, true);
+    }
 }
 
 __attribute__((weak)) nMenu::MENU_RET cMenuPawnSearch::movePawnSearch() {
@@ -5687,9 +5935,16 @@ __attribute__((weak)) nMenu::MENU_RET cMenuQuickMatch::moveQuickMatch() {
     return {};
 }
 
-__attribute__((weak)) void cMenuQuickMatch::exitMenu() {
-    DDON_STUB("cMenuQuickMatch::exitMenu")
-    /* stub */
+void cMenuQuickMatch::exitMenu() {
+    if (mName.value != nullptr) {
+        if ("" != mName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mName.value));
+            }
+            mName.value = nullptr;
+        }
+    }
+    this->cMenuBase::exitMenu();
 }
 
 void cMenuQuickMatch::checkMenuPartsParam(cMenuSupportMenu* pMenu, nMenu::MENU_PARTS* pParts, s32 menuId) {
@@ -6325,9 +6580,14 @@ const MtDTI& cMenuRemoveFriend::getDTI() const {
     return cMenuRemoveFriend::DTI;
 }
 
-__attribute__((weak)) void cMenuRemoveFriend::initRemoveFriend(u32 friendNo, MtString& charFirstName, MtString& charLastName) {
-    DDON_STUB("cMenuRemoveFriend::initRemoveFriend")
-    /* stub */
+void cMenuRemoveFriend::initRemoveFriend(u32 friendNo, MtString& charFirstName, MtString& charLastName) {
+    // Approximate from the ELF
+    initMenu();
+    mMenuRno[0] = 0;
+    mFriendNo = friendNo;
+    mCharFirstName = charFirstName;
+    mCharLastName = charLastName;
+    setupDialogFlow(3u);
 }
 
 __attribute__((weak)) nMenu::MENU_RET cMenuRemoveFriend::moveRemoveFriend() {
@@ -6335,9 +6595,24 @@ __attribute__((weak)) nMenu::MENU_RET cMenuRemoveFriend::moveRemoveFriend() {
     return {};
 }
 
-__attribute__((weak)) void cMenuRemoveFriend::exitMenu() {
-    DDON_STUB("cMenuRemoveFriend::exitMenu")
-    /* stub */
+void cMenuRemoveFriend::exitMenu() {
+    if (mCharFirstName.value != nullptr) {
+        if ("" != mCharFirstName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mCharFirstName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mCharFirstName.value));
+            }
+            mCharFirstName.value = nullptr;
+        }
+    }
+    if (mCharLastName.value != nullptr) {
+        if ("" != mCharLastName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mCharLastName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mCharLastName.value));
+            }
+            mCharLastName.value = nullptr;
+        }
+    }
+    this->cMenuBase::exitMenu();
 }
 
 inline cMenuRemoveFriend::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -6507,9 +6782,30 @@ void cMenuSearchFilter::exitMenu() {
     this->cMenuBase::exitMenu();
 }
 
-__attribute__((weak)) void cMenuSearchFilter::initExcludeList() {
-    DDON_STUB("cMenuSearchFilter::initExcludeList")
-    /* stub */
+void cMenuSearchFilter::initExcludeList() {
+    // Approximate from the ELF
+    mExcludeList.mAutoDelete = true;
+    CDataCommunityCharacterBaseInfo* t0 = new (16u) CDataCommunityCharacterBaseInfo;
+    if (t0 == nullptr) {
+        return;
+    }
+    t0->m_unCharacterID = static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->getCharacterId();
+    u32 t1 = mExcludeList.mLength;
+    u32 t2 = mExcludeList.mBufsiz;
+    if (t1 < t2) {
+        mExcludeList.mLength = t1 + 1u;
+        mExcludeList.mpArray[t1] = static_cast<MtObject*>(t0);
+    } else {
+        void* t3 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t2 + 32u) * 8, 16u);
+        memset(t3, 0, static_cast<size_t>(t2 + 32u) * 8);
+        memcpy(t3, static_cast<const void*>(mExcludeList.mpArray), static_cast<size_t>(mExcludeList.mLength) * 8);
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mExcludeList.mpArray));
+        mExcludeList.mpArray = static_cast<MtObject* *>(t3);
+        mExcludeList.mBufsiz = t2 + 32u;
+        u32 t4 = mExcludeList.mLength;
+        mExcludeList.mLength = t4 + 1u;
+        mExcludeList.mpArray[t4] = static_cast<MtObject*>(t0);
+    }
 }
 
 void cMenuSearchFilter::checkMenuPartsParam(cMenuSupportMenu* pMenu, nMenu::MENU_PARTS* pParts, s32 menuId) {
@@ -6855,14 +7151,54 @@ __attribute__((weak)) nMenu::MENU_RET cMenuSubMenu::moveSubMenu() {
     return {};
 }
 
-__attribute__((weak)) void cMenuSubMenu::exitMenu() {
-    DDON_STUB("cMenuSubMenu::exitMenu")
-    /* stub */
+void cMenuSubMenu::exitMenu() {
+    if (mName.value != nullptr) {
+        if ("" != mName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mName.value));
+            }
+            mName.value = nullptr;
+        }
+    }
+    if (mClanNickname.value != nullptr) {
+        if ("" != mClanNickname.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mClanNickname.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mClanNickname.value));
+            }
+            mClanNickname.value = nullptr;
+        }
+    }
+    if (mIsSingletonMenu) {
+        if (mpRefGUI == static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu) {
+            static_cast<sGUIExt*>(sGUI::getInstance())->killSingletonMenu();
+        }
+    }
+    this->cMenuBase::exitMenu();
 }
 
-__attribute__((weak)) void cMenuSubMenu::setBasePointerPrio(cMenuBase* pMenuBase) {
-    DDON_STUB("cMenuSubMenu::setBasePointerPrio")
-    /* stub */
+void cMenuSubMenu::setBasePointerPrio(cMenuBase* pMenuBase) {
+    // Approximate from the ELF
+    if (pMenuBase->mpGUIMenu == nullptr) {
+        if (pMenuBase->mpRefGUI != nullptr) {
+            mBasePointerPrio = pMenuBase->mpRefGUI->mBasePointerPrio - pMenuBase->mpRefGUI->mPointerPrioRange;
+            if (mpGUIMenu == nullptr) {
+                if (mpRefGUI != nullptr) {
+                    mpRefGUI->mBasePointerPrio = mBasePointerPrio;
+                }
+            } else {
+                mpGUIMenu->mBasePointerPrio = mBasePointerPrio;
+            }
+        }
+    } else {
+        mBasePointerPrio = pMenuBase->mpGUIMenu->mBasePointerPrio - pMenuBase->mpGUIMenu->mPointerPrioRange;
+        if (mpGUIMenu == nullptr) {
+            if (mpRefGUI != nullptr) {
+                mpRefGUI->mBasePointerPrio = mBasePointerPrio;
+            }
+        } else {
+            mpGUIMenu->mBasePointerPrio = mBasePointerPrio;
+        }
+    }
 }
 
 void cMenuSubMenu::setBasePointerPrio(uGUIBase* pParentGUI) {

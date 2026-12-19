@@ -613,6 +613,7 @@ void cpOmGather::setGatherStatus(u32 status) {
 }
 
 __attribute__((weak)) void cpOmGather::setGatherEmpty() {
+    // Approximate from the ELF
     uOmModel* puom = mpModel;
     if (puom == nullptr) {
         return;

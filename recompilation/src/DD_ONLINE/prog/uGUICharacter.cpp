@@ -896,9 +896,241 @@ void uGUICharacter::callbackGetPresetEquip() {
     requestServer(mFlowIdNext);
 }
 
-__attribute__((weak)) void uGUICharacter::eventAdjustTab() {
-    DDON_STUB("uGUICharacter::eventAdjustTab")
-    /* stub */
+void uGUICharacter::eventAdjustTab() {
+    // Approximate from the ELF
+    if (mpTabCtrl != nullptr) {
+        if (static_cast<unsigned int>(mpTabCtrl->getCurrentPos()) <= 4) {
+            switch (mMain.mTabTable[static_cast<unsigned int>(mpTabCtrl->getCurrentPos())] - 1u) {
+                case 0:
+                {
+                    if (mpListLRCtrl != nullptr) {
+                        mpListLRCtrl->resetItemNum(2, static_cast<const u32*>(nullptr), 0);
+                        if (mpListUDCtrl != nullptr) {
+                            mpListUDCtrl->resetItemNum(8, static_cast<const u32*>(nullptr), 0);
+                            setFlowId(4u);
+                            if (mpTabCtrl != nullptr) {
+                                mMain.mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(mpTabCtrl->getCurrentPos()), true, true);
+                            } else {
+                                mMain.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                            }
+                        } else {
+                            setFlowId(4u);
+                            if (mpTabCtrl != nullptr) {
+                                mMain.mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(mpTabCtrl->getCurrentPos()), true, true);
+                            } else {
+                                mMain.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                            }
+                        }
+                    } else {
+                        if (mpListUDCtrl != nullptr) {
+                            mpListUDCtrl->resetItemNum(8, static_cast<const u32*>(nullptr), 0);
+                            setFlowId(4u);
+                            if (mpTabCtrl != nullptr) {
+                                mMain.mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(mpTabCtrl->getCurrentPos()), true, true);
+                            } else {
+                                mMain.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                            }
+                        } else {
+                            setFlowId(4u);
+                            if (mpTabCtrl != nullptr) {
+                                mMain.mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(mpTabCtrl->getCurrentPos()), true, true);
+                            } else {
+                                mMain.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                            }
+                        }
+                    }
+                    break;
+                }
+                case 1:
+                {
+                    setFlowId(10u);
+                    if (mpTabCtrl != nullptr) {
+                        mMain.mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(mpTabCtrl->getCurrentPos()), true, true);
+                    } else {
+                        mMain.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                    }
+                    break;
+                }
+                case 2:
+                {
+                    setFlowId(11u);
+                    if (mpTabCtrl != nullptr) {
+                        mMain.mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(mpTabCtrl->getCurrentPos()), true, true);
+                    } else {
+                        mMain.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                    }
+                    break;
+                }
+                case 3:
+                {
+                    if (mpListLRCtrl != nullptr) {
+                        mpListLRCtrl->resetItemNum(2, static_cast<const u32*>(nullptr), 0);
+                        setFlowId(12u);
+                        if (mpTabCtrl != nullptr) {
+                            mMain.mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(mpTabCtrl->getCurrentPos()), true, true);
+                        } else {
+                            mMain.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                        }
+                    } else {
+                        setFlowId(12u);
+                        if (mpTabCtrl != nullptr) {
+                            mMain.mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(mpTabCtrl->getCurrentPos()), true, true);
+                        } else {
+                            mMain.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                        }
+                    }
+                    break;
+                }
+                case 4:
+                {
+                    setFlowId(13u);
+                    if (mpTabCtrl != nullptr) {
+                        mMain.mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(mpTabCtrl->getCurrentPos()), true, true);
+                    } else {
+                        mMain.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                    }
+                    break;
+                }
+                case 5:
+                {
+                    setFlowId(14u);
+                    if (mpTabCtrl != nullptr) {
+                        mMain.mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(mpTabCtrl->getCurrentPos()), true, true);
+                    } else {
+                        mMain.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                    }
+                    break;
+                }
+                default:
+                {
+                    if (mpTabCtrl != nullptr) {
+                        mMain.mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(mpTabCtrl->getCurrentPos()), true, true);
+                    } else {
+                        mMain.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                    }
+                    break;
+                }
+            }
+        } else {
+            if (mpTabCtrl != nullptr) {
+                mMain.mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(mpTabCtrl->getCurrentPos()), true, true);
+            } else {
+                mMain.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+            }
+        }
+    } else {
+        switch (mMain.mTabTable[0] - 1u) {
+            case 0:
+            {
+                if (mpListLRCtrl != nullptr) {
+                    mpListLRCtrl->resetItemNum(2, static_cast<const u32*>(nullptr), 0);
+                    if (mpListUDCtrl != nullptr) {
+                        mpListUDCtrl->resetItemNum(8, static_cast<const u32*>(nullptr), 0);
+                        setFlowId(4u);
+                        if (mpTabCtrl != nullptr) {
+                            mMain.mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(mpTabCtrl->getCurrentPos()), true, true);
+                        } else {
+                            mMain.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                        }
+                    } else {
+                        setFlowId(4u);
+                        if (mpTabCtrl != nullptr) {
+                            mMain.mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(mpTabCtrl->getCurrentPos()), true, true);
+                        } else {
+                            mMain.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                        }
+                    }
+                } else {
+                    if (mpListUDCtrl != nullptr) {
+                        mpListUDCtrl->resetItemNum(8, static_cast<const u32*>(nullptr), 0);
+                        setFlowId(4u);
+                        if (mpTabCtrl != nullptr) {
+                            mMain.mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(mpTabCtrl->getCurrentPos()), true, true);
+                        } else {
+                            mMain.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                        }
+                    } else {
+                        setFlowId(4u);
+                        if (mpTabCtrl != nullptr) {
+                            mMain.mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(mpTabCtrl->getCurrentPos()), true, true);
+                        } else {
+                            mMain.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                        }
+                    }
+                }
+                break;
+            }
+            case 1:
+            {
+                setFlowId(10u);
+                if (mpTabCtrl != nullptr) {
+                    mMain.mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(mpTabCtrl->getCurrentPos()), true, true);
+                } else {
+                    mMain.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                }
+                break;
+            }
+            case 2:
+            {
+                setFlowId(11u);
+                if (mpTabCtrl != nullptr) {
+                    mMain.mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(mpTabCtrl->getCurrentPos()), true, true);
+                } else {
+                    mMain.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                }
+                break;
+            }
+            case 3:
+            {
+                if (mpListLRCtrl != nullptr) {
+                    mpListLRCtrl->resetItemNum(2, static_cast<const u32*>(nullptr), 0);
+                    setFlowId(12u);
+                    if (mpTabCtrl != nullptr) {
+                        mMain.mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(mpTabCtrl->getCurrentPos()), true, true);
+                    } else {
+                        mMain.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                    }
+                } else {
+                    setFlowId(12u);
+                    if (mpTabCtrl != nullptr) {
+                        mMain.mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(mpTabCtrl->getCurrentPos()), true, true);
+                    } else {
+                        mMain.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                    }
+                }
+                break;
+            }
+            case 4:
+            {
+                setFlowId(13u);
+                if (mpTabCtrl != nullptr) {
+                    mMain.mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(mpTabCtrl->getCurrentPos()), true, true);
+                } else {
+                    mMain.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                }
+                break;
+            }
+            case 5:
+            {
+                setFlowId(14u);
+                if (mpTabCtrl != nullptr) {
+                    mMain.mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(mpTabCtrl->getCurrentPos()), true, true);
+                } else {
+                    mMain.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                }
+                break;
+            }
+            default:
+            {
+                if (mpTabCtrl != nullptr) {
+                    mMain.mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(mpTabCtrl->getCurrentPos()), true, true);
+                } else {
+                    mMain.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                }
+                break;
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void uGUICharacter::eventAdjustPage() {
@@ -1003,9 +1235,8 @@ inline uGUICharacter::cSkillInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, s
 
 uGUICharacter::cSkillInfo::MyDTI uGUICharacter::cSkillInfo::DTI("uGUICharacter::cSkillInfo", &::uGUIBase::cScrollListInfoBase::DTI, 64ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUICharacter::cSkillInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUICharacter::cSkillInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICharacter::cSkillInfo::MyDTI::newInstance() const {
+    return new (16u) uGUICharacter::cSkillInfo;
 }
 
 uGUICharacter::stEquip::stEquip() {
@@ -1089,9 +1320,8 @@ inline uGUICharacter::cResistInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, 
 
 uGUICharacter::cResistInfo::MyDTI uGUICharacter::cResistInfo::DTI("uGUICharacter::cResistInfo", &::uGUIBase::cScrollListInfoBase::DTI, 56ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUICharacter::cResistInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUICharacter::cResistInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICharacter::cResistInfo::MyDTI::newInstance() const {
+    return new (16u) uGUICharacter::cResistInfo;
 }
 
 const MtDTI& uGUICharacter::cSkillHeaderInfo::getDTI() const {
@@ -1102,9 +1332,8 @@ inline uGUICharacter::cSkillHeaderInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI*
 
 uGUICharacter::cSkillHeaderInfo::MyDTI uGUICharacter::cSkillHeaderInfo::DTI("uGUICharacter::cSkillHeaderInfo", &::uGUIBase::cScrollListInfoBase::DTI, 48ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUICharacter::cSkillHeaderInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUICharacter::cSkillHeaderInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICharacter::cSkillHeaderInfo::MyDTI::newInstance() const {
+    return new (16u) uGUICharacter::cSkillHeaderInfo;
 }
 
 const MtDTI& uGUICharacter::cJobInfo::getDTI() const {
@@ -1115,9 +1344,8 @@ inline uGUICharacter::cJobInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, siz
 
 uGUICharacter::cJobInfo::MyDTI uGUICharacter::cJobInfo::DTI("uGUICharacter::cJobInfo", &::uGUIBase::cScrollListInfoBase::DTI, 72ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUICharacter::cJobInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUICharacter::cJobInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICharacter::cJobInfo::MyDTI::newInstance() const {
+    return new (16u) uGUICharacter::cJobInfo;
 }
 
 template MtTypedArray<nEquipDataJewelry::cJewelryData>::~MtTypedArray();

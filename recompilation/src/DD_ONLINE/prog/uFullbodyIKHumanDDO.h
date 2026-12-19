@@ -545,10 +545,7 @@ inline uFullbodyIKHumanDDO::Node::Node() {
     this->mJntNo = 255;
     this->mBlend = 1.0f;
     this->mActive = false;
-    this->mEffOffset.x = ::MtVector3::Zero.x;
-    this->mEffOffset.y = ::MtVector3::Zero.y;
-    this->mEffOffset.z = ::MtVector3::Zero.z;
-    this->mEffOffset.pad_ = 0.0f;
+    this->mEffOffset = ::MtVector3::Zero;
     this->mRotate = false;
     this->mpEffTgtModel = nullptr;
     this->mEffTgtJntNo = 255;

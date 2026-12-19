@@ -123,6 +123,10 @@ inline void* cAIRouteInfoParts::operator new(size_t sz, void* p_addr) {
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
 
+inline void* cAIRouteInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cAIRouteInfo::DTI)->memAlloc(sz, align, ::cAIRouteInfo::DTI.::MtDTI::getID());
+}
+
 inline void cAIRouteInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cAIRouteInfo::DTI)->memFree(p_addr);
 }

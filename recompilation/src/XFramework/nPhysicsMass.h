@@ -89,6 +89,10 @@ inline void* nPhysics::Mass::operator new(size_t sz, void* p_addr) {
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
 
+inline void* nPhysics::Mass::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nPhysics::Mass::DTI)->memAlloc(sz, align, ::nPhysics::Mass::DTI.::MtDTI::mID);
+}
+
 inline void nPhysics::Mass::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nPhysics::Mass::DTI)->memFree(p_addr);
 }

@@ -282,6 +282,13 @@ inline void* uGUICaplinkFilter::cListInfo::operator new(size_t sz, void* p_addr)
     return p_addr;
 }
 
+inline uGUICaplinkFilter::cListInfo::cListInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->mIndex = 0;
+    this->mCate = 0;
+    this->mIsCheck = false;
+    this->::uGUIBase::cScrollListInfoBase::mItemType = 0;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
@@ -300,6 +307,10 @@ inline void* uGUICaplinkFilter::cListItem::operator new(size_t sz, u32 align) {
 
 inline void uGUICaplinkFilter::cListItem::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUICaplinkFilter::cListItem::DTI)->memFree(p_addr);
+}
+
+inline void* uGUICaplinkFilter::cListInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUICaplinkFilter::cListInfo::DTI)->memAlloc(sz, align, ::uGUICaplinkFilter::cListInfo::DTI.::MtDTI::getID());
 }
 
 inline void uGUICaplinkFilter::cListInfo::operator delete(void* p_addr) {

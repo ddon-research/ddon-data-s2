@@ -23,10 +23,10 @@ const MtDTI& cComponentManager::getDTI() const {
     return cComponentManager::DTI;
 }
 
-__attribute__((noinline)) cComponentManager::cComponentManager() {
-    mpRootComponent = new (16u) cpRootComponent();
-    if (mpRootComponent != nullptr) {
-        mpRootComponent->setOwner(this);
+cComponentManager::cComponentManager() {
+    cpRootComponent* t0 = new (16u) cpRootComponent;
+    if ((mpRootComponent = t0) != nullptr) {
+        t0->setOwner(static_cast<MtObject*>(this));
     }
     mpOwner = nullptr;
 }

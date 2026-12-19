@@ -141,6 +141,13 @@ void uGUIBrowserBG::setBGDispOffMode(bool IsOn) {
     mCancelMode = 1;
 }
 
+uGUIBrowserBG::uGUIBrowserBG() : uGUIBase(9u, false), mpCtrl(static_cast<uGUIBase::cHorizontalList*>(nullptr)), mpGMDRes(static_cast<rGUIMessage*>(nullptr)), mpGUIRes(static_cast<rGUI*>(nullptr)), mWebSizeW(10.0f), mWebSizeH(10.0f), mCloseButtonOfsY(0.0f), mActiveBarOfsY(0.0f), mCloseButtonOfsX(0.0f), mHeaderOfsX(0.0f), mHeaderOfsY(0.0f), mDefaultLineTopOfsY(0.0f), mDefaultLineButtomOfsY(0.0f), mDefaultTopH(0.0f), mDefaultButtomH(0.0f), mDefaultLeftW(0.0f), mDefaultRightW(0.0f), mDefaultW(0.0f), mDefaultH(0.0f), mpOrgTex(static_cast<rTexture*>(nullptr)), mIsKeyOff(false), mIsMenu(false), mIsBGDispOff(false), mCancelMode(0u) {
+    // Approximate from the ELF
+    mEndType = 1;
+    mBaseF = mBaseF | 80u;
+    setArcTag(rArchiveListArray::convTagId("uGUIBrowserBG"), 0u, false);
+}
+
 uGUIBrowserBG::~uGUIBrowserBG() {
     // Approximate from the ELF
     if (mpGUIRes != nullptr) {
@@ -330,8 +337,8 @@ inline uGUIBrowserBG::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, 
 
 uGUIBrowserBG::MyDTI uGUIBrowserBG::DTI("uGUIBrowserBG", &::uGUIBase::DTI, 2944ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIBrowserBG::MyDTI::newInstance() const {
-    DDON_STUB("uGUIBrowserBG::MyDTI::newInstance")
-    return nullptr;
+__attribute__((flatten)) MtObject* uGUIBrowserBG::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) uGUIBrowserBG;
 }
 

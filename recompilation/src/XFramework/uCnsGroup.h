@@ -273,6 +273,10 @@ inline void uCnsGroup::cGroup::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uCnsGroup::cGroup::DTI)->memFree(p_addr);
 }
 
+inline void* uCnsGroup::cNode::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uCnsGroup::cNode::DTI)->memAlloc(sz, align, ::uCnsGroup::cNode::DTI.::MtDTI::mID);
+}
+
 inline void uCnsGroup::cNode::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uCnsGroup::cNode::DTI)->memFree(p_addr);
 }

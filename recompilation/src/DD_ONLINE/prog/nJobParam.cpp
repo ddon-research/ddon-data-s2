@@ -21,8 +21,8 @@ const MtDTI& nJobParam::cHumanBaseInfo::getDTI() const {
 }
 
 nJobParam::cHumanBaseInfo::~cHumanBaseInfo() {
-    DDON_STUB("nJobParam::cHumanBaseInfo::~cHumanBaseInfo")
-    /* stub */
+    // Approximate from the ELF
+    return;
 }
 
 void nJobParam::cHumanBaseInfo::createProperty(MtPropertyList& s) {

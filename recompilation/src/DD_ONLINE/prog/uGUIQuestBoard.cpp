@@ -335,9 +335,171 @@ void uGUIQuestBoard::eventAdjustTab() {
     setFlowId(1u);
 }
 
-__attribute__((weak)) void uGUIQuestBoard::eventGpCompleteDecide() {
-    DDON_STUB("uGUIQuestBoard::eventGpCompleteDecide")
-    /* stub */
+void uGUIQuestBoard::eventGpCompleteDecide() {
+    // Approximate from the ELF
+    if (mFlowId != 2) {
+        if (mpGUIQuestInfo != nullptr) {
+            mpGUIQuestInfo->cancelInfo();
+        }
+        setFlowId(2u);
+    }
+    if (mList.mListCtrl.mInfoArray.mLength != 0) {
+        if (!mIsFocusGpComplete) {
+            enableGpComplete();
+            u64 t0 = sItemManager::getInstance()->getGp();
+            u32 t1 = mCompleteGp;
+            uGUISystemMsg* t2 = new (16u) uGUISystemMsg(0u, 0u, false);
+            if (t0 < t1) {
+                if ((mpGpDialog = t2) != nullptr) {
+                    t2->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+                    t2->mPointerPrioRange = 1;
+                    t2->setMsgAnalyzeWorkText(0u, static_cast<s32>(mCompleteGp), -1);
+                    uGUISystemMsg* t3 = mpGpDialog;
+                    t3->setMsgAnalyzeWorkText(1u, static_cast<s32>(static_cast<unsigned int>(sItemManager::getInstance()->getGp())), -1);
+                    uGUISystemMsg* t4 = mpGpDialog;
+                    t4->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDQuest, 115u), -1);
+                    mpGpDialog->setSE(nGUIExt::TRG_DECIDE, 4u, static_cast<rSoundRequest*>(nullptr));
+                    mpGpDialog->setSE(nGUIExt::TRG_CANCEL, 5u, static_cast<rSoundRequest*>(nullptr));
+                    uGUISystemMsg* t5 = mpGpDialog;
+                    t5->mMode = 1;
+                    t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDQuest, 116u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                    uGUISystemMsg* t6 = mpGpDialog;
+                    t6->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                    mpGpDialog->setDefaultChoicePos(0, -1);
+                    mpGpDialog->setCancelChoicePos(1, -1);
+                    sUnit* t7 = sUnit::getInstance();
+                    t7->addBottom(static_cast<MOVE_LINE>(t7->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGpDialog), getUnitGroup());
+                    mpGpDialog->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+                    setFlowId(6u);
+                }
+            } else {
+                if ((mpConfirmDialog = t2) != nullptr) {
+                    t2->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+                    t2->mPointerPrioRange = 1;
+                    t2->setMsgAnalyzeWorkText(0u, static_cast<s32>(mCompleteGp), -1);
+                    uGUISystemMsg* t8 = mpConfirmDialog;
+                    t8->setMsgAnalyzeWorkText(1u, static_cast<s32>(static_cast<unsigned int>(sItemManager::getInstance()->getGp())), -1);
+                    uGUISystemMsg* t9 = mpConfirmDialog;
+                    t9->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDQuest, 114u), -1);
+                    mpConfirmDialog->setSE(nGUIExt::TRG_DECIDE, 4u, static_cast<rSoundRequest*>(nullptr));
+                    mpConfirmDialog->setSE(nGUIExt::TRG_CANCEL, 5u, static_cast<rSoundRequest*>(nullptr));
+                    uGUISystemMsg* t10 = mpConfirmDialog;
+                    t10->mMode = 2;
+                    t10->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 1u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                    uGUISystemMsg* t11 = mpConfirmDialog;
+                    t11->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 2u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                    mpConfirmDialog->setDefaultChoicePos(1, -1);
+                    mpConfirmDialog->setCancelChoicePos(1, -1);
+                    sUnit* t12 = sUnit::getInstance();
+                    t12->addBottom(static_cast<MOVE_LINE>(t12->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpConfirmDialog), getUnitGroup());
+                    mpConfirmDialog->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+                    setFlowId(6u);
+                }
+            }
+        } else {
+            u64 t0 = sItemManager::getInstance()->getGp();
+            u32 t1 = mCompleteGp;
+            uGUISystemMsg* t2 = new (16u) uGUISystemMsg(0u, 0u, false);
+            if (t0 < t1) {
+                if ((mpGpDialog = t2) != nullptr) {
+                    t2->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+                    t2->mPointerPrioRange = 1;
+                    t2->setMsgAnalyzeWorkText(0u, static_cast<s32>(mCompleteGp), -1);
+                    uGUISystemMsg* t3 = mpGpDialog;
+                    t3->setMsgAnalyzeWorkText(1u, static_cast<s32>(static_cast<unsigned int>(sItemManager::getInstance()->getGp())), -1);
+                    uGUISystemMsg* t4 = mpGpDialog;
+                    t4->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDQuest, 115u), -1);
+                    mpGpDialog->setSE(nGUIExt::TRG_DECIDE, 4u, static_cast<rSoundRequest*>(nullptr));
+                    mpGpDialog->setSE(nGUIExt::TRG_CANCEL, 5u, static_cast<rSoundRequest*>(nullptr));
+                    uGUISystemMsg* t5 = mpGpDialog;
+                    t5->mMode = 1;
+                    t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDQuest, 116u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                    uGUISystemMsg* t6 = mpGpDialog;
+                    t6->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                    mpGpDialog->setDefaultChoicePos(0, -1);
+                    mpGpDialog->setCancelChoicePos(1, -1);
+                    sUnit* t7 = sUnit::getInstance();
+                    t7->addBottom(static_cast<MOVE_LINE>(t7->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGpDialog), getUnitGroup());
+                    mpGpDialog->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+                    setFlowId(6u);
+                }
+            } else {
+                if ((mpConfirmDialog = t2) != nullptr) {
+                    t2->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+                    t2->mPointerPrioRange = 1;
+                    t2->setMsgAnalyzeWorkText(0u, static_cast<s32>(mCompleteGp), -1);
+                    uGUISystemMsg* t8 = mpConfirmDialog;
+                    t8->setMsgAnalyzeWorkText(1u, static_cast<s32>(static_cast<unsigned int>(sItemManager::getInstance()->getGp())), -1);
+                    uGUISystemMsg* t9 = mpConfirmDialog;
+                    t9->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDQuest, 114u), -1);
+                    mpConfirmDialog->setSE(nGUIExt::TRG_DECIDE, 4u, static_cast<rSoundRequest*>(nullptr));
+                    mpConfirmDialog->setSE(nGUIExt::TRG_CANCEL, 5u, static_cast<rSoundRequest*>(nullptr));
+                    uGUISystemMsg* t10 = mpConfirmDialog;
+                    t10->mMode = 2;
+                    t10->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 1u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                    uGUISystemMsg* t11 = mpConfirmDialog;
+                    t11->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 2u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                    mpConfirmDialog->setDefaultChoicePos(1, -1);
+                    mpConfirmDialog->setCancelChoicePos(1, -1);
+                    sUnit* t12 = sUnit::getInstance();
+                    t12->addBottom(static_cast<MOVE_LINE>(t12->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpConfirmDialog), getUnitGroup());
+                    mpConfirmDialog->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+                    setFlowId(6u);
+                }
+            }
+        }
+    } else {
+        u64 t0 = sItemManager::getInstance()->getGp();
+        u32 t1 = mCompleteGp;
+        uGUISystemMsg* t2 = new (16u) uGUISystemMsg(0u, 0u, false);
+        if (t0 < t1) {
+            if ((mpGpDialog = t2) != nullptr) {
+                t2->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+                t2->mPointerPrioRange = 1;
+                t2->setMsgAnalyzeWorkText(0u, static_cast<s32>(mCompleteGp), -1);
+                uGUISystemMsg* t3 = mpGpDialog;
+                t3->setMsgAnalyzeWorkText(1u, static_cast<s32>(static_cast<unsigned int>(sItemManager::getInstance()->getGp())), -1);
+                uGUISystemMsg* t4 = mpGpDialog;
+                t4->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDQuest, 115u), -1);
+                mpGpDialog->setSE(nGUIExt::TRG_DECIDE, 4u, static_cast<rSoundRequest*>(nullptr));
+                mpGpDialog->setSE(nGUIExt::TRG_CANCEL, 5u, static_cast<rSoundRequest*>(nullptr));
+                uGUISystemMsg* t5 = mpGpDialog;
+                t5->mMode = 1;
+                t5->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDQuest, 116u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                uGUISystemMsg* t6 = mpGpDialog;
+                t6->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 4u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                mpGpDialog->setDefaultChoicePos(0, -1);
+                mpGpDialog->setCancelChoicePos(1, -1);
+                sUnit* t7 = sUnit::getInstance();
+                t7->addBottom(static_cast<MOVE_LINE>(t7->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGpDialog), getUnitGroup());
+                mpGpDialog->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+                setFlowId(6u);
+            }
+        } else {
+            if ((mpConfirmDialog = t2) != nullptr) {
+                t2->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+                t2->mPointerPrioRange = 1;
+                t2->setMsgAnalyzeWorkText(0u, static_cast<s32>(mCompleteGp), -1);
+                uGUISystemMsg* t8 = mpConfirmDialog;
+                t8->setMsgAnalyzeWorkText(1u, static_cast<s32>(static_cast<unsigned int>(sItemManager::getInstance()->getGp())), -1);
+                uGUISystemMsg* t9 = mpConfirmDialog;
+                t9->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDQuest, 114u), -1);
+                mpConfirmDialog->setSE(nGUIExt::TRG_DECIDE, 4u, static_cast<rSoundRequest*>(nullptr));
+                mpConfirmDialog->setSE(nGUIExt::TRG_CANCEL, 5u, static_cast<rSoundRequest*>(nullptr));
+                uGUISystemMsg* t10 = mpConfirmDialog;
+                t10->mMode = 2;
+                t10->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 1u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                uGUISystemMsg* t11 = mpConfirmDialog;
+                t11->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 2u), 0u, nHuman::JOB_ID_NONE, -1, true);
+                mpConfirmDialog->setDefaultChoicePos(1, -1);
+                mpConfirmDialog->setCancelChoicePos(1, -1);
+                sUnit* t12 = sUnit::getInstance();
+                t12->addBottom(static_cast<MOVE_LINE>(t12->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpConfirmDialog), getUnitGroup());
+                mpConfirmDialog->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+                setFlowId(6u);
+            }
+        }
+    }
 }
 
 void uGUIQuestBoard::eventGpCompleteNotSelect() {
@@ -605,9 +767,8 @@ inline uGUIQuestBoard::cListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, s
 
 uGUIQuestBoard::cListInfo::MyDTI uGUIQuestBoard::cListInfo::DTI("uGUIQuestBoard::cListInfo", &::uGUIBase::cScrollListInfoBase::DTI, 48ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIQuestBoard::cListInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUIQuestBoard::cListInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIQuestBoard::cListInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIQuestBoard::cListInfo;
 }
 
 template MtTypedArray<nQuest::cGUIBoardData>::~MtTypedArray();

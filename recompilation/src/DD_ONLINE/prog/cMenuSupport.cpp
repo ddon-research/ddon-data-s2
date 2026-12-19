@@ -628,9 +628,13 @@ const nMenu::MENU_PARTS& cMenuSupportMenu::getMenuParts(s32 index) {
     return sMenu::mDefMenuParts;
 }
 
-__attribute__((weak)) s32 cMenuSupportMenu::getMenuId(s32 index) {
-    DDON_STUB("cMenuSupportMenu::getMenuId")
-    return {};
+s32 cMenuSupportMenu::getMenuId(s32 index) {
+    // Approximate from the ELF
+    if (index <= -1) {
+        return mpMenuList[getCursor()];
+    } else {
+        return mpMenuList[index];
+    }
 }
 
 inline cMenuSupportMenu::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

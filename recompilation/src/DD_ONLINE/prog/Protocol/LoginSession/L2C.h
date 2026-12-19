@@ -372,6 +372,7 @@ namespace nLoginSession {
     class CPacket_L2C_GET_CHARACTER_LIST_RES : public ::CPacketDataBase
     {
         friend class ::cNetLoginServer;
+        friend class ::cSeedLoginSvConnection;
     public:
         class MyDTI;
     public:
@@ -500,6 +501,7 @@ namespace nLoginSession {
 namespace nLoginSession {
     class CPacket_L2C_GET_GAME_SERVER_LIST_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedLoginSvConnection;
     public:
         class MyDTI;
     public:
@@ -590,6 +592,7 @@ namespace nLoginSession {
 namespace nLoginSession {
     class CPacket_L2C_GET_LOGIN_SETTING_RES : public ::CPacketDataBase
     {
+        friend class ::cSeedLoginSvConnection;
     public:
         class MyDTI;
     public:
@@ -774,6 +777,7 @@ namespace nLoginSession {
 namespace nLoginSession {
     class CPacket_L2C_LOGIN_WAIT_NUM_NTC : public ::CPacketDataBase
     {
+        friend class ::cSeedLoginSvConnection;
     public:
         class MyDTI;
     public:

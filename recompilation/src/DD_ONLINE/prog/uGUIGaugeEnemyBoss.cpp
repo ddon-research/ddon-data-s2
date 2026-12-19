@@ -61,9 +61,50 @@ uGUIGaugeEnemyBoss::~uGUIGaugeEnemyBoss() {
     mpGUIRes = nullptr;
 }
 
-__attribute__((weak)) bool uGUIGaugeEnemyBoss::loadResource() {
-    DDON_STUB("uGUIGaugeEnemyBoss::loadResource")
-    return {};
+bool uGUIGaugeEnemyBoss::loadResource() {
+    // Approximate from the ELF
+    if (mpGUIRes == nullptr) {
+        u32 t0 = getArcTag(0u);
+        if ((mpGUIRes = static_cast<rGUI*>(uiCreateResource(t0, rArchiveListArray::convSearchId("RES_ID_GAUGE_ENEMY00_GUI"), 129u, 1474016572l))) != nullptr) {
+            if (mpSdlRes == nullptr) {
+                u32 t1 = getArcTag(0u);
+                if ((mpSdlRes = static_cast<rScheduler*>(uiCreateResource(t1, rArchiveListArray::convSearchId("RES_ID_ANGER_BREAK_SDL"), 129u, 0l))) != nullptr) {
+                    uScheduler* t2 = new (16u) uScheduler;
+                    if ((mpScheduler = t2) != nullptr) {
+                        t2->setData(mpSdlRes);
+                        mpScheduler->setPause(true);
+                        mpScheduler->mLoop = false;
+                        sUnit::getInstance()->addBottom(LINE_25, static_cast<cUnit*>(mpScheduler), u64(0));
+                    }
+                    return true;
+                } else {
+                    return false;
+                }
+            } else {
+                return true;
+            }
+        } else {
+            return false;
+        }
+    } else {
+        if (mpSdlRes == nullptr) {
+            u32 t1 = getArcTag(0u);
+            if ((mpSdlRes = static_cast<rScheduler*>(uiCreateResource(t1, rArchiveListArray::convSearchId("RES_ID_ANGER_BREAK_SDL"), 129u, 0l))) != nullptr) {
+                uScheduler* t2 = new (16u) uScheduler;
+                if ((mpScheduler = t2) != nullptr) {
+                    t2->setData(mpSdlRes);
+                    mpScheduler->setPause(true);
+                    mpScheduler->mLoop = false;
+                    sUnit::getInstance()->addBottom(LINE_25, static_cast<cUnit*>(mpScheduler), u64(0));
+                }
+                return true;
+            } else {
+                return false;
+            }
+        } else {
+            return true;
+        }
+    }
 }
 
 __attribute__((weak)) void uGUIGaugeEnemyBoss::setup() {

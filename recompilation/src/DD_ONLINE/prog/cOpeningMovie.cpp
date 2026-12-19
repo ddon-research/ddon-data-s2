@@ -68,9 +68,51 @@ cOpeningMovie::~cOpeningMovie() {
     static_cast<sCameraExt*>(sCamera::getInstance())->mRateFix = false;
 }
 
-__attribute__((weak)) void cOpeningMovie::initMovie(u32 type) {
-    DDON_STUB("cOpeningMovie::initMovie")
-    /* stub */
+void cOpeningMovie::initMovie(u32 type) {
+    static MT_CTSTR sdl_path[2] = {
+        "event\\st0101\\ev070\\st0101ev070",
+        "event\\st0101\\ev071\\st0101ev071",
+    };
+    // Approximate from the ELF
+    sFlag::getInstance()->setFlag(4u, 13u, true, true, false);
+    mRno0 = 1;
+    static_cast<sSoundExt*>(sSound::getInstance())->stopAllStream();
+    static_cast<sSoundExt*>(sSound::getInstance())->stopAllSe();
+    rScheduler* pSdl = static_cast<rScheduler*>(sArchiveManager::getInstance()->createRes(rScheduler::DTI, sdl_path[type & 1u], 1u, false));
+    if (pSdl == nullptr) {
+        return;
+    }
+    uScheduler* t0 = new (16u) uScheduler;
+    if ((mpScheduler = t0) != nullptr) {
+        t0->setData(pSdl);
+        mpScheduler->mLoop = false;
+        mpScheduler->setPause(true);
+        sUnit::getInstance()->addBottom(LINE_1, static_cast<cUnit*>(mpScheduler), sUnitExt::GPT_SCHEDULER);
+        mpScheduler->move();
+        if (mpScheduler->mpScheduler != nullptr) {
+            mpScheduler->mFrame = 0.0f;
+            pSdl->release();
+            uGUIEventSkip* t1 = new (16u) uGUIEventSkip(uGUIEventSkip::EVENT_SKIP_MODE);
+            if ((mpGUIEventSkip = t1) != nullptr) {
+                sUnit::getInstance()->addBottom(LINE_18, static_cast<cUnit*>(t1), sUnitExt::GPT_UI_SUB);
+            }
+            static_cast<sCameraExt*>(sCamera::getInstance())->mRateFix = true;
+        } else {
+            pSdl->release();
+            uGUIEventSkip* t1 = new (16u) uGUIEventSkip(uGUIEventSkip::EVENT_SKIP_MODE);
+            if ((mpGUIEventSkip = t1) != nullptr) {
+                sUnit::getInstance()->addBottom(LINE_18, static_cast<cUnit*>(t1), sUnitExt::GPT_UI_SUB);
+            }
+            static_cast<sCameraExt*>(sCamera::getInstance())->mRateFix = true;
+        }
+    } else {
+        pSdl->release();
+        uGUIEventSkip* t1 = new (16u) uGUIEventSkip(uGUIEventSkip::EVENT_SKIP_MODE);
+        if ((mpGUIEventSkip = t1) != nullptr) {
+            sUnit::getInstance()->addBottom(LINE_18, static_cast<cUnit*>(t1), sUnitExt::GPT_UI_SUB);
+        }
+        static_cast<sCameraExt*>(sCamera::getInstance())->mRateFix = true;
+    }
 }
 
 __attribute__((weak)) bool cOpeningMovie::moveMovie() {

@@ -19,6 +19,7 @@ class cGUIInstNull;
 class cGUIObjMessage;
 class rGUI;
 class rGUIMessage;
+class sGUIExt;
 
 // Declarations
 class uGUITelop;
@@ -33,6 +34,7 @@ using u32 = unsigned int;
 
 class uGUITelop : public uGUIBase
 {
+    friend class sGUIExt;
 public:
     enum
     {

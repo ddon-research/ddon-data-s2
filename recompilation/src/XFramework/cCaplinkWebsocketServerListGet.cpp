@@ -60,9 +60,9 @@ void* nCaplink::WebsocketServerListGetReqCtx::operator new(size_t sz, u32 align)
     return ::MtMemoryAllocator::getAllocator(::nCaplink::WebsocketServerListGetReqCtx::DTI)->memAlloc(sz, align, ::nCaplink::WebsocketServerListGetReqCtx::DTI.mID);
 }
 
-nCaplink::WebsocketServerListGetReqCtx::WebsocketServerListGetReqCtx() {
-    DDON_STUB("nCaplink::WebsocketServerListGetReqCtx::WebsocketServerListGetReqCtx")
-    /* stub */
+nCaplink::WebsocketServerListGetReqCtx::WebsocketServerListGetReqCtx() : nCaplink::HttpRequestContext(70) {
+    // Approximate from the ELF
+    mWebsocketServerInfoTbl.mAutoDelete = true;
 }
 
 __attribute__((weak)) void nCaplink::WebsocketServerListGetReqCtx::update() {
@@ -79,9 +79,9 @@ inline nCaplink::WebsocketServerListGetReqCtx::MyDTI::MyDTI(MT_CTSTR class_name,
 
 nCaplink::WebsocketServerListGetReqCtx::MyDTI nCaplink::WebsocketServerListGetReqCtx::DTI("WebsocketServerListGetReqCtx", &::nCaplink::HttpRequestContext::DTI, 144ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nCaplink::WebsocketServerListGetReqCtx::MyDTI::newInstance() const {
-    DDON_STUB("nCaplink::WebsocketServerListGetReqCtx::MyDTI::newInstance")
-    return nullptr;
+MtObject* nCaplink::WebsocketServerListGetReqCtx::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) ::nCaplink::WebsocketServerListGetReqCtx;
 }
 
 void nCaplink::WebsocketServerListGetReqCtx::JsonParser::beginArray() {

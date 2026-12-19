@@ -5,7 +5,6 @@
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
-#include "../../MT/MtPropertyList.h"
 #include "cNetGameServer.h"
 #include "cOcdPriority.h"
 #include "../../XFramework/cResource.h"
@@ -88,14 +87,55 @@ void sObjCondition::move() {
     cheatCheck();
 }
 
-__attribute__((weak)) void sObjCondition::createProperty(MtPropertyList& s) {
-    DDON_STUB("sObjCondition::createProperty")
-    /* stub */
+void sObjCondition::createProperty(MtPropertyList& s) {
+    // Approximate from the ELF
+    this->cSystem::createProperty(s);
+    if (mpPriOrityTable != nullptr) {
+        u32 v0_10 = mpPriOrityTable->getDataNum();
+        if (v0_10 != 0) {
+            for (unsigned int i0_3 = 0;;) {
+                cOcdPriorityParam* t0 = mpPriOrityTable->getData(i0_3);
+                if (t0 != nullptr) {
+                    t0->createProperty(s);
+                }
+                if (v0_10 != (i0_3 + 1u)) {
+                    i0_3 += 1u;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
 }
 
-__attribute__((weak)) bool sObjCondition::checkAnnihilation(u32 OcdUID, u32 otherOcdUID) const {
-    DDON_STUB("sObjCondition::checkAnnihilation")
-    return {};
+bool sObjCondition::checkAnnihilation(u32 OcdUID, u32 otherOcdUID) const {
+    // Approximate from the ELF
+    bool v3_0;
+    if (mpPriOrityTable == nullptr) {
+        v3_0 = false;
+    } else {
+        u32 v0_10 = mpPriOrityTable->getDataNum();
+        if (v0_10 == 0) {
+            v3_0 = false;
+        } else {
+            for (unsigned int i0_3 = 0;;) {
+                cOcdPriorityParam* t0 = mpPriOrityTable->getData(i0_3);
+                if (t0 != nullptr) {
+                    if (t0->mOcdUID == OcdUID) {
+                        v3_0 = t0->isAnnihilateOcd(otherOcdUID);
+                        return v3_0;
+                    }
+                }
+                if ((i0_3 + 1u) < v0_10) {
+                    i0_3 += 1u;
+                } else {
+                    break;
+                }
+            }
+            v3_0 = false;
+        }
+    }
+    return v3_0;
 }
 
 const cOcdPriorityParam* sObjCondition::getPriorityData(u32 OcdUID) const {

@@ -4,7 +4,6 @@
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtMath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtString.h"
 #include "../../XFramework/cDraw.h"
@@ -94,6 +93,20 @@ const MtDTI& uGUIQueueAnnounce::getDTI() const {
     return uGUIQueueAnnounce::DTI;
 }
 
+uGUIQueueAnnounce::uGUIQueueAnnounce() : uGUIBase(0u, false) {
+    // Approximate from the ELF
+    mpGUIRes = nullptr;
+    mType = TYPE_NUM;
+    mState = STATE_NUM;
+    mNumber = 0;
+    mScheduleId = nQuest::INVALID_SCHEDULE_ID.nQuest::SCHEDULE_ID::operator unsigned int();
+    mIsFadeOut = false;
+    mFadeCount = 0.0f;
+    mFadeCountChk = 2.0f;
+    mBaseF = mBaseF | 32u;
+    mEndType = 1;
+}
+
 uGUIQueueAnnounce::~uGUIQueueAnnounce() {
     if (mpGUIRes == nullptr) {
         return;
@@ -129,9 +142,9 @@ inline uGUIQueueAnnounce::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 
 uGUIQueueAnnounce::MyDTI uGUIQueueAnnounce::DTI("uGUIQueueAnnounce", &::uGUIBase::DTI, 2816ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIQueueAnnounce::MyDTI::newInstance() const {
-    DDON_STUB("uGUIQueueAnnounce::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIQueueAnnounce::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) uGUIQueueAnnounce;
 }
 
 const MtDTI& uGUIQueueAnnounceCaution::getDTI() const {
@@ -143,8 +156,13 @@ void* uGUIQueueAnnounceCaution::operator new(size_t sz, u32 align) {
 }
 
 uGUIQueueAnnounceCaution::uGUIQueueAnnounceCaution() {
-    DDON_STUB("uGUIQueueAnnounceCaution::uGUIQueueAnnounceCaution")
-    /* stub */
+    // Approximate from the ELF
+    mFadeCount = 0.0f;
+    mFadeCountChk = 2.0f;
+    mpOBJ_msg_announce_m_announce = nullptr;
+    mpINST_anim = nullptr;
+    mpINST_Null_all = nullptr;
+    setArcTag(rArchiveListArray::convTagId("uGUIQueueAnnounceCaution"), 0u, false);
 }
 
 uGUIQueueAnnounceCaution::~uGUIQueueAnnounceCaution() {
@@ -239,9 +257,9 @@ inline uGUIQueueAnnounceCaution::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, si
 
 uGUIQueueAnnounceCaution::MyDTI uGUIQueueAnnounceCaution::DTI("uGUIQueueAnnounceCaution", &::uGUIQueueAnnounce::DTI, 2848ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIQueueAnnounceCaution::MyDTI::newInstance() const {
-    DDON_STUB("uGUIQueueAnnounceCaution::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIQueueAnnounceCaution::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) uGUIQueueAnnounceCaution;
 }
 
 const MtDTI& uGUIQueueAnnouncePawn::getDTI() const {
@@ -253,8 +271,26 @@ void* uGUIQueueAnnouncePawn::operator new(size_t sz, u32 align) {
 }
 
 uGUIQueueAnnouncePawn::uGUIQueueAnnouncePawn() {
-    DDON_STUB("uGUIQueueAnnouncePawn::uGUIQueueAnnouncePawn")
-    /* stub */
+    // Approximate from the ELF
+    mFrameCount = 0.0f;
+    mFrameCountMax = 2.0f;
+    mpOBJ_fix_pawn_f_pawnfont01_m_num = nullptr;
+    mpOBJ_fix_pawn_f_pawnfont00_m_num = nullptr;
+    mpOBJ_fix_pawn_f_pawnfont02_f_num = nullptr;
+    mpOBJ_fix_pawn_f_pawnfont01_f_num = nullptr;
+    mpOBJ_fix_pawn_f_pawnfont00_f_num = nullptr;
+    mpOBJ_fix_pawn_f_pawnfont02 = nullptr;
+    mpOBJ_fix_pawn_f_pawnfont01 = nullptr;
+    mpOBJ_fix_pawn_f_pawnfont00 = nullptr;
+    mpOBJ_fix_pawn_f_ColorAdjust00 = nullptr;
+    mpOBJ_msg_fix_anounce_f_ColorAdjust01 = nullptr;
+    mpOBJ_msg_fix_anounce_f_ColorAdjust00 = nullptr;
+    mpOBJ_msg_fix_anounce_f_Null = nullptr;
+    mpOBJ_msg_fix_anounce_m_anounce = nullptr;
+    mpINST_msg_fix_anounce = nullptr;
+    mpINST_fix_pawn = nullptr;
+    mpINST_Null_all = nullptr;
+    setArcTag(rArchiveListArray::convTagId("uGUIQueueAnnouncePawn"), 0u, false);
 }
 
 uGUIQueueAnnouncePawn::~uGUIQueueAnnouncePawn() {
@@ -324,9 +360,9 @@ inline uGUIQueueAnnouncePawn::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_
 
 uGUIQueueAnnouncePawn::MyDTI uGUIQueueAnnouncePawn::DTI("uGUIQueueAnnouncePawn", &::uGUIQueueAnnounce::DTI, 2944ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIQueueAnnouncePawn::MyDTI::newInstance() const {
-    DDON_STUB("uGUIQueueAnnouncePawn::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIQueueAnnouncePawn::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) uGUIQueueAnnouncePawn;
 }
 
 const MtDTI& uGUIQueueAnnounceQuest::getDTI() const {

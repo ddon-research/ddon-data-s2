@@ -194,10 +194,7 @@ inline void rStartPos::Info::operator delete(void* p_addr) {
 }
 
 inline rStartPos::Info::Info() {
-    this->mPos.x = ::MtVector3::Zero.x;
-    this->mPos.y = ::MtVector3::Zero.y;
-    this->mPos.z = ::MtVector3::Zero.z;
-    this->mPos.pad_ = 0.0f;
+    this->mPos = ::MtVector3::Zero;
     this->mAng = 0.0f;
     this->mOfsPos[0].x = ::MtVector3::Zero.x;
     this->mOfsPos[0].y = ::MtVector3::Zero.y;

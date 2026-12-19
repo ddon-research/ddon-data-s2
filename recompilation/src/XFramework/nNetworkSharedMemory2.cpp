@@ -55,9 +55,8 @@ inline nNetwork::nSharedMemory2::CNode::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI*
 
 nNetwork::nSharedMemory2::CNode::MyDTI nNetwork::nSharedMemory2::CNode::DTI("nNetwork::nSharedMemory2::CNode", &::MtObject::DTI, 16ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nNetwork::nSharedMemory2::CNode::MyDTI::newInstance() const {
-    DDON_STUB("nNetwork::nSharedMemory2::CNode::MyDTI::newInstance")
-    return nullptr;
+MtObject* nNetwork::nSharedMemory2::CNode::MyDTI::newInstance() const {
+    return new (16u) ::nNetwork::nSharedMemory2::CNode;
 }
 
 const MtDTI& nNetwork::nSharedMemory2::CProtocol::getDTI() const {

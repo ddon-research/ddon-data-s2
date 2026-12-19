@@ -194,9 +194,42 @@ void uGUICaplinkTrophyReceive::hideListItem(uGUIBase::cScrollListItemBase* pList
     cGUIUtility::setExecuteTree(static_cast<cGUIInstance*>(pListItem->mpInstBase), false);
 }
 
-__attribute__((weak)) void uGUICaplinkTrophyReceive::setupConfirm() {
-    DDON_STUB("uGUICaplinkTrophyReceive::setupConfirm")
-    /* stub */
+void uGUICaplinkTrophyReceive::setupConfirm() {
+    // Approximate from the ELF
+    if (mpSystemMsg != nullptr) {
+        mpSystemMsg->mEndType = 0;
+        mpSystemMsg->end();
+        mpSystemMsg = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+        uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
+        mpSystemMsg = t0;
+        t0->mMode = 2;
+        t0->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 230u), -1);
+        uGUISystemMsg* t1 = mpSystemMsg;
+        t1->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 1u), 0u, nHuman::JOB_ID_NONE, -1, true);
+        uGUISystemMsg* t2 = mpSystemMsg;
+        t2->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 2u), 0u, nHuman::JOB_ID_NONE, -1, true);
+        mpSystemMsg->setDefaultChoicePos(0, -1);
+        mpSystemMsg->setCancelChoicePos(1, -1);
+        sUnit* t3 = sUnit::getInstance();
+        t3->addBottom(static_cast<MOVE_LINE>(t3->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpSystemMsg), getUnitGroup());
+    } else {
+        mpSystemMsg = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+        uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
+        mpSystemMsg = t0;
+        t0->mMode = 2;
+        t0->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGUIMsgs.elems[0], 230u), -1);
+        uGUISystemMsg* t1 = mpSystemMsg;
+        t1->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 1u), 0u, nHuman::JOB_ID_NONE, -1, true);
+        uGUISystemMsg* t2 = mpSystemMsg;
+        t2->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 2u), 0u, nHuman::JOB_ID_NONE, -1, true);
+        mpSystemMsg->setDefaultChoicePos(0, -1);
+        mpSystemMsg->setCancelChoicePos(1, -1);
+        sUnit* t3 = sUnit::getInstance();
+        t3->addBottom(static_cast<MOVE_LINE>(t3->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpSystemMsg), getUnitGroup());
+    }
+    mpSystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
 }
 
 __attribute__((weak)) void uGUICaplinkTrophyReceive::updateConfirm() {
@@ -460,8 +493,7 @@ inline uGUICaplinkTrophyReceive::cListInfo::MyDTI::MyDTI(MT_CTSTR class_name, Mt
 
 uGUICaplinkTrophyReceive::cListInfo::MyDTI uGUICaplinkTrophyReceive::cListInfo::DTI("uGUICaplinkTrophyReceive::cListInfo", &::uGUIBase::cScrollListInfoBase::DTI, 48ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUICaplinkTrophyReceive::cListInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUICaplinkTrophyReceive::cListInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICaplinkTrophyReceive::cListInfo::MyDTI::newInstance() const {
+    return new (16u) uGUICaplinkTrophyReceive::cListInfo;
 }
 

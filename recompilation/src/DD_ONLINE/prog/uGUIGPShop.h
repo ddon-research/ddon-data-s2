@@ -53,6 +53,7 @@ using u32 = unsigned int;
 
 class uGUIGPShop : public uGUIBase
 {
+    friend class uGUIGPShopDialog;
 public:
     enum SHOPMENU_TYPE
     {
@@ -1218,24 +1219,43 @@ inline void* uGUIGPShop::cScrollShopItemList::operator new(size_t sz, void* p_ad
     return p_addr;
 }
 
+inline uGUIGPShop::cScrollShopItemList::cScrollShopItemList() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+}
+
 inline void* uGUIGPShop::cScrollChargeItemList::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline uGUIGPShop::cScrollChargeItemList::cScrollChargeItemList() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
 }
 
 inline void* uGUIGPShop::cScrollTicketItemList::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGUIGPShop::cScrollTicketItemList::cScrollTicketItemList() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+}
+
 inline void* uGUIGPShop::cScrollStatusItemList::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline uGUIGPShop::cScrollStatusItemList::cScrollStatusItemList() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->mLegendIndex = 0;
 }
 
 inline void* uGUIGPShop::cScrollHistoryItemList::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGUIGPShop::cScrollHistoryItemList::cScrollHistoryItemList() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+}
+
 inline void* uGUIGPShop::cScrollCOGItemList::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline uGUIGPShop::cScrollCOGItemList::cScrollCOGItemList() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
 }
 
 // Included after the classes: the generic bodies below need these complete.
@@ -1315,24 +1335,48 @@ inline void uGUIGPShop::cScrollCOGDispList::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIGPShop::cScrollCOGDispList::DTI)->memFree(p_addr);
 }
 
+inline void* uGUIGPShop::cScrollShopItemList::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIGPShop::cScrollShopItemList::DTI)->memAlloc(sz, align, ::uGUIGPShop::cScrollShopItemList::DTI.::MtDTI::getID());
+}
+
 inline void uGUIGPShop::cScrollShopItemList::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIGPShop::cScrollShopItemList::DTI)->memFree(p_addr);
+}
+
+inline void* uGUIGPShop::cScrollChargeItemList::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIGPShop::cScrollChargeItemList::DTI)->memAlloc(sz, align, ::uGUIGPShop::cScrollChargeItemList::DTI.::MtDTI::getID());
 }
 
 inline void uGUIGPShop::cScrollChargeItemList::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIGPShop::cScrollChargeItemList::DTI)->memFree(p_addr);
 }
 
+inline void* uGUIGPShop::cScrollTicketItemList::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIGPShop::cScrollTicketItemList::DTI)->memAlloc(sz, align, ::uGUIGPShop::cScrollTicketItemList::DTI.::MtDTI::getID());
+}
+
 inline void uGUIGPShop::cScrollTicketItemList::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIGPShop::cScrollTicketItemList::DTI)->memFree(p_addr);
+}
+
+inline void* uGUIGPShop::cScrollStatusItemList::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIGPShop::cScrollStatusItemList::DTI)->memAlloc(sz, align, ::uGUIGPShop::cScrollStatusItemList::DTI.::MtDTI::getID());
 }
 
 inline void uGUIGPShop::cScrollStatusItemList::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIGPShop::cScrollStatusItemList::DTI)->memFree(p_addr);
 }
 
+inline void* uGUIGPShop::cScrollHistoryItemList::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIGPShop::cScrollHistoryItemList::DTI)->memAlloc(sz, align, ::uGUIGPShop::cScrollHistoryItemList::DTI.::MtDTI::getID());
+}
+
 inline void uGUIGPShop::cScrollHistoryItemList::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIGPShop::cScrollHistoryItemList::DTI)->memFree(p_addr);
+}
+
+inline void* uGUIGPShop::cScrollCOGItemList::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIGPShop::cScrollCOGItemList::DTI)->memAlloc(sz, align, ::uGUIGPShop::cScrollCOGItemList::DTI.::MtDTI::getID());
 }
 
 inline void uGUIGPShop::cScrollCOGItemList::operator delete(void* p_addr) {

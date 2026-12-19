@@ -18,6 +18,7 @@ class MtString;
 class MtTime;
 class MtUI;
 class cLayoutSet;
+class cTexturePNG;
 class cpEffectProvider;
 class rAIConditionTree;
 class rAIFSM;
@@ -58,6 +59,7 @@ class rSoundBank;
 class rSoundCurveSet;
 class rSoundDirectionalSet;
 class rSoundPhysicsList;
+class rSoundSubMixer;
 class rStageCustomParts;
 class rStarCatalog;
 class rSwingModel;
@@ -101,6 +103,7 @@ using u64 = __uint64_t;
 class cResource : public MtObject
 {
     friend class cLayoutSet;
+    friend class cTexturePNG;
     friend class cpEffectProvider;
     friend class rAIConditionTree;
     friend class rAIFSM;
@@ -150,6 +153,7 @@ class cResource : public MtObject
 
     friend class rSoundReverb;
     friend class rSoundPhysicsList;
+    friend class rSoundSubMixer;
     friend class rStageCustomParts;
     friend class rStarCatalog;
     friend class rSwingModel;

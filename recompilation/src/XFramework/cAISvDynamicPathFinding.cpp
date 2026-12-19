@@ -274,8 +274,7 @@ inline cAISvDynamicPathFinding::TraceManagement::Trace::MyDTI::MyDTI(MT_CTSTR cl
 
 cAISvDynamicPathFinding::TraceManagement::Trace::MyDTI cAISvDynamicPathFinding::TraceManagement::Trace::DTI("cAISvDynamicPathFinding::TraceManagement::Trace", &::MtObject::DTI, 16ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cAISvDynamicPathFinding::TraceManagement::Trace::MyDTI::newInstance() const {
-    DDON_STUB("cAISvDynamicPathFinding::TraceManagement::Trace::MyDTI::newInstance")
-    return nullptr;
+MtObject* cAISvDynamicPathFinding::TraceManagement::Trace::MyDTI::newInstance() const {
+    return new (16u) cAISvDynamicPathFinding::TraceManagement::Trace;
 }
 

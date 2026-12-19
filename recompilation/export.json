@@ -1,14 +1,14 @@
 {
   "bundle": {
     "golden": null,
-    "name": "output_2026-12-14_024_merge1603_harness",
-    "rendered": 63780
+    "name": "output_2026-12-19_041_export1612",
+    "rendered": 64642
   },
   "census": {
-    "approximate": 6424,
+    "approximate": 6856,
     "includes_to_regroup": 0,
-    "proven": 29779,
-    "stubs": 15913
+    "proven": 30000,
+    "stubs": 15348
   },
   "files": [
     {
@@ -9066,6 +9066,18 @@
       "src": "DD_ONLINE/prog/cpRegionStatusCtrl.h"
     },
     {
+      "bundle": "shared/cpResetCtrl.cpp",
+      "detail": "DD_ONLINE/prog/cpResetCtrl.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/cpResetCtrl.cpp"
+    },
+    {
+      "bundle": "shared/cpResetCtrl.h",
+      "detail": "DD_ONLINE/prog/cpResetCtrl.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/cpResetCtrl.h"
+    },
+    {
       "bundle": "shared/cpReturnTerritory.cpp",
       "detail": "DD_ONLINE/prog/cpReturnTerritory.h",
       "origin": "dwarf",
@@ -18078,12 +18090,6 @@
       "src": "DD_ONLINE/prog/uGUIFKeyPalette.h"
     },
     {
-      "bundle": "shared/uGUIFKeyPalette.placed.cpp",
-      "detail": "DD_ONLINE/prog/uGUIFKeyPalette.h",
-      "origin": "dwarf",
-      "src": "DD_ONLINE/prog/uGUIFKeyPalette.placed.cpp"
-    },
-    {
       "bundle": "shared/uGUIFreeGroupChat.cpp",
       "detail": "DD_ONLINE/prog/uGUIFreeGroupChat.h",
       "origin": "dwarf",
@@ -19506,6 +19512,24 @@
       "src": "DD_ONLINE/prog/uGUIServerUIDialog.h"
     },
     {
+      "bundle": "shared/uGUIServerUITimeEvent.cpp",
+      "detail": "DD_ONLINE/prog/uGUIServerUITimeEvent.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIServerUITimeEvent.cpp"
+    },
+    {
+      "bundle": "shared/uGUIServerUITimeEvent.h",
+      "detail": "DD_ONLINE/prog/uGUIServerUITimeEvent.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIServerUITimeEvent.h"
+    },
+    {
+      "bundle": "shared/uGUIServerUITimeEvent.placed.cpp",
+      "detail": "DD_ONLINE/prog/uGUIServerUITimeEvent.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uGUIServerUITimeEvent.placed.cpp"
+    },
+    {
       "bundle": "shared/uGUIShakeEnemy.cpp",
       "detail": "DD_ONLINE/prog/uGUIShakeEnemy.h",
       "origin": "dwarf",
@@ -20098,6 +20122,18 @@
       "detail": "DD_ONLINE/prog/uRagdollExt.h",
       "origin": "dwarf",
       "src": "DD_ONLINE/prog/uRagdollExt.h"
+    },
+    {
+      "bundle": "shared/uResetFlag.cpp",
+      "detail": "DD_ONLINE/prog/uResetFlag.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uResetFlag.cpp"
+    },
+    {
+      "bundle": "shared/uResetFlag.h",
+      "detail": "DD_ONLINE/prog/uResetFlag.h",
+      "origin": "dwarf",
+      "src": "DD_ONLINE/prog/uResetFlag.h"
     },
     {
       "bundle": "shared/uResidingCallDraw.cpp",
@@ -20778,7 +20814,7 @@
       "src": "ZLIB/1.2.8/zlib.h"
     }
   ],
-  "from_dwarf": 3339,
+  "from_dwarf": 3345,
   "generated": 122,
   "methods": [
     {
@@ -21671,7 +21707,7 @@
     },
     {
       "address": "0x1c0f0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x1c170",
@@ -21691,11 +21727,11 @@
     },
     {
       "address": "0x1c2e0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x1c370",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x1c400",
@@ -21719,11 +21755,11 @@
     },
     {
       "address": "0x1c760",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x1c7e0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x1c860",
@@ -22047,11 +22083,11 @@
     },
     {
       "address": "0x22670",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x22760",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x227b0",
@@ -22615,7 +22651,7 @@
     },
     {
       "address": "0x2c8e0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x2c9b0",
@@ -22675,7 +22711,7 @@
     },
     {
       "address": "0x2d360",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x2d400",
@@ -23603,7 +23639,7 @@
     },
     {
       "address": "0x4b3f0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4b410",
@@ -23739,7 +23775,7 @@
     },
     {
       "address": "0x51160",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x511c0",
@@ -27187,7 +27223,7 @@
     },
     {
       "address": "0x6f4e0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x6f5a0",
@@ -27367,7 +27403,7 @@
     },
     {
       "address": "0x71b70",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x71c50",
@@ -27627,7 +27663,7 @@
     },
     {
       "address": "0x75da0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x75f60",
@@ -28971,11 +29007,11 @@
     },
     {
       "address": "0xa0510",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xa0600",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xa0650",
@@ -29959,7 +29995,7 @@
     },
     {
       "address": "0xcc7e0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xcc890",
@@ -29967,7 +30003,7 @@
     },
     {
       "address": "0xcc940",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xcc9c0",
@@ -30255,7 +30291,7 @@
     },
     {
       "address": "0xd4bd0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xd4cf0",
@@ -30307,7 +30343,7 @@
     },
     {
       "address": "0xd5a70",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xd5ab0",
@@ -30323,11 +30359,11 @@
     },
     {
       "address": "0xd5c80",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xd5cc0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xd5d00",
@@ -30427,7 +30463,7 @@
     },
     {
       "address": "0xd81c0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xd8330",
@@ -30535,7 +30571,7 @@
     },
     {
       "address": "0xd8ff0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xd90a0",
@@ -30863,7 +30899,7 @@
     },
     {
       "address": "0xdfcb0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xdfd70",
@@ -30871,11 +30907,11 @@
     },
     {
       "address": "0xdfe20",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xdfeb0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xdff90",
@@ -30995,7 +31031,7 @@
     },
     {
       "address": "0xedcd0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xedd50",
@@ -31023,7 +31059,7 @@
     },
     {
       "address": "0xee2a0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xee2f0",
@@ -31159,7 +31195,7 @@
     },
     {
       "address": "0xf0700",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xf0720",
@@ -31383,7 +31419,7 @@
     },
     {
       "address": "0xf5500",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xf5560",
@@ -31423,7 +31459,7 @@
     },
     {
       "address": "0xfae00",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xfaf60",
@@ -31579,7 +31615,7 @@
     },
     {
       "address": "0xff160",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xff1f0",
@@ -31651,7 +31687,7 @@
     },
     {
       "address": "0x100b90",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x100ec0",
@@ -31691,7 +31727,7 @@
     },
     {
       "address": "0x102500",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x102590",
@@ -31795,7 +31831,7 @@
     },
     {
       "address": "0x105140",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1051d0",
@@ -32155,27 +32191,27 @@
     },
     {
       "address": "0x119f40",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x11a0d0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x11a220",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x11a370",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x11a4b0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x11a5e0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x11a710",
@@ -32243,7 +32279,7 @@
     },
     {
       "address": "0x11dbd0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x11dcf0",
@@ -32295,7 +32331,7 @@
     },
     {
       "address": "0x120a10",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x120af0",
@@ -32303,7 +32339,7 @@
     },
     {
       "address": "0x120c60",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x120cf0",
@@ -32311,7 +32347,7 @@
     },
     {
       "address": "0x120e60",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x120f40",
@@ -32319,7 +32355,7 @@
     },
     {
       "address": "0x1210b0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x121190",
@@ -32327,7 +32363,7 @@
     },
     {
       "address": "0x121300",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1213e0",
@@ -32579,7 +32615,7 @@
     },
     {
       "address": "0x127d90",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x127e40",
@@ -32707,7 +32743,7 @@
     },
     {
       "address": "0x12d2e0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x12d370",
@@ -32791,7 +32827,7 @@
     },
     {
       "address": "0x12fa90",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x12fb70",
@@ -32811,7 +32847,7 @@
     },
     {
       "address": "0x1300e0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1301c0",
@@ -33135,11 +33171,11 @@
     },
     {
       "address": "0x1386e0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x138850",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x138920",
@@ -33167,11 +33203,11 @@
     },
     {
       "address": "0x139000",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x139200",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x139360",
@@ -33451,7 +33487,7 @@
     },
     {
       "address": "0x141b10",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x141be0",
@@ -33459,7 +33495,7 @@
     },
     {
       "address": "0x141e20",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x141eb0",
@@ -33487,7 +33523,7 @@
     },
     {
       "address": "0x142300",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x142450",
@@ -33495,7 +33531,7 @@
     },
     {
       "address": "0x142770",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x142850",
@@ -33567,7 +33603,7 @@
     },
     {
       "address": "0x1432a0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x1433e0",
@@ -33575,7 +33611,7 @@
     },
     {
       "address": "0x1436e0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1437c0",
@@ -33583,7 +33619,7 @@
     },
     {
       "address": "0x1438a0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x1439e0",
@@ -33591,7 +33627,7 @@
     },
     {
       "address": "0x143ce0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x143dc0",
@@ -33599,7 +33635,7 @@
     },
     {
       "address": "0x143ea0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x143ff0",
@@ -33607,7 +33643,7 @@
     },
     {
       "address": "0x144340",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x144420",
@@ -33679,7 +33715,7 @@
     },
     {
       "address": "0x145920",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x145a60",
@@ -33687,7 +33723,7 @@
     },
     {
       "address": "0x145d60",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x145e40",
@@ -33715,7 +33751,7 @@
     },
     {
       "address": "0x146280",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x146360",
@@ -33723,7 +33759,7 @@
     },
     {
       "address": "0x146570",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x146600",
@@ -33743,7 +33779,7 @@
     },
     {
       "address": "0x146890",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x1469d0",
@@ -33751,7 +33787,7 @@
     },
     {
       "address": "0x146cc0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x146da0",
@@ -33759,7 +33795,7 @@
     },
     {
       "address": "0x146e70",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x146f70",
@@ -33767,7 +33803,7 @@
     },
     {
       "address": "0x147160",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1471f0",
@@ -33815,7 +33851,7 @@
     },
     {
       "address": "0x149c70",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x149d60",
@@ -33859,7 +33895,7 @@
     },
     {
       "address": "0x14a680",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x14a730",
@@ -33875,7 +33911,7 @@
     },
     {
       "address": "0x14abb0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x14ac40",
@@ -33959,7 +33995,7 @@
     },
     {
       "address": "0x14bc00",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x14bcb0",
@@ -34011,7 +34047,7 @@
     },
     {
       "address": "0x14cb70",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x14ccd0",
@@ -34019,7 +34055,7 @@
     },
     {
       "address": "0x14d570",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x14d650",
@@ -34183,7 +34219,7 @@
     },
     {
       "address": "0x14f740",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x14f760",
@@ -35715,7 +35751,7 @@
     },
     {
       "address": "0x15f9f0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x15fc00",
@@ -35831,7 +35867,7 @@
     },
     {
       "address": "0x16f120",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x16f1c0",
@@ -36359,7 +36395,7 @@
     },
     {
       "address": "0x17a040",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x17a1c0",
@@ -37491,7 +37527,7 @@
     },
     {
       "address": "0x190d20",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x190d30",
@@ -37567,7 +37603,7 @@
     },
     {
       "address": "0x191bd0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x191be0",
@@ -38107,7 +38143,7 @@
     },
     {
       "address": "0x1a0490",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x1a05c0",
@@ -38135,7 +38171,7 @@
     },
     {
       "address": "0x1a10c0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x1a11c0",
@@ -38527,7 +38563,7 @@
     },
     {
       "address": "0x1a7360",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x1a7450",
@@ -40747,7 +40783,7 @@
     },
     {
       "address": "0x1c3450",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1c34e0",
@@ -40803,7 +40839,7 @@
     },
     {
       "address": "0x1c3e40",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1c3ea0",
@@ -43011,31 +43047,31 @@
     },
     {
       "address": "0x1fff40",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x1fff80",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x1fffc0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x200010",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x200060",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x2000b0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x200130",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x200180",
@@ -43151,7 +43187,7 @@
     },
     {
       "address": "0x202190",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x202240",
@@ -43563,7 +43599,7 @@
     },
     {
       "address": "0x207500",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x2076d0",
@@ -44299,7 +44335,7 @@
     },
     {
       "address": "0x23f1e0",
-      "tier": "approximate"
+      "tier": "stubs"
     },
     {
       "address": "0x23f9c0",
@@ -44315,7 +44351,7 @@
     },
     {
       "address": "0x23fb70",
-      "tier": "approximate"
+      "tier": "stubs"
     },
     {
       "address": "0x23fbf0",
@@ -44355,7 +44391,7 @@
     },
     {
       "address": "0x240ef0",
-      "tier": "approximate"
+      "tier": "stubs"
     },
     {
       "address": "0x242700",
@@ -45639,7 +45675,7 @@
     },
     {
       "address": "0x2e88c0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x2e8a20",
@@ -45723,7 +45759,7 @@
     },
     {
       "address": "0x2ea690",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x2ea7d0",
@@ -45767,7 +45803,7 @@
     },
     {
       "address": "0x2eb4c0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x2eb610",
@@ -45787,7 +45823,7 @@
     },
     {
       "address": "0x2ebe40",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x2ebf90",
@@ -46043,7 +46079,7 @@
     },
     {
       "address": "0x2f24a0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x2f25e0",
@@ -46855,7 +46891,7 @@
     },
     {
       "address": "0x30ab30",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x30ac80",
@@ -46871,7 +46907,7 @@
     },
     {
       "address": "0x30b180",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x30b2f0",
@@ -47183,7 +47219,7 @@
     },
     {
       "address": "0x313ec0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x314050",
@@ -47259,7 +47295,7 @@
     },
     {
       "address": "0x3158a0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x3159f0",
@@ -47859,11 +47895,11 @@
     },
     {
       "address": "0x32dc20",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x32dd70",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x32dec0",
@@ -47883,7 +47919,7 @@
     },
     {
       "address": "0x32e310",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x32e470",
@@ -47971,7 +48007,7 @@
     },
     {
       "address": "0x330690",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x330800",
@@ -48295,7 +48331,7 @@
     },
     {
       "address": "0x3395b0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x339710",
@@ -48327,11 +48363,11 @@
     },
     {
       "address": "0x33a6c0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x33a800",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x33a920",
@@ -49267,15 +49303,15 @@
     },
     {
       "address": "0x3516a0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x351820",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x3519a0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x351b60",
@@ -49315,7 +49351,7 @@
     },
     {
       "address": "0x352880",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x352a90",
@@ -49419,7 +49455,7 @@
     },
     {
       "address": "0x353bf0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x353dc0",
@@ -49443,7 +49479,7 @@
     },
     {
       "address": "0x354170",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x354360",
@@ -49491,7 +49527,7 @@
     },
     {
       "address": "0x355170",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x355360",
@@ -49539,7 +49575,7 @@
     },
     {
       "address": "0x355e20",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x356010",
@@ -49599,7 +49635,7 @@
     },
     {
       "address": "0x3570d0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x3572b0",
@@ -49667,7 +49703,7 @@
     },
     {
       "address": "0x357cd0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x357ed0",
@@ -49747,7 +49783,7 @@
     },
     {
       "address": "0x3593e0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x359620",
@@ -49923,7 +49959,7 @@
     },
     {
       "address": "0x35db60",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x35dd50",
@@ -49995,7 +50031,7 @@
     },
     {
       "address": "0x35ec90",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x35edb0",
@@ -50003,11 +50039,11 @@
     },
     {
       "address": "0x35ef80",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x35f020",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x35f0e0",
@@ -50307,11 +50343,11 @@
     },
     {
       "address": "0x365950",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x365b20",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x365cf0",
@@ -50591,7 +50627,7 @@
     },
     {
       "address": "0x36a0c0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x36a2b0",
@@ -51495,11 +51531,11 @@
     },
     {
       "address": "0x37a0b0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x37a150",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x37a1f0",
@@ -51507,7 +51543,7 @@
     },
     {
       "address": "0x37a420",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x37a4d0",
@@ -51519,27 +51555,27 @@
     },
     {
       "address": "0x37a6f0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x37a790",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x37a840",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x37a980",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x37aa20",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x37aae0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x37ab90",
@@ -51547,23 +51583,23 @@
     },
     {
       "address": "0x37ac60",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x37ad30",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x37ade0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x37ae80",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x37af20",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x37afc0",
@@ -51575,11 +51611,11 @@
     },
     {
       "address": "0x37b100",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x37b1c0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x37b260",
@@ -51587,11 +51623,11 @@
     },
     {
       "address": "0x37b330",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x37b3d0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x37b480",
@@ -51599,15 +51635,15 @@
     },
     {
       "address": "0x37b500",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x37b5b0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x37b650",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x37b6f0",
@@ -51615,39 +51651,39 @@
     },
     {
       "address": "0x37b790",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x37b840",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x37b940",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x37b9f0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x37bac0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x37bba0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x37bc40",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x37bce0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x37bd80",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x37be50",
@@ -51671,11 +51707,11 @@
     },
     {
       "address": "0x37c220",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x37c2d0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x37c6b0",
@@ -60231,7 +60267,7 @@
     },
     {
       "address": "0x3eec70",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x3eed40",
@@ -68579,7 +68615,7 @@
     },
     {
       "address": "0x480840",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x480a80",
@@ -72331,7 +72367,7 @@
     },
     {
       "address": "0x4d58e0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4d59d0",
@@ -72907,11 +72943,11 @@
     },
     {
       "address": "0x4e0c20",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4e0db0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4e0eb0",
@@ -72923,7 +72959,7 @@
     },
     {
       "address": "0x4e10b0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x4e1110",
@@ -73019,7 +73055,7 @@
     },
     {
       "address": "0x4e1ee0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4e2020",
@@ -73027,7 +73063,7 @@
     },
     {
       "address": "0x4e20d0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4e21e0",
@@ -73043,7 +73079,7 @@
     },
     {
       "address": "0x4e2510",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4e2650",
@@ -73051,7 +73087,7 @@
     },
     {
       "address": "0x4e2700",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4e2810",
@@ -73063,7 +73099,7 @@
     },
     {
       "address": "0x4e2dc0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4e2ef0",
@@ -73071,7 +73107,7 @@
     },
     {
       "address": "0x4e2fa0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4e30b0",
@@ -73083,7 +73119,7 @@
     },
     {
       "address": "0x4e34e0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x4e3540",
@@ -73091,7 +73127,7 @@
     },
     {
       "address": "0x4e3550",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4e3680",
@@ -73099,7 +73135,7 @@
     },
     {
       "address": "0x4e3730",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4e3830",
@@ -73111,11 +73147,11 @@
     },
     {
       "address": "0x4e3ed0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x4e3f30",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4e4060",
@@ -73123,7 +73159,7 @@
     },
     {
       "address": "0x4e4110",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4e4210",
@@ -73135,11 +73171,11 @@
     },
     {
       "address": "0x4e46a0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x4e4700",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4e48e0",
@@ -73147,7 +73183,7 @@
     },
     {
       "address": "0x4e4990",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4e4b40",
@@ -73159,7 +73195,7 @@
     },
     {
       "address": "0x4e5080",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x4e50f0",
@@ -73171,7 +73207,7 @@
     },
     {
       "address": "0x4e51b0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4e5300",
@@ -73179,7 +73215,7 @@
     },
     {
       "address": "0x4e53b0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4e54e0",
@@ -73191,7 +73227,7 @@
     },
     {
       "address": "0x4e56a0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x4e5700",
@@ -73203,7 +73239,7 @@
     },
     {
       "address": "0x4e5790",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4e58d0",
@@ -73211,7 +73247,7 @@
     },
     {
       "address": "0x4e5980",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4e5a90",
@@ -73223,7 +73259,7 @@
     },
     {
       "address": "0x4e6470",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x4e64d0",
@@ -73235,7 +73271,7 @@
     },
     {
       "address": "0x4e6590",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4e66c0",
@@ -73243,7 +73279,7 @@
     },
     {
       "address": "0x4e6770",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4e6870",
@@ -73255,7 +73291,7 @@
     },
     {
       "address": "0x4e69e0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4e6b20",
@@ -73263,7 +73299,7 @@
     },
     {
       "address": "0x4e6bd0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4e6ce0",
@@ -73283,7 +73319,7 @@
     },
     {
       "address": "0x4e7240",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4e7370",
@@ -73291,7 +73327,7 @@
     },
     {
       "address": "0x4e7420",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4e7520",
@@ -73303,7 +73339,7 @@
     },
     {
       "address": "0x4e78c0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4e7a00",
@@ -73311,7 +73347,7 @@
     },
     {
       "address": "0x4e7ab0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4e7bc0",
@@ -73323,7 +73359,7 @@
     },
     {
       "address": "0x4e7e10",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4e7fb0",
@@ -73331,7 +73367,7 @@
     },
     {
       "address": "0x4e8060",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4e81d0",
@@ -73343,7 +73379,7 @@
     },
     {
       "address": "0x4e8470",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4e8600",
@@ -73351,7 +73387,7 @@
     },
     {
       "address": "0x4e86b0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4e8820",
@@ -73363,7 +73399,7 @@
     },
     {
       "address": "0x4e8b70",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4e8d10",
@@ -73371,7 +73407,7 @@
     },
     {
       "address": "0x4e8dc0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4e8f30",
@@ -73387,7 +73423,7 @@
     },
     {
       "address": "0x4e9f90",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4ea0e0",
@@ -73395,7 +73431,7 @@
     },
     {
       "address": "0x4ea190",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4ea2b0",
@@ -73411,7 +73447,7 @@
     },
     {
       "address": "0x4ea850",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4ea990",
@@ -73419,7 +73455,7 @@
     },
     {
       "address": "0x4eaa40",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4eab50",
@@ -73443,7 +73479,7 @@
     },
     {
       "address": "0x4eb350",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4eb490",
@@ -73451,7 +73487,7 @@
     },
     {
       "address": "0x4eb540",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4eb650",
@@ -73459,7 +73495,7 @@
     },
     {
       "address": "0x4eb740",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x4eb7c0",
@@ -73471,7 +73507,7 @@
     },
     {
       "address": "0x4ebb00",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4ebc70",
@@ -73479,7 +73515,7 @@
     },
     {
       "address": "0x4ebd20",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4ebe60",
@@ -73495,7 +73531,7 @@
     },
     {
       "address": "0x4ec670",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4ec790",
@@ -73503,7 +73539,7 @@
     },
     {
       "address": "0x4ec840",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4ec940",
@@ -73635,7 +73671,7 @@
     },
     {
       "address": "0x4ede40",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4edf70",
@@ -73643,7 +73679,7 @@
     },
     {
       "address": "0x4ee020",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4ee120",
@@ -73735,7 +73771,7 @@
     },
     {
       "address": "0x4eefc0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4ef0e0",
@@ -73743,7 +73779,7 @@
     },
     {
       "address": "0x4ef190",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4ef290",
@@ -73803,7 +73839,7 @@
     },
     {
       "address": "0x4efc40",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4efd70",
@@ -73811,7 +73847,7 @@
     },
     {
       "address": "0x4efe20",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4eff20",
@@ -73987,7 +74023,7 @@
     },
     {
       "address": "0x4f3710",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4f3860",
@@ -73995,7 +74031,7 @@
     },
     {
       "address": "0x4f3910",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4f3a40",
@@ -74019,7 +74055,7 @@
     },
     {
       "address": "0x4f3ee0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4f4030",
@@ -74027,7 +74063,7 @@
     },
     {
       "address": "0x4f40e0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4f4210",
@@ -74051,7 +74087,7 @@
     },
     {
       "address": "0x4f46e0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4f4810",
@@ -74059,7 +74095,7 @@
     },
     {
       "address": "0x4f48c0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4f49d0",
@@ -74071,7 +74107,7 @@
     },
     {
       "address": "0x4f4ae0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4f4c20",
@@ -74079,7 +74115,7 @@
     },
     {
       "address": "0x4f4cd0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4f4de0",
@@ -74099,7 +74135,7 @@
     },
     {
       "address": "0x4f5390",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4f54c0",
@@ -74107,7 +74143,7 @@
     },
     {
       "address": "0x4f5570",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4f5680",
@@ -74155,7 +74191,7 @@
     },
     {
       "address": "0x4f59c0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4f5af0",
@@ -74163,7 +74199,7 @@
     },
     {
       "address": "0x4f5ba0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4f5ca0",
@@ -74223,7 +74259,7 @@
     },
     {
       "address": "0x4f68d0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4f6a10",
@@ -74231,7 +74267,7 @@
     },
     {
       "address": "0x4f6ac0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4f6be0",
@@ -74283,7 +74319,7 @@
     },
     {
       "address": "0x4f80e0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4f8210",
@@ -74291,7 +74327,7 @@
     },
     {
       "address": "0x4f82c0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4f83c0",
@@ -74311,7 +74347,7 @@
     },
     {
       "address": "0x4f8670",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4f87f0",
@@ -74319,7 +74355,7 @@
     },
     {
       "address": "0x4f88a0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4f8a00",
@@ -74327,7 +74363,7 @@
     },
     {
       "address": "0x4f8b30",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x4f8bb0",
@@ -74343,7 +74379,7 @@
     },
     {
       "address": "0x4f8f70",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4f9490",
@@ -74383,7 +74419,7 @@
     },
     {
       "address": "0x4fbb70",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4fbca0",
@@ -74391,7 +74427,7 @@
     },
     {
       "address": "0x4fbd50",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4fbe50",
@@ -74399,7 +74435,7 @@
     },
     {
       "address": "0x4fbfa0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x4fc010",
@@ -74423,7 +74459,7 @@
     },
     {
       "address": "0x4fc440",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4fc570",
@@ -74431,7 +74467,7 @@
     },
     {
       "address": "0x4fc620",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4fc720",
@@ -74439,7 +74475,7 @@
     },
     {
       "address": "0x4fc810",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x4fc870",
@@ -74515,7 +74551,7 @@
     },
     {
       "address": "0x4fd460",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4fd4d0",
@@ -74555,7 +74591,7 @@
     },
     {
       "address": "0x4fe000",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4fe1b0",
@@ -74563,7 +74599,7 @@
     },
     {
       "address": "0x4fe260",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4fe3e0",
@@ -74591,7 +74627,7 @@
     },
     {
       "address": "0x4ff3d0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4ff510",
@@ -74599,7 +74635,7 @@
     },
     {
       "address": "0x4ff5c0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x4ff6d0",
@@ -74615,7 +74651,7 @@
     },
     {
       "address": "0x4ffde0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x4ffe40",
@@ -74623,7 +74659,7 @@
     },
     {
       "address": "0x4fffc0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x5000f0",
@@ -74631,7 +74667,7 @@
     },
     {
       "address": "0x5001a0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x5002a0",
@@ -74643,11 +74679,11 @@
     },
     {
       "address": "0x5006d0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x500730",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x500860",
@@ -74655,7 +74691,7 @@
     },
     {
       "address": "0x500910",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x500a10",
@@ -74667,11 +74703,11 @@
     },
     {
       "address": "0x500d20",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x500d80",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x500eb0",
@@ -74679,7 +74715,7 @@
     },
     {
       "address": "0x500f60",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x501060",
@@ -74691,11 +74727,11 @@
     },
     {
       "address": "0x501390",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x5013f0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x501520",
@@ -74703,7 +74739,7 @@
     },
     {
       "address": "0x5015d0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x5016d0",
@@ -74715,7 +74751,7 @@
     },
     {
       "address": "0x501910",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x501970",
@@ -74727,7 +74763,7 @@
     },
     {
       "address": "0x5019e0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x501b30",
@@ -74735,7 +74771,7 @@
     },
     {
       "address": "0x501be0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x501d10",
@@ -74763,7 +74799,7 @@
     },
     {
       "address": "0x502020",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x502190",
@@ -74771,7 +74807,7 @@
     },
     {
       "address": "0x502240",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x502380",
@@ -74831,7 +74867,7 @@
     },
     {
       "address": "0x504750",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x5048c0",
@@ -74839,7 +74875,7 @@
     },
     {
       "address": "0x504970",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x504ab0",
@@ -74863,7 +74899,7 @@
     },
     {
       "address": "0x505b50",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x505c80",
@@ -74871,7 +74907,7 @@
     },
     {
       "address": "0x505d30",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x505e30",
@@ -74883,7 +74919,7 @@
     },
     {
       "address": "0x5065e0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x506640",
@@ -74895,7 +74931,7 @@
     },
     {
       "address": "0x506700",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x506830",
@@ -74903,7 +74939,7 @@
     },
     {
       "address": "0x5068e0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x5069e0",
@@ -75075,7 +75111,7 @@
     },
     {
       "address": "0x50ab50",
-      "tier": "proven"
+      "tier": "approximate"
     },
     {
       "address": "0x50ac30",
@@ -75931,6 +75967,34 @@
     },
     {
       "address": "0x524960",
+      "tier": "proven"
+    },
+    {
+      "address": "0x524af0",
+      "tier": "proven"
+    },
+    {
+      "address": "0x524b50",
+      "tier": "proven"
+    },
+    {
+      "address": "0x524c00",
+      "tier": "proven"
+    },
+    {
+      "address": "0x524c30",
+      "tier": "proven"
+    },
+    {
+      "address": "0x524c70",
+      "tier": "proven"
+    },
+    {
+      "address": "0x524c80",
+      "tier": "stubs"
+    },
+    {
+      "address": "0x525130",
       "tier": "proven"
     },
     {
@@ -76963,7 +77027,7 @@
     },
     {
       "address": "0x53c3b0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x53c4b0",
@@ -76979,7 +77043,7 @@
     },
     {
       "address": "0x53c8d0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x53c9b0",
@@ -77239,7 +77303,7 @@
     },
     {
       "address": "0x540230",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x540450",
@@ -78075,7 +78139,7 @@
     },
     {
       "address": "0x54f100",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x54f240",
@@ -78135,7 +78199,7 @@
     },
     {
       "address": "0x54f600",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x54f640",
@@ -78303,7 +78367,7 @@
     },
     {
       "address": "0x5509a0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x5509e0",
@@ -78311,7 +78375,7 @@
     },
     {
       "address": "0x550a10",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x550a50",
@@ -78559,7 +78623,7 @@
     },
     {
       "address": "0x553940",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x5539d0",
@@ -79395,7 +79459,7 @@
     },
     {
       "address": "0x562310",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x5623c0",
@@ -79539,7 +79603,7 @@
     },
     {
       "address": "0x562fb0",
-      "tier": "recorded_harness"
+      "tier": "approximate"
     },
     {
       "address": "0x5630a0",
@@ -79627,7 +79691,7 @@
     },
     {
       "address": "0x564a30",
-      "tier": "recorded_harness"
+      "tier": "approximate"
     },
     {
       "address": "0x564b30",
@@ -81159,7 +81223,7 @@
     },
     {
       "address": "0x58e620",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x58e790",
@@ -81187,11 +81251,11 @@
     },
     {
       "address": "0x58eb20",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x58ece0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x58ee00",
@@ -81695,7 +81759,7 @@
     },
     {
       "address": "0x5978b0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x5978e0",
@@ -81947,7 +82011,7 @@
     },
     {
       "address": "0x59edf0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x59f060",
@@ -83323,7 +83387,7 @@
     },
     {
       "address": "0x617300",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x617440",
@@ -83879,7 +83943,7 @@
     },
     {
       "address": "0x62e420",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x62e430",
@@ -91123,7 +91187,7 @@
     },
     {
       "address": "0x6bfd10",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x6bfe90",
@@ -93143,7 +93207,7 @@
     },
     {
       "address": "0x6f3200",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x6f3320",
@@ -94399,7 +94463,7 @@
     },
     {
       "address": "0x70f4f0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x70f540",
@@ -94799,7 +94863,7 @@
     },
     {
       "address": "0x717080",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x7171c0",
@@ -97279,7 +97343,7 @@
     },
     {
       "address": "0x7470a0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x7471e0",
@@ -98003,7 +98067,7 @@
     },
     {
       "address": "0x756000",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x7560f0",
@@ -98279,11 +98343,11 @@
     },
     {
       "address": "0x75c0a0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x75c1a0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x75c2b0",
@@ -100303,7 +100367,7 @@
     },
     {
       "address": "0x786ec0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x786f40",
@@ -100831,7 +100895,7 @@
     },
     {
       "address": "0x79a0d0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x79a410",
@@ -100839,7 +100903,7 @@
     },
     {
       "address": "0x79a4e0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x79a510",
@@ -101839,7 +101903,7 @@
     },
     {
       "address": "0x7a8c40",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x7a8d10",
@@ -101935,7 +101999,7 @@
     },
     {
       "address": "0x7a9b10",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x7a9bd0",
@@ -103783,11 +103847,11 @@
     },
     {
       "address": "0x7c6d30",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x7c6e50",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x7c6ed0",
@@ -103847,7 +103911,7 @@
     },
     {
       "address": "0x7c7a20",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x7c7ad0",
@@ -103855,7 +103919,7 @@
     },
     {
       "address": "0x7c7b80",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x7c7c00",
@@ -105463,7 +105527,7 @@
     },
     {
       "address": "0x7ee330",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x7ee390",
@@ -105631,7 +105695,7 @@
     },
     {
       "address": "0x7eef10",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x7ef040",
@@ -106475,11 +106539,11 @@
     },
     {
       "address": "0x7f8530",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x7f85a0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x7f8620",
@@ -107083,7 +107147,7 @@
     },
     {
       "address": "0x8040c0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x8041b0",
@@ -107443,7 +107507,7 @@
     },
     {
       "address": "0x80b790",
-      "tier": "approximate"
+      "tier": "stubs"
     },
     {
       "address": "0x80b7e0",
@@ -107451,11 +107515,11 @@
     },
     {
       "address": "0x80b820",
-      "tier": "approximate"
+      "tier": "stubs"
     },
     {
       "address": "0x80b870",
-      "tier": "approximate"
+      "tier": "stubs"
     },
     {
       "address": "0x80b8c0",
@@ -107471,7 +107535,7 @@
     },
     {
       "address": "0x80bcd0",
-      "tier": "approximate"
+      "tier": "stubs"
     },
     {
       "address": "0x80bd20",
@@ -107555,7 +107619,7 @@
     },
     {
       "address": "0x80c950",
-      "tier": "approximate"
+      "tier": "stubs"
     },
     {
       "address": "0x80c9a0",
@@ -107575,7 +107639,7 @@
     },
     {
       "address": "0x80cf80",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x80d040",
@@ -107863,7 +107927,7 @@
     },
     {
       "address": "0x811490",
-      "tier": "approximate"
+      "tier": "stubs"
     },
     {
       "address": "0x8114f0",
@@ -108123,7 +108187,7 @@
     },
     {
       "address": "0x814260",
-      "tier": "approximate"
+      "tier": "stubs"
     },
     {
       "address": "0x8142c0",
@@ -108143,11 +108207,11 @@
     },
     {
       "address": "0x814590",
-      "tier": "approximate"
+      "tier": "stubs"
     },
     {
       "address": "0x8145e0",
-      "tier": "approximate"
+      "tier": "stubs"
     },
     {
       "address": "0x814630",
@@ -108207,7 +108271,7 @@
     },
     {
       "address": "0x814e50",
-      "tier": "approximate"
+      "tier": "stubs"
     },
     {
       "address": "0x814eb0",
@@ -108255,7 +108319,7 @@
     },
     {
       "address": "0x815690",
-      "tier": "approximate"
+      "tier": "stubs"
     },
     {
       "address": "0x8156f0",
@@ -108327,11 +108391,11 @@
     },
     {
       "address": "0x817390",
-      "tier": "approximate"
+      "tier": "stubs"
     },
     {
       "address": "0x8173e0",
-      "tier": "approximate"
+      "tier": "stubs"
     },
     {
       "address": "0x817440",
@@ -108423,7 +108487,7 @@
     },
     {
       "address": "0x8185c0",
-      "tier": "approximate"
+      "tier": "stubs"
     },
     {
       "address": "0x818610",
@@ -108591,11 +108655,11 @@
     },
     {
       "address": "0x81d540",
-      "tier": "approximate"
+      "tier": "stubs"
     },
     {
       "address": "0x81d5a0",
-      "tier": "approximate"
+      "tier": "stubs"
     },
     {
       "address": "0x81d600",
@@ -109107,7 +109171,7 @@
     },
     {
       "address": "0x82ad80",
-      "tier": "approximate"
+      "tier": "stubs"
     },
     {
       "address": "0x82add0",
@@ -109115,11 +109179,11 @@
     },
     {
       "address": "0x82ae00",
-      "tier": "approximate"
+      "tier": "stubs"
     },
     {
       "address": "0x82ae50",
-      "tier": "approximate"
+      "tier": "stubs"
     },
     {
       "address": "0x82aea0",
@@ -109131,7 +109195,7 @@
     },
     {
       "address": "0x82af00",
-      "tier": "approximate"
+      "tier": "stubs"
     },
     {
       "address": "0x82af50",
@@ -109139,23 +109203,23 @@
     },
     {
       "address": "0x82af70",
-      "tier": "approximate"
+      "tier": "stubs"
     },
     {
       "address": "0x82afc0",
-      "tier": "approximate"
+      "tier": "stubs"
     },
     {
       "address": "0x82b010",
-      "tier": "approximate"
+      "tier": "stubs"
     },
     {
       "address": "0x82b060",
-      "tier": "approximate"
+      "tier": "stubs"
     },
     {
       "address": "0x82b0b0",
-      "tier": "approximate"
+      "tier": "stubs"
     },
     {
       "address": "0x82b110",
@@ -109279,7 +109343,7 @@
     },
     {
       "address": "0x82bd40",
-      "tier": "approximate"
+      "tier": "stubs"
     },
     {
       "address": "0x82bd90",
@@ -110499,7 +110563,7 @@
     },
     {
       "address": "0x846e50",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x846ed0",
@@ -110655,7 +110719,7 @@
     },
     {
       "address": "0x84c380",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x84c480",
@@ -111035,7 +111099,7 @@
     },
     {
       "address": "0x8529e0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x852a60",
@@ -113019,7 +113083,7 @@
     },
     {
       "address": "0x87df50",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x87dfb0",
@@ -114251,7 +114315,7 @@
     },
     {
       "address": "0x8a4e70",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x8a5380",
@@ -114543,7 +114607,7 @@
     },
     {
       "address": "0x8ac400",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x8ac5b0",
@@ -115675,7 +115739,7 @@
     },
     {
       "address": "0x8cc860",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x8cc920",
@@ -115823,7 +115887,7 @@
     },
     {
       "address": "0x8cfa90",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x8cfb60",
@@ -118343,11 +118407,15 @@
     },
     {
       "address": "0x923e60",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x923f60",
       "tier": "proven"
+    },
+    {
+      "address": "0x924010",
+      "tier": "approximate"
     },
     {
       "address": "0x9240f0",
@@ -118447,11 +118515,11 @@
     },
     {
       "address": "0x925a80",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x925b70",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x925c70",
@@ -118459,7 +118527,7 @@
     },
     {
       "address": "0x925da0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x925e90",
@@ -118467,7 +118535,7 @@
     },
     {
       "address": "0x925fc0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x9260c0",
@@ -118531,7 +118599,7 @@
     },
     {
       "address": "0x92b0c0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x92b1a0",
@@ -118635,7 +118703,7 @@
     },
     {
       "address": "0x930e50",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x931000",
@@ -118759,7 +118827,7 @@
     },
     {
       "address": "0x936f00",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x937040",
@@ -118831,7 +118899,7 @@
     },
     {
       "address": "0x937870",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x937960",
@@ -118839,7 +118907,7 @@
     },
     {
       "address": "0x937a90",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x937b80",
@@ -118871,7 +118939,7 @@
     },
     {
       "address": "0x939fd0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x93a0a0",
@@ -119159,7 +119227,7 @@
     },
     {
       "address": "0x947510",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x947ff0",
@@ -119343,7 +119411,7 @@
     },
     {
       "address": "0x94cf20",
-      "tier": "approximate"
+      "tier": "stubs"
     },
     {
       "address": "0x94d1e0",
@@ -120075,7 +120143,7 @@
     },
     {
       "address": "0x956a00",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x956a50",
@@ -120243,7 +120311,7 @@
     },
     {
       "address": "0x9592f0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x9593d0",
@@ -120255,7 +120323,7 @@
     },
     {
       "address": "0x959550",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x959600",
@@ -120635,11 +120703,11 @@
     },
     {
       "address": "0x960550",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x960680",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x960710",
@@ -120907,7 +120975,7 @@
     },
     {
       "address": "0x9658e0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x965910",
@@ -121095,11 +121163,11 @@
     },
     {
       "address": "0x9690f0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x969220",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x9692c0",
@@ -121127,7 +121195,7 @@
     },
     {
       "address": "0x9698e0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x969940",
@@ -121139,7 +121207,7 @@
     },
     {
       "address": "0x969b20",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x969c50",
@@ -121447,11 +121515,11 @@
     },
     {
       "address": "0x970d10",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x970e40",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x970ed0",
@@ -121667,7 +121735,7 @@
     },
     {
       "address": "0x975740",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x975840",
@@ -121675,7 +121743,7 @@
     },
     {
       "address": "0x9758f0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x9759d0",
@@ -122051,11 +122119,11 @@
     },
     {
       "address": "0x97c050",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x97c170",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x97c1f0",
@@ -122247,7 +122315,7 @@
     },
     {
       "address": "0x980340",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x9803b0",
@@ -122287,7 +122355,7 @@
     },
     {
       "address": "0x980a40",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x980a80",
@@ -122663,7 +122731,7 @@
     },
     {
       "address": "0x986d80",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x986fc0",
@@ -122955,7 +123023,7 @@
     },
     {
       "address": "0x98f4a0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x98f570",
@@ -122967,7 +123035,7 @@
     },
     {
       "address": "0x98f660",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x98f710",
@@ -123635,7 +123703,7 @@
     },
     {
       "address": "0x9a2c00",
-      "tier": "approximate"
+      "tier": "stubs"
     },
     {
       "address": "0x9a2c40",
@@ -123723,11 +123791,11 @@
     },
     {
       "address": "0x9a4cf0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x9a4f40",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x9a5340",
@@ -123823,11 +123891,15 @@
     },
     {
       "address": "0x9ab7e0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x9ab930",
       "tier": "proven"
+    },
+    {
+      "address": "0x9ab9e0",
+      "tier": "approximate"
     },
     {
       "address": "0x9abb00",
@@ -124111,7 +124183,7 @@
     },
     {
       "address": "0x9b2c30",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x9b2d20",
@@ -124375,7 +124447,7 @@
     },
     {
       "address": "0x9bb440",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x9bb660",
@@ -124427,11 +124499,11 @@
     },
     {
       "address": "0x9bce10",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x9bcfb0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x9bd1e0",
@@ -124767,7 +124839,7 @@
     },
     {
       "address": "0x9c4bc0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x9c4ce0",
@@ -124775,7 +124847,7 @@
     },
     {
       "address": "0x9c5060",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x9c5170",
@@ -124783,7 +124855,7 @@
     },
     {
       "address": "0x9c58c0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x9c59d0",
@@ -124811,7 +124883,7 @@
     },
     {
       "address": "0x9c7040",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x9c7150",
@@ -124827,7 +124899,7 @@
     },
     {
       "address": "0x9c83c0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x9c8570",
@@ -124843,7 +124915,7 @@
     },
     {
       "address": "0x9c8c20",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x9c8d30",
@@ -125123,7 +125195,7 @@
     },
     {
       "address": "0x9cf710",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x9cfe10",
@@ -125251,7 +125323,7 @@
     },
     {
       "address": "0x9d4e40",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x9d4fe0",
@@ -125663,7 +125735,7 @@
     },
     {
       "address": "0x9e10b0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x9e11a0",
@@ -125743,7 +125815,7 @@
     },
     {
       "address": "0x9e2d00",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x9e2df0",
@@ -125831,7 +125903,7 @@
     },
     {
       "address": "0x9e5df0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x9e5f90",
@@ -125963,7 +126035,7 @@
     },
     {
       "address": "0x9e9840",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x9e9930",
@@ -125971,7 +126043,7 @@
     },
     {
       "address": "0x9e9aa0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x9e9ba0",
@@ -125979,7 +126051,7 @@
     },
     {
       "address": "0x9e9d30",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x9e9e40",
@@ -125987,7 +126059,7 @@
     },
     {
       "address": "0x9e9f70",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x9ea970",
@@ -126179,7 +126251,7 @@
     },
     {
       "address": "0x9f7cc0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x9f7df0",
@@ -126387,7 +126459,7 @@
     },
     {
       "address": "0xa03010",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xa03080",
@@ -126667,7 +126739,7 @@
     },
     {
       "address": "0xa086c0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xa08a30",
@@ -126855,7 +126927,7 @@
     },
     {
       "address": "0xa0e3d0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xa0e400",
@@ -126879,7 +126951,7 @@
     },
     {
       "address": "0xa0e790",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xa0e930",
@@ -127955,7 +128027,7 @@
     },
     {
       "address": "0xa24b80",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xa24c50",
@@ -127999,11 +128071,11 @@
     },
     {
       "address": "0xa24fb0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xa24fe0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xa25020",
@@ -128031,7 +128103,7 @@
     },
     {
       "address": "0xa25120",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xa25160",
@@ -128231,7 +128303,7 @@
     },
     {
       "address": "0xa2ab70",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xa2ac80",
@@ -129019,7 +129091,7 @@
     },
     {
       "address": "0xa3ef70",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xa3f700",
@@ -129123,7 +129195,7 @@
     },
     {
       "address": "0xa42410",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xa42670",
@@ -129231,7 +129303,7 @@
     },
     {
       "address": "0xa45010",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xa45100",
@@ -129491,7 +129563,7 @@
     },
     {
       "address": "0xa49cc0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xa49f60",
@@ -129595,7 +129667,7 @@
     },
     {
       "address": "0xa4bc80",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xa4bd80",
@@ -129607,7 +129679,7 @@
     },
     {
       "address": "0xa4c070",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xa4d260",
@@ -129651,7 +129723,7 @@
     },
     {
       "address": "0xa502a0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xa50580",
@@ -129667,7 +129739,7 @@
     },
     {
       "address": "0xa50e50",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xa510f0",
@@ -129763,7 +129835,7 @@
     },
     {
       "address": "0xa580c0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xa58130",
@@ -129923,7 +129995,7 @@
     },
     {
       "address": "0xa60980",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xa60b90",
@@ -129975,7 +130047,7 @@
     },
     {
       "address": "0xa62c80",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xa62eb0",
@@ -130211,11 +130283,11 @@
     },
     {
       "address": "0xa6c800",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xa6c9b0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xa6cb60",
@@ -130303,7 +130375,7 @@
     },
     {
       "address": "0xa6e250",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xa6e390",
@@ -130511,11 +130583,11 @@
     },
     {
       "address": "0xa77b10",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xa77b60",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xa77bb0",
@@ -130527,7 +130599,7 @@
     },
     {
       "address": "0xa77c50",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xa77c90",
@@ -130747,11 +130819,11 @@
     },
     {
       "address": "0xa80c20",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xa80c60",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xa80ca0",
@@ -130919,6 +130991,10 @@
     },
     {
       "address": "0xa88470",
+      "tier": "proven"
+    },
+    {
+      "address": "0xa88520",
       "tier": "proven"
     },
     {
@@ -131771,7 +131847,7 @@
     },
     {
       "address": "0xaa3250",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xaa3330",
@@ -131779,7 +131855,7 @@
     },
     {
       "address": "0xaa34e0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xaa35c0",
@@ -131791,7 +131867,7 @@
     },
     {
       "address": "0xaa37f0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xaa38d0",
@@ -131799,7 +131875,7 @@
     },
     {
       "address": "0xaa3a10",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xaa3b00",
@@ -131807,7 +131883,7 @@
     },
     {
       "address": "0xaa3cd0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xaa3db0",
@@ -131815,7 +131891,7 @@
     },
     {
       "address": "0xaa3ef0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xaa3fd0",
@@ -133047,7 +133123,7 @@
     },
     {
       "address": "0xac88d0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xac8990",
@@ -133927,11 +134003,11 @@
     },
     {
       "address": "0xae6d20",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xae6e10",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xae7310",
@@ -134003,7 +134079,7 @@
     },
     {
       "address": "0xae9550",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xae9650",
@@ -134671,7 +134747,7 @@
     },
     {
       "address": "0xb01e60",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xb02280",
@@ -134907,7 +134983,7 @@
     },
     {
       "address": "0xb0ab60",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xb0ac50",
@@ -134915,7 +134991,7 @@
     },
     {
       "address": "0xb0add0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xb0b590",
@@ -134947,7 +135023,7 @@
     },
     {
       "address": "0xb0c5f0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xb0c650",
@@ -135003,7 +135079,7 @@
     },
     {
       "address": "0xb0d8e0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xb0d950",
@@ -135591,7 +135667,7 @@
     },
     {
       "address": "0xb1f240",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xb1fcf0",
@@ -135603,7 +135679,7 @@
     },
     {
       "address": "0xb20150",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xb20290",
@@ -135655,7 +135731,7 @@
     },
     {
       "address": "0xb24880",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xb248e0",
@@ -135955,11 +136031,11 @@
     },
     {
       "address": "0xb2ae80",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xb2af10",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xb2af80",
@@ -136451,7 +136527,7 @@
     },
     {
       "address": "0xb3d350",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xb3d4b0",
@@ -136464,6 +136540,10 @@
     {
       "address": "0xb3d5b0",
       "tier": "stubs"
+    },
+    {
+      "address": "0xb3d660",
+      "tier": "approximate"
     },
     {
       "address": "0xb3d7a0",
@@ -136543,7 +136623,7 @@
     },
     {
       "address": "0xb3f140",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xb3f1a0",
@@ -136935,7 +137015,7 @@
     },
     {
       "address": "0xb4a4c0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xb4a5f0",
@@ -137327,7 +137407,7 @@
     },
     {
       "address": "0xb54540",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xb546f0",
@@ -137751,7 +137831,7 @@
     },
     {
       "address": "0xb5f9c0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xb5fae0",
@@ -138455,7 +138535,7 @@
     },
     {
       "address": "0xb79920",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xb79a00",
@@ -138467,7 +138547,7 @@
     },
     {
       "address": "0xb79ca0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xb79d90",
@@ -138475,7 +138555,7 @@
     },
     {
       "address": "0xb79ed0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xb79fc0",
@@ -138499,7 +138579,7 @@
     },
     {
       "address": "0xb7bbb0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xb7bd70",
@@ -138587,7 +138667,7 @@
     },
     {
       "address": "0xb82750",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xb82a60",
@@ -138875,7 +138955,7 @@
     },
     {
       "address": "0xb88d20",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xb88d50",
@@ -139207,7 +139287,7 @@
     },
     {
       "address": "0xb94ca0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xb94e90",
@@ -139219,7 +139299,7 @@
     },
     {
       "address": "0xb96030",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xb961e0",
@@ -139311,7 +139391,7 @@
     },
     {
       "address": "0xb99180",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xb991d0",
@@ -139319,7 +139399,7 @@
     },
     {
       "address": "0xb99200",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xb99250",
@@ -139807,11 +139887,11 @@
     },
     {
       "address": "0xbad920",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xbad980",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xbad9d0",
@@ -139875,11 +139955,11 @@
     },
     {
       "address": "0xbaf960",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xbafa20",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xbafaf0",
@@ -139991,7 +140071,7 @@
     },
     {
       "address": "0xbb21e0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xbb27d0",
@@ -141043,7 +141123,7 @@
     },
     {
       "address": "0xbdf930",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xbdfc20",
@@ -141191,7 +141271,7 @@
     },
     {
       "address": "0xbe3b20",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xbe3c20",
@@ -141475,7 +141555,7 @@
     },
     {
       "address": "0xbec7b0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xbecab0",
@@ -141591,7 +141671,7 @@
     },
     {
       "address": "0xbeede0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xbef220",
@@ -141687,7 +141767,7 @@
     },
     {
       "address": "0xbf1d40",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xbf1e30",
@@ -141831,7 +141911,7 @@
     },
     {
       "address": "0xbf89e0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xbf8d80",
@@ -141967,7 +142047,7 @@
     },
     {
       "address": "0xbfe1d0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xbfe2c0",
@@ -141975,7 +142055,7 @@
     },
     {
       "address": "0xbfe410",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xbfe930",
@@ -142107,11 +142187,11 @@
     },
     {
       "address": "0xc03cb0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xc03e50",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xc03ff0",
@@ -142135,7 +142215,7 @@
     },
     {
       "address": "0xc04a10",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xc04b30",
@@ -142203,7 +142283,11 @@
     },
     {
       "address": "0xc12740",
-      "tier": "stubs"
+      "tier": "approximate"
+    },
+    {
+      "address": "0xc12890",
+      "tier": "approximate"
     },
     {
       "address": "0xc12940",
@@ -142283,7 +142367,7 @@
     },
     {
       "address": "0xc13ce0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xc13e10",
@@ -142291,7 +142375,7 @@
     },
     {
       "address": "0xc13ec0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xc13fc0",
@@ -142323,7 +142407,7 @@
     },
     {
       "address": "0xc14430",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xc145f0",
@@ -142331,7 +142415,7 @@
     },
     {
       "address": "0xc146a0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xc14830",
@@ -142539,7 +142623,7 @@
     },
     {
       "address": "0xc18410",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xc18510",
@@ -142659,7 +142743,7 @@
     },
     {
       "address": "0xc1d180",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xc1d2a0",
@@ -142755,10 +142839,14 @@
     },
     {
       "address": "0xc1e820",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xc1eb30",
+      "tier": "proven"
+    },
+    {
+      "address": "0xc1ebe0",
       "tier": "proven"
     },
     {
@@ -142831,7 +142919,7 @@
     },
     {
       "address": "0xc1fce0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xc1fee0",
@@ -143187,7 +143275,7 @@
     },
     {
       "address": "0xc275c0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xc276b0",
@@ -143195,7 +143283,7 @@
     },
     {
       "address": "0xc27800",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xc28120",
@@ -143339,7 +143427,7 @@
     },
     {
       "address": "0xc2e550",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xc2e760",
@@ -143736,6 +143824,130 @@
     {
       "address": "0xc35b30",
       "tier": "proven"
+    },
+    {
+      "address": "0xc35cc0",
+      "tier": "proven"
+    },
+    {
+      "address": "0xc35d00",
+      "tier": "proven"
+    },
+    {
+      "address": "0xc35db0",
+      "tier": "proven"
+    },
+    {
+      "address": "0xc35e90",
+      "tier": "approximate"
+    },
+    {
+      "address": "0xc35fe0",
+      "tier": "proven"
+    },
+    {
+      "address": "0xc360c0",
+      "tier": "proven"
+    },
+    {
+      "address": "0xc36940",
+      "tier": "stubs"
+    },
+    {
+      "address": "0xc36b90",
+      "tier": "proven"
+    },
+    {
+      "address": "0xc36c50",
+      "tier": "stubs"
+    },
+    {
+      "address": "0xc37f80",
+      "tier": "proven"
+    },
+    {
+      "address": "0xc37f90",
+      "tier": "proven"
+    },
+    {
+      "address": "0xc38040",
+      "tier": "proven"
+    },
+    {
+      "address": "0xc38080",
+      "tier": "stubs"
+    },
+    {
+      "address": "0xc38220",
+      "tier": "stubs"
+    },
+    {
+      "address": "0xc38370",
+      "tier": "stubs"
+    },
+    {
+      "address": "0xc38530",
+      "tier": "proven"
+    },
+    {
+      "address": "0xc38600",
+      "tier": "stubs"
+    },
+    {
+      "address": "0xc38740",
+      "tier": "proven"
+    },
+    {
+      "address": "0xc38770",
+      "tier": "empty"
+    },
+    {
+      "address": "0xc38780",
+      "tier": "empty"
+    },
+    {
+      "address": "0xc38790",
+      "tier": "proven"
+    },
+    {
+      "address": "0xc387b0",
+      "tier": "proven"
+    },
+    {
+      "address": "0xc387d0",
+      "tier": "proven"
+    },
+    {
+      "address": "0xc387f0",
+      "tier": "proven"
+    },
+    {
+      "address": "0xc38810",
+      "tier": "proven"
+    },
+    {
+      "address": "0xc38830",
+      "tier": "proven"
+    },
+    {
+      "address": "0xc38850",
+      "tier": "stubs"
+    },
+    {
+      "address": "0xc389a0",
+      "tier": "stubs"
+    },
+    {
+      "address": "0xc38ca0",
+      "tier": "stubs"
+    },
+    {
+      "address": "0xc39440",
+      "tier": "stubs"
+    },
+    {
+      "address": "0xc39560",
+      "tier": "stubs"
     },
     {
       "address": "0xc39940",
@@ -144191,7 +144403,7 @@
     },
     {
       "address": "0xc4d630",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xc4d720",
@@ -144363,7 +144575,7 @@
     },
     {
       "address": "0xc54cd0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xc54e90",
@@ -144503,11 +144715,15 @@
     },
     {
       "address": "0xc57a50",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xc57b60",
       "tier": "proven"
+    },
+    {
+      "address": "0xc57c10",
+      "tier": "approximate"
     },
     {
       "address": "0xc57d00",
@@ -144819,7 +145035,7 @@
     },
     {
       "address": "0xc5dfa0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xc5e000",
@@ -144831,15 +145047,15 @@
     },
     {
       "address": "0xc5e130",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xc5e180",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xc5e1c0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xc5e200",
@@ -145107,7 +145323,7 @@
     },
     {
       "address": "0xc63970",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xc63b90",
@@ -145307,7 +145523,7 @@
     },
     {
       "address": "0xc67190",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xc672d0",
@@ -145463,7 +145679,7 @@
     },
     {
       "address": "0xc6a520",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xc6a610",
@@ -147679,7 +147895,7 @@
     },
     {
       "address": "0xca78a0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xca7b10",
@@ -148232,6 +148448,30 @@
     {
       "address": "0xcb3a80",
       "tier": "stubs"
+    },
+    {
+      "address": "0xcb3b20",
+      "tier": "proven"
+    },
+    {
+      "address": "0xcb3c10",
+      "tier": "proven"
+    },
+    {
+      "address": "0xcb3c50",
+      "tier": "proven"
+    },
+    {
+      "address": "0xcb4110",
+      "tier": "proven"
+    },
+    {
+      "address": "0xcb4120",
+      "tier": "proven"
+    },
+    {
+      "address": "0xcb4140",
+      "tier": "proven"
     },
     {
       "address": "0xcb4230",
@@ -148951,7 +149191,7 @@
     },
     {
       "address": "0xcc1bb0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xcc1c10",
@@ -149683,7 +149923,7 @@
     },
     {
       "address": "0xcd90f0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xcd91a0",
@@ -153603,7 +153843,7 @@
     },
     {
       "address": "0xd4cef0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xd4cfb0",
@@ -154947,7 +155187,7 @@
     },
     {
       "address": "0xd6cbd0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xd6cca0",
@@ -158139,7 +158379,7 @@
     },
     {
       "address": "0xdd2c30",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0xdd2c80",
@@ -159011,7 +159251,7 @@
     },
     {
       "address": "0xde77b0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xde7840",
@@ -159091,71 +159331,71 @@
     },
     {
       "address": "0xde9480",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xde9530",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xde95c0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xde9660",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xde9710",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xde97f0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xde98b0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xde9950",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xde99e0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xde9a80",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xde9b10",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xde9bb0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xde9c50",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xde9cf0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xde9d90",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xde9e40",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xde9ef0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xde9f90",
@@ -159163,11 +159403,11 @@
     },
     {
       "address": "0xdea160",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xdea210",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xdea2a0",
@@ -159175,131 +159415,131 @@
     },
     {
       "address": "0xdea4a0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xdea540",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xdea5e0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xdea680",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xdea710",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xdea7b0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xdea850",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xdea8e0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xdea990",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xdeaa40",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xdeaaf0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xdeab90",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xdeac30",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xdeace0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xdead90",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xdeae20",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xdeaec0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xdeaf60",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xdeb000",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xdeb0a0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xdeb130",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xdeb1d0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xdeb280",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xdeb340",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xdeb420",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xdeb4c0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xdeb550",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xdeb5e0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xdeb690",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xdeb720",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xdeb7d0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xdeb870",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xdeb900",
@@ -159431,7 +159671,7 @@
     },
     {
       "address": "0xdef960",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xdefa70",
@@ -159567,7 +159807,7 @@
     },
     {
       "address": "0xdf3300",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xdf3420",
@@ -159823,7 +160063,7 @@
     },
     {
       "address": "0xdf9250",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xdf9380",
@@ -160179,7 +160419,7 @@
     },
     {
       "address": "0xe02570",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xe025f0",
@@ -160235,7 +160475,7 @@
     },
     {
       "address": "0xe03bb0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xe03cb0",
@@ -160371,7 +160611,7 @@
     },
     {
       "address": "0xe07000",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xe07080",
@@ -160611,7 +160851,7 @@
     },
     {
       "address": "0xe0abf0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xe0ac40",
@@ -160667,7 +160907,7 @@
     },
     {
       "address": "0xe0b220",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0xe0b260",
@@ -160815,7 +161055,7 @@
     },
     {
       "address": "0xe0dd00",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xe0de00",
@@ -160951,7 +161191,7 @@
     },
     {
       "address": "0xe11320",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xe113a0",
@@ -161007,7 +161247,7 @@
     },
     {
       "address": "0xe12b70",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xe12c70",
@@ -161103,7 +161343,7 @@
     },
     {
       "address": "0xe162f0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xe163f0",
@@ -161287,7 +161527,7 @@
     },
     {
       "address": "0xe20c60",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xe20ce0",
@@ -161583,7 +161823,7 @@
     },
     {
       "address": "0xe28c60",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xe28ce0",
@@ -161639,7 +161879,7 @@
     },
     {
       "address": "0xe2ccf0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xe2cdf0",
@@ -161695,7 +161935,7 @@
     },
     {
       "address": "0xe2e220",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xe2e300",
@@ -161791,7 +162031,7 @@
     },
     {
       "address": "0xe32d70",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xe32df0",
@@ -161887,7 +162127,7 @@
     },
     {
       "address": "0xe35d70",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xe35e70",
@@ -162063,7 +162303,7 @@
     },
     {
       "address": "0xe3c130",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xe3c230",
@@ -162107,7 +162347,7 @@
     },
     {
       "address": "0xe3d8e0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xe3d970",
@@ -162115,7 +162355,7 @@
     },
     {
       "address": "0xe3da20",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0xe3da80",
@@ -168535,7 +168775,7 @@
     },
     {
       "address": "0x10255c0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x1025680",
@@ -169423,7 +169663,7 @@
     },
     {
       "address": "0x104db60",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x104dc20",
@@ -170031,7 +170271,7 @@
     },
     {
       "address": "0x10677a0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x1067860",
@@ -176183,7 +176423,7 @@
     },
     {
       "address": "0x116e660",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x116e720",
@@ -177019,7 +177259,7 @@
     },
     {
       "address": "0x11877e0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x11878b0",
@@ -178163,7 +178403,7 @@
     },
     {
       "address": "0x119c4f0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x119c580",
@@ -178195,7 +178435,7 @@
     },
     {
       "address": "0x119cd00",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x119cd90",
@@ -178219,7 +178459,7 @@
     },
     {
       "address": "0x119d500",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x119d5d0",
@@ -178663,7 +178903,7 @@
     },
     {
       "address": "0x11a7340",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x11a7400",
@@ -180095,7 +180335,7 @@
     },
     {
       "address": "0x11bd780",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x11bd840",
@@ -181583,7 +181823,7 @@
     },
     {
       "address": "0x11f9850",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x11f9920",
@@ -184411,11 +184651,11 @@
     },
     {
       "address": "0x124add0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x124ae30",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x124aeb0",
@@ -184439,7 +184679,7 @@
     },
     {
       "address": "0x124b120",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x124b170",
@@ -184483,7 +184723,7 @@
     },
     {
       "address": "0x124b990",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x124b9e0",
@@ -184515,7 +184755,7 @@
     },
     {
       "address": "0x124baf0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x124bb40",
@@ -188003,7 +188243,7 @@
     },
     {
       "address": "0x12b13c0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x12b1510",
@@ -188271,7 +188511,7 @@
     },
     {
       "address": "0x12b95d0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x12b9760",
@@ -188707,7 +188947,7 @@
     },
     {
       "address": "0x12c02d0",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x12c0380",
@@ -190635,7 +190875,7 @@
     },
     {
       "address": "0x12f38d0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x12f3980",
@@ -191419,7 +191659,7 @@
     },
     {
       "address": "0x130a320",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x130a5b0",
@@ -191631,7 +191871,7 @@
     },
     {
       "address": "0x130e640",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x130e700",
@@ -192095,7 +192335,7 @@
     },
     {
       "address": "0x1315b20",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x1315cc0",
@@ -193219,7 +193459,7 @@
     },
     {
       "address": "0x1343650",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x13436b0",
@@ -194979,7 +195219,7 @@
     },
     {
       "address": "0x1945750",
-      "tier": "recorded"
+      "tier": "proven"
     },
     {
       "address": "0x1945810",
@@ -195159,11 +195399,11 @@
     },
     {
       "address": "0x1949630",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x19496f0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1949770",
@@ -196551,7 +196791,7 @@
     },
     {
       "address": "0x1962910",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x1962920",
@@ -213567,7 +213807,7 @@
     },
     {
       "address": "0x1a58840",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x1a588f0",
@@ -214267,7 +214507,7 @@
     },
     {
       "address": "0x1a5baf0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x1a5bb50",
@@ -214879,6 +215119,10 @@
     },
     {
       "address": "0x1a5f0e0",
+      "tier": "proven"
+    },
+    {
+      "address": "0x1a5f110",
       "tier": "proven"
     },
     {
@@ -225059,7 +225303,7 @@
     },
     {
       "address": "0x1aaae80",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x1aaaeb0",
@@ -227711,15 +227955,15 @@
     },
     {
       "address": "0x1abed40",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1abee40",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1abeee0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1abef80",
@@ -227839,7 +228083,7 @@
     },
     {
       "address": "0x1abf5c0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1abf650",
@@ -229371,7 +229615,7 @@
     },
     {
       "address": "0x1acf540",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x1acf550",
@@ -229387,7 +229631,7 @@
     },
     {
       "address": "0x1acf610",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x1acf660",
@@ -235446,6 +235690,42 @@
       "tier": "proven"
     },
     {
+      "address": "0x1b05d00",
+      "tier": "empty"
+    },
+    {
+      "address": "0x1b05d60",
+      "tier": "proven"
+    },
+    {
+      "address": "0x1b05d70",
+      "tier": "empty"
+    },
+    {
+      "address": "0x1b05db0",
+      "tier": "proven"
+    },
+    {
+      "address": "0x1b05dc0",
+      "tier": "empty"
+    },
+    {
+      "address": "0x1b05e00",
+      "tier": "proven"
+    },
+    {
+      "address": "0x1b05e10",
+      "tier": "empty"
+    },
+    {
+      "address": "0x1b05e50",
+      "tier": "proven"
+    },
+    {
+      "address": "0x1b05e90",
+      "tier": "proven"
+    },
+    {
       "address": "0x1b05ec0",
       "tier": "proven"
     },
@@ -235675,7 +235955,7 @@
     },
     {
       "address": "0x1b08b20",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x1b08b80",
@@ -235819,6 +236099,10 @@
     },
     {
       "address": "0x1b0a620",
+      "tier": "proven"
+    },
+    {
+      "address": "0x1b0a650",
       "tier": "proven"
     },
     {
@@ -237699,7 +237983,7 @@
     },
     {
       "address": "0x1b1fa40",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x1b1faa0",
@@ -237867,7 +238151,7 @@
     },
     {
       "address": "0x1b21670",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x1b216d0",
@@ -237875,7 +238159,7 @@
     },
     {
       "address": "0x1b216f0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x1b21750",
@@ -237923,7 +238207,7 @@
     },
     {
       "address": "0x1b21b40",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x1b21ba0",
@@ -238159,7 +238443,7 @@
     },
     {
       "address": "0x1b234c0",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x1b23520",
@@ -240647,7 +240931,7 @@
     },
     {
       "address": "0x1b5d370",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x1b5d3a0",
@@ -240863,7 +241147,7 @@
     },
     {
       "address": "0x1b5e9a0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1b5e9b0",
@@ -240871,7 +241155,7 @@
     },
     {
       "address": "0x1b5e9c0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1b5e9d0",
@@ -240879,7 +241163,7 @@
     },
     {
       "address": "0x1b5e9e0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1b5e9f0",
@@ -240907,7 +241191,7 @@
     },
     {
       "address": "0x1b5ea90",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1b5eab0",
@@ -240915,7 +241199,7 @@
     },
     {
       "address": "0x1b5eac0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1b5eaf0",
@@ -240963,7 +241247,7 @@
     },
     {
       "address": "0x1b5ed10",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1b5ed30",
@@ -240971,7 +241255,7 @@
     },
     {
       "address": "0x1b5ed40",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1b5ed60",
@@ -240987,7 +241271,7 @@
     },
     {
       "address": "0x1b5edc0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1b5edd0",
@@ -240995,7 +241279,7 @@
     },
     {
       "address": "0x1b5ede0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1b5ee00",
@@ -241003,7 +241287,7 @@
     },
     {
       "address": "0x1b5ee10",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1b5ee30",
@@ -242179,7 +242463,7 @@
     },
     {
       "address": "0x1b66110",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1b66140",
@@ -242195,7 +242479,7 @@
     },
     {
       "address": "0x1b66180",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1b661b0",
@@ -242327,7 +242611,7 @@
     },
     {
       "address": "0x1b664c0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1b664f0",
@@ -242343,7 +242627,7 @@
     },
     {
       "address": "0x1b66530",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1b66560",
@@ -242827,7 +243111,7 @@
     },
     {
       "address": "0x1b69780",
-      "tier": "stubs"
+      "tier": "approximate"
     },
     {
       "address": "0x1b697d0",
@@ -249263,7 +249547,7 @@
     },
     {
       "address": "0x1bbc5c0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1bbc5d0",
@@ -249271,35 +249555,35 @@
     },
     {
       "address": "0x1bbc6a0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1bbc6b0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1bbc6c0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1bbc6d0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1bbc6f0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1bbc710",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1bbc720",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1bbc740",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1bbc750",
@@ -249315,7 +249599,7 @@
     },
     {
       "address": "0x1bbc7d0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1bbc7f0",
@@ -249323,7 +249607,7 @@
     },
     {
       "address": "0x1bbc820",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1bbc830",
@@ -249331,7 +249615,7 @@
     },
     {
       "address": "0x1bbc850",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1bbc860",
@@ -249351,7 +249635,7 @@
     },
     {
       "address": "0x1bbc9a0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1bbc9b0",
@@ -249363,7 +249647,7 @@
     },
     {
       "address": "0x1bbca80",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1bbca90",
@@ -249395,7 +249679,7 @@
     },
     {
       "address": "0x1bbcb90",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1bbcbb0",
@@ -249411,7 +249695,7 @@
     },
     {
       "address": "0x1bbcbf0",
-      "tier": "stubs"
+      "tier": "proven"
     },
     {
       "address": "0x1bbcc10",
@@ -252074,30 +252358,30 @@
       "functions": 81692
     },
     "classes": {
-      "complete": 6794,
-      "left": 1552,
-      "partial": 3115,
-      "with_methods": 11461
+      "complete": 6981,
+      "left": 1394,
+      "partial": 3101,
+      "with_methods": 11476
     },
     "methods": {
-      "approximate": 6424,
-      "defined": 80178,
-      "empty": 2544,
-      "no_code": 21872,
+      "approximate": 6856,
+      "defined": 80470,
+      "empty": 2550,
+      "no_code": 22107,
       "no_code_by_source": {
         "derived_save": 147,
-        "inline": 21725
+        "inline": 21960
       },
-      "not_written": 485,
-      "proven": 29779,
-      "recorded": 3161,
+      "not_written": 480,
+      "proven": 30000,
+      "recorded": 3129,
       "recorded_by_source": {
-        "by_load": 152,
+        "by_load": 150,
         "generic": 332,
         "inline": 3,
-        "proven": 2674
+        "proven": 2644
       },
-      "rendered": 63780,
+      "rendered": 64642,
       "rendered_sums": [
         "proven",
         "approximate",
@@ -252105,8 +252389,8 @@
         "empty",
         "no_code"
       ],
-      "stubs": 15913,
-      "without_body": 16398
+      "stubs": 15348,
+      "without_body": 15828
     },
     "resources": {
       "derived_round_trips": null,
@@ -252119,30 +252403,30 @@
     }
   },
   "rendered": {
-    "approximate": 6424,
-    "definitions": 80178,
+    "approximate": 6856,
+    "definitions": 80470,
     "derived_save": 147,
-    "empty": 2544,
-    "inline_no_code": 21725,
-    "methods_with_code": 58306,
-    "proven": 29779,
-    "recorded": 2674,
-    "recorded_by_load": 152,
+    "empty": 2550,
+    "inline_no_code": 21960,
+    "methods_with_code": 58363,
+    "proven": 30000,
+    "recorded": 2644,
+    "recorded_by_load": 150,
     "recorded_generic": 332,
     "recorded_inline": 3,
-    "rendered": 63780,
-    "stubs": 15913,
-    "undefined": 485
+    "rendered": 64642,
+    "stubs": 15348,
+    "undefined": 480
   },
   "verification": {
     "canary": {
       "file": "base/scr/stage_list.slt",
       "root": "rStageList"
     },
-    "date": "2026-12-14",
+    "date": "2026-12-19",
     "elf_sha256": "4236f598acc8f15893181455ed195e39dfa4dbfda4eeda8b56fcbd82312c63c0",
-    "generator_commit": "a004e085d60d4de61b7c373883aa97dc940e09e4",
-    "golden": "golden/040-t1603",
+    "generator_commit": "1a726c7f6347cd7b498e9dbb4f1f8f794e010e3d",
+    "golden": "golden/040-t1612",
     "routes": [
       {
         "compiler": "Clang 23.1.7 (C:/msys64/clang64/bin/clang++.exe)",

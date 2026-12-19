@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <sce_atomic.h>
 #include <string.h>
 #include "uGUIPointer.h"
 #include "../../MT/MtAllocator.h"
@@ -172,9 +173,30 @@ void uGUIPointer::hideGuide() {
     mIsDrawGuide = false;
 }
 
-__attribute__((weak)) void uGUIPointer::clearGuideMsg() {
-    DDON_STUB("uGUIPointer::clearGuideMsg")
-    /* stub */
+void uGUIPointer::clearGuideMsg() {
+    setInstanceVisible(static_cast<cGUIInstance*>(mpInstAnimGuide), false);
+    setObjectMessage(static_cast<cGUIObject*>(mpObjMsgGuide), "", 0u, false);
+    setObjectMessage(static_cast<cGUIObject*>(mpObjMsgGuideButton), "", 0u, false);
+    mRequestGuidePrio = 11;
+    if (mUpdateGuideMsg.value != nullptr) {
+        if ("" != mUpdateGuideMsg.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mUpdateGuideMsg.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mUpdateGuideMsg.value));
+            }
+            mUpdateGuideMsg.value = nullptr;
+        }
+    }
+    if (mGuideMsg.value != nullptr) {
+        if ("" != mGuideMsg.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mGuideMsg.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mGuideMsg.value));
+            }
+            mGuideMsg.value = nullptr;
+        }
+    }
+    mUpdateGuideKeyCustom = nKeyCustom::KEY_CUSTOM_NOTHING;
+    mIsDrawGuide = false;
+    mIsForceDrawGuide = false;
 }
 
 __attribute__((weak)) void uGUIPointer::updateGuideMsg(u32 uPrio) {

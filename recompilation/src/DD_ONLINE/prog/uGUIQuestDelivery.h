@@ -378,6 +378,10 @@ inline void* uGUIQuestDelivery::cListInfo::operator new(size_t sz, void* p_addr)
     return p_addr;
 }
 
+inline uGUIQuestDelivery::cListInfo::cListInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->mpData = nullptr;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
@@ -404,6 +408,10 @@ inline void uGUIQuestDelivery::cListItem::operator delete(void* p_addr) {
 
 inline void* uGUIQuestDelivery::cDeliveryItem::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::uGUIQuestDelivery::cDeliveryItem::DTI)->memAlloc(sz, align, ::uGUIQuestDelivery::cDeliveryItem::DTI.::MtDTI::getID());
+}
+
+inline void* uGUIQuestDelivery::cListInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIQuestDelivery::cListInfo::DTI)->memAlloc(sz, align, ::uGUIQuestDelivery::cListInfo::DTI.::MtDTI::getID());
 }
 
 inline void uGUIQuestDelivery::cListInfo::operator delete(void* p_addr) {

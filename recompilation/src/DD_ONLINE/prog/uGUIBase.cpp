@@ -175,9 +175,16 @@ __attribute__((weak)) void uGUIBase::setupEquipEnableJobIcon(uGUIBase::cReferenc
     /* stub */
 }
 
-__attribute__((weak)) u32 uGUIBase::evCtrlBtnGuideMouseLClick(cControl::Message* msg) {
-    DDON_STUB("uGUIBase::evCtrlBtnGuideMouseLClick")
-    return {};
+u32 uGUIBase::evCtrlBtnGuideMouseLClick(cControl::Message* msg) {
+    // Approximate from the ELF
+    if (msg != nullptr) {
+        if (msg->mouse_hit_id > -1) {
+            if (static_cast<unsigned int>(msg->mouse_hit_id) <= 20) {
+                mBtnGuideTouchInputBit = static_cast<unsigned int>(static_cast<unsigned long>(mBtnGuideTouchInputBit) | (1ul << static_cast<unsigned long>(static_cast<unsigned char>(msg->mouse_hit_id) & 31)));
+            }
+        }
+    }
+    return 0;
 }
 
 u32 uGUIBase::evCtrlTextBoxDecide(cControl::Message* msg) {
@@ -2849,9 +2856,26 @@ __attribute__((weak)) void uGUIBase::cScrollList::setListPos(u32 pos, bool isImm
     /* stub */
 }
 
-__attribute__((weak)) bool uGUIBase::cScrollList::isVisiblePos() {
-    DDON_STUB("uGUIBase::cScrollList::isVisiblePos")
-    return {};
+bool uGUIBase::cScrollList::isVisiblePos() {
+    // Approximate from the ELF
+    int t0 = (mpVCtrl != nullptr) ? mpVCtrl->getCurrentPos() : 0;
+    if (static_cast<unsigned int>(t0) < mInfoArray.mLength) {
+        if (mInfoArray.getBuffer()[t0] != nullptr) {
+            if (static_cast<cScrollListInfoBase*>(mInfoArray.getBuffer()[t0])->mIsCheckScroll) {
+                if (mPosCtrl.getTargetPos() > static_cast<cScrollListInfoBase*>(mInfoArray.getBuffer()[t0])->mTopPos) {
+                    return false;
+                } else {
+                    return !(static_cast<cScrollListInfoBase*>(mInfoArray.getBuffer()[t0])->mBottomPos > (mPosCtrl.getTargetPos() + mBar.mDispRange));
+                }
+            } else {
+                return static_cast<cScrollListInfoBase*>(mInfoArray.getBuffer()[t0])->mIsVisible;
+            }
+        } else {
+            return true;
+        }
+    } else {
+        return true;
+    }
 }
 
 bool uGUIBase::cScrollList::update(f32 delta_time) {
@@ -3209,8 +3233,14 @@ u32 uGUIBase::cScrollList::getDispIndex(uGUIBase::cScrollListItemBase* pItem) {
     return 0;
 }
 
-__attribute__((weak)) uGUIBase::cScrollListItemBase* uGUIBase::cScrollList::getCurrentItem() {
-    DDON_STUB("uGUIBase::cScrollList::getCurrentItem")
+uGUIBase::cScrollListItemBase* uGUIBase::cScrollList::getCurrentItem() {
+    // Approximate from the ELF
+    int t0 = (mpVCtrl != nullptr) ? mpVCtrl->getCurrentPos() : 0;
+    if (static_cast<unsigned int>(t0) < mInfoArray.mLength) {
+        if (mInfoArray.getBuffer()[t0] != nullptr) {
+            return static_cast<cScrollListInfoBase*>(mInfoArray.getBuffer()[t0])->mpItem;
+        }
+    }
     return nullptr;
 }
 
@@ -3519,8 +3549,11 @@ const MtDTI& uGUIBase::cReferenceUIIconQuest::getDTI() const {
 }
 
 uGUIBase::cReferenceUIIconQuest::cReferenceUIIconQuest() {
-    DDON_STUB("uGUIBase::cReferenceUIIconQuest::cReferenceUIIconQuest")
-    /* stub */
+    // Approximate from the ELF
+    mQuestPrio = 0;
+    mSize = SIZE_NORMAL;
+    mIconType = 0;
+    memset(static_cast<void*>(&mpObjNullNormal), 0, 129ul);
 }
 
 void uGUIBase::cReferenceUIIconQuest::setup(uGUIBase* pBase, cGUIInstance* pInst) {
@@ -3722,9 +3755,9 @@ inline uGUIBase::cReferenceUIIconQuest::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI*
 
 uGUIBase::cReferenceUIIconQuest::MyDTI uGUIBase::cReferenceUIIconQuest::DTI("uGUIBase::cReferenceUIIconQuest", &::uGUIBase::cReferenceUIBase::DTI, 224ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIBase::cReferenceUIIconQuest::MyDTI::newInstance() const {
-    DDON_STUB("uGUIBase::cReferenceUIIconQuest::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIBase::cReferenceUIIconQuest::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) uGUIBase::cReferenceUIIconQuest;
 }
 
 const MtDTI& uGUIBase::cReferenceUIButton::getDTI() const {
@@ -3732,8 +3765,10 @@ const MtDTI& uGUIBase::cReferenceUIButton::getDTI() const {
 }
 
 uGUIBase::cReferenceUIButton::cReferenceUIButton() {
-    DDON_STUB("uGUIBase::cReferenceUIButton::cReferenceUIButton")
-    /* stub */
+    memset(static_cast<void*>(&mpObjL), 0, 316ul);
+    mIsEnable = true;
+    mFocus = false;
+    mIsChangeSizeForced = false;
 }
 
 __attribute__((weak)) void uGUIBase::cReferenceUIButton::setup(uGUIBase* pParentGUI, cGUIInstance* pInst, MT_CTSTR pMsgInit, f32 fSize) {
@@ -3773,9 +3808,37 @@ __attribute__((weak)) void uGUIBase::cReferenceUIButton::setBtnSize(f32 fSize, b
     /* stub */
 }
 
-__attribute__((weak)) s32 uGUIBase::cReferenceUIButton::getWidth() {
-    DDON_STUB("uGUIBase::cReferenceUIButton::getWidth")
-    return {};
+s32 uGUIBase::cReferenceUIButton::getWidth() {
+    // Approximate from the ELF
+    if (mpObjL != nullptr) {
+        if (mpObjC != nullptr) {
+            if (mpObjR != nullptr) {
+                return static_cast<int>(mpObjR->mSize.x + (mpObjL->mSize.x + mpObjC->mSize.x));
+            } else {
+                return static_cast<int>(MtFloat2::Zero.x + (mpObjL->mSize.x + mpObjC->mSize.x));
+            }
+        } else {
+            if (mpObjR != nullptr) {
+                return static_cast<int>(mpObjR->mSize.x + (mpObjL->mSize.x + MtFloat2::Zero.x));
+            } else {
+                return static_cast<int>(MtFloat2::Zero.x + (mpObjL->mSize.x + MtFloat2::Zero.x));
+            }
+        }
+    } else {
+        if (mpObjC != nullptr) {
+            if (mpObjR != nullptr) {
+                return static_cast<int>(mpObjR->mSize.x + (MtFloat2::Zero.x + mpObjC->mSize.x));
+            } else {
+                return static_cast<int>(MtFloat2::Zero.x + (MtFloat2::Zero.x + mpObjC->mSize.x));
+            }
+        } else {
+            if (mpObjR != nullptr) {
+                return static_cast<int>(mpObjR->mSize.x + (MtFloat2::Zero.x + MtFloat2::Zero.x));
+            } else {
+                return static_cast<int>(MtFloat2::Zero.x + (MtFloat2::Zero.x + MtFloat2::Zero.x));
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void uGUIBase::cReferenceUIButton::adjust2Buttons(uGUIBase::cReferenceUIButton& right, s32 interval) {
@@ -3808,9 +3871,8 @@ inline uGUIBase::cReferenceUIButton::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps
 
 uGUIBase::cReferenceUIButton::MyDTI uGUIBase::cReferenceUIButton::DTI("uGUIBase::cReferenceUIButton", &::uGUIBase::cReferenceUIBase::DTI, 400ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIBase::cReferenceUIButton::MyDTI::newInstance() const {
-    DDON_STUB("uGUIBase::cReferenceUIButton::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIBase::cReferenceUIButton::MyDTI::newInstance() const {
+    return new (16u) uGUIBase::cReferenceUIButton;
 }
 
 const MtDTI& uGUIBase::cMsgAnalyzer::getDTI() const {
@@ -4412,8 +4474,7 @@ const MtDTI& uGUIBase::cReferenceUITooltip::getDTI() const {
 }
 
 uGUIBase::cReferenceUITooltip::cReferenceUITooltip() {
-    DDON_STUB("uGUIBase::cReferenceUITooltip::cReferenceUITooltip")
-    /* stub */
+    memset(static_cast<void*>(&mpObjMsg), 0, 288ul);
 }
 
 __attribute__((weak)) void uGUIBase::cReferenceUITooltip::setup(uGUIBase* pParentGUI, cGUIInstance* pInst, MT_CTSTR pMsg) {
@@ -4451,9 +4512,8 @@ inline uGUIBase::cReferenceUITooltip::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* p
 
 uGUIBase::cReferenceUITooltip::MyDTI uGUIBase::cReferenceUITooltip::DTI("uGUIBase::cReferenceUITooltip", &::uGUIBase::cReferenceUIBase::DTI, 368ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIBase::cReferenceUITooltip::MyDTI::newInstance() const {
-    DDON_STUB("uGUIBase::cReferenceUITooltip::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIBase::cReferenceUITooltip::MyDTI::newInstance() const {
+    return new (16u) uGUIBase::cReferenceUITooltip;
 }
 
 const MtDTI& uGUIBase::cMatrix::getDTI() const {
@@ -4947,8 +5007,8 @@ void* uGUIBase::cReferenceUIChargesInfo::operator new(size_t sz, u32 align) {
 }
 
 uGUIBase::cReferenceUIChargesInfo::cReferenceUIChargesInfo() {
-    DDON_STUB("uGUIBase::cReferenceUIChargesInfo::cReferenceUIChargesInfo")
-    /* stub */
+    memset(static_cast<void*>(&mpObjNull), 0, 226ul);
+    mList.mAutoDelete = true;
 }
 
 uGUIBase::cReferenceUIChargesInfo::~cReferenceUIChargesInfo() {
@@ -5087,9 +5147,8 @@ inline uGUIBase::cReferenceUIChargesInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDT
 
 uGUIBase::cReferenceUIChargesInfo::MyDTI uGUIBase::cReferenceUIChargesInfo::DTI("uGUIBase::cReferenceUIChargesInfo", &::uGUIBase::cReferenceUIBase::DTI, 344ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIBase::cReferenceUIChargesInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUIBase::cReferenceUIChargesInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIBase::cReferenceUIChargesInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIBase::cReferenceUIChargesInfo;
 }
 
 const MtDTI& uGUIBase::cReferenceUIChargesInfo::cData::getDTI() const {
@@ -6253,9 +6312,8 @@ inline uGUIBase::cReferenceUIButton2::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* p
 
 uGUIBase::cReferenceUIButton2::MyDTI uGUIBase::cReferenceUIButton2::DTI("uGUIBase::cReferenceUIButton2", &::uGUIBase::cReferenceUIButton::DTI, 400ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIBase::cReferenceUIButton2::MyDTI::newInstance() const {
-    DDON_STUB("uGUIBase::cReferenceUIButton2::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIBase::cReferenceUIButton2::MyDTI::newInstance() const {
+    return new (16u) uGUIBase::cReferenceUIButton2;
 }
 
 const MtDTI& uGUIBase::cReferenceUIToggleBtn::getDTI() const {
@@ -6486,8 +6544,10 @@ const MtDTI& uGUIBase::cReferenceUISimpleBtn::getDTI() const {
 }
 
 uGUIBase::cReferenceUISimpleBtn::cReferenceUISimpleBtn() {
-    DDON_STUB("uGUIBase::cReferenceUISimpleBtn::cReferenceUISimpleBtn")
-    /* stub */
+    // Approximate from the ELF
+    mDisablefocusNo = 0;
+    mUseDisableFocus = false;
+    memset(static_cast<void*>(&mpMsg), 0, 266ul);
 }
 
 __attribute__((weak)) void uGUIBase::cReferenceUISimpleBtn::setup(uGUIBase* pBase, u32 instID, u32 ptrObjID, u32 msgObjID, MT_CTSTR pMsg) {
@@ -6546,9 +6606,9 @@ inline uGUIBase::cReferenceUISimpleBtn::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI*
 
 uGUIBase::cReferenceUISimpleBtn::MyDTI uGUIBase::cReferenceUISimpleBtn::DTI("uGUIBase::cReferenceUISimpleBtn", &::uGUIBase::cReferenceUIBase::DTI, 360ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIBase::cReferenceUISimpleBtn::MyDTI::newInstance() const {
-    DDON_STUB("uGUIBase::cReferenceUISimpleBtn::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIBase::cReferenceUISimpleBtn::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) uGUIBase::cReferenceUISimpleBtn;
 }
 
 const MtDTI& uGUIBase::cReferenceUIEditBtn::getDTI() const {
@@ -6945,8 +7005,8 @@ __attribute__((weak)) MtObject* uGUIBase::cReferenceUIClanEmblem::MyDTI::newInst
 }
 
 uGUIBase::cTexRefArcLoader::cTexRefArcLoader() {
-    DDON_STUB("uGUIBase::cTexRefArcLoader::cTexRefArcLoader")
-    /* stub */
+    // Approximate from the ELF
+    mpObjTexRef = nullptr;
 }
 
 uGUIBase::cTexRefArcLoader::~cTexRefArcLoader() {
@@ -7148,8 +7208,19 @@ void* uGUIBase::cReferenceUINumBox::operator new(size_t sz, u32 align) {
 }
 
 uGUIBase::cReferenceUINumBox::cReferenceUINumBox() {
-    DDON_STUB("uGUIBase::cReferenceUINumBox::cReferenceUINumBox")
-    /* stub */
+    memset(static_cast<void*>(&mpInstance), 0, 160ul);
+    mIsEnable = true;
+    mIsFocus = false;
+    mIsUseComma = false;
+    mIsChangeNum = false;
+    mpCtrl = nullptr;
+    mNumPlace = 0;
+    mCWidth = 1.0f;
+    mIsPushAllowR = false;
+    mIsSetInputEvent = false;
+    mIsPushAllowL = false;
+    mPOfsWidth = 0.0f;
+    mLRSize = 0.0f;
 }
 
 uGUIBase::cReferenceUINumBox::~cReferenceUINumBox() {
@@ -7446,9 +7517,8 @@ inline uGUIBase::cReferenceUINumBox::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps
 
 uGUIBase::cReferenceUINumBox::MyDTI uGUIBase::cReferenceUINumBox::DTI("uGUIBase::cReferenceUINumBox", &::uGUIBase::cReferenceUIBase::DTI, 280ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIBase::cReferenceUINumBox::MyDTI::newInstance() const {
-    DDON_STUB("uGUIBase::cReferenceUINumBox::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIBase::cReferenceUINumBox::MyDTI::newInstance() const {
+    return new (16u) uGUIBase::cReferenceUINumBox;
 }
 
 const MtDTI& uGUIBase::cReferenceUIPageDot::getDTI() const {

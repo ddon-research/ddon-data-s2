@@ -126,9 +126,17 @@ void nCharacterData::stEquipData::setJobItem(u32 itemNo, nCharacterData::ARROW_E
     }
 }
 
-__attribute__((weak)) u32 nCharacterData::stEquipData::getJobItem(nCharacterData::ARROW_EQUIP no) const {
-    DDON_STUB("nCharacterData::stEquipData::getJobItem")
-    return {};
+u32 nCharacterData::stEquipData::getJobItem(nCharacterData::ARROW_EQUIP no) const {
+    // Approximate from the ELF
+    if (no != ::nCharacterData::ARROW_EQUIP_1) {
+        if (no == ::nCharacterData::ARROW_EQUIP_2) {
+            return mJobEquip[1];
+        } else {
+            return 0;
+        }
+    } else {
+        return mJobEquip[0];
+    }
 }
 
 __attribute__((weak)) void nCharacterData::stEquipData::copyData(const nCharacterData::stEquipData& src) {

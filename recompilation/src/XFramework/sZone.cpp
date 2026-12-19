@@ -315,8 +315,73 @@ __attribute__((weak)) u32 sZone::callbackHitFoundBroadPhaseMain(sZone::SearchPar
 }
 
 __attribute__((weak)) cZoneLayout* sZone::createZoneLayout(rZone* pSourceResource, const MtDTI* pGroupManagerDTI) {
-    DDON_STUB("sZone::createZoneLayout")
-    return nullptr;
+    // Approximate from the ELF
+    cZoneLayout* pNewZoneLayout = new (16u) cZoneLayout(pGroupManagerDTI);
+    u32 v0_0;
+    if (pNewZoneLayout == nullptr) {
+        return nullptr;
+    } else {
+        if (pSourceResource != nullptr) {
+            pNewZoneLayout->setValueFromResource(pSourceResource);
+        }
+        v0_0 = mZoneLayoutArray.mLength;
+        if (v0_0 != 0) {
+            MtObject* * v0_1 = mZoneLayoutArray.mpArray;
+            unsigned int i0_2 = 0;
+            for (;;) {
+                if (v0_1[i0_2] == nullptr) {
+                    break;
+                } else {
+                    if ((i0_2 + 1u) < v0_0) {
+                        i0_2 = i0_2 + 1u;
+                    } else {
+                        pNewZoneLayout->mIndex = v0_0;
+                        u32 t0 = mZoneLayoutArray.mBufsiz;
+                        if (v0_0 < t0) {
+                            mZoneLayoutArray.mLength = v0_0 + 1u;
+                            mZoneLayoutArray.mpArray[v0_0] = static_cast<MtObject*>(pNewZoneLayout);
+                        } else {
+                            void* t1 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t0 + 32u) * 8, 16u);
+                            memset(t1, 0, static_cast<size_t>(t0 + 32u) * 8);
+                            memcpy(t1, static_cast<const void*>(mZoneLayoutArray.mpArray), static_cast<size_t>(mZoneLayoutArray.mLength) * 8);
+                            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mZoneLayoutArray.mpArray));
+                            mZoneLayoutArray.mpArray = static_cast<MtObject* *>(t1);
+                            mZoneLayoutArray.mBufsiz = t0 + 32u;
+                            u32 t2 = mZoneLayoutArray.mLength;
+                            mZoneLayoutArray.mLength = t2 + 1u;
+                            mZoneLayoutArray.mpArray[t2] = static_cast<MtObject*>(pNewZoneLayout);
+                        }
+                        mZoneLayoutNum = mZoneLayoutNum + 1u;
+                        return pNewZoneLayout;
+                    }
+                }
+            }
+            if (static_cast<int>(i0_2) > -1) {
+                pNewZoneLayout->mIndex = i0_2;
+                v0_1[static_cast<int>(i0_2)] = static_cast<MtObject*>(pNewZoneLayout);
+                mZoneLayoutNum = mZoneLayoutNum + 1u;
+                return pNewZoneLayout;
+            }
+        }
+    }
+    pNewZoneLayout->mIndex = v0_0;
+    u32 t0 = mZoneLayoutArray.mBufsiz;
+    if (v0_0 < t0) {
+        mZoneLayoutArray.mLength = v0_0 + 1u;
+        mZoneLayoutArray.mpArray[v0_0] = static_cast<MtObject*>(pNewZoneLayout);
+    } else {
+        void* t1 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t0 + 32u) * 8, 16u);
+        memset(t1, 0, static_cast<size_t>(t0 + 32u) * 8);
+        memcpy(t1, static_cast<const void*>(mZoneLayoutArray.mpArray), static_cast<size_t>(mZoneLayoutArray.mLength) * 8);
+        MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mZoneLayoutArray.mpArray));
+        mZoneLayoutArray.mpArray = static_cast<MtObject* *>(t1);
+        mZoneLayoutArray.mBufsiz = t0 + 32u;
+        u32 t2 = mZoneLayoutArray.mLength;
+        mZoneLayoutArray.mLength = t2 + 1u;
+        mZoneLayoutArray.mpArray[t2] = static_cast<MtObject*>(pNewZoneLayout);
+    }
+    mZoneLayoutNum = mZoneLayoutNum + 1u;
+    return pNewZoneLayout;
 }
 
 __attribute__((weak)) bool sZone::moveListenerMainForRuntime(sZone::SearchParam& param, cZoneListener& TargetListener, cZoneLayout& TargetZoneLayout, u32 CollisionType) {

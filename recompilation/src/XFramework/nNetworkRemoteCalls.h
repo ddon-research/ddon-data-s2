@@ -433,6 +433,10 @@ inline void* nNetwork::RpcNetSystem_HealthCheck::operator new(size_t sz, void* p
     return p_addr;
 }
 
+inline nNetwork::RpcNetSystem_HealthCheck::RpcNetSystem_HealthCheck() {
+    this->::cRemoteCall::mAttribute = 0;
+}
+
 inline void* nNetwork::RpcNetSystem_LinkState::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -457,12 +461,20 @@ inline void* nNetwork::RpcNetSystem_RouteKeyAck::operator new(size_t sz, void* p
     return p_addr;
 }
 
+inline nNetwork::RpcNetSystem_RouteKeyAck::RpcNetSystem_RouteKeyAck() {
+    this->::cRemoteCall::mAttribute = 0;
+}
+
 inline void* nNetwork::RpcNetSystem_Terminate::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
 inline void* nNetwork::RpcNetSystem_TryConnect::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline nNetwork::RpcNetSystem_TryConnect::RpcNetSystem_TryConnect() {
+    this->::cRemoteCall::mAttribute = 0;
 }
 
 // Included after the classes: the generic bodies below need these complete.
@@ -487,6 +499,10 @@ inline void nNetwork::RpcNetSystem_Config::operator delete(void* p_addr) {
 
 inline void nNetwork::RpcNetSystem_Entry::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nNetwork::RpcNetSystem_Entry::DTI)->memFree(p_addr);
+}
+
+inline void* nNetwork::RpcNetSystem_HealthCheck::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nNetwork::RpcNetSystem_HealthCheck::DTI)->memAlloc(sz, align, ::nNetwork::RpcNetSystem_HealthCheck::DTI.::MtDTI::mID);
 }
 
 inline void nNetwork::RpcNetSystem_HealthCheck::operator delete(void* p_addr) {
@@ -517,10 +533,18 @@ inline void nNetwork::RpcNetSystem_RouteKey::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nNetwork::RpcNetSystem_RouteKey::DTI)->memFree(p_addr);
 }
 
+inline void* nNetwork::RpcNetSystem_RouteKeyAck::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nNetwork::RpcNetSystem_RouteKeyAck::DTI)->memAlloc(sz, align, ::nNetwork::RpcNetSystem_RouteKeyAck::DTI.::MtDTI::mID);
+}
+
 inline void* nNetwork::RpcNetSystem_Terminate::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nNetwork::RpcNetSystem_Terminate::DTI)->memAlloc(sz, align, ::nNetwork::RpcNetSystem_Terminate::DTI.::MtDTI::mID);
 }
 
 inline void nNetwork::RpcNetSystem_Terminate::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nNetwork::RpcNetSystem_Terminate::DTI)->memFree(p_addr);
+}
+
+inline void* nNetwork::RpcNetSystem_TryConnect::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nNetwork::RpcNetSystem_TryConnect::DTI)->memAlloc(sz, align, ::nNetwork::RpcNetSystem_TryConnect::DTI.::MtDTI::mID);
 }

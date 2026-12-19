@@ -561,6 +561,9 @@ inline void* uGUIClanStatusBase::cScrollListInfoMember::operator new(size_t sz, 
     return p_addr;
 }
 
+inline uGUIClanStatusBase::cScrollListInfoMember::cScrollListInfoMember() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
@@ -603,6 +606,10 @@ inline void* uGUIClanStatusBase::cScrollListItemMember::operator new(size_t sz, 
 
 inline void uGUIClanStatusBase::cScrollListItemMember::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIClanStatusBase::cScrollListItemMember::DTI)->memFree(p_addr);
+}
+
+inline void* uGUIClanStatusBase::cScrollListInfoMember::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIClanStatusBase::cScrollListInfoMember::DTI)->memAlloc(sz, align, ::uGUIClanStatusBase::cScrollListInfoMember::DTI.::MtDTI::getID());
 }
 
 inline void uGUIClanStatusBase::cScrollListInfoMember::operator delete(void* p_addr) {

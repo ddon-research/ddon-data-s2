@@ -552,8 +552,28 @@ inline void* uGUIRimWarp::cListInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGUIRimWarp::cListInfo::cListInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->mPos = 0;
+    this->mIsLobby = false;
+    this->mIsPartyWarp = false;
+    this->mIsRegist = false;
+    this->mIsDisableClanBase = false;
+    this->mPrice = 0;
+    this->mSlot = 0;
+    this->mLandId = 0;
+    this->mSortId = 0;
+    this->mId = 0;
+    this->mIndex = 0;
+    this->::uGUIBase::cScrollListInfoBase::mItemType = 1;
+}
+
 inline void* uGUIRimWarp::cHeaderInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline uGUIRimWarp::cHeaderInfo::cHeaderInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->mLandId = 0;
+    this->::uGUIBase::cScrollListInfoBase::mItemType = 0;
 }
 
 // Included after the classes: the generic bodies below need these complete.
@@ -584,8 +604,16 @@ inline void uGUIRimWarp::cListItem::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIRimWarp::cListItem::DTI)->memFree(p_addr);
 }
 
+inline void* uGUIRimWarp::cListInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIRimWarp::cListInfo::DTI)->memAlloc(sz, align, ::uGUIRimWarp::cListInfo::DTI.::MtDTI::getID());
+}
+
 inline void uGUIRimWarp::cListInfo::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIRimWarp::cListInfo::DTI)->memFree(p_addr);
+}
+
+inline void* uGUIRimWarp::cHeaderInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIRimWarp::cHeaderInfo::DTI)->memAlloc(sz, align, ::uGUIRimWarp::cHeaderInfo::DTI.::MtDTI::getID());
 }
 
 inline void uGUIRimWarp::cHeaderInfo::operator delete(void* p_addr) {

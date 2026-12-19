@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <_pthread.h>
+#include <sce_atomic.h>
 #include <stdlib.h>
 #include <string.h>
 #include "sCraftManager.h"
@@ -1405,9 +1406,30 @@ __attribute__((weak)) void sCraftManager::cCraftPawnCtrl::init() {
     /* stub */
 }
 
-__attribute__((weak)) void sCraftManager::cCraftPawnCtrl::resetCraftPawn() {
-    DDON_STUB("sCraftManager::cCraftPawnCtrl::resetCraftPawn")
-    /* stub */
+void sCraftManager::cCraftPawnCtrl::resetCraftPawn() {
+    mSelectSlotNo = -1;
+    mSupportPawnId2 = 0;
+    mSupportPawnId3 = 0;
+    mMainPawnId = 0;
+    mSupportPawnId1 = 0;
+    if (mToppingUID.value != nullptr) {
+        if ("" != mToppingUID.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mToppingUID.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mToppingUID.value));
+            }
+            mToppingUID.value = nullptr;
+        }
+    }
+    if (mUpGradeUID.value != nullptr) {
+        if ("" != mUpGradeUID.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mUpGradeUID.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mUpGradeUID.value));
+            }
+            mUpGradeUID.value = nullptr;
+        }
+    }
+    mCreateCount = 1;
+    mAnalizeItemId = 0;
 }
 
 void sCraftManager::cCraftPawnCtrl::resetSelectedCraftPawn() {
@@ -1955,14 +1977,16 @@ __attribute__((weak)) MT_CTSTR sCraftManager::cCraftPawnCtrl::getToppingItemName
     return {};
 }
 
-__attribute__((weak)) void sCraftManager::cCraftPawnCtrl::setToppingUID(MT_CTSTR UID, u32 analizeItemID) {
-    DDON_STUB("sCraftManager::cCraftPawnCtrl::setToppingUID")
-    /* stub */
+void sCraftManager::cCraftPawnCtrl::setToppingUID(MT_CTSTR UID, u32 analizeItemID) {
+    // Approximate from the ELF
+    mToppingUID = UID;
+    mAnalizeItemId = analizeItemID;
 }
 
-__attribute__((weak)) void sCraftManager::cCraftPawnCtrl::setUpGradeUID(MT_CTSTR UID, u32 analizeItemID) {
-    DDON_STUB("sCraftManager::cCraftPawnCtrl::setUpGradeUID")
-    /* stub */
+void sCraftManager::cCraftPawnCtrl::setUpGradeUID(MT_CTSTR UID, u32 analizeItemID) {
+    // Approximate from the ELF
+    mUpGradeUID = UID;
+    mAnalizeItemId = analizeItemID;
 }
 
 __attribute__((weak)) void sCraftManager::cCraftPawnCtrl::resetElement() {

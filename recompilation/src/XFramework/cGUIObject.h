@@ -619,6 +619,7 @@ public:
 
 class cGUIObjPolygon : public cGUIObj2D
 {
+    friend class uGUIBase;
     friend class uGUIInputText;
 public:
     enum VERTEX

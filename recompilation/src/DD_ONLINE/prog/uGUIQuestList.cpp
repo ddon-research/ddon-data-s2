@@ -251,9 +251,53 @@ __attribute__((weak)) void uGUIQuestList::setActiveQuest(bool isActive) {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIQuestList::eventAdjustTab() {
-    DDON_STUB("uGUIQuestList::eventAdjustTab")
-    /* stub */
+void uGUIQuestList::eventAdjustTab() {
+    // Approximate from the ELF
+    if (mList.mListCtrl.mInfoArray.mLength != 0) {
+        if ((mFlowId - 6u) <= 2u) {
+            if (mpTabCtrl != nullptr) {
+                if (static_cast<unsigned int>(mpTabCtrl->getCurrentPos()) <= 1) {
+                    mInfo.mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(mpTabCtrl->getCurrentPos()), true, true);
+                    initInfo();
+                }
+            } else {
+                mInfo.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                initInfo();
+            }
+            setFlowId(5u);
+            static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 3u);
+        } else {
+            if (mFlowId != 2) {
+                if (mFlowId == 4) {
+                    if (mpTabCtrl != nullptr) {
+                        if (static_cast<unsigned int>(mpTabCtrl->getCurrentPos()) <= 1) {
+                            mInfo.mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(mpTabCtrl->getCurrentPos()), true, true);
+                            initInfo();
+                        }
+                    } else {
+                        mInfo.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                        initInfo();
+                    }
+                    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 3u);
+                } else {
+                    static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 20u);
+                }
+            } else {
+                if (mpTabCtrl != nullptr) {
+                    if (static_cast<unsigned int>(mpTabCtrl->getCurrentPos()) <= 1) {
+                        mInfo.mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(mpTabCtrl->getCurrentPos()), true, true);
+                        initInfo();
+                    }
+                } else {
+                    mInfo.mTab.uGUIBase::cReferenceUITab::setFocus(0u, true, true);
+                    initInfo();
+                }
+                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 3u);
+            }
+        }
+    } else {
+        static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 20u);
+    }
 }
 
 __attribute__((weak)) u32 uGUIQuestList::evCtrlDecide(cControl::Message* msg) {
@@ -552,9 +596,42 @@ __attribute__((weak)) void uGUIQuestList::decideMenuBtn() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIQuestList::setupDestroy() {
-    DDON_STUB("uGUIQuestList::setupDestroy")
-    /* stub */
+void uGUIQuestList::setupDestroy() {
+    // Approximate from the ELF
+    if (mpSystemMsg != nullptr) {
+        mpSystemMsg->mEndType = 0;
+        mpSystemMsg->end();
+        mpSystemMsg = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+        uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
+        mpSystemMsg = t0;
+        t0->mMode = 2;
+        t0->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 67u), -1);
+        uGUISystemMsg* t1 = mpSystemMsg;
+        t1->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 1u), 0u, nHuman::JOB_ID_NONE, -1, true);
+        uGUISystemMsg* t2 = mpSystemMsg;
+        t2->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 2u), 0u, nHuman::JOB_ID_NONE, -1, true);
+        mpSystemMsg->setDefaultChoicePos(1, -1);
+        mpSystemMsg->setCancelChoicePos(1, -1);
+        sUnit* t3 = sUnit::getInstance();
+        t3->addBottom(static_cast<MOVE_LINE>(t3->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpSystemMsg), getUnitGroup());
+    } else {
+        mpSystemMsg = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+        uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
+        mpSystemMsg = t0;
+        t0->mMode = 2;
+        t0->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 67u), -1);
+        uGUISystemMsg* t1 = mpSystemMsg;
+        t1->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 1u), 0u, nHuman::JOB_ID_NONE, -1, true);
+        uGUISystemMsg* t2 = mpSystemMsg;
+        t2->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 2u), 0u, nHuman::JOB_ID_NONE, -1, true);
+        mpSystemMsg->setDefaultChoicePos(1, -1);
+        mpSystemMsg->setCancelChoicePos(1, -1);
+        sUnit* t3 = sUnit::getInstance();
+        t3->addBottom(static_cast<MOVE_LINE>(t3->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpSystemMsg), getUnitGroup());
+    }
+    mpSystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
 }
 
 __attribute__((weak)) void uGUIQuestList::updateDestroy() {
@@ -562,9 +639,42 @@ __attribute__((weak)) void uGUIQuestList::updateDestroy() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIQuestList::setupOrder() {
-    DDON_STUB("uGUIQuestList::setupOrder")
-    /* stub */
+void uGUIQuestList::setupOrder() {
+    // Approximate from the ELF
+    if (mpSystemMsg != nullptr) {
+        mpSystemMsg->mEndType = 0;
+        mpSystemMsg->end();
+        mpSystemMsg = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+        uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
+        mpSystemMsg = t0;
+        t0->mMode = 2;
+        t0->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 68u), -1);
+        uGUISystemMsg* t1 = mpSystemMsg;
+        t1->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 1u), 0u, nHuman::JOB_ID_NONE, -1, true);
+        uGUISystemMsg* t2 = mpSystemMsg;
+        t2->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 2u), 0u, nHuman::JOB_ID_NONE, -1, true);
+        mpSystemMsg->setDefaultChoicePos(1, -1);
+        mpSystemMsg->setCancelChoicePos(1, -1);
+        sUnit* t3 = sUnit::getInstance();
+        t3->addBottom(static_cast<MOVE_LINE>(t3->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpSystemMsg), getUnitGroup());
+    } else {
+        mpSystemMsg = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+        uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
+        mpSystemMsg = t0;
+        t0->mMode = 2;
+        t0->setText(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(mpGMDRes, 68u), -1);
+        uGUISystemMsg* t1 = mpSystemMsg;
+        t1->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 1u), 0u, nHuman::JOB_ID_NONE, -1, true);
+        uGUISystemMsg* t2 = mpSystemMsg;
+        t2->addChoiceInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgFromIdxInfo(static_cast<sGUIExt*>(sGUI::getInstance())->getMsgCommonMessage(), 2u), 0u, nHuman::JOB_ID_NONE, -1, true);
+        mpSystemMsg->setDefaultChoicePos(1, -1);
+        mpSystemMsg->setCancelChoicePos(1, -1);
+        sUnit* t3 = sUnit::getInstance();
+        t3->addBottom(static_cast<MOVE_LINE>(t3->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpSystemMsg), getUnitGroup());
+    }
+    mpSystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
 }
 
 __attribute__((weak)) void uGUIQuestList::updateOrder() {
@@ -631,9 +741,8 @@ inline uGUIQuestList::cListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, si
 
 uGUIQuestList::cListInfo::MyDTI uGUIQuestList::cListInfo::DTI("uGUIQuestList::cListInfo", &::uGUIBase::cScrollListInfoBase::DTI, 56ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIQuestList::cListInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUIQuestList::cListInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIQuestList::cListInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIQuestList::cListInfo;
 }
 
 const MtDTI& uGUIQuestList::cDetailInfo::getDTI() const {
@@ -644,24 +753,8 @@ inline uGUIQuestList::cDetailInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, 
 
 uGUIQuestList::cDetailInfo::MyDTI uGUIQuestList::cDetailInfo::DTI("uGUIQuestList::cDetailInfo", &::uGUIBase::cScrollListInfoBase::DTI, 64ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIQuestList::cDetailInfo::MyDTI::newInstance() const {
-    void* t1 = MtMemoryAllocator::getAllocator(uGUIQuestList::cDetailInfo::DTI)->memAlloc(sizeof(uGUIQuestList::cDetailInfo), 16u, uGUIQuestList::cDetailInfo::DTI.getID());
-    uGUIQuestList::cDetailInfo* t2 = static_cast<uGUIQuestList::cDetailInfo*>(t1);
-    t2->mpItem = nullptr;
-    t2->mTopPos = 0.0f;
-    t2->mBottomPos = 0.0f;
-    t2->mMouseTopPos = 0.0f;
-    t2->mMouseBottomPos = 0.0f;
-    t2->mItemType = 0;
-    t2->mIsVisible = false;
-    t2->mIsMouseCheck = false;
-    t2->mIsCheckScroll = true;
-    t2->mIsDisable = false;
-    new (t1) uGUIQuestList::cDetailInfo(*t2);
-    t2->mpInstPointerTarget = nullptr;
-    t2->mpObjPointerTarget = nullptr;
-    t2->mIsReward = false;
-    return t2;
+MtObject* uGUIQuestList::cDetailInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIQuestList::cDetailInfo;
 }
 
 template MtTypedArray<nQuest::cGUIListData>::~MtTypedArray();

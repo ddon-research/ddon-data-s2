@@ -81,6 +81,42 @@ void* uGUIFKeyPalette::operator new(size_t sz, u32 align) {
     return uGUIFKeyPalette::getAllocator()->memAlloc(sz, align, uGUIFKeyPalette::DTI.getID());
 }
 
+uGUIFKeyPalette::uGUIFKeyPalette() : uGUIBase(0u, false) {
+    mpGUIRes = nullptr;
+    mpObjMsgSCMTitleBackC = nullptr;
+    mpObjMsgSCMTitleBackR = nullptr;
+    mpObjMsgSCMTitleBackL = nullptr;
+    mpObjMsgSCMTitle = nullptr;
+    mpInstSCMTitle = nullptr;
+    mpInst_Null_listall = nullptr;
+    mpInst_msg_command = nullptr;
+    mpInst_msg_commu = nullptr;
+    mpInstNullSCC = nullptr;
+    mpInstNullSCM = nullptr;
+    mpInstNullGuide = nullptr;
+    mpInstNullSCCRoot = nullptr;
+    mpInstNullSCMRoot = nullptr;
+    mpInstNullGuideRoot = nullptr;
+    mIsUpdateKeyGuideSCC = false;
+    mIsEditSCCGuide = false;
+    mIsUpdateKeyGuideSCM = false;
+    mKeyGuideDefaultPosRight = 0.0f;
+    mScaleFocus = 0.0f;
+    mKeyGuideDefaultPosLeft = 0.0f;
+    mPosYTargetSCC = 0.0f;
+    mScaleDefault = 0.0f;
+    mPosYInitSCC = 0.0f;
+    mMoveYSCCEdit = 0.0f;
+    mEditMode = 0;
+    mPrioGroup = 0;
+    mpOBJ_msg_header_m_setkey = nullptr;
+    mpOBJ_msg_commu_m_btn10 = nullptr;
+    mpOBJ_msg_commu_m_btn00 = nullptr;
+    mBaseF = mBaseF | 32u;
+    mEndType = 1;
+    setArcTag(rArchiveListArray::convTagId("uGUIFKeyPalette"), 0u, false);
+}
+
 __attribute__((noinline)) uGUIFKeyPalette::~uGUIFKeyPalette() {
     // Approximate from the ELF
     if (mpGUIRes == nullptr) {

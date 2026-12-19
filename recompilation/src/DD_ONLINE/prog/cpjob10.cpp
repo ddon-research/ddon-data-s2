@@ -964,9 +964,8 @@ cpJob10::CS08_SHL_SIZE cpJob10::getCs08ShlSizeCache() const {
     return static_cast<CS08_SHL_SIZE>(mCs08ShlSizeCache);
 }
 
-__attribute__((weak)) void cpJob10::setCs08ShlSizeCache(cpJob10::CS08_SHL_SIZE shlSize) {
-    DDON_STUB("cpJob10::setCs08ShlSizeCache")
-    /* stub */
+void cpJob10::setCs08ShlSizeCache(cpJob10::CS08_SHL_SIZE shlSize) {
+    mCs08ShlSizeCache = static_cast<u16>(shlSize);
 }
 
 f32 cpJob10::getCs08PreShlChargeFrameMax() const {
@@ -1251,9 +1250,8 @@ cpJob10::BOOST_MODE cpJob10::cSpiritManager::cSpiritStateBoost::getBoostMode() c
     return static_cast<BOOST_MODE>(mBoostMode);
 }
 
-__attribute__((weak)) void cpJob10::cSpiritManager::cSpiritStateBoost::setBoostMode(cpJob10::BOOST_MODE boostMode) {
-    DDON_STUB("cpJob10::cSpiritManager::cSpiritStateBoost::setBoostMode")
-    /* stub */
+void cpJob10::cSpiritManager::cSpiritStateBoost::setBoostMode(cpJob10::BOOST_MODE boostMode) {
+    mBoostMode = static_cast<u8>(boostMode);
 }
 
 inline cpJob10::cSpiritManager::cSpiritStateBoost::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

@@ -190,6 +190,18 @@ inline void uGUIFKeyPalette::setUpdateKeyGuide() {
     this->mIsUpdateKeyGuideSCC = true;
 }
 
+inline uGUIFKeyPalette::stKeyGuide::stKeyGuide() {
+    this->mIsLeft = false;
+    this->mpObjTexSealLeft = nullptr;
+    this->mpObjTexSealCenter = nullptr;
+    this->mpObjTexSealRight = nullptr;
+    this->mpObjTexPlus = nullptr;
+    this->mpObjMsgAction = nullptr;
+    this->mpObjMsgKey01 = nullptr;
+    this->mpObjMsgKey00 = nullptr;
+    this->mpInstAnim = nullptr;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"

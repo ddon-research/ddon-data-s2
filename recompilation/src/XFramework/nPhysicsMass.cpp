@@ -2,7 +2,6 @@
 #include <new>
 #include "nPhysicsMass.h"
 #include "../MT/MtDTI.h"
-#include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
 #include "../MT/MtPrimitive3D.h"
 #include "../MT/MtProperty.h"
@@ -69,9 +68,7 @@ inline nPhysics::Mass::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size,
 
 nPhysics::Mass::MyDTI nPhysics::Mass::DTI("nPhysics::Mass", &::MtObject::DTI, 16ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* nPhysics::Mass::MyDTI::newInstance() const {
-    // workaround
-    void* t0 = MtMemoryAllocator::getAllocator(nPhysics::Mass::DTI)->memAlloc(sizeof(nPhysics::Mass), 16, nPhysics::Mass::DTI.getID());
-    return new(t0) nPhysics::Mass;
+MtObject* nPhysics::Mass::MyDTI::newInstance() const {
+    return new (16u) ::nPhysics::Mass;
 }
 

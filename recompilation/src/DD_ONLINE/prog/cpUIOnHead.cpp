@@ -70,9 +70,39 @@ void cpUIOnHead::updatePtr() {
     mpGUI = nullptr;
 }
 
-__attribute__((weak)) void cpUIOnHead::setupOmUI(MT_CTSTR title) {
-    DDON_STUB("cpUIOnHead::setupOmUI")
-    /* stub */
+void cpUIOnHead::setupOmUI(MT_CTSTR title) {
+    // Approximate from the ELF
+    if (mpGUI != nullptr) {
+        mpGUI->kill();
+        mpGUI = nullptr;
+        uGUIGaugeNpc* t0 = new (16u) uGUIGaugeNpc;
+        if ((mpGUI = t0) != nullptr) {
+            t0->setUnit(mpModel);
+            sUnit::getInstance()->addBottom(LINE_18, static_cast<cUnit*>(mpGUI), sUnitExt::GPT_UI_SUB);
+            if (mpGUI != nullptr) {
+                if (title != nullptr) {
+                    mpGUI->setTitleName(title);
+                } else {
+                    mpGUI->setTitleName("");
+                }
+                mpGUI->setMode(uGUIGaugeNpcBase::MODE_OM);
+            }
+        }
+    } else {
+        uGUIGaugeNpc* t0 = new (16u) uGUIGaugeNpc;
+        if ((mpGUI = t0) != nullptr) {
+            t0->setUnit(mpModel);
+            sUnit::getInstance()->addBottom(LINE_18, static_cast<cUnit*>(mpGUI), sUnitExt::GPT_UI_SUB);
+            if (mpGUI != nullptr) {
+                if (title != nullptr) {
+                    mpGUI->setTitleName(title);
+                } else {
+                    mpGUI->setTitleName("");
+                }
+                mpGUI->setMode(uGUIGaugeNpcBase::MODE_OM);
+            }
+        }
+    }
 }
 
 inline cpUIOnHead::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

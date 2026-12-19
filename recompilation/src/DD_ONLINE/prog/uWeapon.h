@@ -199,10 +199,7 @@ inline uWeapon::uWeapon() {
     this->mOffsetRot.m[1] = ::MtMatrix::Identity.m[1];
     this->mOffsetRot.m[2] = ::MtMatrix::Identity.m[2];
     this->mOffsetRot.m[3] = ::MtMatrix::Identity.m[3];
-    this->mOffsetTrans.x = ::MtVector3::Zero.x;
-    this->mOffsetTrans.y = ::MtVector3::Zero.y;
-    this->mOffsetTrans.z = ::MtVector3::Zero.z;
-    this->mOffsetTrans.pad_ = 0.0f;
+    this->mOffsetTrans = ::MtVector3::Zero;
     this->mCnsJntNo = 255;
     this->mWeaponScale = 1.0f;
     this->mFatRate = 1.0f;

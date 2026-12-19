@@ -941,9 +941,36 @@ rSoundRequest* sSoundExt::getSndWepResource(u32 itemId, u32 sex) {
     }
 }
 
-__attribute__((weak)) cSndPitchLimitData* sSoundExt::getSndPitchLimit(rSndPitchLimit* pRes, u32 voiceType, u32 sex) {
-    DDON_STUB("sSoundExt::getSndPitchLimit")
-    return nullptr;
+cSndPitchLimitData* sSoundExt::getSndPitchLimit(rSndPitchLimit* pRes, u32 voiceType, u32 sex) {
+    // Approximate from the ELF
+    cSndPitchLimitData* v2_0;
+    if (pRes == nullptr) {
+        v2_0 = nullptr;
+    } else {
+        u32 v0_9 = pRes->getDataNum();
+        if (v0_9 == 0) {
+            v2_0 = nullptr;
+        } else {
+            for (unsigned int i0_2 = 0;;) {
+                cSndPitchLimitData* t0 = pRes->getData(i0_2);
+                if (t0 != nullptr) {
+                    if (t0->mVoiceType == voiceType) {
+                        if (t0->mSex == sex) {
+                            v2_0 = t0;
+                            break;
+                        }
+                    }
+                }
+                if ((i0_2 + 1u) < v0_9) {
+                    i0_2 += 1u;
+                } else {
+                    v2_0 = nullptr;
+                    break;
+                }
+            }
+        }
+    }
+    return v2_0;
 }
 
 __attribute__((weak)) void sSoundExt::loadCommonData() {
@@ -1418,9 +1445,28 @@ void sSoundExt::changeSubMixer(u32 no) {
     }
 }
 
-__attribute__((weak)) void sSoundExt::setSubMixerResource() {
-    DDON_STUB("sSoundExt::setSubMixerResource")
-    /* stub */
+void sSoundExt::setSubMixerResource() {
+    sArchiveManager* t0 = sArchiveManager::getInstance();
+    ARC_TAGID t1 = rArchiveListArray::convTagId("sound_common");
+    rSoundSubMixer* pResource = static_cast<rSoundSubMixer*>(t0->createRes(t1, rArchiveListArray::convSearchId("RES_ID_MIX000_INI_SMXR"), 1u, false));
+    if (pResource == nullptr) {
+        return;
+    }
+    pResource->addRef();
+    mprSoundSubMixer = pResource;
+    uSoundSubMixer* t2 = new (16u) uSoundSubMixer;
+    if ((mpSoundSubMixer = t2) == nullptr) {
+        return;
+    }
+    if (t2->initSubMixer(static_cast<u8>(8), mprSoundSubMixer)) {
+        mpSoundSubMixer->setUseFreeAreaNo(static_cast<s8>(10));
+    } else {
+        if (mpSoundSubMixer != nullptr) {
+            delete mpSoundSubMixer;
+            mpSoundSubMixer = nullptr;
+        }
+    }
+    pResource->release();
 }
 
 __attribute__((weak)) void sSoundExt::moveListeningPosition() {

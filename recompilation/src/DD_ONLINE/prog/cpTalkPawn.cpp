@@ -4,7 +4,6 @@
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtFilePath.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtRandom.h"
 #include "../../MT/MtString.h"
@@ -128,9 +127,14 @@ __attribute__((weak)) void cpTalkPawn::requestPawnTalkVoice() {
     /* stub */
 }
 
-cpTalkPawn::cpTalkPawn() {
-    DDON_STUB("cpTalkPawn::cpTalkPawn")
-    /* stub */
+cpTalkPawn::cpTalkPawn() : mAreaNo(0u), mChkTimer(0.0f), mPersonality(0), mSex(0u), mMsgType(0u), mMsgFeature(0u), mStageFeatureNum(1u) {
+    // Approximate from the ELF
+    mRnoChange = 0;
+    mSetupMsgFlag = 0;
+    mArcTicketStage = sArchiveManager::INVALID_TICKET;
+    mArcTicketArea = mArcTicketStage;
+    mprPawnTalkSoundStreamResource = nullptr;
+    mVoicePitch = 0;
 }
 
 __attribute__((noinline)) cpTalkPawn::~cpTalkPawn() {
@@ -185,8 +189,8 @@ inline cpTalkPawn::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 
 cpTalkPawn::MyDTI cpTalkPawn::DTI("cpTalkPawn", &::cpTalk::DTI, 1048ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cpTalkPawn::MyDTI::newInstance() const {
-    DDON_STUB("cpTalkPawn::MyDTI::newInstance")
-    return nullptr;
+__attribute__((flatten)) MtObject* cpTalkPawn::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) cpTalkPawn;
 }
 

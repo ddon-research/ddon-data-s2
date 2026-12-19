@@ -1,9 +1,9 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <sce_atomic.h>
 #include "cItemParam.h"
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtDTI.h"
-#include "../../MT/MtMemoryAllocator.h"
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
@@ -130,13 +130,40 @@ void* cItemParam::operator new(size_t sz, u32 align) {
 }
 
 cItemParam::cItemParam() {
-    DDON_STUB("cItemParam::cItemParam")
-    /* stub */
+    // Approximate from the ELF
+    init(0u);
 }
 
-__attribute__((weak)) void cItemParam::init(u32 key) {
-    DDON_STUB("cItemParam::init")
-    /* stub */
+void cItemParam::init(u32 key) {
+    // Approximate from the ELF
+    mItemParam.mItemNo = 0;
+    mItemParam.mItemNum_Guard = 0;
+    mItemParam.mFlag = 0;
+    mItemParam.mKey = static_cast<unsigned short>(key);
+    if (mWstrUID.value != nullptr) {
+        if ("" != mWstrUID.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mWstrUID.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mWstrUID.value));
+            }
+            mWstrUID.value = nullptr;
+        }
+    }
+    mCraftParam.mCraftPlusParam = 0;
+    mCraftParam.mCraftElementItemNo[2] = 0;
+    mCraftParam.mCraftElementItemNo[3] = 0;
+    mCraftParam.mCraftElementItemNo[0] = 0;
+    mCraftParam.mCraftElementItemNo[1] = 0;
+    mpItemResParam = nullptr;
+    mSlotType = 0;
+    mCustomSort = 0;
+    mEquipCharID = 0;
+    mEquipPoint = 0;
+    mEquipCharType = 0;
+    mColorNo = 0;
+    mCraftParam.mpElementParam[3] = nullptr;
+    mCraftParam.mpElementParam[2] = nullptr;
+    mCraftParam.mpElementParam[1] = nullptr;
+    mCraftParam.mpElementParam[0] = nullptr;
 }
 
 __attribute__((weak)) void cItemParam::copyParam(const cItemParam* pSrc) {
@@ -225,8 +252,8 @@ inline cItemParam::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32
 
 cItemParam::MyDTI cItemParam::DTI("cItemParam", &::MtObject::DTI, 120ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cItemParam::MyDTI::newInstance() const {
-    DDON_STUB("cItemParam::MyDTI::newInstance")
-    return nullptr;
+MtObject* cItemParam::MyDTI::newInstance() const {
+    // Approximate from the ELF
+    return new (16u) cItemParam;
 }
 

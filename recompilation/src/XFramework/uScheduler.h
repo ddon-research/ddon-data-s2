@@ -16,9 +16,11 @@ class MtObject;
 class MtProperty;
 class MtPropertyList;
 class MtUI;
+class cOpeningMovie;
 class rScheduler;
 class sEventManager;
 class uFade;
+class uGUIGaugeEnemyBoss;
 
 // Declarations
 class uScheduler;
@@ -34,8 +36,10 @@ using u32 = unsigned int;
 
 class uScheduler : public cUnit
 {
+    friend class cOpeningMovie;
     friend class sEventManager;
     friend class uFade;
+    friend class uGUIGaugeEnemyBoss;
 public:
     class MyDTI;
     struct TRACK_WORK;

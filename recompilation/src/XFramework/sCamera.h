@@ -47,6 +47,7 @@ using u8 = unsigned char;
 
 class sCamera : public cSystem
 {
+    friend class sCameraExt;
     friend class uCharacterEdit;
     friend class uDOFFilter;
 public:

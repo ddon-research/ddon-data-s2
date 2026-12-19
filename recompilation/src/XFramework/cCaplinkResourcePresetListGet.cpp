@@ -58,9 +58,12 @@ void* nCaplink::ResourcePresetListGetReqCtx::operator new(size_t sz, u32 align) 
     return ::MtMemoryAllocator::getAllocator(::nCaplink::ResourcePresetListGetReqCtx::DTI)->memAlloc(sz, align, ::nCaplink::ResourcePresetListGetReqCtx::DTI.mID);
 }
 
-nCaplink::ResourcePresetListGetReqCtx::ResourcePresetListGetReqCtx(s8 resource_type, s32 offset, s32 count) {
-    DDON_STUB("nCaplink::ResourcePresetListGetReqCtx::ResourcePresetListGetReqCtx")
-    /* stub */
+nCaplink::ResourcePresetListGetReqCtx::ResourcePresetListGetReqCtx(s8 resource_type, s32 offset, s32 count) : nCaplink::HttpRequestContext(66) {
+    // Approximate from the ELF
+    mResourceType = resource_type;
+    mOffset = offset;
+    mCount = count;
+    mResourceInfoTbl.mAutoDelete = true;
 }
 
 __attribute__((weak)) void nCaplink::ResourcePresetListGetReqCtx::update() {

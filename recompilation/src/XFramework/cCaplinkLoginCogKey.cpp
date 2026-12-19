@@ -1,6 +1,7 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
 #include <_pthread.h>
+#include <sce_atomic.h>
 #include <stdlib.h>
 #include <string.h>
 #include "cCaplinkLoginCogKey.h"
@@ -8,7 +9,6 @@
 #include "../MT/MtCharSet.h"
 #include "../MT/MtDTI.h"
 #include "../MT/MtJsonReader.h"
-#include "../MT/MtMemory.h"
 #include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
 #include "../MT/MtStream.h"
@@ -21,9 +21,20 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) void nCaplink::LoginCogKeyAns::init() {
-    DDON_STUB("nCaplink::LoginCogKeyAns::init")
-    /* stub */
+void nCaplink::LoginCogKeyAns::init() {
+    this->::nCaplink::ContextListener::init();
+    mIsLogin = false;
+    ::memset(static_cast<void*>(&mMyInfo), 0, 640ul);
+    if (mMessage.value == nullptr) {
+        return;
+    }
+    if ("" == mMessage.ptr()) {
+        return;
+    }
+    if (::sceAtomicAdd32Relaxed(&mMessage.value->ref, -1) == 1) {
+        (::MtString::mpAllocator)->memFree(static_cast<void*>(mMessage.value));
+    }
+    mMessage.value = nullptr;
 }
 
 const MtDTI& nCaplink::LoginCogKeyReqCtx::getDTI() const {

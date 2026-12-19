@@ -818,10 +818,7 @@ inline void cThinkMgrName::cThinkMgrTargetData::operator delete(void* p_addr) {
 }
 
 inline cThinkMgrName::cThinkMgrTargetData::cThinkMgrTargetData() {
-    this->mMyPos.x = ::MtVector3::Zero.x;
-    this->mMyPos.y = ::MtVector3::Zero.y;
-    this->mMyPos.z = ::MtVector3::Zero.z;
-    this->mMyPos.pad_ = 0.0f;
+    this->mMyPos = ::MtVector3::Zero;
     this->mTargetPos.x = ::MtVector3::Zero.x;
     this->mTargetPos.y = ::MtVector3::Zero.y;
     this->mTargetPos.z = ::MtVector3::Zero.z;

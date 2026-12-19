@@ -310,8 +310,14 @@ inline void* MtCollisionUtil::MtDtiSelecter::operator new(size_t sz, void* p_add
     return p_addr;
 }
 
+inline MtCollisionUtil::MtDtiSelecter::MtDtiSelecter() {
+}
+
 inline void* MtCollisionUtil::MtDtiSelecterIntermediate::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline MtCollisionUtil::MtDtiSelecterIntermediate::MtDtiSelecterIntermediate() {
 }
 
 inline void* MtCollisionUtil::MtFuncBase::operator new(size_t sz, void* p_addr) {
@@ -332,6 +338,14 @@ inline void MtCollisionUtil::MtArrayEx::operator delete(void* p_addr) {
 
 inline void MtCollisionUtil::MtDtiObject::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::MtCollisionUtil::MtDtiObject::DTI)->memFree(p_addr);
+}
+
+inline void* MtCollisionUtil::MtDtiSelecter::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::MtCollisionUtil::MtDtiSelecter::DTI)->memAlloc(sz, align, ::MtCollisionUtil::MtDtiSelecter::DTI.::MtDTI::mID);
+}
+
+inline void* MtCollisionUtil::MtDtiSelecterIntermediate::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::MtCollisionUtil::MtDtiSelecterIntermediate::DTI)->memAlloc(sz, align, ::MtCollisionUtil::MtDtiSelecterIntermediate::DTI.::MtDTI::mID);
 }
 
 inline void MtCollisionUtil::MtDtiSelecterIntermediate::operator delete(void* p_addr) {

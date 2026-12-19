@@ -59,9 +59,11 @@ void* nCaplink::NotifyAppListGetReqCtx::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nCaplink::NotifyAppListGetReqCtx::DTI)->memAlloc(sz, align, ::nCaplink::NotifyAppListGetReqCtx::DTI.mID);
 }
 
-nCaplink::NotifyAppListGetReqCtx::NotifyAppListGetReqCtx(s32 offset, s32 count) {
-    DDON_STUB("nCaplink::NotifyAppListGetReqCtx::NotifyAppListGetReqCtx")
-    /* stub */
+nCaplink::NotifyAppListGetReqCtx::NotifyAppListGetReqCtx(s32 offset, s32 count) : nCaplink::HttpRequestContext(72) {
+    // Approximate from the ELF
+    mOffset = offset;
+    mCount = count;
+    mNotifyAppInfoTbl.mAutoDelete = true;
 }
 
 __attribute__((weak)) void nCaplink::NotifyAppListGetReqCtx::update() {

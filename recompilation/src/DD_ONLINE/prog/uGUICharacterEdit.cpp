@@ -943,9 +943,219 @@ void uGUICharacterEdit::moveDialogExit() {
     }
 }
 
-__attribute__((weak)) void uGUICharacterEdit::moveGpShop() {
-    DDON_STUB("uGUICharacterEdit::moveGpShop")
-    /* stub */
+void uGUICharacterEdit::moveGpShop() {
+    // Approximate from the ELF
+    switch (mGpShopRno) {
+        case GP_SHOP_ROUTINE_INIT:
+        {
+            if (mpGUIGoldStonShop != nullptr) {
+                mpGUIGoldStonShop->mEndType = 0;
+                mpGUIGoldStonShop->end();
+                mpGUIGoldStonShop = nullptr;
+                uGUIGPShop* t0 = new (16u) uGUIGPShop;
+                if ((mpGUIGoldStonShop = t0) != nullptr) {
+                    if (mpCharacterEdit != nullptr) {
+                        if (mpCharacterEdit->getEditParam() != nullptr) {
+                            cEditParam* pEditParam = mpCharacterEdit->getEditParam();
+                            if (pEditParam->mBodyType != 0) {
+                                mpGUIGoldStonShop->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+                                mpGUIGoldStonShop->mPointerPrioRange = 1;
+                                mpGUIGoldStonShop->setStartType(uGUIGPShop::SHOPMENU_VOICE_WOMAN);
+                                sUnit* t1 = sUnit::getInstance();
+                                t1->addBottom(static_cast<MOVE_LINE>(t1->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUIGoldStonShop), getUnitGroup());
+                            } else {
+                                mpGUIGoldStonShop->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+                                mpGUIGoldStonShop->mPointerPrioRange = 1;
+                                mpGUIGoldStonShop->setStartType(uGUIGPShop::SHOPMENU_VOICE_MAN);
+                                sUnit* t1 = sUnit::getInstance();
+                                t1->addBottom(static_cast<MOVE_LINE>(t1->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUIGoldStonShop), getUnitGroup());
+                            }
+                        } else {
+                            mpGUIGoldStonShop->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+                            mpGUIGoldStonShop->mPointerPrioRange = 1;
+                            mpGUIGoldStonShop->setStartType(uGUIGPShop::SHOPMENU_VOICE_MAN);
+                            sUnit* t1 = sUnit::getInstance();
+                            t1->addBottom(static_cast<MOVE_LINE>(t1->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUIGoldStonShop), getUnitGroup());
+                        }
+                    } else {
+                        t0->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+                        t0->mPointerPrioRange = 1;
+                        t0->setStartType(uGUIGPShop::SHOPMENU_VOICE_MAN);
+                        sUnit* t1 = sUnit::getInstance();
+                        t1->addBottom(static_cast<MOVE_LINE>(t1->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUIGoldStonShop), getUnitGroup());
+                    }
+                    mpGUIGoldStonShop->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+                    mGpShopRno = GP_SHOP_ROUTINE_WAIT;
+                } else {
+                    mGpShopRno = GP_SHOP_ROUTINE_END;
+                    if (mProc != PR_MAIN) {
+                        mProcOld = mProc;
+                        mProc = PR_MAIN;
+                        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICharacterEdit::updateInit2);
+                        mSetFlow = 1;
+                        if (cGUIUtility::isSalon(mEdit)) {
+                            reserveFlow(3u, false);
+                            mSetFlow = 41;
+                        } else {
+                            reserveFlow(0u, false);
+                            mSetFlow = 31;
+                        }
+                    }
+                }
+            } else {
+                mpGUIGoldStonShop = nullptr;
+                uGUIGPShop* t0 = new (16u) uGUIGPShop;
+                if ((mpGUIGoldStonShop = t0) != nullptr) {
+                    if (mpCharacterEdit != nullptr) {
+                        if (mpCharacterEdit->getEditParam() != nullptr) {
+                            cEditParam* pEditParam = mpCharacterEdit->getEditParam();
+                            if (pEditParam->mBodyType != 0) {
+                                mpGUIGoldStonShop->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+                                mpGUIGoldStonShop->mPointerPrioRange = 1;
+                                mpGUIGoldStonShop->setStartType(uGUIGPShop::SHOPMENU_VOICE_WOMAN);
+                                sUnit* t1 = sUnit::getInstance();
+                                t1->addBottom(static_cast<MOVE_LINE>(t1->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUIGoldStonShop), getUnitGroup());
+                            } else {
+                                mpGUIGoldStonShop->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+                                mpGUIGoldStonShop->mPointerPrioRange = 1;
+                                mpGUIGoldStonShop->setStartType(uGUIGPShop::SHOPMENU_VOICE_MAN);
+                                sUnit* t1 = sUnit::getInstance();
+                                t1->addBottom(static_cast<MOVE_LINE>(t1->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUIGoldStonShop), getUnitGroup());
+                            }
+                        } else {
+                            mpGUIGoldStonShop->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+                            mpGUIGoldStonShop->mPointerPrioRange = 1;
+                            mpGUIGoldStonShop->setStartType(uGUIGPShop::SHOPMENU_VOICE_MAN);
+                            sUnit* t1 = sUnit::getInstance();
+                            t1->addBottom(static_cast<MOVE_LINE>(t1->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUIGoldStonShop), getUnitGroup());
+                        }
+                    } else {
+                        t0->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+                        t0->mPointerPrioRange = 1;
+                        t0->setStartType(uGUIGPShop::SHOPMENU_VOICE_MAN);
+                        sUnit* t1 = sUnit::getInstance();
+                        t1->addBottom(static_cast<MOVE_LINE>(t1->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUIGoldStonShop), getUnitGroup());
+                    }
+                    mpGUIGoldStonShop->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+                    mGpShopRno = GP_SHOP_ROUTINE_WAIT;
+                } else {
+                    mGpShopRno = GP_SHOP_ROUTINE_END;
+                    if (mProc != PR_MAIN) {
+                        mProcOld = mProc;
+                        mProc = PR_MAIN;
+                        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICharacterEdit::updateInit2);
+                        mSetFlow = 1;
+                        if (cGUIUtility::isSalon(mEdit)) {
+                            reserveFlow(3u, false);
+                            mSetFlow = 41;
+                        } else {
+                            reserveFlow(0u, false);
+                            mSetFlow = 31;
+                        }
+                    }
+                }
+            }
+            break;
+        }
+        case GP_SHOP_ROUTINE_WAIT:
+        {
+            if (mpGUIGoldStonShop != nullptr) {
+                if (mpGUIGoldStonShop->mResult == RESULT_EXIT) {
+                    mpGUIGoldStonShop->mEndType = 0;
+                    mpGUIGoldStonShop->end();
+                    mpGUIGoldStonShop = nullptr;
+                    mGpShopRno = GP_SHOP_CHAGE_INFO_INIT;
+                }
+            } else {
+                mGpShopRno = GP_SHOP_ROUTINE_END;
+                if (mProc != PR_MAIN) {
+                    mProcOld = mProc;
+                    mProc = PR_MAIN;
+                    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICharacterEdit::updateInit2);
+                    mSetFlow = 1;
+                    if (cGUIUtility::isSalon(mEdit)) {
+                        reserveFlow(3u, false);
+                        mSetFlow = 41;
+                    } else {
+                        reserveFlow(0u, false);
+                        mSetFlow = 31;
+                    }
+                }
+            }
+            break;
+        }
+        case GP_SHOP_CHAGE_INFO_INIT:
+        {
+            mEditChargeInfoUpdator.init();
+            mGpShopRno = GP_SHOP_CHAGE_INFO_MOVE;
+            break;
+        }
+        case GP_SHOP_CHAGE_INFO_MOVE:
+        {
+            mEditChargeInfoUpdator.move();
+            if (mEditChargeInfoUpdator.isEnd()) {
+                mGpShopRno = GP_SHOP_CHAGE_INFO_FINAL;
+            }
+            break;
+        }
+        case GP_SHOP_CHAGE_INFO_FINAL:
+        {
+            cEditChargeInfoUpdator::RESULT_TYPE result = mEditChargeInfoUpdator.getResultType();
+            if (result != cEditChargeInfoUpdator::RESULT_ERROR) {
+                if (result == cEditChargeInfoUpdator::RESULT_OK) {
+                    mGpShopRno = GP_SHOP_ROUTINE_END;
+                    if (mProc != PR_MAIN) {
+                        mProcOld = mProc;
+                        mProc = PR_MAIN;
+                        mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICharacterEdit::updateInit2);
+                        mSetFlow = 1;
+                        if (cGUIUtility::isSalon(mEdit)) {
+                            reserveFlow(3u, false);
+                            mSetFlow = 41;
+                            mEditChargeInfoUpdator.final();
+                        } else {
+                            reserveFlow(0u, false);
+                            mSetFlow = 31;
+                            mEditChargeInfoUpdator.final();
+                        }
+                    } else {
+                        mEditChargeInfoUpdator.final();
+                    }
+                } else {
+                    mGpShopRno = GP_SHOP_ROUTINE_ERROR;
+                    mEditChargeInfoUpdator.final();
+                }
+            } else {
+                mGpShopRno = GP_SHOP_ROUTINE_ERROR;
+                mEditChargeInfoUpdator.final();
+            }
+            break;
+        }
+        case GP_SHOP_ROUTINE_ERROR:
+        {
+            if (!static_cast<sNetworkExt*>(sNetwork::getInstance())->isDispErrorDialog()) {
+                mGpShopRno = GP_SHOP_ROUTINE_END;
+                if (mProc != PR_MAIN) {
+                    mProcOld = mProc;
+                    mProc = PR_MAIN;
+                    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUICharacterEdit::updateInit2);
+                    mSetFlow = 1;
+                    if (cGUIUtility::isSalon(mEdit)) {
+                        reserveFlow(3u, false);
+                        mSetFlow = 41;
+                    } else {
+                        reserveFlow(0u, false);
+                        mSetFlow = 31;
+                    }
+                }
+            }
+            break;
+        }
+        default:
+        {
+            break;
+        }
+    }
 }
 
 void uGUICharacterEdit::moveSaveLoad() {
@@ -1273,9 +1483,34 @@ u32 uGUICharacterEdit::evCtrlEditDefault(cControl::Message* msg) {
     return 0;
 }
 
-__attribute__((weak)) u32 uGUICharacterEdit::evCtrlTop(cControl::Message* msg) {
-    DDON_STUB("uGUICharacterEdit::evCtrlTop")
-    return {};
+u32 uGUICharacterEdit::evCtrlTop(cControl::Message* msg) {
+    // Approximate from the ELF
+    if (mProc == PR_SUB) {
+        if (mVCtrlPtrArray.elems[0] != nullptr) {
+            if (mVCtrlPtrArray.elems[0]->cControl::getCurrentPos() < static_cast<int>(mIndexArray.mLength)) {
+                if (static_cast<unsigned int>(static_cast<cIndex*>(mIndexArray.mpArray[static_cast<unsigned int>(mVCtrlPtrArray.elems[0]->cControl::getCurrentPos())])->mCategory - 4) <= 8) {
+                    setInputEvent(103u);
+                } else {
+                    setInputEvent(99u);
+                }
+            } else {
+                setInputEvent(99u);
+            }
+        } else {
+            if (static_cast<int>(mIndexArray.mLength) > 0) {
+                if (((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*mIndexArray.mpArray) + 8)) - 4u) <= 8u) {
+                    setInputEvent(103u);
+                } else {
+                    setInputEvent(99u);
+                }
+            } else {
+                setInputEvent(99u);
+            }
+        }
+    } else {
+        setInputEvent(100u);
+    }
+    return 0;
 }
 
 __attribute__((weak)) u32 uGUICharacterEdit::evCtrlPartsDecide(cControl::Message* msg) {

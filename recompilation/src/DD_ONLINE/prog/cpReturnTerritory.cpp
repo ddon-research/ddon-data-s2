@@ -29,10 +29,7 @@ cpReturnTerritory::cpReturnTerritory() {
     mIsIntoReturn = false;
     mReturnTerritoryLimitTime = 1200.0f;
     mReturnTerritoryTimer = 0.0f;
-    mHomePoint.x = MtVector3::Zero.x;
-    mHomePoint.y = MtVector3::Zero.y;
-    mHomePoint.z = MtVector3::Zero.z;
-    mHomePoint.pad_ = 0.0f;
+    mHomePoint = MtVector3::Zero;
     mHomeRange = 700.0f;
 }
 

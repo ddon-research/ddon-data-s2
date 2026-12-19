@@ -46,9 +46,34 @@ bool cAcquirement::cCustomSkillData::isComplete() const {
     return false;
 }
 
-__attribute__((weak)) const rAcquirement::cCustomSkillData* cAcquirement::cCustomSkillData::getDataFromId(u32 skill_id) const {
-    DDON_STUB("cAcquirement::cCustomSkillData::getDataFromId")
-    return nullptr;
+const rAcquirement::cCustomSkillData* cAcquirement::cCustomSkillData::getDataFromId(u32 skill_id) const {
+    // Approximate from the ELF
+    rAcquirement::cCustomSkillData* v2_0;
+    if (mpData == nullptr) {
+        v2_0 = nullptr;
+    } else {
+        u32 v0_9 = mpData->getDataNum();
+        if (v0_9 == 0) {
+            v2_0 = nullptr;
+        } else {
+            for (unsigned int i0_2 = 0;;) {
+                rAcquirement::cCustomSkillData* t0 = mpData->getData(i0_2);
+                if (t0 != nullptr) {
+                    if (t0->mId == skill_id) {
+                        v2_0 = t0;
+                        break;
+                    }
+                }
+                if ((i0_2 + 1u) < v0_9) {
+                    i0_2 += 1u;
+                } else {
+                    v2_0 = nullptr;
+                    break;
+                }
+            }
+        }
+    }
+    return v2_0;
 }
 
 const rAcquirement::cCustomSkillData* cAcquirement::cCustomSkillData::getData(u32 index) const {
@@ -78,14 +103,60 @@ __attribute__((weak)) u32 cAcquirement::cCustomSkillData::getNameIndex(u32 skill
     return {};
 }
 
-__attribute__((weak)) MT_CTSTR cAcquirement::cCustomSkillData::getInfoMsg(u32 skill_id, u32 lv) const {
-    DDON_STUB("cAcquirement::cCustomSkillData::getInfoMsg")
-    return {};
+MT_CTSTR cAcquirement::cCustomSkillData::getInfoMsg(u32 skill_id, u32 lv) const {
+    // Approximate from the ELF
+    if (mpData != nullptr) {
+        u32 v0_10 = mpData->getDataNum();
+        if (v0_10 != 0) {
+            for (unsigned int i0_3 = 0;;) {
+                rAcquirement::cCustomSkillData* t0 = mpData->getData(i0_3);
+                if (t0 != nullptr) {
+                    if (t0->mId == skill_id) {
+                        if (mpMsgInfo != nullptr) {
+                            if (t0->mMsgNameIndex < mpMsgInfo->mMessageNum) {
+                                return mpMsgInfo->getMessage(t0->mMsgNameIndex);
+                            }
+                        }
+                        return "";
+                    }
+                }
+                if ((i0_3 + 1u) < v0_10) {
+                    i0_3 += 1u;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
+    return "";
 }
 
-__attribute__((weak)) MT_CTSTR cAcquirement::cCustomSkillData::getCommandMsg(u32 skill_id, u32 lv) const {
-    DDON_STUB("cAcquirement::cCustomSkillData::getCommandMsg")
-    return {};
+MT_CTSTR cAcquirement::cCustomSkillData::getCommandMsg(u32 skill_id, u32 lv) const {
+    // Approximate from the ELF
+    if (mpData != nullptr) {
+        u32 v0_10 = mpData->getDataNum();
+        if (v0_10 != 0) {
+            for (unsigned int i0_3 = 0;;) {
+                rAcquirement::cCustomSkillData* t0 = mpData->getData(i0_3);
+                if (t0 != nullptr) {
+                    if (t0->mId == skill_id) {
+                        if (mpMsgCommand != nullptr) {
+                            if (t0->mMsgNameIndex < mpMsgCommand->mMessageNum) {
+                                return mpMsgCommand->getMessage(t0->mMsgNameIndex);
+                            }
+                        }
+                        return "";
+                    }
+                }
+                if ((i0_3 + 1u) < v0_10) {
+                    i0_3 += 1u;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
+    return "";
 }
 
 void cAcquirement::cCustomSkillData::releaseResource() {
@@ -182,14 +253,64 @@ bool cAcquirement::cNormalSkillData::isComplete() const {
     return false;
 }
 
-__attribute__((weak)) const rAcquirement::cNormalSkillData* cAcquirement::cNormalSkillData::getDataFromSkillIndex(u32 skill_index) const {
-    DDON_STUB("cAcquirement::cNormalSkillData::getDataFromSkillIndex")
-    return nullptr;
+const rAcquirement::cNormalSkillData* cAcquirement::cNormalSkillData::getDataFromSkillIndex(u32 skill_index) const {
+    // Approximate from the ELF
+    rAcquirement::cNormalSkillData* v2_0;
+    if (mpData == nullptr) {
+        v2_0 = nullptr;
+    } else {
+        u32 v0_9 = mpData->getDataNum();
+        if (v0_9 == 0) {
+            v2_0 = nullptr;
+        } else {
+            for (unsigned int i0_2 = 0;;) {
+                rAcquirement::cNormalSkillData* t0 = mpData->getData(i0_2);
+                if (t0 != nullptr) {
+                    if (t0->mIndex == skill_index) {
+                        v2_0 = t0;
+                        break;
+                    }
+                }
+                if ((i0_2 + 1u) < v0_9) {
+                    i0_2 += 1u;
+                } else {
+                    v2_0 = nullptr;
+                    break;
+                }
+            }
+        }
+    }
+    return v2_0;
 }
 
-__attribute__((weak)) const rAcquirement::cNormalSkillData* cAcquirement::cNormalSkillData::getDataFromPreIndex(u32 pre_index) const {
-    DDON_STUB("cAcquirement::cNormalSkillData::getDataFromPreIndex")
-    return nullptr;
+const rAcquirement::cNormalSkillData* cAcquirement::cNormalSkillData::getDataFromPreIndex(u32 pre_index) const {
+    // Approximate from the ELF
+    rAcquirement::cNormalSkillData* v2_0;
+    if (mpData == nullptr) {
+        v2_0 = nullptr;
+    } else {
+        u32 v0_9 = mpData->getDataNum();
+        if (v0_9 == 0) {
+            v2_0 = nullptr;
+        } else {
+            for (unsigned int i0_2 = 0;;) {
+                rAcquirement::cNormalSkillData* t0 = mpData->getData(i0_2);
+                if (t0 != nullptr) {
+                    if (t0->mPreSkillIndex == pre_index) {
+                        v2_0 = t0;
+                        break;
+                    }
+                }
+                if ((i0_2 + 1u) < v0_9) {
+                    i0_2 += 1u;
+                } else {
+                    v2_0 = nullptr;
+                    break;
+                }
+            }
+        }
+    }
+    return v2_0;
 }
 
 const rAcquirement::cNormalSkillData* cAcquirement::cNormalSkillData::getData(u32 index) const {

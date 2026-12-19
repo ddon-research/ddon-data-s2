@@ -212,9 +212,42 @@ __attribute__((weak)) u32 nFurnitureMenuFlow::cFurnitureListItems::getItemListIn
     return {};
 }
 
-__attribute__((weak)) u32 nFurnitureMenuFlow::cFurnitureListItems::getItemListSize(u32 itemIndex) const {
-    DDON_STUB("nFurnitureMenuFlow::cFurnitureListItems::getItemListSize")
-    return {};
+u32 nFurnitureMenuFlow::cFurnitureListItems::getItemListSize(u32 itemIndex) const {
+    // Approximate from the ELF
+    if (itemIndex < (*reinterpret_cast<const unsigned int*>(reinterpret_cast<const char*>(this) + 40))) {
+        unsigned long v0_10 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>((*reinterpret_cast<const unsigned long*>(reinterpret_cast<const char*>(this) + 56)) + (static_cast<unsigned long>(itemIndex) * 8)) + 0);
+        if (v0_10 != 0) {
+            rFurnitureLayout* v0_13 = mFurnitureLayouts;
+            if (v0_13 != nullptr) {
+                unsigned int v0_11 = *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_10) + 8);
+                u32 v0_12 = v0_13->getDataNum();
+                if (v0_12 != 0) {
+                    for (unsigned int i0_3 = 0;;) {
+                        const cFurnitureLayout* t0 = v0_13->getData(i0_3);
+                        if (t0 != nullptr) {
+                            if (t0->mID == v0_11) {
+                                if (t0->mIsRemovable) {
+                                    if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_10) + 24)) != 1) {
+                                        return t0->mIsRemovable + (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_10) + 24));
+                                    } else {
+                                        break;
+                                    }
+                                } else {
+                                    return t0->mIsRemovable + (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_10) + 24));
+                                }
+                            }
+                        }
+                        if ((i0_3 + 1u) < v0_12) {
+                            i0_3 += 1u;
+                        } else {
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    return 0;
 }
 
 __attribute__((weak)) MT_CTSTR nFurnitureMenuFlow::cFurnitureListItems::getItemListString(u32 itemIndex, u32 itemListIndex) const {

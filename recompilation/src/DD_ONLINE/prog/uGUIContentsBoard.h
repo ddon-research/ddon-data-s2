@@ -196,6 +196,12 @@ inline void* uGUIContentsBoard::cListItemInfo::operator new(size_t sz, void* p_a
     return p_addr;
 }
 
+inline uGUIContentsBoard::cListItemInfo::cListItemInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->mLv = 0;
+    this->mScheduleId = 0;
+    this->mQuestId = 0;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
@@ -245,6 +251,10 @@ inline void uGUIContentsBoard::eventChkout() {
         return;
     }
     this->mbCallNews = true;
+}
+
+inline void* uGUIContentsBoard::cListItemInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIContentsBoard::cListItemInfo::DTI)->memAlloc(sz, align, ::uGUIContentsBoard::cListItemInfo::DTI.::MtDTI::getID());
 }
 
 inline void uGUIContentsBoard::cListItemInfo::operator delete(void* p_addr) {

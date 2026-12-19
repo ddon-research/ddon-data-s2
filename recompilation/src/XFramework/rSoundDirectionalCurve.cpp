@@ -98,9 +98,8 @@ inline rSoundDirectionalCurveXml::Element::MyDTI::MyDTI(MT_CTSTR class_name, MtD
 
 rSoundDirectionalCurveXml::Element::MyDTI rSoundDirectionalCurveXml::Element::DTI("rSoundDirectionalCurveXml::Element", &::MtObject::DTI, 16ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* rSoundDirectionalCurveXml::Element::MyDTI::newInstance() const {
-    DDON_STUB("rSoundDirectionalCurveXml::Element::MyDTI::newInstance")
-    return nullptr;
+MtObject* rSoundDirectionalCurveXml::Element::MyDTI::newInstance() const {
+    return new (16u) rSoundDirectionalCurveXml::Element;
 }
 
 template MtTypedArray<rSoundDirectionalCurveXml::Curve>::~MtTypedArray();

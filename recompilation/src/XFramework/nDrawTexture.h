@@ -467,8 +467,16 @@ inline void* nDraw::DepthStencilView::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline nDraw::HDepthStencil nDraw::DepthStencilView::getHandle() const {
+    return this->mpHandle;
+}
+
 inline void* nDraw::RenderTargetView::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline nDraw::HRenderTarget nDraw::RenderTargetView::getHandle() const {
+    return this->mpHandle;
 }
 
 inline void* nDraw::Texture::operator new(size_t sz, void* p_addr) {
@@ -520,6 +528,14 @@ inline bool nDraw::Texture::isSRGBFormat(nDraw::FORMAT_TYPE fmt) {
            fmt == FORMAT_B8G8R8A8_UNORM_SRGB ||
            fmt == FORMAT_BCX_YCCA_SRGB ||
            fmt == FORMAT_BC7_UNORM_SRGB;
+}
+
+inline nDraw::HTexture nDraw::Texture::getHandle() const {
+    return this->mpTexture;
+}
+
+inline u32 nDraw::Texture::getViewNum() const {
+    return this->mViewNum;
 }
 
 // Included after the classes: the generic bodies below need these complete.

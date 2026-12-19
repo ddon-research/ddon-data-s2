@@ -270,9 +270,14 @@ u32 cZoneMultiStack::getZoneNum() const {
     return mNotifiedStack.mLength;
 }
 
-__attribute__((weak)) u32 cZoneMultiStack::getZoneHandle(u32 idx) {
-    DDON_STUB("cZoneMultiStack::getZoneHandle")
-    return {};
+u32 cZoneMultiStack::getZoneHandle(u32 idx) {
+    // Approximate from the ELF
+    if (idx < mNotifiedStack.mLength) {
+        if (mNotifiedStack.getBuffer()[static_cast<int>(idx)] != nullptr) {
+            return static_cast<cZoneMultiStackNode*>(mNotifiedStack.getBuffer()[static_cast<int>(idx)])->mZoneHandle;
+        }
+    }
+    return cZoneLayout::INVALID_HANDLE;
 }
 
 __attribute__((weak)) void cZoneMultiStack::createZoneContactInfo(u32 BasicHandle, u32 ObjectHandle, u32 BasicIdx, u32 ObjectIdx) {

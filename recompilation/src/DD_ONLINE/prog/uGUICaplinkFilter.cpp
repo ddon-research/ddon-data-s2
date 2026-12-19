@@ -366,9 +366,8 @@ inline uGUICaplinkFilter::cListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps
 
 uGUICaplinkFilter::cListInfo::MyDTI uGUICaplinkFilter::cListInfo::DTI("uGUICaplinkFilter::cListInfo", &::uGUIBase::cScrollListInfoBase::DTI, 56ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUICaplinkFilter::cListInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUICaplinkFilter::cListInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICaplinkFilter::cListInfo::MyDTI::newInstance() const {
+    return new (16u) uGUICaplinkFilter::cListInfo;
 }
 
 template MtTypedArray<nCaplink::cFreeTagAliveInfo>::~MtTypedArray();

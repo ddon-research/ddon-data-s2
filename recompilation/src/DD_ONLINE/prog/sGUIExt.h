@@ -92,6 +92,7 @@ class cGUIObjMessage;
 class cGUIObjPolygon;
 class cItemParam;
 class cMenuMatchingProfile;
+class cMenuSubMenu;
 class cPcTouchAction;
 class cSeedGameSvConnection;
 class cServerUIClientControl;
@@ -103,17 +104,26 @@ class cpJob02;
 class cpOmAloneWarp;
 class cpOmBase;
 class cpOmBaseEx;
+class cpOmBreakTarget;
 class cpOmDoor;
+class cpOmEXM;
+class cpOmErosionBlock;
 class cpOmFeed;
 class cpOmFell;
+class cpOmFxBlock;
 class cpOmJukeBox;
+class cpOmKeep;
 class cpOmMine;
+class cpOmMoveFloor;
+class cpOmMoveWall;
 class cpOmNoticeBorad;
+class cpOmOldSw;
 class cpOmOneWay;
 class cpOmRanking;
 class cpOmTegakariChk;
 class cpOmText;
 class cpOmTreasureBox;
+class cpOmWall;
 class cpOmWarehouse;
 class cpOmWarp;
 class cpOmWeatherNews;
@@ -260,22 +270,33 @@ class sGUIExt : public sGUI
     friend class aStage;
     friend class cGUIContentsExecutor;
     friend class cMenuMatchingProfile;
+    friend class cMenuSubMenu;
     friend class cSeedGameSvConnection;
+    friend class cServerUIClientControl;
     friend class cpJob02;
     friend class cpOmAloneWarp;
     friend class cpOmBase;
     friend class cpOmBaseEx;
+    friend class cpOmBreakTarget;
     friend class cpOmDoor;
+    friend class cpOmEXM;
+    friend class cpOmErosionBlock;
     friend class cpOmFeed;
     friend class cpOmFell;
+    friend class cpOmFxBlock;
     friend class cpOmJukeBox;
+    friend class cpOmKeep;
     friend class cpOmMine;
+    friend class cpOmMoveFloor;
+    friend class cpOmMoveWall;
     friend class cpOmNoticeBorad;
+    friend class cpOmOldSw;
     friend class cpOmOneWay;
     friend class cpOmRanking;
     friend class cpOmTegakariChk;
     friend class cpOmText;
     friend class cpOmTreasureBox;
+    friend class cpOmWall;
     friend class cpOmWarehouse;
     friend class cpOmWarp;
     friend class cpOmWeatherNews;
@@ -1192,6 +1213,7 @@ public:
     class cMap : public MtObject
     {
         friend class sGUIExt;
+        friend class uGUIAreaMaster;
         friend class uGUIMap;
         friend class uGUIMapMini;
     public:
@@ -3389,6 +3411,10 @@ inline rGUIMessage* sGUIExt::getMsgPawnOrderCtgr() const {
 
 inline rGUIMessage* sGUIExt::getMsgPawnOrder() const {
     return this->mpMsgPawnOrder;
+}
+
+inline rGUIMessage* sGUIExt::getMsgGameMenu() const {
+    return this->mpMsgGameMenu;
 }
 
 inline rGUIMessage* sGUIExt::getMsgCommonDialog() const {

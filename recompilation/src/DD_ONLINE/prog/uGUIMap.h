@@ -48,6 +48,7 @@ class rGUI;
 class rGUIMessage;
 class rTexture;
 class uDDOModel;
+class uGUIAreaMaster;
 class uGUIGameMenu;
 class uGUIPopCmd01;
 
@@ -65,6 +66,7 @@ using u32 = unsigned int;
 
 class uGUIMap : public uGUIBase
 {
+    friend class uGUIAreaMaster;
     friend class uGUIGameMenu;
 public:
     enum OM_REFERENCE_TYPE

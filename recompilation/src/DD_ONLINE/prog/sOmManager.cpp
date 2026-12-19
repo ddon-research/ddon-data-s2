@@ -2207,8 +2207,38 @@ void sOmManager::cClanEmblemTextureCtrl::setup() {
 }
 
 __attribute__((weak)) bool sOmManager::cClanEmblemTextureCtrl::createScreenSpace() {
-    DDON_STUB("sOmManager::cClanEmblemTextureCtrl::createScreenSpace")
-    return {};
+    // Approximate from the ELF
+    uScreenSpace* j0;
+    if (mpScreenSpace != nullptr) {
+        delete mpScreenSpace;
+        mpScreenSpace = nullptr;
+    }
+    uScreenSpace* t0 = new (16u) uScreenSpace;
+    if ((mpScreenSpace = t0) != nullptr) {
+        *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 16) = ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(t0) + 16)) & 0xFC00FFFFu) | 0x10000u;
+        uScreenSpace* t1 = mpScreenSpace;
+        t1->mSceneView = 32;
+        t1->mLayer = 1;
+        t1->mPriority = 0;
+        if (t1->mTextureSize != 0) {
+            if (t1->mpRenderTarget == nullptr) {
+                t1->createTexture(0u);
+                uScreenSpace* t2 = mpScreenSpace;
+                j0 = t2;
+            } else {
+                j0 = t1;
+            }
+        } else {
+            j0 = t1;
+        }
+        j0->mDepthToAlpha = true;
+        j0->mDraw2D = false;
+        j0->mFXAA = false;
+        sUnit::getInstance()->addBottom(LINE_20, static_cast<cUnit*>(j0), sUnitExt::GPT_UI_SUB);
+        return true;
+    } else {
+        return false;
+    }
 }
 
 void sOmManager::cClanEmblemTextureCtrl::release() {

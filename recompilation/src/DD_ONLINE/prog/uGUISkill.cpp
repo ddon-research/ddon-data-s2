@@ -658,9 +658,106 @@ bool uGUISkill::abilityListSort(const uGUISkill::cListInfo* pA, const uGUISkill:
     }
 }
 
-__attribute__((weak)) void uGUISkill::setupDialog(MT_CTSTR msg_notice, MT_CTSTR analyze0, MT_CTSTR analyze1, MT_CTSTR msg_ok, MT_CTSTR msg_cancel, bool isDefOk) {
-    DDON_STUB("uGUISkill::setupDialog")
-    /* stub */
+void uGUISkill::setupDialog(MT_CTSTR msg_notice, MT_CTSTR analyze0, MT_CTSTR analyze1, MT_CTSTR msg_ok, MT_CTSTR msg_cancel, bool isDefOk) {
+    // Approximate from the ELF
+    if (mpGUISystemMsg != nullptr) {
+        mpGUISystemMsg->mEndType = 0;
+        mpGUISystemMsg->end();
+        mpGUISystemMsg = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+        uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
+        mpGUISystemMsg = t0;
+        t0->mMode = 2;
+        t0->mMsgAnalyzeAutoClear = false;
+        if (analyze0 != nullptr) {
+            t0->setMsgAnalyzerWork(0u, analyze0);
+            if (analyze1 != nullptr) {
+                mpGUISystemMsg->setMsgAnalyzerWork(1u, analyze1);
+                mpGUISystemMsg->setText(msg_notice, -1);
+                mpGUISystemMsg->addChoiceInfo(msg_ok, 0u, nHuman::JOB_ID_NONE, -1, true);
+                mpGUISystemMsg->addChoiceInfo(msg_cancel, 0u, nHuman::JOB_ID_NONE, -1, true);
+                mpGUISystemMsg->setDefaultChoicePos(static_cast<s32>(!isDefOk), -1);
+                mpGUISystemMsg->setCancelChoicePos(1, -1);
+                sUnit* t1 = sUnit::getInstance();
+                t1->addBottom(static_cast<MOVE_LINE>(t1->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+            } else {
+                mpGUISystemMsg->setText(msg_notice, -1);
+                mpGUISystemMsg->addChoiceInfo(msg_ok, 0u, nHuman::JOB_ID_NONE, -1, true);
+                mpGUISystemMsg->addChoiceInfo(msg_cancel, 0u, nHuman::JOB_ID_NONE, -1, true);
+                mpGUISystemMsg->setDefaultChoicePos(static_cast<s32>(!isDefOk), -1);
+                mpGUISystemMsg->setCancelChoicePos(1, -1);
+                sUnit* t1 = sUnit::getInstance();
+                t1->addBottom(static_cast<MOVE_LINE>(t1->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+            }
+        } else {
+            if (analyze1 != nullptr) {
+                mpGUISystemMsg->setMsgAnalyzerWork(0u, analyze1);
+                mpGUISystemMsg->setText(msg_notice, -1);
+                mpGUISystemMsg->addChoiceInfo(msg_ok, 0u, nHuman::JOB_ID_NONE, -1, true);
+                mpGUISystemMsg->addChoiceInfo(msg_cancel, 0u, nHuman::JOB_ID_NONE, -1, true);
+                mpGUISystemMsg->setDefaultChoicePos(static_cast<s32>(!isDefOk), -1);
+                mpGUISystemMsg->setCancelChoicePos(1, -1);
+                sUnit* t1 = sUnit::getInstance();
+                t1->addBottom(static_cast<MOVE_LINE>(t1->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+            } else {
+                mpGUISystemMsg->setText(msg_notice, -1);
+                mpGUISystemMsg->addChoiceInfo(msg_ok, 0u, nHuman::JOB_ID_NONE, -1, true);
+                mpGUISystemMsg->addChoiceInfo(msg_cancel, 0u, nHuman::JOB_ID_NONE, -1, true);
+                mpGUISystemMsg->setDefaultChoicePos(static_cast<s32>(!isDefOk), -1);
+                mpGUISystemMsg->setCancelChoicePos(1, -1);
+                sUnit* t1 = sUnit::getInstance();
+                t1->addBottom(static_cast<MOVE_LINE>(t1->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+            }
+        }
+    } else {
+        mpGUISystemMsg = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+        uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
+        mpGUISystemMsg = t0;
+        t0->mMode = 2;
+        t0->mMsgAnalyzeAutoClear = false;
+        if (analyze0 != nullptr) {
+            t0->setMsgAnalyzerWork(0u, analyze0);
+            if (analyze1 != nullptr) {
+                mpGUISystemMsg->setMsgAnalyzerWork(1u, analyze1);
+                mpGUISystemMsg->setText(msg_notice, -1);
+                mpGUISystemMsg->addChoiceInfo(msg_ok, 0u, nHuman::JOB_ID_NONE, -1, true);
+                mpGUISystemMsg->addChoiceInfo(msg_cancel, 0u, nHuman::JOB_ID_NONE, -1, true);
+                mpGUISystemMsg->setDefaultChoicePos(static_cast<s32>(!isDefOk), -1);
+                mpGUISystemMsg->setCancelChoicePos(1, -1);
+                sUnit* t1 = sUnit::getInstance();
+                t1->addBottom(static_cast<MOVE_LINE>(t1->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+            } else {
+                mpGUISystemMsg->setText(msg_notice, -1);
+                mpGUISystemMsg->addChoiceInfo(msg_ok, 0u, nHuman::JOB_ID_NONE, -1, true);
+                mpGUISystemMsg->addChoiceInfo(msg_cancel, 0u, nHuman::JOB_ID_NONE, -1, true);
+                mpGUISystemMsg->setDefaultChoicePos(static_cast<s32>(!isDefOk), -1);
+                mpGUISystemMsg->setCancelChoicePos(1, -1);
+                sUnit* t1 = sUnit::getInstance();
+                t1->addBottom(static_cast<MOVE_LINE>(t1->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+            }
+        } else {
+            if (analyze1 != nullptr) {
+                mpGUISystemMsg->setMsgAnalyzerWork(0u, analyze1);
+                mpGUISystemMsg->setText(msg_notice, -1);
+                mpGUISystemMsg->addChoiceInfo(msg_ok, 0u, nHuman::JOB_ID_NONE, -1, true);
+                mpGUISystemMsg->addChoiceInfo(msg_cancel, 0u, nHuman::JOB_ID_NONE, -1, true);
+                mpGUISystemMsg->setDefaultChoicePos(static_cast<s32>(!isDefOk), -1);
+                mpGUISystemMsg->setCancelChoicePos(1, -1);
+                sUnit* t1 = sUnit::getInstance();
+                t1->addBottom(static_cast<MOVE_LINE>(t1->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+            } else {
+                mpGUISystemMsg->setText(msg_notice, -1);
+                mpGUISystemMsg->addChoiceInfo(msg_ok, 0u, nHuman::JOB_ID_NONE, -1, true);
+                mpGUISystemMsg->addChoiceInfo(msg_cancel, 0u, nHuman::JOB_ID_NONE, -1, true);
+                mpGUISystemMsg->setDefaultChoicePos(static_cast<s32>(!isDefOk), -1);
+                mpGUISystemMsg->setCancelChoicePos(1, -1);
+                sUnit* t1 = sUnit::getInstance();
+                t1->addBottom(static_cast<MOVE_LINE>(t1->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUISystemMsg), getUnitGroup());
+            }
+        }
+    }
+    mpGUISystemMsg->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
 }
 
 __attribute__((weak)) void uGUISkill::updateDialog() {
@@ -1077,9 +1174,40 @@ __attribute__((weak)) void uGUISkill::eventAdjustCursor() {
     }
 }
 
-__attribute__((weak)) void uGUISkill::eventSel00() {
-    DDON_STUB("uGUISkill::eventSel00")
-    /* stub */
+void uGUISkill::eventSel00() {
+    // Approximate from the ELF
+    if (static_cast<int>(mFlowId) <= 19) {
+        if (mFlowId == 12) {
+            if (mpSetCtrl != nullptr) {
+                if (static_cast<unsigned int>(mpSetCtrl->getCurrentPos()) <= 3) {
+                    nHuman::CSGroupConvertInfo2CSMsg(mSkillGroup, static_cast<unsigned char>(mpSetCtrl->getCurrentPos() + 1), mSlotNo);
+                    mRequestFlag = mRequestFlag | 1024u;
+                    requestServer(10u);
+                    mList.mIsKeepSelect = true;
+                }
+            } else {
+                nHuman::CSGroupConvertInfo2CSMsg(mSkillGroup, static_cast<u8>(1), mSlotNo);
+                mRequestFlag = mRequestFlag | 1024u;
+                requestServer(10u);
+                mList.mIsKeepSelect = true;
+            }
+        }
+    } else {
+        if (mFlowId != 20) {
+            if (mFlowId == 21) {
+                mRequestFlag = mRequestFlag | 2048u;
+                requestServer(18u);
+                mList.mIsKeepSelect = true;
+            } else {
+                if (mFlowId == 27) {
+                    mRequestFlag = mRequestFlag | 512u;
+                    requestServer(18u);
+                }
+            }
+        } else {
+            setFlowId(23u);
+        }
+    }
 }
 
 __attribute__((weak)) u32 uGUISkill::evCtrlDecide(cControl::Message* msg) {

@@ -588,19 +588,102 @@ __attribute__((weak)) void uGUIPopFilter::evDecide() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIPopFilter::evNumBoxMoveL() {
-    DDON_STUB("uGUIPopFilter::evNumBoxMoveL")
-    /* stub */
+void uGUIPopFilter::evNumBoxMoveL() {
+    // Approximate from the ELF
+    if (mList.mListCtrl.getCtrl() != nullptr) {
+        if (static_cast<unsigned int>(mList.mListCtrl.getCtrl()->getCurrentPos()) < mData.mLength) {
+            if (static_cast<cData*>(mData.getBuffer()[mList.mListCtrl.getCtrl()->getCurrentPos()])->mType == REF_ICON) {
+                mSelectJob = (mSelectJob == 0) ? 9u : (mSelectJob - 1u);
+                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 2u);
+            } else {
+                if (static_cast<cData*>(mData.getBuffer()[mList.mListCtrl.getCtrl()->getCurrentPos()])->mType == REF_NUMBOX) {
+                    if (mNumBox.getBuffer()[static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mData.getBuffer()[mList.mListCtrl.getCtrl()->mCurrentPos]) + 52))] != nullptr) {
+                        static_cast<uGUIBase::cReferenceUINumBox*>(mNumBox.getBuffer()[static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mData.getBuffer()[mList.mListCtrl.getCtrl()->mCurrentPos]) + 52))])->pushLArrow(-1);
+                        onChangeNumBox();
+                    }
+                }
+            }
+        }
+    } else {
+        if (mData.mLength > 0u) {
+            if (static_cast<cData*>(*mData.getBuffer())->mType == REF_ICON) {
+                mSelectJob = (mSelectJob == 0) ? 9u : (mSelectJob - 1u);
+                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 2u);
+            } else {
+                if (static_cast<cData*>(*mData.getBuffer())->mType == REF_NUMBOX) {
+                    if (mNumBox.getBuffer()[static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*mData.getBuffer()) + 52))] != nullptr) {
+                        static_cast<uGUIBase::cReferenceUINumBox*>(mNumBox.getBuffer()[static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*mData.getBuffer()) + 52))])->pushLArrow(-1);
+                        onChangeNumBox();
+                    }
+                }
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void uGUIPopFilter::evNumBoxMoveR() {
-    DDON_STUB("uGUIPopFilter::evNumBoxMoveR")
-    /* stub */
+void uGUIPopFilter::evNumBoxMoveR() {
+    // Approximate from the ELF
+    if (mList.mListCtrl.getCtrl() != nullptr) {
+        if (static_cast<unsigned int>(mList.mListCtrl.getCtrl()->getCurrentPos()) < mData.mLength) {
+            if (static_cast<cData*>(mData.getBuffer()[mList.mListCtrl.getCtrl()->getCurrentPos()])->mType == REF_ICON) {
+                mSelectJob = (mSelectJob == 9) ? 0u : (mSelectJob + 1u);
+                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 2u);
+            } else {
+                if (static_cast<cData*>(mData.getBuffer()[mList.mListCtrl.getCtrl()->getCurrentPos()])->mType == REF_NUMBOX) {
+                    if (mNumBox.getBuffer()[static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mData.getBuffer()[mList.mListCtrl.getCtrl()->mCurrentPos]) + 52))] != nullptr) {
+                        static_cast<uGUIBase::cReferenceUINumBox*>(mNumBox.getBuffer()[static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mData.getBuffer()[mList.mListCtrl.getCtrl()->mCurrentPos]) + 52))])->pushRArrow(1);
+                        onChangeNumBox();
+                    }
+                }
+            }
+        }
+    } else {
+        if (mData.mLength > 0u) {
+            if (static_cast<cData*>(*mData.getBuffer())->mType == REF_ICON) {
+                mSelectJob = (mSelectJob == 9) ? 0u : (mSelectJob + 1u);
+                static_cast<sGUIExt*>(sGUI::getInstance())->requestSE(0u, 2u);
+            } else {
+                if (static_cast<cData*>(*mData.getBuffer())->mType == REF_NUMBOX) {
+                    if (mNumBox.getBuffer()[static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*mData.getBuffer()) + 52))] != nullptr) {
+                        static_cast<uGUIBase::cReferenceUINumBox*>(mNumBox.getBuffer()[static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*mData.getBuffer()) + 52))])->pushRArrow(1);
+                        onChangeNumBox();
+                    }
+                }
+            }
+        }
+    }
 }
 
-__attribute__((weak)) u32 uGUIPopFilter::evCtrlDecide(cControl::Message* msg) {
-    DDON_STUB("uGUIPopFilter::evCtrlDecide")
-    return {};
+u32 uGUIPopFilter::evCtrlDecide(cControl::Message* msg) {
+    // Approximate from the ELF
+    if (mpButtonCtrl != nullptr) {
+        if (mBtnCtrl != true) {
+            if (mList.mListCtrl.getCtrl() != nullptr) {
+                if (static_cast<unsigned int>(mList.mListCtrl.getCtrl()->getCurrentPos()) < mData.mLength) {
+                    if (static_cast<cData*>(mData.getBuffer()[mList.mListCtrl.getCtrl()->getCurrentPos()])->mType != REF_NUMBOX) {
+                        setInputEvent(66u);
+                    } else {
+                        setInputEvent(0u);
+                    }
+                } else {
+                    setInputEvent(66u);
+                }
+            } else {
+                if (mData.mLength > 0u) {
+                    if (static_cast<cData*>(*mData.getBuffer())->mType != REF_NUMBOX) {
+                        setInputEvent(66u);
+                    } else {
+                        setInputEvent(0u);
+                    }
+                } else {
+                    setInputEvent(66u);
+                }
+            }
+        } else {
+            setInputEvent(66u);
+        }
+    }
+    return 0;
 }
 
 u32 uGUIPopFilter::evCtrlCancel(cControl::Message* msg) {
@@ -608,9 +691,22 @@ u32 uGUIPopFilter::evCtrlCancel(cControl::Message* msg) {
     return 0;
 }
 
-__attribute__((weak)) u32 uGUIPopFilter::evCtrlStart(cControl::Message* msg) {
-    DDON_STUB("uGUIPopFilter::evCtrlStart")
-    return {};
+u32 uGUIPopFilter::evCtrlStart(cControl::Message* msg) {
+    // Approximate from the ELF
+    if (mList.mListCtrl.getCtrl() != nullptr) {
+        if (static_cast<unsigned int>(mList.mListCtrl.getCtrl()->getCurrentPos()) < mData.mLength) {
+            if (static_cast<cData*>(mData.getBuffer()[mList.mListCtrl.getCtrl()->getCurrentPos()])->mType == REF_NUMBOX) {
+                setInputEvent(72u);
+            }
+        }
+    } else {
+        if (mData.mLength > 0u) {
+            if (static_cast<cData*>(*mData.getBuffer())->mType == REF_NUMBOX) {
+                setInputEvent(72u);
+            }
+        }
+    }
+    return 1;
 }
 
 u32 uGUIPopFilter::evCtrlUp(cControl::Message* msg) {

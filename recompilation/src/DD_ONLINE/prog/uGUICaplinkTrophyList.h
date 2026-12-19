@@ -262,6 +262,10 @@ inline void* uGUICaplinkTrophyList::cListInfo::operator new(size_t sz, void* p_a
     return p_addr;
 }
 
+inline uGUICaplinkTrophyList::cListInfo::cListInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->mId = -1;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
@@ -280,6 +284,10 @@ inline void* uGUICaplinkTrophyList::cListItem::operator new(size_t sz, u32 align
 
 inline void uGUICaplinkTrophyList::cListItem::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUICaplinkTrophyList::cListItem::DTI)->memFree(p_addr);
+}
+
+inline void* uGUICaplinkTrophyList::cListInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUICaplinkTrophyList::cListInfo::DTI)->memAlloc(sz, align, ::uGUICaplinkTrophyList::cListInfo::DTI.::MtDTI::getID());
 }
 
 inline void uGUICaplinkTrophyList::cListInfo::operator delete(void* p_addr) {

@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <sce_atomic.h>
 #include <string.h>
 #include "uGUIBazaarItemSearch.h"
 #include "../../MT/MtAllocator.h"
@@ -109,9 +110,21 @@ void uGUIBazaarItemSearch::updatePtr() {
     mpItemDetail = nullptr;
 }
 
-__attribute__((weak)) void uGUIBazaarItemSearch::begin() {
-    DDON_STUB("uGUIBazaarItemSearch::begin")
-    /* stub */
+void uGUIBazaarItemSearch::begin() {
+    replacePriority(11u);
+    if (mFreeword.value != nullptr) {
+        if ("" != mFreeword.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mFreeword.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mFreeword.value));
+            }
+            mFreeword.value = nullptr;
+        }
+    }
+    mIsBegin = true;
+    mFocus = true;
+    mStay = false;
+    setWindowActive(true);
+    mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIBazaarItemSearch::updateInit);
 }
 
 void uGUIBazaarItemSearch::hide() {
@@ -193,9 +206,9 @@ void uGUIBazaarItemSearch::setDetailPos(MtVector3& pos) {
     mDetailPos = pos;
 }
 
-__attribute__((weak)) void uGUIBazaarItemSearch::setKeyword(MtString& keyword) {
-    DDON_STUB("uGUIBazaarItemSearch::setKeyword")
-    /* stub */
+void uGUIBazaarItemSearch::setKeyword(MtString& keyword) {
+    // Approximate from the ELF
+    mFreeword = keyword;
 }
 
 MT_CTSTR uGUIBazaarItemSearch::getKeyword() {

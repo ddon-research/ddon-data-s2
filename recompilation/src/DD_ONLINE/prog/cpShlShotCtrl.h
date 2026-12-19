@@ -286,18 +286,9 @@ inline void cpShlShotCtrl::cShlShotReqInfo::operator delete(void* p_addr) {
 
 inline cpShlShotCtrl::cShlShotReqInfo::cShlShotReqInfo() {
     this->mpTarget = nullptr;
-    this->mPos.x = ::MtVector3::Zero.x;
-    this->mPos.y = ::MtVector3::Zero.y;
-    this->mPos.z = ::MtVector3::Zero.z;
-    this->mPos.pad_ = 0.0f;
-    this->mDirection.x = ::MtVector3::AxisZ.x;
-    this->mDirection.y = ::MtVector3::AxisZ.y;
-    this->mDirection.z = ::MtVector3::AxisZ.z;
-    this->mDirection.pad_ = 0.0f;
-    this->mTargetPos.x = ::MtVector3::Zero.x;
-    this->mTargetPos.y = ::MtVector3::Zero.y;
-    this->mTargetPos.z = ::MtVector3::Zero.z;
-    this->mTargetPos.pad_ = 0.0f;
+    this->mPos = ::MtVector3::Zero;
+    this->mDirection = ::MtVector3::AxisZ;
+    this->mTargetPos = ::MtVector3::Zero;
     this->mShlUId = 0;
     this->mTargetUId = 0;
     this->mLockOnIndex = -1;

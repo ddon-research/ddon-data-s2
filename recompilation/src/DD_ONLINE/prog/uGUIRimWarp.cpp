@@ -459,9 +459,65 @@ __attribute__((weak)) void uGUIRimWarp::setupSystemMsg() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIRimWarp::setup2WayDialog(MT_CTSTR msg, MT_CTSTR ok, MT_CTSTR cancel, MT_CTSTR error_msg, s32 def_pos) {
-    DDON_STUB("uGUIRimWarp::setup2WayDialog")
-    /* stub */
+void uGUIRimWarp::setup2WayDialog(MT_CTSTR msg, MT_CTSTR ok, MT_CTSTR cancel, MT_CTSTR error_msg, s32 def_pos) {
+    // Approximate from the ELF
+    if (mpSystemMsg != nullptr) {
+        mpSystemMsg->mEndType = 0;
+        mpSystemMsg->end();
+        mpSystemMsg = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+        uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
+        if ((mpSystemMsg = t0) != nullptr) {
+            t0->mMode = 2;
+            t0->setText(msg, -1);
+            mpSystemMsg->addChoiceInfo(ok, 0u, nHuman::JOB_ID_NONE, -1, true);
+            mpSystemMsg->addChoiceInfo(cancel, 0u, nHuman::JOB_ID_NONE, -1, true);
+            mpSystemMsg->setChoiceErrorMsg(0u, error_msg, -1);
+            mpSystemMsg->setDefaultChoicePos(def_pos, -1);
+            mpSystemMsg->setCancelChoicePos(1, -1);
+            mpSystemMsg->mPointerPosPrio = 8;
+            sUnit* t1 = sUnit::getInstance();
+            t1->addBottom(static_cast<MOVE_LINE>(t1->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpSystemMsg), getUnitGroup());
+            uGUISystemMsg* t2 = mpSystemMsg;
+            t2->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+            if (t2 != nullptr) {
+                if (t2->mResult != RESULT_EXIT) {
+                    if (mFlowId <= 8u) {
+                        if (((352ul >> static_cast<unsigned long>(mFlowId & 31u)) & 1ul) != 0) {
+                            t2->setChoiceEnable(0u, static_cast<sGUIExt*>(sGUI::getInstance())->isEnableRimWarpDecide(true), -1);
+                        }
+                    }
+                }
+            }
+        }
+    } else {
+        mpSystemMsg = nullptr;
+        static_cast<sGUIExt*>(sGUI::getInstance())->reqWindowActive(static_cast<uGUIBase*>(this));
+        uGUISystemMsg* t0 = new (16u) uGUISystemMsg(0u, 0u, false);
+        if ((mpSystemMsg = t0) != nullptr) {
+            t0->mMode = 2;
+            t0->setText(msg, -1);
+            mpSystemMsg->addChoiceInfo(ok, 0u, nHuman::JOB_ID_NONE, -1, true);
+            mpSystemMsg->addChoiceInfo(cancel, 0u, nHuman::JOB_ID_NONE, -1, true);
+            mpSystemMsg->setChoiceErrorMsg(0u, error_msg, -1);
+            mpSystemMsg->setDefaultChoicePos(def_pos, -1);
+            mpSystemMsg->setCancelChoicePos(1, -1);
+            mpSystemMsg->mPointerPosPrio = 8;
+            sUnit* t1 = sUnit::getInstance();
+            t1->addBottom(static_cast<MOVE_LINE>(t1->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpSystemMsg), getUnitGroup());
+            uGUISystemMsg* t2 = mpSystemMsg;
+            t2->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+            if (t2 != nullptr) {
+                if (t2->mResult != RESULT_EXIT) {
+                    if (mFlowId <= 8u) {
+                        if (((352ul >> static_cast<unsigned long>(mFlowId & 31u)) & 1ul) != 0) {
+                            t2->setChoiceEnable(0u, static_cast<sGUIExt*>(sGUI::getInstance())->isEnableRimWarpDecide(true), -1);
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void uGUIRimWarp::updateSystemMsg() {
@@ -711,34 +767,8 @@ inline uGUIRimWarp::cListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size
 
 uGUIRimWarp::cListInfo::MyDTI uGUIRimWarp::cListInfo::DTI("uGUIRimWarp::cListInfo", &::uGUIBase::cScrollListInfoBase::DTI, 72ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIRimWarp::cListInfo::MyDTI::newInstance() const {
-    void* t1 = MtMemoryAllocator::getAllocator(uGUIRimWarp::cListInfo::DTI)->memAlloc(sizeof(uGUIRimWarp::cListInfo), 16u, uGUIRimWarp::cListInfo::DTI.getID());
-    uGUIRimWarp::cListInfo* t2 = static_cast<uGUIRimWarp::cListInfo*>(t1);
-    // workaround
-    t2->mpItem = nullptr;
-    t2->mTopPos = 0.0f;
-    t2->mBottomPos = 0.0f;
-    t2->mMouseTopPos = 0.0f;
-    t2->mMouseBottomPos = 0.0f;
-    t2->mItemType = 0;
-    t2->mIsVisible = false;
-    t2->mIsMouseCheck = false;
-    t2->mIsCheckScroll = true;
-    t2->mIsDisable = false;
-    t2->mId = 0;
-    t2->mIndex = 0;
-    t2->mLandId = 0;
-    t2->mSortId = 0;
-    t2->mPrice = 0;
-    t2->mSlot = 0;
-    t2->mPos = 0;
-    t2->mIsLobby = false;
-    t2->mIsPartyWarp = false;
-    t2->mIsRegist = false;
-    t2->mIsDisableClanBase = false;
-    uGUIRimWarp::cListInfo* t3 = new (t1) uGUIRimWarp::cListInfo(*t2);
-    t3->mItemType = 1;
-    return t3;
+MtObject* uGUIRimWarp::cListInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIRimWarp::cListInfo;
 }
 
 const MtDTI& uGUIRimWarp::cHeaderInfo::getDTI() const {
@@ -749,9 +779,8 @@ inline uGUIRimWarp::cHeaderInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, si
 
 uGUIRimWarp::cHeaderInfo::MyDTI uGUIRimWarp::cHeaderInfo::DTI("uGUIRimWarp::cHeaderInfo", &::uGUIBase::cScrollListInfoBase::DTI, 48ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIRimWarp::cHeaderInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUIRimWarp::cHeaderInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIRimWarp::cHeaderInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIRimWarp::cHeaderInfo;
 }
 
 template MtTypedArray<uGUIRimWarp::cListInfo>::~MtTypedArray();

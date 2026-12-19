@@ -36,6 +36,7 @@ using u32 = unsigned int;
 
 class uGUIArisenCardPop : public uGUIBase
 {
+    friend class uGUIArisenCard;
 public:
     enum
     {
@@ -361,6 +362,11 @@ inline void* uGUIArisenCardPop::cScrollListInfo::operator new(size_t sz, void* p
     return p_addr;
 }
 
+inline uGUIArisenCardPop::cScrollListInfo::cScrollListInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->mIndex = 0;
+    this->mMsgId = 0;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
@@ -379,6 +385,10 @@ inline void* uGUIArisenCardPop::cScrollDispList::operator new(size_t sz, u32 ali
 
 inline void uGUIArisenCardPop::cScrollDispList::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIArisenCardPop::cScrollDispList::DTI)->memFree(p_addr);
+}
+
+inline void* uGUIArisenCardPop::cScrollListInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIArisenCardPop::cScrollListInfo::DTI)->memAlloc(sz, align, ::uGUIArisenCardPop::cScrollListInfo::DTI.::MtDTI::getID());
 }
 
 inline void uGUIArisenCardPop::cScrollListInfo::operator delete(void* p_addr) {

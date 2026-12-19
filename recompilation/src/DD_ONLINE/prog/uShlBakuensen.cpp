@@ -15,6 +15,7 @@
 #include "../../XFramework/cUnit.h"
 #include "cpComponent.h"
 #include "cpEffectProvider.h"
+#include "cpRootComponent.h"
 #include "cpRotateCtrl.h"
 #include "cpShlShotCtrl.h"
 #include "../../generated/shared/nDDOMath.h"
@@ -151,14 +152,14 @@ void uBakuenseSpark::updatePtr() {
     mpOwner = nullptr;
 }
 
-__attribute__((weak)) void uBakuenseSpark::createComponent() {
-    cpComponent* pComp;
-    uShlBase::createComponent();
-    pComp = new(16) cpRotateCtrl();
-    if (pComp != nullptr) {
-        pComp->setParent(mComponentMgr.getRootComponent());
-        pComp->setOwner(this);
+void uBakuenseSpark::createComponent() {
+    this->uShlBase::createComponent();
+    cpRotateCtrl* t0 = new (16u) cpRotateCtrl;
+    if (t0 == nullptr) {
+        return;
     }
+    t0->setParent(mComponentMgr.getRootComponent());
+    t0->setOwner(static_cast<MtObject*>(this));
 }
 
 inline uBakuenseSpark::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

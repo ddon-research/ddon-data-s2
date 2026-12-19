@@ -6,12 +6,10 @@
 #include "../../MT/MtObject.h"
 #include "../../MT/MtProperty.h"
 #include "../../MT/MtPropertyList.h"
-#include "cContextPlayerInfo.h"
 #include "../../generated/shared/nDDOGame.h"
 #include "nHumanMsg.h"
 #include "../../XFramework/uCoord.h"
 #include "uDDOModel.h"
-#include "uHuman.h"
 #include "uShlBase.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
@@ -60,9 +58,30 @@ const MtDTI& uShlEnchant::getDTI() const {
     return uShlEnchant::DTI;
 }
 
-__attribute__((weak)) void uShlEnchant::setup() {
-    DDON_STUB("uShlEnchant::setup")
-    /* stub */
+void uShlEnchant::setup() {
+    // Approximate from the ELF
+    this->uShlBase::setup();
+    if (getShlParamBase() == nullptr) {
+        return;
+    }
+    s32 t0 = static_cast<const cShlParamEnchant*>(getShlParamBase())->getCustomSkillId();
+    if (static_cast<unsigned int>(t0) <= 20) {
+        if ((mpOwner->mUnitId & 16u) != 0) {
+            if (mpOwner != nullptr) {
+                unsigned long t1 = *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(mpOwner) + 13376);
+                if (t1 != 0) {
+                    if (static_cast<unsigned char>((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t1) + 40)) + 255) <= 9) {
+                        u32 t2 = nHuman::getJobArrayIndex(static_cast<nHuman::JOB_ENUM>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(t1) + 40)));
+                        mOwnerCustomSkillLv = static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>((t1 + (static_cast<unsigned long>(t2) * 80)) + (static_cast<unsigned long>(nHuman::getCustomSkillIdArrayIndex(static_cast<nHuman::CUSTOM_SKILL_ENUM>(t0))) * 4)) + 2376));
+                    } else {
+                        mOwnerCustomSkillLv = 0;
+                    }
+                } else {
+                    mOwnerCustomSkillLv = 0;
+                }
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void uShlEnchant::update() {

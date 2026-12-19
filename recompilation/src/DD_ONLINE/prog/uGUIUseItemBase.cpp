@@ -194,9 +194,49 @@ __attribute__((weak)) u32 uGUIUseItemBase::callbackThrowItem(MtObject* pCaller, 
     return {};
 }
 
-__attribute__((weak)) u32 uGUIUseItemBase::callbackPopDiscardItemNum(MtObject* pCaller, MtObject* pData) {
-    DDON_STUB("uGUIUseItemBase::callbackPopDiscardItemNum")
-    return {};
+u32 uGUIUseItemBase::callbackPopDiscardItemNum(MtObject* pCaller, MtObject* pData) {
+    // Approximate from the ELF
+    u32 b2_8;
+    if (pData == nullptr) {
+        b2_8 = 1;
+    } else {
+        const MtDTI& t0 = pData->getDTI();
+        MT_CTSTR v0_1 = nGUIItem::cItem::DTI.mName;
+        for (const MtDTI* v0_0 = &t0;;) {
+            if (v0_1 != v0_0->mName) {
+                if (v0_0->mpParent != nullptr) {
+                    v0_0 = v0_0->mpParent;
+                } else {
+                    break;
+                }
+            } else {
+                if (mpUnitPopNumber != nullptr) {
+                    mpUnitPopNumber->kill();
+                    mpUnitPopNumber = nullptr;
+                }
+                uGUIPopNumber01* t1 = new (16u) uGUIPopNumber01;
+                if ((mpUnitPopNumber = t1) == nullptr) {
+                    b2_8 = 1;
+                } else {
+                    nGUIItem::cItem* p = static_cast<nGUIItem::cItem*>(pData);
+                    u16 t2 = p->getItemParam()->mItemParam.mItemNum_Guard;
+                    t1->mMaxNum = t2;
+                    t1->mNum = t2;
+                    t1->mEndType = 0;
+                    t1->_setFunc(static_cast<uGUIBase*>(this), static_cast<uGUIPopBase::DATA_FUNC>(&::uGUIUseItemBase::callbackPopItemList), pData);
+                    mpUnitPopNumber->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+                    cGUIUtility::addChildUnit(static_cast<uGUIBase*>(this), static_cast<uGUIBase*>(mpUnitPopNumber));
+                    mpUnitPopNumber->setSleepUnit(static_cast<uGUIBase*>(this));
+                    mpWaitPopBase = static_cast<uGUIBase*>(mpUnitPopNumber);
+                    setFlowId(5u);
+                    b2_8 = 0;
+                }
+                return b2_8;
+            }
+        }
+        b2_8 = 1;
+    }
+    return b2_8;
 }
 
 __attribute__((weak)) u32 uGUIUseItemBase::callbackPopDiscardItemList(MtObject* pCaller, MtObject* pData) {

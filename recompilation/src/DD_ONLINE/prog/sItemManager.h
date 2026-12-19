@@ -55,6 +55,7 @@ class rItemList;
 class rShopGoods;
 class sCraftManager;
 class uGUIAreaMaster;
+class uGUINewspaper;
 class uGUIPick01;
 
 // Declarations
@@ -96,6 +97,7 @@ class sItemManager : public cSystem
 {
     friend class cSeedGameSvConnection;
     friend class sCraftManager;
+    friend class uGUINewspaper;
 public:
     enum SortType
     {

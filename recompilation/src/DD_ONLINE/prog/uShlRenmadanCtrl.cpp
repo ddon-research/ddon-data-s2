@@ -245,8 +245,8 @@ const MtDTI& uShlRenmadanMain::getDTI() const {
 }
 
 uShlRenmadanMain::~uShlRenmadanMain() {
-    DDON_STUB("uShlRenmadanMain::~uShlRenmadanMain")
-    /* stub */
+    // Approximate from the ELF
+    return;
 }
 
 void uShlRenmadanMain::updatePtr() {

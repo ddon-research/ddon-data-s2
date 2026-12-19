@@ -1,10 +1,12 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <sce_atomic.h>
 #include <stdio.h>
 #include <string.h>
 #include "cMenuBaseClan.h"
 #include "Protocol/PacketData/Clan.h"
 #include "Protocol/PacketData/Community.h"
+#include "../../MT/MtAllocator.h"
 #include "../../MT/MtCollection.h"
 #include "../../MT/MtDTI.h"
 #include "../../MT/MtObject.h"
@@ -44,9 +46,13 @@ const MtDTI& cMenuApplyClan::getDTI() const {
     return cMenuApplyClan::DTI;
 }
 
-__attribute__((weak)) void cMenuApplyClan::initApplyClan(u32 clanId, MtString& clanName) {
-    DDON_STUB("cMenuApplyClan::initApplyClan")
-    /* stub */
+void cMenuApplyClan::initApplyClan(u32 clanId, MtString& clanName) {
+    // Approximate from the ELF
+    initMenu();
+    mMenuRno[0] = 0;
+    mClanId = clanId;
+    mClanName = clanName;
+    setupDialogFlow(3u);
 }
 
 __attribute__((weak)) nMenu::MENU_RET cMenuApplyClan::moveApplyClan() {
@@ -54,9 +60,16 @@ __attribute__((weak)) nMenu::MENU_RET cMenuApplyClan::moveApplyClan() {
     return {};
 }
 
-__attribute__((weak)) void cMenuApplyClan::exitMenu() {
-    DDON_STUB("cMenuApplyClan::exitMenu")
-    /* stub */
+void cMenuApplyClan::exitMenu() {
+    if (mClanName.value != nullptr) {
+        if ("" != mClanName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mClanName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mClanName.value));
+            }
+            mClanName.value = nullptr;
+        }
+    }
+    this->cMenuBase::exitMenu();
 }
 
 inline cMenuApplyClan::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -71,9 +84,15 @@ const MtDTI& cMenuApproveClan::getDTI() const {
     return cMenuApproveClan::DTI;
 }
 
-__attribute__((weak)) void cMenuApproveClan::initApproveClan(u32 type, u32 reqId, MtString& charFirstName, MtString& charLastName) {
-    DDON_STUB("cMenuApproveClan::initApproveClan")
-    /* stub */
+void cMenuApproveClan::initApproveClan(u32 type, u32 reqId, MtString& charFirstName, MtString& charLastName) {
+    // Approximate from the ELF
+    initMenu();
+    mMenuRno[0] = 0;
+    mType = type;
+    mReqId = reqId;
+    mCharFirstName = charFirstName;
+    mCharLastName = charLastName;
+    setupDialogFlow(3u);
 }
 
 __attribute__((weak)) nMenu::MENU_RET cMenuApproveClan::moveApproveClan() {
@@ -81,9 +100,24 @@ __attribute__((weak)) nMenu::MENU_RET cMenuApproveClan::moveApproveClan() {
     return {};
 }
 
-__attribute__((weak)) void cMenuApproveClan::exitMenu() {
-    DDON_STUB("cMenuApproveClan::exitMenu")
-    /* stub */
+void cMenuApproveClan::exitMenu() {
+    if (mCharFirstName.value != nullptr) {
+        if ("" != mCharFirstName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mCharFirstName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mCharFirstName.value));
+            }
+            mCharFirstName.value = nullptr;
+        }
+    }
+    if (mCharLastName.value != nullptr) {
+        if ("" != mCharLastName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mCharLastName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mCharLastName.value));
+            }
+            mCharLastName.value = nullptr;
+        }
+    }
+    this->cMenuBase::exitMenu();
 }
 
 inline cMenuApproveClan::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -98,9 +132,14 @@ const MtDTI& cMenuApproveInvitedClan::getDTI() const {
     return cMenuApproveInvitedClan::DTI;
 }
 
-__attribute__((weak)) void cMenuApproveInvitedClan::initApproveInvitedClan(u32 type, u32 inviteId, MtString& clanName) {
-    DDON_STUB("cMenuApproveInvitedClan::initApproveInvitedClan")
-    /* stub */
+void cMenuApproveInvitedClan::initApproveInvitedClan(u32 type, u32 inviteId, MtString& clanName) {
+    // Approximate from the ELF
+    initMenu();
+    mMenuRno[0] = 0;
+    mType = type;
+    mInvitedId = inviteId;
+    mClanName = clanName;
+    setupDialogFlow(7u);
 }
 
 nMenu::MENU_RET cMenuApproveInvitedClan::moveApproveInvitedClan() {
@@ -260,9 +299,16 @@ nMenu::MENU_RET cMenuApproveInvitedClan::moveApproveInvitedClan() {
     }
 }
 
-__attribute__((weak)) void cMenuApproveInvitedClan::exitMenu() {
-    DDON_STUB("cMenuApproveInvitedClan::exitMenu")
-    /* stub */
+void cMenuApproveInvitedClan::exitMenu() {
+    if (mClanName.value != nullptr) {
+        if ("" != mClanName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mClanName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mClanName.value));
+            }
+            mClanName.value = nullptr;
+        }
+    }
+    this->cMenuBase::exitMenu();
 }
 
 inline cMenuApproveInvitedClan::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -672,9 +718,18 @@ const MtDTI& cMenuClanApproveDirectInvite::getDTI() const {
     return cMenuClanApproveDirectInvite::DTI;
 }
 
-__attribute__((weak)) void cMenuClanApproveDirectInvite::initClanApproveDirectInvite(u32 type, u32 clanId, MtString& clanName) {
-    DDON_STUB("cMenuClanApproveDirectInvite::initClanApproveDirectInvite")
-    /* stub */
+void cMenuClanApproveDirectInvite::initClanApproveDirectInvite(u32 type, u32 clanId, MtString& clanName) {
+    // Approximate from the ELF
+    initMenu();
+    mMenuRno[0] = 0;
+    mType = type;
+    mClanId = clanId;
+    mClanName = clanName;
+    if (mType != 0) {
+        setupDialogFlow(2u);
+    } else {
+        setupDialogFlow(3u);
+    }
 }
 
 nMenu::MENU_RET cMenuClanApproveDirectInvite::moveClanApproveDirectInvite() {
@@ -752,9 +807,16 @@ nMenu::MENU_RET cMenuClanApproveDirectInvite::moveClanApproveDirectInvite() {
     }
 }
 
-__attribute__((weak)) void cMenuClanApproveDirectInvite::exitMenu() {
-    DDON_STUB("cMenuClanApproveDirectInvite::exitMenu")
-    /* stub */
+void cMenuClanApproveDirectInvite::exitMenu() {
+    if (mClanName.value != nullptr) {
+        if ("" != mClanName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mClanName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mClanName.value));
+            }
+            mClanName.value = nullptr;
+        }
+    }
+    this->cMenuBase::exitMenu();
 }
 
 inline cMenuClanApproveDirectInvite::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -795,9 +857,14 @@ const MtDTI& cMenuClanChangeMaster::getDTI() const {
     return cMenuClanChangeMaster::DTI;
 }
 
-__attribute__((weak)) void cMenuClanChangeMaster::initClanChangeMaster(u32 memberId, MtString& charFirstName, MtString& charLastName) {
-    DDON_STUB("cMenuClanChangeMaster::initClanChangeMaster")
-    /* stub */
+void cMenuClanChangeMaster::initClanChangeMaster(u32 memberId, MtString& charFirstName, MtString& charLastName) {
+    // Approximate from the ELF
+    initMenu();
+    mMenuRno[0] = 0;
+    mMemberId = memberId;
+    mCharFirstName = charFirstName;
+    mCharLastName = charLastName;
+    setupDialogFlow(7u);
 }
 
 __attribute__((weak)) nMenu::MENU_RET cMenuClanChangeMaster::moveClanChangeMaster() {
@@ -805,9 +872,24 @@ __attribute__((weak)) nMenu::MENU_RET cMenuClanChangeMaster::moveClanChangeMaste
     return {};
 }
 
-__attribute__((weak)) void cMenuClanChangeMaster::exitMenu() {
-    DDON_STUB("cMenuClanChangeMaster::exitMenu")
-    /* stub */
+void cMenuClanChangeMaster::exitMenu() {
+    if (mCharFirstName.value != nullptr) {
+        if ("" != mCharFirstName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mCharFirstName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mCharFirstName.value));
+            }
+            mCharFirstName.value = nullptr;
+        }
+    }
+    if (mCharLastName.value != nullptr) {
+        if ("" != mCharLastName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mCharLastName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mCharLastName.value));
+            }
+            mCharLastName.value = nullptr;
+        }
+    }
+    this->cMenuBase::exitMenu();
 }
 
 inline cMenuClanChangeMaster::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -822,9 +904,14 @@ const MtDTI& cMenuClanDirectInvite::getDTI() const {
     return cMenuClanDirectInvite::DTI;
 }
 
-__attribute__((weak)) void cMenuClanDirectInvite::initClanDirectInvite(u32 characterId, MtString& charFirstName, MtString& charLastName) {
-    DDON_STUB("cMenuClanDirectInvite::initClanDirectInvite")
-    /* stub */
+void cMenuClanDirectInvite::initClanDirectInvite(u32 characterId, MtString& charFirstName, MtString& charLastName) {
+    // Approximate from the ELF
+    initMenu();
+    mMenuRno[0] = 0;
+    mCharacterId = characterId;
+    mCharFirstName = charFirstName;
+    mCharLastName = charLastName;
+    setupDialogFlow(3u);
 }
 
 __attribute__((weak)) nMenu::MENU_RET cMenuClanDirectInvite::moveClanDirectInvite() {
@@ -832,9 +919,24 @@ __attribute__((weak)) nMenu::MENU_RET cMenuClanDirectInvite::moveClanDirectInvit
     return {};
 }
 
-__attribute__((weak)) void cMenuClanDirectInvite::exitMenu() {
-    DDON_STUB("cMenuClanDirectInvite::exitMenu")
-    /* stub */
+void cMenuClanDirectInvite::exitMenu() {
+    if (mCharFirstName.value != nullptr) {
+        if ("" != mCharFirstName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mCharFirstName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mCharFirstName.value));
+            }
+            mCharFirstName.value = nullptr;
+        }
+    }
+    if (mCharLastName.value != nullptr) {
+        if ("" != mCharLastName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mCharLastName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mCharLastName.value));
+            }
+            mCharLastName.value = nullptr;
+        }
+    }
+    this->cMenuBase::exitMenu();
 }
 
 inline cMenuClanDirectInvite::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -866,9 +968,14 @@ const MtDTI& cMenuClanExpelMember::getDTI() const {
     return cMenuClanExpelMember::DTI;
 }
 
-__attribute__((weak)) void cMenuClanExpelMember::initClanExpelMember(u32 memberId, MtString& charFirstName, MtString& charLastName) {
-    DDON_STUB("cMenuClanExpelMember::initClanExpelMember")
-    /* stub */
+void cMenuClanExpelMember::initClanExpelMember(u32 memberId, MtString& charFirstName, MtString& charLastName) {
+    // Approximate from the ELF
+    initMenu();
+    mMenuRno[0] = 0;
+    mMemberId = memberId;
+    mCharFirstName = charFirstName;
+    mCharLastName = charLastName;
+    setupDialogFlow(7u);
 }
 
 __attribute__((weak)) nMenu::MENU_RET cMenuClanExpelMember::moveClanExpelMember() {
@@ -876,9 +983,24 @@ __attribute__((weak)) nMenu::MENU_RET cMenuClanExpelMember::moveClanExpelMember(
     return {};
 }
 
-__attribute__((weak)) void cMenuClanExpelMember::exitMenu() {
-    DDON_STUB("cMenuClanExpelMember::exitMenu")
-    /* stub */
+void cMenuClanExpelMember::exitMenu() {
+    if (mCharFirstName.value != nullptr) {
+        if ("" != mCharFirstName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mCharFirstName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mCharFirstName.value));
+            }
+            mCharFirstName.value = nullptr;
+        }
+    }
+    if (mCharLastName.value != nullptr) {
+        if ("" != mCharLastName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mCharLastName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mCharLastName.value));
+            }
+            mCharLastName.value = nullptr;
+        }
+    }
+    this->cMenuBase::exitMenu();
 }
 
 inline cMenuClanExpelMember::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -1276,9 +1398,15 @@ const MtDTI& cMenuClanSetMemberRank::getDTI() const {
     return cMenuClanSetMemberRank::DTI;
 }
 
-__attribute__((weak)) void cMenuClanSetMemberRank::initClanSetMemberRank(u32 memberId, s32 rank, MtString& charFirstName, MtString& charLastName) {
-    DDON_STUB("cMenuClanSetMemberRank::initClanSetMemberRank")
-    /* stub */
+void cMenuClanSetMemberRank::initClanSetMemberRank(u32 memberId, s32 rank, MtString& charFirstName, MtString& charLastName) {
+    // Approximate from the ELF
+    initMenu();
+    mMenuRno[0] = 0;
+    mMemberId = memberId;
+    mRank = rank;
+    mCharFirstName = charFirstName;
+    mCharLastName = charLastName;
+    setupDialogFlow(7u);
 }
 
 __attribute__((weak)) nMenu::MENU_RET cMenuClanSetMemberRank::moveClanSetMemberRank() {
@@ -1286,9 +1414,24 @@ __attribute__((weak)) nMenu::MENU_RET cMenuClanSetMemberRank::moveClanSetMemberR
     return {};
 }
 
-__attribute__((weak)) void cMenuClanSetMemberRank::exitMenu() {
-    DDON_STUB("cMenuClanSetMemberRank::exitMenu")
-    /* stub */
+void cMenuClanSetMemberRank::exitMenu() {
+    if (mCharFirstName.value != nullptr) {
+        if ("" != mCharFirstName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mCharFirstName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mCharFirstName.value));
+            }
+            mCharFirstName.value = nullptr;
+        }
+    }
+    if (mCharLastName.value != nullptr) {
+        if ("" != mCharLastName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mCharLastName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mCharLastName.value));
+            }
+            mCharLastName.value = nullptr;
+        }
+    }
+    this->cMenuBase::exitMenu();
 }
 
 inline cMenuClanSetMemberRank::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}
@@ -1823,9 +1966,14 @@ const MtDTI& cMenuInviteClan::getDTI() const {
     return cMenuInviteClan::DTI;
 }
 
-__attribute__((weak)) void cMenuInviteClan::initInviteClan(u32 entryId, MtString& charFirstName, MtString& charLastName) {
-    DDON_STUB("cMenuInviteClan::initInviteClan")
-    /* stub */
+void cMenuInviteClan::initInviteClan(u32 entryId, MtString& charFirstName, MtString& charLastName) {
+    // Approximate from the ELF
+    initMenu();
+    mMenuRno[0] = 0;
+    mEntryId = entryId;
+    mCharFirstName = charFirstName;
+    mCharLastName = charLastName;
+    setupDialogFlow(7u);
 }
 
 __attribute__((weak)) nMenu::MENU_RET cMenuInviteClan::moveInviteClan() {
@@ -1833,9 +1981,24 @@ __attribute__((weak)) nMenu::MENU_RET cMenuInviteClan::moveInviteClan() {
     return {};
 }
 
-__attribute__((weak)) void cMenuInviteClan::exitMenu() {
-    DDON_STUB("cMenuInviteClan::exitMenu")
-    /* stub */
+void cMenuInviteClan::exitMenu() {
+    if (mCharFirstName.value != nullptr) {
+        if ("" != mCharFirstName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mCharFirstName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mCharFirstName.value));
+            }
+            mCharFirstName.value = nullptr;
+        }
+    }
+    if (mCharLastName.value != nullptr) {
+        if ("" != mCharLastName.ptr()) {
+            if (sceAtomicAdd32Relaxed(&mCharLastName.value->ref, -1) == 1) {
+                (MtString::mpAllocator)->memFree(static_cast<void*>(mCharLastName.value));
+            }
+            mCharLastName.value = nullptr;
+        }
+    }
+    this->cMenuBase::exitMenu();
 }
 
 inline cMenuInviteClan::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

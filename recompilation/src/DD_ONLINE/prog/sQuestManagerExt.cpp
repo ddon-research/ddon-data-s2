@@ -76,6 +76,8 @@
 #include "nNet.h"
 #include "nQuest.h"
 #include "../../XFramework/rGUIMessage.h"
+#include "rJobMasterCtrl.h"
+#include "rNamedParam.h"
 #include "rNpcMeetingPlace.h"
 #include "rOmParam.h"
 #include "rTutorialQuestGroup.h"
@@ -119,67 +121,19 @@ void* sQuestManagerExt::operator new(size_t sz, u32 align) {
     return sQuestManagerExt::getAllocator()->memAlloc(sz, align, sQuestManagerExt::DTI.getID());
 }
 
-bool sQuestManagerExt::isReqDeliverItem() const {
-    // Approximate from the ELF
-    u32 v0_1 = mFunctionInfo.mLength;
-    if (v0_1 != 0) {
-        MtObject* * v0_0 = mFunctionInfo.mpArray;
-        for (unsigned int i0_2 = 0;;) {
-            if (v0_0[i0_2] != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_0[i0_2]) + 8)) == 8) {
-                    return static_cast<cQuestDeliverManager*>(static_cast<sQuestManagerExt::cFunctionInfo*>(v0_0[i0_2])->getFunctionManager())->isReqDeliverItem();
-                }
-            }
-            if ((i0_2 + 1u) < v0_1) {
-                i0_2 = i0_2 + 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    return static_cast<cQuestDeliverManager*>(nullptr)->cQuestDeliverManager::isReqDeliverItem();
+__attribute__((weak)) bool sQuestManagerExt::isReqDeliverItem() const {
+    DDON_STUB("sQuestManagerExt::isReqDeliverItem")
+    return {};
 }
 
-const nQuest::cQuestDeliverRequestInfo* sQuestManagerExt::getQuestDeliverRequestInfo(const nQuest::SCHEDULE_ID& scheduleId) const {
-    // Approximate from the ELF
-    u32 v0_3 = mFunctionInfo.mLength;
-    if (v0_3 != 0) {
-        MtObject* * v0_0 = mFunctionInfo.mpArray;
-        for (unsigned int i0_2 = 0;;) {
-            if (v0_0[i0_2] != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_0[i0_2]) + 8)) == 8) {
-                    return static_cast<cQuestDeliverManager*>(static_cast<sQuestManagerExt::cFunctionInfo*>(v0_0[i0_2])->getFunctionManager())->getQuestDeliverRequestInfo(scheduleId);
-                }
-            }
-            if ((i0_2 + 1u) < v0_3) {
-                i0_2 = i0_2 + 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    return static_cast<cQuestDeliverManager*>(nullptr)->cQuestDeliverManager::getQuestDeliverRequestInfo(scheduleId);
+__attribute__((weak)) const nQuest::cQuestDeliverRequestInfo* sQuestManagerExt::getQuestDeliverRequestInfo(const nQuest::SCHEDULE_ID& scheduleId) const {
+    DDON_STUB("sQuestManagerExt::getQuestDeliverRequestInfo")
+    return nullptr;
 }
 
-const nQuest::cQuestDeliveredInfo* sQuestManagerExt::getQuestDeliveredInfo(const nQuest::SCHEDULE_ID& scheduleId) const {
-    // Approximate from the ELF
-    u32 v0_3 = mFunctionInfo.mLength;
-    if (v0_3 != 0) {
-        MtObject* * v0_0 = mFunctionInfo.mpArray;
-        for (unsigned int i0_2 = 0;;) {
-            if (v0_0[i0_2] != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_0[i0_2]) + 8)) == 8) {
-                    return static_cast<cQuestDeliverManager*>(static_cast<sQuestManagerExt::cFunctionInfo*>(v0_0[i0_2])->getFunctionManager())->getQuestDeliveredInfo(scheduleId);
-                }
-            }
-            if ((i0_2 + 1u) < v0_3) {
-                i0_2 = i0_2 + 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    return static_cast<cQuestDeliverManager*>(nullptr)->cQuestDeliverManager::getQuestDeliveredInfo(scheduleId);
+__attribute__((weak)) const nQuest::cQuestDeliveredInfo* sQuestManagerExt::getQuestDeliveredInfo(const nQuest::SCHEDULE_ID& scheduleId) const {
+    DDON_STUB("sQuestManagerExt::getQuestDeliveredInfo")
+    return nullptr;
 }
 
 __attribute__((weak)) bool sQuestManagerExt::fulfillDeliver(const nQuest::SCHEDULE_ID& scheduleId) const {
@@ -192,26 +146,9 @@ __attribute__((weak)) void sQuestManagerExt::decideDeliverItem(const nQuest::SCH
     /* stub */
 }
 
-void sQuestManagerExt::deliverItem(const nQuest::SCHEDULE_ID& scheduleId, ItemUIDListVec& itemUIDList) {
-    // Approximate from the ELF
-    u32 v0_2 = mFunctionInfo.mLength;
-    if (v0_2 != 0) {
-        MtObject* * v0_3 = mFunctionInfo.mpArray;
-        for (unsigned int i0_1 = 0;;) {
-            if (v0_3[i0_1] != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_3[i0_1]) + 8)) == 8) {
-                    static_cast<cQuestDeliverManager*>(static_cast<sQuestManagerExt::cFunctionInfo*>(v0_3[i0_1])->getFunctionManager())->deliverItem(scheduleId, itemUIDList);
-                    return;
-                }
-            }
-            if ((i0_1 + 1u) < v0_2) {
-                i0_1 = i0_1 + 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    static_cast<cQuestDeliverManager*>(nullptr)->cQuestDeliverManager::deliverItem(scheduleId, itemUIDList);
+__attribute__((weak)) void sQuestManagerExt::deliverItem(const nQuest::SCHEDULE_ID& scheduleId, ItemUIDListVec& itemUIDList) {
+    DDON_STUB("sQuestManagerExt::deliverItem")
+    /* stub */
 }
 
 void sQuestManagerExt::updateDeliveredInfo(nQuest::SCHEDULE_ID scheduleId, u32 charcterId, const MtTypedArray<CDataDeliveredItem>& deliveredList) {
@@ -1481,25 +1418,9 @@ __attribute__((weak)) u32 sQuestManagerExt::getQuestListSetQuestId(u32 idx) cons
     return {};
 }
 
-cNamedParam* sQuestManagerExt::getRaidBossEnemyParam(u32 raidBossId) const {
-    // Approximate from the ELF
-    u32 v0_3 = sQuestManagerExt::getInstance()->mManagerInfo.mLength;
-    if (v0_3 != 0) {
-        MtObject* * v0_1 = sQuestManagerExt::getInstance()->mManagerInfo.mpArray;
-        for (unsigned int i0_2 = 0;;) {
-            if (v0_1[i0_2] != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_1[i0_2]) + 8)) == 7) {
-                    return static_cast<cCycle04QuestManager*>(static_cast<sQuestManagerExt::cManagerInfo*>(v0_1[i0_2])->getQuestManager())->getRaidBossEnemyParam(raidBossId);
-                }
-            }
-            if ((i0_2 + 1u) < v0_3) {
-                i0_2 = i0_2 + 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    return static_cast<cCycle04QuestManager*>(nullptr)->cCycle04QuestManager::getRaidBossEnemyParam(raidBossId);
+__attribute__((weak)) cNamedParam* sQuestManagerExt::getRaidBossEnemyParam(u32 raidBossId) const {
+    DDON_STUB("sQuestManagerExt::getRaidBossEnemyParam")
+    return nullptr;
 }
 
 __attribute__((weak)) bool sQuestManagerExt::isCycleContentsHolding() const {
@@ -2448,25 +2369,9 @@ bool sQuestManagerExt::isActiveQuest(nQuest::SCHEDULE_ID scheduleId, u32* pIdx, 
     return t0;
 }
 
-u32 sQuestManagerExt::getActiveQuestDispType() const {
-    // Approximate from the ELF
-    u32 v0_1 = mFunctionInfo.mLength;
-    if (v0_1 != 0) {
-        MtObject* * v0_0 = mFunctionInfo.mpArray;
-        for (unsigned int i0_2 = 0;;) {
-            if (v0_0[i0_2] != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_0[i0_2]) + 8)) == 3) {
-                    return static_cast<u32>(static_cast<cActiveQuestManager*>(static_cast<sQuestManagerExt::cFunctionInfo*>(v0_0[i0_2])->getFunctionManager())->getActiveQuestDispType());
-                }
-            }
-            if ((i0_2 + 1u) < v0_1) {
-                i0_2 = i0_2 + 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    return static_cast<u32>(static_cast<cActiveQuestManager*>(nullptr)->cActiveQuestManager::getActiveQuestDispType());
+__attribute__((weak)) u32 sQuestManagerExt::getActiveQuestDispType() const {
+    DDON_STUB("sQuestManagerExt::getActiveQuestDispType")
+    return {};
 }
 
 __attribute__((weak)) nQuest::SCHEDULE_ID sQuestManagerExt::getActiveQuest(u32 idx) const {
@@ -2585,48 +2490,14 @@ __attribute__((weak)) void sQuestManagerExt::recvNoticeActiveQuest(u32 character
     /* stub */
 }
 
-void sQuestManagerExt::deleteActiveQuestList(u32 characterId) {
-    // Approximate from the ELF
-    u32 v0_3 = mFunctionInfo.mLength;
-    if (v0_3 != 0) {
-        MtObject* * v0_0 = mFunctionInfo.mpArray;
-        for (unsigned int i0_2 = 0;;) {
-            if (v0_0[i0_2] != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_0[i0_2]) + 8)) == 3) {
-                    static_cast<cActiveQuestManager*>(static_cast<sQuestManagerExt::cFunctionInfo*>(v0_0[i0_2])->getFunctionManager())->deleteActiveQuest(characterId);
-                    return;
-                }
-            }
-            if ((i0_2 + 1u) < v0_3) {
-                i0_2 = i0_2 + 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    static_cast<cActiveQuestManager*>(nullptr)->cActiveQuestManager::deleteActiveQuest(characterId);
+__attribute__((weak)) void sQuestManagerExt::deleteActiveQuestList(u32 characterId) {
+    DDON_STUB("sQuestManagerExt::deleteActiveQuestList")
+    /* stub */
 }
 
-void sQuestManagerExt::reqGetActiveQuest() {
-    // Approximate from the ELF
-    u32 v0_1 = mFunctionInfo.mLength;
-    if (v0_1 != 0) {
-        MtObject* * v0_0 = mFunctionInfo.mpArray;
-        for (unsigned int i0_2 = 0;;) {
-            if (v0_0[i0_2] != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_0[i0_2]) + 8)) == 3) {
-                    static_cast<cActiveQuestManager*>(static_cast<sQuestManagerExt::cFunctionInfo*>(v0_0[i0_2])->getFunctionManager())->requestGetActiveQuest();
-                    return;
-                }
-            }
-            if ((i0_2 + 1u) < v0_1) {
-                i0_2 = i0_2 + 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    static_cast<cActiveQuestManager*>(nullptr)->cActiveQuestManager::requestGetActiveQuest();
+__attribute__((weak)) void sQuestManagerExt::reqGetActiveQuest() {
+    DDON_STUB("sQuestManagerExt::reqGetActiveQuest")
+    /* stub */
 }
 
 void sQuestManagerExt::cancelActiveQuest(nQuest::SCHEDULE_ID scheduleId) {
@@ -2836,25 +2707,9 @@ u32 sQuestManagerExt::getEndContentsEntryNpcId(u32 GroupNo) const {
     return 0;
 }
 
-bool sQuestManagerExt::isEndContentsPlayNow() const {
-    // Approximate from the ELF
-    u32 v0_0 = sQuestManagerExt::getInstance()->mManagerInfo.mLength;
-    if (v0_0 != 0) {
-        MtObject* * v0_1 = sQuestManagerExt::getInstance()->mManagerInfo.mpArray;
-        for (unsigned int i0_2 = 0;;) {
-            if (v0_1[i0_2] != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_1[i0_2]) + 8)) == 8) {
-                    return static_cast<cEndContentsManager*>(static_cast<sQuestManagerExt::cManagerInfo*>(v0_1[i0_2])->getQuestManager())->isPlayNow();
-                }
-            }
-            if ((i0_2 + 1u) < v0_0) {
-                i0_2 = i0_2 + 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    return static_cast<cEndContentsManager*>(nullptr)->cEndContentsManager::isPlayNow();
+__attribute__((weak)) bool sQuestManagerExt::isEndContentsPlayNow() const {
+    DDON_STUB("sQuestManagerExt::isEndContentsPlayNow")
+    return {};
 }
 
 __attribute__((weak)) bool sQuestManagerExt::isContentsPlayNowEndFlow() {
@@ -3069,25 +2924,9 @@ cQuestPhaseManager* sQuestManagerExt::getQuestPhaseMgr() const {
     return nullptr;
 }
 
-bool sQuestManagerExt::isEmptyRequestQueue() const {
-    // Approximate from the ELF
-    u32 v0_1 = mFunctionInfo.mLength;
-    if (v0_1 != 0) {
-        MtObject* * v0_0 = mFunctionInfo.mpArray;
-        for (unsigned int i0_2 = 0;;) {
-            if (v0_0[i0_2] != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_0[i0_2]) + 8)) == 6) {
-                    return static_cast<cQuestSvRequestManager*>(static_cast<sQuestManagerExt::cFunctionInfo*>(v0_0[i0_2])->getFunctionManager())->isEmpty();
-                }
-            }
-            if ((i0_2 + 1u) < v0_1) {
-                i0_2 = i0_2 + 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    return static_cast<cQuestSvRequestManager*>(nullptr)->cQuestSvRequestManager::isEmpty();
+__attribute__((weak)) bool sQuestManagerExt::isEmptyRequestQueue() const {
+    DDON_STUB("sQuestManagerExt::isEmptyRequestQueue")
+    return {};
 }
 
 __attribute__((weak)) void sQuestManagerExt::moveManager() {
@@ -3267,46 +3106,14 @@ __attribute__((weak)) void sQuestManagerExt::callbackGetQuestCompleteList(u32 er
     /* stub */
 }
 
-const nQuest::QuestMarkerArray& sQuestManagerExt::getQuestMarkerCurrentStage() const {
-    // Approximate from the ELF
-    u32 v0_1 = mFunctionInfo.mLength;
-    if (v0_1 != 0) {
-        MtObject* * v0_0 = mFunctionInfo.mpArray;
-        for (unsigned int i0_2 = 0;;) {
-            if (v0_0[i0_2] != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_0[i0_2]) + 8)) == 2) {
-                    return static_cast<cQuestMarkerManager*>(static_cast<sQuestManagerExt::cFunctionInfo*>(v0_0[i0_2])->getFunctionManager())->getQuestMarker();
-                }
-            }
-            if ((i0_2 + 1u) < v0_1) {
-                i0_2 = i0_2 + 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    return static_cast<cQuestMarkerManager*>(nullptr)->cQuestMarkerManager::getQuestMarker();
+__attribute__((weak)) const nQuest::QuestMarkerArray& sQuestManagerExt::getQuestMarkerCurrentStage() const {
+    DDON_STUB("sQuestManagerExt::getQuestMarkerCurrentStage")
+    __builtin_unreachable();
 }
 
-const nQuest::QuestMarkerArray& sQuestManagerExt::getQuestMarkerForMap() const {
-    // Approximate from the ELF
-    u32 v0_1 = mFunctionInfo.mLength;
-    if (v0_1 != 0) {
-        MtObject* * v0_0 = mFunctionInfo.mpArray;
-        for (unsigned int i0_2 = 0;;) {
-            if (v0_0[i0_2] != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_0[i0_2]) + 8)) == 2) {
-                    return static_cast<cQuestMarkerManager*>(static_cast<sQuestManagerExt::cFunctionInfo*>(v0_0[i0_2])->getFunctionManager())->getQuestMarkerForMap();
-                }
-            }
-            if ((i0_2 + 1u) < v0_1) {
-                i0_2 = i0_2 + 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    return static_cast<cQuestMarkerManager*>(nullptr)->cQuestMarkerManager::getQuestMarkerForMap();
+__attribute__((weak)) const nQuest::QuestMarkerArray& sQuestManagerExt::getQuestMarkerForMap() const {
+    DDON_STUB("sQuestManagerExt::getQuestMarkerForMap")
+    __builtin_unreachable();
 }
 
 void sQuestManagerExt::requestGetRewardBoxList() {
@@ -3646,26 +3453,9 @@ __attribute__((weak)) bool sQuestManagerExt::isOrderJobTutorialQuest(nQuest::QUE
     return {};
 }
 
-void sQuestManagerExt::setIsOpenNewspaper(bool isOpen) {
-    // Approximate from the ELF
-    u32 v0_3 = mFunctionInfo.mLength;
-    if (v0_3 != 0) {
-        MtObject* * v0_0 = mFunctionInfo.mpArray;
-        for (unsigned int i0_2 = 0;;) {
-            if (v0_0[i0_2] != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_0[i0_2]) + 8)) == 4) {
-                    static_cast<cQuestResourceManager*>(static_cast<sQuestManagerExt::cFunctionInfo*>(v0_0[i0_2])->getFunctionManager())->setFlagOpenNewspaper(isOpen);
-                    return;
-                }
-            }
-            if ((i0_2 + 1u) < v0_3) {
-                i0_2 = i0_2 + 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    static_cast<cQuestResourceManager*>(nullptr)->cQuestResourceManager::setFlagOpenNewspaper(isOpen);
+__attribute__((weak)) void sQuestManagerExt::setIsOpenNewspaper(bool isOpen) {
+    DDON_STUB("sQuestManagerExt::setIsOpenNewspaper")
+    /* stub */
 }
 
 __attribute__((weak)) void sQuestManagerExt::setReleaseContentResouce(u32 category, nQuest::SCHEDULE_ID shceduleId) {
@@ -4118,47 +3908,14 @@ void sQuestManagerExt::requestOrderLightQuest(const nQuest::SCHEDULE_ID& schedul
     static_cast<cLightQuestManager*>(v2_4)->requestOrderQuest(scheduleId);
 }
 
-bool sQuestManagerExt::isFinishedOrderLightQuest() const {
-    // Approximate from the ELF
-    u32 v0_0 = sQuestManagerExt::getInstance()->mManagerInfo.mLength;
-    if (v0_0 != 0) {
-        MtObject* * v0_1 = sQuestManagerExt::getInstance()->mManagerInfo.mpArray;
-        for (unsigned int i0_2 = 0;;) {
-            if (v0_1[i0_2] != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_1[i0_2]) + 8)) == 2) {
-                    return static_cast<cLightQuestManager*>(static_cast<sQuestManagerExt::cManagerInfo*>(v0_1[i0_2])->getQuestManager())->isFinishedQuesetOrder();
-                }
-            }
-            if ((i0_2 + 1u) < v0_0) {
-                i0_2 = i0_2 + 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    return static_cast<cLightQuestManager*>(nullptr)->cLightQuestManager::isFinishedQuesetOrder();
+__attribute__((weak)) bool sQuestManagerExt::isFinishedOrderLightQuest() const {
+    DDON_STUB("sQuestManagerExt::isFinishedOrderLightQuest")
+    return {};
 }
 
-void sQuestManagerExt::requestGpCompleteLightQuest() {
-    // Approximate from the ELF
-    u32 v0_0 = sQuestManagerExt::getInstance()->mManagerInfo.mLength;
-    if (v0_0 != 0) {
-        MtObject* * v0_1 = sQuestManagerExt::getInstance()->mManagerInfo.mpArray;
-        for (unsigned int i0_2 = 0;;) {
-            if (v0_1[i0_2] != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_1[i0_2]) + 8)) == 2) {
-                    static_cast<cLightQuestManager*>(static_cast<sQuestManagerExt::cManagerInfo*>(v0_1[i0_2])->getQuestManager())->requestGpComplete();
-                    return;
-                }
-            }
-            if ((i0_2 + 1u) < v0_0) {
-                i0_2 = i0_2 + 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    static_cast<cLightQuestManager*>(nullptr)->cLightQuestManager::requestGpComplete();
+__attribute__((weak)) void sQuestManagerExt::requestGpCompleteLightQuest() {
+    DDON_STUB("sQuestManagerExt::requestGpCompleteLightQuest")
+    /* stub */
 }
 
 bool sQuestManagerExt::isFinishedGpCompleteLightQuest() const {
@@ -4819,9 +4576,53 @@ bool sQuestManagerExt::isEnableProgressSoloQuest() {
     }
 }
 
-__attribute__((weak)) void sQuestManagerExt::resetLoginInfo() {
-    DDON_STUB("sQuestManagerExt::resetLoginInfo")
-    /* stub */
+void sQuestManagerExt::resetLoginInfo() {
+    // Approximate from the ELF
+    unsigned int i0_8 = 0;
+    unsigned int i1_2;
+    unsigned int i2_3;
+    for (;;) {
+        u32 v1_0 = sQuestManagerExt::getInstance()->mManagerInfo.mLength;
+        if (v1_0 != 0) {
+            MtObject* * v1_1 = sQuestManagerExt::getInstance()->mManagerInfo.mpArray;
+            i1_2 = 0;
+            for (;;) {
+                if (v1_1[i1_2] != nullptr) {
+                    if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v1_1[i1_2]) + 8)) == i0_8) {
+                        cQuestManagerBase* v2_11 = static_cast<sQuestManagerExt::cManagerInfo*>(v1_1[i1_2])->getQuestManager();
+                        if (v2_11 != nullptr) {
+                            u32 v2_10 = v2_11->getQuestNum();
+                            if (v2_10 != 0) {
+                                i2_3 = 0;
+                                for (;;) {
+                                    cQuestTask* t0 = v2_11->getQuestTask(i2_3);
+                                    if (t0 != nullptr) {
+                                        t0->resetLoginInfo();
+                                    }
+                                    if (v2_10 != (i2_3 + 1u)) {
+                                        i2_3 += 1u;
+                                    } else {
+                                        break;
+                                    }
+                                }
+                            }
+                        }
+                        break;
+                    }
+                }
+                if ((i1_2 + 1u) < v1_0) {
+                    i1_2 = i1_2 + 1u;
+                } else {
+                    break;
+                }
+            }
+        }
+        if ((i0_8 + 1u) != 12) {
+            i0_8 += 1u;
+        } else {
+            break;
+        }
+    }
 }
 
 __attribute__((weak)) bool sQuestManagerExt::isForceInBattleState() {
@@ -5138,26 +4939,9 @@ u32 sQuestManagerExt::getAreaReleaseByRankUp(u32 index) const {
     return static_cast<cAreaReleaseManager*>(v3_3)->getAreaReleaseByRankUp(index);
 }
 
-void sQuestManagerExt::setAreaReleaseByRankUp(u32 data) {
-    // Approximate from the ELF
-    u32 v0_3 = mFunctionInfo.mLength;
-    if (v0_3 != 0) {
-        MtObject* * v0_0 = mFunctionInfo.mpArray;
-        for (unsigned int i0_2 = 0;;) {
-            if (v0_0[i0_2] != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_0[i0_2]) + 8)) == 9) {
-                    static_cast<cAreaReleaseManager*>(static_cast<sQuestManagerExt::cFunctionInfo*>(v0_0[i0_2])->getFunctionManager())->setAreaReleaseByRankUp(static_cast<unsigned short>(data));
-                    return;
-                }
-            }
-            if ((i0_2 + 1u) < v0_3) {
-                i0_2 = i0_2 + 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    static_cast<cAreaReleaseManager*>(nullptr)->cAreaReleaseManager::setAreaReleaseByRankUp(static_cast<unsigned short>(data));
+__attribute__((weak)) void sQuestManagerExt::setAreaReleaseByRankUp(u32 data) {
+    DDON_STUB("sQuestManagerExt::setAreaReleaseByRankUp")
+    /* stub */
 }
 
 u32 sQuestManagerExt::getAreaReleaseNumByRankUp() const {
@@ -5176,26 +4960,9 @@ u32 sQuestManagerExt::getAreaReleaseNumByRankUp() const {
     return static_cast<cAreaReleaseManager*>(static_cast<sQuestManagerExt::cFunctionInfo*>(v1_1)->getFunctionManager())->getAreaReleaseNumByRankUp();
 }
 
-void sQuestManagerExt::setAreaRelease(u16 id) {
-    // Approximate from the ELF
-    u32 v0_3 = mFunctionInfo.mLength;
-    if (v0_3 != 0) {
-        MtObject* * v0_0 = mFunctionInfo.mpArray;
-        for (unsigned int i0_2 = 0;;) {
-            if (v0_0[i0_2] != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_0[i0_2]) + 8)) == 9) {
-                    static_cast<cAreaReleaseManager*>(static_cast<sQuestManagerExt::cFunctionInfo*>(v0_0[i0_2])->getFunctionManager())->setAreaRelease(id);
-                    return;
-                }
-            }
-            if ((i0_2 + 1u) < v0_3) {
-                i0_2 = i0_2 + 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    static_cast<cAreaReleaseManager*>(nullptr)->cAreaReleaseManager::setAreaRelease(id);
+__attribute__((weak)) void sQuestManagerExt::setAreaRelease(u16 id) {
+    DDON_STUB("sQuestManagerExt::setAreaRelease")
+    /* stub */
 }
 
 void sQuestManagerExt::setAreaId(u32 areaId) {
@@ -5230,25 +4997,9 @@ u32 sQuestManagerExt::getAreaId() const {
     return static_cast<cAreaReleaseManager*>(static_cast<sQuestManagerExt::cFunctionInfo*>(v1_1)->getFunctionManager())->getAreaId();
 }
 
-bool sQuestManagerExt::isAreaRelease(u16 id) {
-    // Approximate from the ELF
-    u32 v0_3 = mFunctionInfo.mLength;
-    if (v0_3 != 0) {
-        MtObject* * v0_0 = mFunctionInfo.mpArray;
-        for (unsigned int i0_2 = 0;;) {
-            if (v0_0[i0_2] != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_0[i0_2]) + 8)) == 9) {
-                    return static_cast<cAreaReleaseManager*>(static_cast<sQuestManagerExt::cFunctionInfo*>(v0_0[i0_2])->getFunctionManager())->isAreaRelease(id);
-                }
-            }
-            if ((i0_2 + 1u) < v0_3) {
-                i0_2 = i0_2 + 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    return static_cast<cAreaReleaseManager*>(nullptr)->cAreaReleaseManager::isAreaRelease(id);
+__attribute__((weak)) bool sQuestManagerExt::isAreaRelease(u16 id) {
+    DDON_STUB("sQuestManagerExt::isAreaRelease")
+    return {};
 }
 
 u32 sQuestManagerExt::getAreaMasterRank(u32 areaNo) const {
@@ -5265,155 +5016,39 @@ void sQuestManagerExt::setAreaMasterRank(u32 areaNo, u32 rank) {
     }
 }
 
-bool sQuestManagerExt::reqGetAreaReleaseInfo() {
-    // Approximate from the ELF
-    u32 v0_1 = mFunctionInfo.mLength;
-    if (v0_1 != 0) {
-        MtObject* * v0_0 = mFunctionInfo.mpArray;
-        for (unsigned int i0_2 = 0;;) {
-            if (v0_0[i0_2] != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_0[i0_2]) + 8)) == 9) {
-                    return static_cast<cAreaReleaseManager*>(static_cast<sQuestManagerExt::cFunctionInfo*>(v0_0[i0_2])->getFunctionManager())->reqGetAreaReleaseInfo();
-                }
-            }
-            if ((i0_2 + 1u) < v0_1) {
-                i0_2 = i0_2 + 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    return static_cast<cAreaReleaseManager*>(nullptr)->cAreaReleaseManager::reqGetAreaReleaseInfo();
+__attribute__((weak)) bool sQuestManagerExt::reqGetAreaReleaseInfo() {
+    DDON_STUB("sQuestManagerExt::reqGetAreaReleaseInfo")
+    return {};
 }
 
-bool sQuestManagerExt::getAreaReleaseInfo() {
-    // Approximate from the ELF
-    u32 v0_1 = mFunctionInfo.mLength;
-    if (v0_1 != 0) {
-        MtObject* * v0_0 = mFunctionInfo.mpArray;
-        for (unsigned int i0_2 = 0;;) {
-            if (v0_0[i0_2] != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_0[i0_2]) + 8)) == 9) {
-                    return static_cast<cAreaReleaseManager*>(static_cast<sQuestManagerExt::cFunctionInfo*>(v0_0[i0_2])->getFunctionManager())->getAreaReleaseInfo();
-                }
-            }
-            if ((i0_2 + 1u) < v0_1) {
-                i0_2 = i0_2 + 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    return static_cast<cAreaReleaseManager*>(nullptr)->cAreaReleaseManager::getAreaReleaseInfo();
+__attribute__((weak)) bool sQuestManagerExt::getAreaReleaseInfo() {
+    DDON_STUB("sQuestManagerExt::getAreaReleaseInfo")
+    return {};
 }
 
-void sQuestManagerExt::resetAreaRelease() {
-    // Approximate from the ELF
-    u32 v0_1 = mFunctionInfo.mLength;
-    if (v0_1 != 0) {
-        MtObject* * v0_0 = mFunctionInfo.mpArray;
-        for (unsigned int i0_2 = 0;;) {
-            if (v0_0[i0_2] != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_0[i0_2]) + 8)) == 9) {
-                    static_cast<cAreaReleaseManager*>(static_cast<sQuestManagerExt::cFunctionInfo*>(v0_0[i0_2])->getFunctionManager())->resetAreaRelease();
-                    return;
-                }
-            }
-            if ((i0_2 + 1u) < v0_1) {
-                i0_2 = i0_2 + 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    static_cast<cAreaReleaseManager*>(nullptr)->cAreaReleaseManager::resetAreaRelease();
+__attribute__((weak)) void sQuestManagerExt::resetAreaRelease() {
+    DDON_STUB("sQuestManagerExt::resetAreaRelease")
+    /* stub */
 }
 
-void sQuestManagerExt::resetAreaReleaseByRankUp() {
-    // Approximate from the ELF
-    u32 v0_1 = mFunctionInfo.mLength;
-    if (v0_1 != 0) {
-        MtObject* * v0_0 = mFunctionInfo.mpArray;
-        for (unsigned int i0_2 = 0;;) {
-            if (v0_0[i0_2] != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_0[i0_2]) + 8)) == 9) {
-                    static_cast<cAreaReleaseManager*>(static_cast<sQuestManagerExt::cFunctionInfo*>(v0_0[i0_2])->getFunctionManager())->resetAreaReleaseByRankUp();
-                    return;
-                }
-            }
-            if ((i0_2 + 1u) < v0_1) {
-                i0_2 = i0_2 + 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    static_cast<cAreaReleaseManager*>(nullptr)->cAreaReleaseManager::resetAreaReleaseByRankUp();
+__attribute__((weak)) void sQuestManagerExt::resetAreaReleaseByRankUp() {
+    DDON_STUB("sQuestManagerExt::resetAreaReleaseByRankUp")
+    /* stub */
 }
 
-void sQuestManagerExt::resetReleaseInfoRequest() {
-    // Approximate from the ELF
-    u32 v0_1 = mFunctionInfo.mLength;
-    if (v0_1 != 0) {
-        MtObject* * v0_0 = mFunctionInfo.mpArray;
-        for (unsigned int i0_2 = 0;;) {
-            if (v0_0[i0_2] != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_0[i0_2]) + 8)) == 9) {
-                    static_cast<cAreaReleaseManager*>(static_cast<sQuestManagerExt::cFunctionInfo*>(v0_0[i0_2])->getFunctionManager())->resetReleaseInfoRequest();
-                    return;
-                }
-            }
-            if ((i0_2 + 1u) < v0_1) {
-                i0_2 = i0_2 + 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    static_cast<cAreaReleaseManager*>(nullptr)->cAreaReleaseManager::resetReleaseInfoRequest();
+__attribute__((weak)) void sQuestManagerExt::resetReleaseInfoRequest() {
+    DDON_STUB("sQuestManagerExt::resetReleaseInfoRequest")
+    /* stub */
 }
 
-void sQuestManagerExt::disableReleaseInfoRequest() {
-    // Approximate from the ELF
-    u32 v0_1 = mFunctionInfo.mLength;
-    if (v0_1 != 0) {
-        MtObject* * v0_0 = mFunctionInfo.mpArray;
-        for (unsigned int i0_2 = 0;;) {
-            if (v0_0[i0_2] != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_0[i0_2]) + 8)) == 9) {
-                    static_cast<cAreaReleaseManager*>(static_cast<sQuestManagerExt::cFunctionInfo*>(v0_0[i0_2])->getFunctionManager())->disableReleaseInfoRequest();
-                    return;
-                }
-            }
-            if ((i0_2 + 1u) < v0_1) {
-                i0_2 = i0_2 + 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    static_cast<cAreaReleaseManager*>(nullptr)->cAreaReleaseManager::disableReleaseInfoRequest();
+__attribute__((weak)) void sQuestManagerExt::disableReleaseInfoRequest() {
+    DDON_STUB("sQuestManagerExt::disableReleaseInfoRequest")
+    /* stub */
 }
 
-bool sQuestManagerExt::isEnableReleaseInfoSendMsg() {
-    // Approximate from the ELF
-    u32 v0_1 = mFunctionInfo.mLength;
-    if (v0_1 != 0) {
-        MtObject* * v0_0 = mFunctionInfo.mpArray;
-        for (unsigned int i0_2 = 0;;) {
-            if (v0_0[i0_2] != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_0[i0_2]) + 8)) == 9) {
-                    return static_cast<cAreaReleaseManager*>(static_cast<sQuestManagerExt::cFunctionInfo*>(v0_0[i0_2])->getFunctionManager())->isEnableSendMsg();
-                }
-            }
-            if ((i0_2 + 1u) < v0_1) {
-                i0_2 = i0_2 + 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    return static_cast<cAreaReleaseManager*>(nullptr)->cAreaReleaseManager::isEnableSendMsg();
+__attribute__((weak)) bool sQuestManagerExt::isEnableReleaseInfoSendMsg() {
+    DDON_STUB("sQuestManagerExt::isEnableReleaseInfoSendMsg")
+    return {};
 }
 
 void sQuestManagerExt::csLock() {
@@ -5594,25 +5229,9 @@ __attribute__((weak)) bool sQuestManagerExt::isEnableStageJump() {
     return {};
 }
 
-cJobMasterCtrl* sQuestManagerExt::getJobMasterCtrlData(u32 JobId) const {
-    // Approximate from the ELF
-    u32 v0_3 = mFunctionInfo.mLength;
-    if (v0_3 != 0) {
-        MtObject* * v0_0 = mFunctionInfo.mpArray;
-        for (unsigned int i0_2 = 0;;) {
-            if (v0_0[i0_2] != nullptr) {
-                if ((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(v0_0[i0_2]) + 8)) == 4) {
-                    return static_cast<cQuestResourceManager*>(static_cast<sQuestManagerExt::cFunctionInfo*>(v0_0[i0_2])->getFunctionManager())->getJobMasterCtrlData(JobId);
-                }
-            }
-            if ((i0_2 + 1u) < v0_3) {
-                i0_2 = i0_2 + 1u;
-            } else {
-                break;
-            }
-        }
-    }
-    return static_cast<cQuestResourceManager*>(nullptr)->cQuestResourceManager::getJobMasterCtrlData(JobId);
+__attribute__((weak)) cJobMasterCtrl* sQuestManagerExt::getJobMasterCtrlData(u32 JobId) const {
+    DDON_STUB("sQuestManagerExt::getJobMasterCtrlData")
+    return nullptr;
 }
 
 __attribute__((weak)) bool sQuestManagerExt::isEnableContents(u32 chkContents) const {

@@ -1540,6 +1540,9 @@ namespace nGUI {
     };
 }  // namespace nGUI
 
+inline nGUI::WrapPoint::WrapPoint() {
+}
+
 inline void* nGUI::WrapPoint::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -1565,6 +1568,10 @@ inline nGUI::TEXT_STATUS::TEXT_STATUS() {
 
 inline void nGUI::WrapPoint::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::nGUI::WrapPoint::DTI)->memFree(p_addr);
+}
+
+inline void* nGUI::WrapPoint::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::nGUI::WrapPoint::DTI)->memAlloc(sz, align, ::nGUI::WrapPoint::DTI.::MtDTI::mID);
 }
 
 inline void nGUI::Language::operator delete(void* p_addr) {

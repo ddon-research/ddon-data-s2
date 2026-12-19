@@ -124,9 +124,33 @@ __attribute__((weak)) void uGUISystemMsg::addChoiceInfo(MT_CTSTR msg, u32 uSched
     /* stub */
 }
 
-__attribute__((weak)) void uGUISystemMsg::setChoiceEnable(u32 idx, bool isEnable, s32 sPage) {
-    DDON_STUB("uGUISystemMsg::setChoiceEnable")
-    /* stub */
+void uGUISystemMsg::setChoiceEnable(u32 idx, bool isEnable, s32 sPage) {
+    // Approximate from the ELF
+    if (sPage > -1) {
+        if (sPage < static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 7536))) {
+            if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 7552)) + (static_cast<unsigned long>(static_cast<unsigned int>(sPage)) * 8)) + 0)) != 0) {
+                if (idx < (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 7552)) + (static_cast<unsigned long>(static_cast<unsigned int>(sPage)) * 8)) + 0)) + 2320))) {
+                    if (static_cast<unsigned int>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 7552)) + (static_cast<unsigned long>(static_cast<unsigned int>(sPage)) * 8)) + 0)) + 2336)) + (static_cast<long>(static_cast<int>(idx)) * 8)) + 0)) + 16)) != static_cast<unsigned int>(isEnable)) {
+                        *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 7552)) + (static_cast<unsigned long>(static_cast<unsigned int>(sPage)) * 8)) + 0)) + 2336)) + (static_cast<long>(static_cast<int>(idx)) * 8)) + 0)) + 16) = static_cast<unsigned char>(isEnable);
+                        mReqUpdateDisp = true;
+                    }
+                }
+            }
+        }
+    } else {
+        if (static_cast<int>(mCurrentPage) > -1) {
+            if (static_cast<int>(mCurrentPage) < static_cast<int>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(this) + 7536))) {
+                if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>((static_cast<unsigned long>(mCurrentPage) * 8) + (*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 7552))) + 0)) != 0) {
+                    if (idx < (*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>((static_cast<unsigned long>(mCurrentPage) * 8) + (*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 7552))) + 0)) + 2320))) {
+                        if (static_cast<unsigned int>(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>((static_cast<unsigned long>(mCurrentPage) * 8) + (*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 7552))) + 0)) + 2336)) + (static_cast<long>(static_cast<int>(idx)) * 8)) + 0)) + 16)) != static_cast<unsigned int>(isEnable)) {
+                            *reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>((static_cast<unsigned long>(mCurrentPage) * 8) + (*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(this) + 7552))) + 0)) + 2336)) + (static_cast<long>(static_cast<int>(idx)) * 8)) + 0)) + 16) = static_cast<unsigned char>(isEnable);
+                            mReqUpdateDisp = true;
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void uGUISystemMsg::setChoiceErrorMsg(u32 idx, MT_CTSTR pErrorMsg, s32 sPage) {
@@ -134,19 +158,62 @@ __attribute__((weak)) void uGUISystemMsg::setChoiceErrorMsg(u32 idx, MT_CTSTR pE
     /* stub */
 }
 
-__attribute__((weak)) s32 uGUISystemMsg::getChoicePos(s32 sPage) {
-    DDON_STUB("uGUISystemMsg::getChoicePos")
-    return {};
+s32 uGUISystemMsg::getChoicePos(s32 sPage) {
+    // Approximate from the ELF
+    if (sPage > -1) {
+        if (sPage < static_cast<int>(mArrayPageInfo.mLength)) {
+            if (mArrayPageInfo.mpArray[static_cast<unsigned int>(sPage)] != nullptr) {
+                return static_cast<cPageInfo*>(mArrayPageInfo.mpArray[static_cast<unsigned int>(sPage)])->mChoicePos;
+            }
+        }
+    } else {
+        if (static_cast<int>(mCurrentPage) > -1) {
+            if (static_cast<int>(mCurrentPage) < static_cast<int>(mArrayPageInfo.mLength)) {
+                if (mArrayPageInfo.mpArray[mCurrentPage] != nullptr) {
+                    return static_cast<s32>(*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mArrayPageInfo.mpArray[mCurrentPage]) + 2344));
+                }
+            }
+        }
+    }
+    return -3;
 }
 
-__attribute__((weak)) void uGUISystemMsg::setCancelChoicePos(s32 sCancelChoicePos, s32 sPage) {
-    DDON_STUB("uGUISystemMsg::setCancelChoicePos")
-    /* stub */
+void uGUISystemMsg::setCancelChoicePos(s32 sCancelChoicePos, s32 sPage) {
+    // Approximate from the ELF
+    if (sPage > -1) {
+        if (sPage < static_cast<int>(mArrayPageInfo.mLength)) {
+            if (mArrayPageInfo.mpArray[static_cast<unsigned int>(sPage)] != nullptr) {
+                static_cast<cPageInfo*>(mArrayPageInfo.mpArray[static_cast<unsigned int>(sPage)])->mCancelChoicePos = sCancelChoicePos;
+            }
+        }
+    } else {
+        if (static_cast<int>(mCurrentPage) > -1) {
+            if (static_cast<int>(mCurrentPage) < static_cast<int>(mArrayPageInfo.mLength)) {
+                if (mArrayPageInfo.mpArray[mCurrentPage] != nullptr) {
+                    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mArrayPageInfo.mpArray[mCurrentPage]) + 2348) = static_cast<unsigned int>(sCancelChoicePos);
+                }
+            }
+        }
+    }
 }
 
-__attribute__((weak)) void uGUISystemMsg::setDefaultChoicePos(s32 sDefaultChoicePos, s32 sPage) {
-    DDON_STUB("uGUISystemMsg::setDefaultChoicePos")
-    /* stub */
+void uGUISystemMsg::setDefaultChoicePos(s32 sDefaultChoicePos, s32 sPage) {
+    // Approximate from the ELF
+    if (sPage > -1) {
+        if (sPage < static_cast<int>(mArrayPageInfo.mLength)) {
+            if (mArrayPageInfo.mpArray[static_cast<unsigned int>(sPage)] != nullptr) {
+                static_cast<cPageInfo*>(mArrayPageInfo.mpArray[static_cast<unsigned int>(sPage)])->mDefaultChoicePos = sDefaultChoicePos;
+            }
+        }
+    } else {
+        if (static_cast<int>(mCurrentPage) > -1) {
+            if (static_cast<int>(mCurrentPage) < static_cast<int>(mArrayPageInfo.mLength)) {
+                if (mArrayPageInfo.mpArray[mCurrentPage] != nullptr) {
+                    *reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(mArrayPageInfo.mpArray[mCurrentPage]) + 2352) = static_cast<unsigned int>(sDefaultChoicePos);
+                }
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void uGUISystemMsg::setMsgAnalyzeWorkText(u32 uIdx, MT_CTSTR pMsg, s32 sPage) {

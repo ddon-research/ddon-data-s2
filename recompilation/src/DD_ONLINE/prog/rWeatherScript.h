@@ -528,6 +528,10 @@ inline void cWeatherScriptCmd::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cWeatherScriptCmd::DTI)->memFree(p_addr);
 }
 
+inline void* cWeatherScriptCmds::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cWeatherScriptCmds::DTI)->memAlloc(sz, align, ::cWeatherScriptCmds::DTI.::MtDTI::getID());
+}
+
 inline void cWeatherScriptCmds::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cWeatherScriptCmds::DTI)->memFree(p_addr);
 }

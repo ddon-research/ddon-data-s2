@@ -12,6 +12,7 @@ class sItemManager;
 class uGUIBase;
 class uGUIItemBase01;
 class uGUIPopDetail01;
+class uGUIUseItemBase;
 
 namespace nCharacterData {
     enum ARROW_EQUIP
@@ -237,6 +238,7 @@ namespace nCharacterData {
         friend class ::uGUIBase;
         friend class ::uGUIItemBase01;
         friend class ::uGUIPopDetail01;
+        friend class ::uGUIUseItemBase;
     public:
         u16 getItemNum() const;
         void setItemNum(u16 NewValue);

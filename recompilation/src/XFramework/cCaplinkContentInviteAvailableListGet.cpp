@@ -58,9 +58,11 @@ void* nCaplink::ContentInviteAvailableListGetReqCtx::operator new(size_t sz, u32
     return ::MtMemoryAllocator::getAllocator(::nCaplink::ContentInviteAvailableListGetReqCtx::DTI)->memAlloc(sz, align, ::nCaplink::ContentInviteAvailableListGetReqCtx::DTI.mID);
 }
 
-nCaplink::ContentInviteAvailableListGetReqCtx::ContentInviteAvailableListGetReqCtx(s32 offset, s32 count) {
-    DDON_STUB("nCaplink::ContentInviteAvailableListGetReqCtx::ContentInviteAvailableListGetReqCtx")
-    /* stub */
+nCaplink::ContentInviteAvailableListGetReqCtx::ContentInviteAvailableListGetReqCtx(s32 offset, s32 count) : nCaplink::HttpRequestContext(33) {
+    // Approximate from the ELF
+    mOffset = offset;
+    mCount = count;
+    mContentInviteInfoTbl.mAutoDelete = true;
 }
 
 __attribute__((weak)) void nCaplink::ContentInviteAvailableListGetReqCtx::update() {

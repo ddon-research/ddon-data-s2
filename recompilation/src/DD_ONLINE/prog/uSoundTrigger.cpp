@@ -16,7 +16,6 @@
 #include "../../MT/MtSynchronize.h"
 #include "../../XFramework/cResource.h"
 #include "../../XFramework/cSystem.h"
-#include "../../XFramework/cUnit.h"
 #include "../../XFramework/cZoneContents.h"
 #include "../../XFramework/cZoneLayout.h"
 #include "../../XFramework/cZoneListener.h"
@@ -968,9 +967,35 @@ __attribute__((weak)) void uSoundTrigger::move() {
     /* stub */
 }
 
-__attribute__((weak)) void uSoundTrigger::sync() {
-    DDON_STUB("uSoundTrigger::sync")
-    /* stub */
+void uSoundTrigger::sync() {
+    // Approximate from the ELF
+    this->uSoundZoneBase::sync();
+    cZoneLayout* pZone = getZoneLayout();
+    if (pZone != nullptr) {
+        u32 v0_11 = pZone->getLayoutElementNum();
+        if (v0_11 != 0) {
+            for (unsigned int i0_3 = 0;;) {
+                cSoundLayoutInfo* t0 = nSoundZone::getLayoutInfoFromZoneLayout(pZone, i0_3);
+                if (t0 != nullptr) {
+                    if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 24)) != 0) {
+                        if ((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 24)) + 16)) & 7u) - 1u) > 1u) {
+                            *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 24) = 0;
+                        }
+                    }
+                    if ((*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 32)) != 0) {
+                        if ((((*reinterpret_cast<unsigned int*>(reinterpret_cast<char*>(*reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 32)) + 16)) & 7u) - 1u) > 1u) {
+                            *reinterpret_cast<unsigned long*>(reinterpret_cast<char*>(t0) + 32) = 0;
+                        }
+                    }
+                }
+                if (v0_11 != (i0_3 + 1u)) {
+                    i0_3 += 1u;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
 }
 
 void uSoundTrigger::setupFromResource(rZone* pRes) {

@@ -15,6 +15,8 @@
 #include "cpComponent.h"
 #include "cpDDMrlMgr.h"
 #include "cpJointEx2.h"
+#include "cpResetCtrl.h"
+#include "cpRootComponent.h"
 #include "rDDOModelMontage.h"
 #include "../../XFramework/sResource.h"
 #include "sWorldOffset.h"
@@ -93,8 +95,51 @@ void uDDOActorModel::kill() {
 }
 
 __attribute__((weak)) void uDDOActorModel::createComponent() {
-    DDON_STUB("uDDOActorModel::createComponent")
-    /* stub */
+    // Approximate from the ELF
+    cpJointEx2* t0 = new (16u) cpJointEx2;
+    if (t0 != nullptr) {
+        t0->setParent(mComponentMgr.getRootComponent());
+        t0->setOwner(static_cast<MtObject*>(this));
+        cpResetCtrl* t1 = new (16u) cpResetCtrl;
+        if (t1 != nullptr) {
+            t1->setParent(mComponentMgr.getRootComponent());
+            t1->setOwner(static_cast<MtObject*>(this));
+            mpResetCtrl = t1;
+            cpDDMrlMgr* t2 = new (16u) cpDDMrlMgr;
+            if (t2 != nullptr) {
+                t2->setParent(mComponentMgr.getRootComponent());
+                t2->setOwner(static_cast<MtObject*>(this));
+                mpDDMrlMgr = t2;
+            }
+        } else {
+            cpDDMrlMgr* t2 = new (16u) cpDDMrlMgr;
+            if (t2 != nullptr) {
+                t2->setParent(mComponentMgr.getRootComponent());
+                t2->setOwner(static_cast<MtObject*>(this));
+                mpDDMrlMgr = t2;
+            }
+        }
+    } else {
+        cpResetCtrl* t1 = new (16u) cpResetCtrl;
+        if (t1 != nullptr) {
+            t1->setParent(mComponentMgr.getRootComponent());
+            t1->setOwner(static_cast<MtObject*>(this));
+            mpResetCtrl = t1;
+            cpDDMrlMgr* t2 = new (16u) cpDDMrlMgr;
+            if (t2 != nullptr) {
+                t2->setParent(mComponentMgr.getRootComponent());
+                t2->setOwner(static_cast<MtObject*>(this));
+                mpDDMrlMgr = t2;
+            }
+        } else {
+            cpDDMrlMgr* t2 = new (16u) cpDDMrlMgr;
+            if (t2 != nullptr) {
+                t2->setParent(mComponentMgr.getRootComponent());
+                t2->setOwner(static_cast<MtObject*>(this));
+                mpDDMrlMgr = t2;
+            }
+        }
+    }
 }
 
 void uDDOActorModel::createProperty(MtPropertyList& s) {

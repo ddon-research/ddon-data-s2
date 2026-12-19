@@ -32,9 +32,41 @@ void* nCaplink::ChatListGetReqCtx::operator new(size_t sz, u32 align) {
     return ::MtMemoryAllocator::getAllocator(::nCaplink::ChatListGetReqCtx::DTI)->memAlloc(sz, align, ::nCaplink::ChatListGetReqCtx::DTI.mID);
 }
 
-nCaplink::ChatListGetReqCtx::ChatListGetReqCtx(s32 id_type, MT_CTSTR id, s32 offset_id, s32 count) {
-    DDON_STUB("nCaplink::ChatListGetReqCtx::ChatListGetReqCtx")
-    /* stub */
+nCaplink::ChatListGetReqCtx::ChatListGetReqCtx(s32 id_type, MT_CTSTR id, s32 offset_id, s32 count) : nCaplink::HttpRequestContext(44) {
+    // Approximate from the ELF
+    mUniqueId.value = nullptr;
+    mId.value = nullptr;
+    mGroupName.value = nullptr;
+    mIdType = id_type;
+    if (id != "") {
+        if (id != nullptr) {
+            size_t t0 = ::strlen(id);
+            if (static_cast<unsigned int>(t0) != 0) {
+                void* t1 = (::MtString::mpAllocator)->memAlloc(static_cast<size_t>(static_cast<unsigned int>(t0)) + 12, 16u);
+                mId.value = static_cast<MtString::STRING*>(t1);
+                mId.value->ref = 1;
+                mId.value->length = static_cast<unsigned int>(t0);
+                ::strcpy(reinterpret_cast<char*>(mId.value->str), id);
+                mOffsetId = offset_id;
+                mCount = count;
+                mChatUserInfoTbl.mAutoDelete = true;
+            } else {
+                mId.value = nullptr;
+                mOffsetId = offset_id;
+                mCount = count;
+                mChatUserInfoTbl.mAutoDelete = true;
+            }
+        } else {
+            mId.value = nullptr;
+            mOffsetId = offset_id;
+            mCount = count;
+            mChatUserInfoTbl.mAutoDelete = true;
+        }
+    } else {
+        mOffsetId = offset_id;
+        mCount = count;
+        mChatUserInfoTbl.mAutoDelete = true;
+    }
 }
 
 __attribute__((weak)) void nCaplink::ChatListGetReqCtx::update() {

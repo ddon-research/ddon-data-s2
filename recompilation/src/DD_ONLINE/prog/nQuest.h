@@ -23,6 +23,7 @@ class MtTime;
 class MtUI;
 class MtVector3;
 class cContextInstHm;
+class cCycleQuestManagerBase;
 class cCycleQuestSubCategoryManager;
 class cEndContentsManager;
 class cQuestSyncDataManager;
@@ -585,6 +586,7 @@ namespace nQuest {
 
     class SCHEDULE_ID : public ::MtObject
     {
+        friend class ::cCycleQuestManagerBase;
         friend class ::cCycleQuestSubCategoryManager;
         friend class ::cQuestSyncDataManager;
         friend class nQuest::cEndContentsGroupQuestInfo;
@@ -620,6 +622,7 @@ namespace nQuest {
 
     class QUEST_ID : public ::MtObject
     {
+        friend class ::cCycleQuestManagerBase;
         friend class ::cEndContentsManager;
         friend class nQuest::cEndContentsGroupQuestInfo;
         friend class nQuest::cGUIInfoData;

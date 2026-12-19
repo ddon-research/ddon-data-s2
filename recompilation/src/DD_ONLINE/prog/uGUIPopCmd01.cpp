@@ -219,9 +219,26 @@ __attribute__((weak)) void uGUIPopCmd01::_addItem2(MT_CTSTR title, uGUIPopBase::
     /* stub */
 }
 
-__attribute__((weak)) u32 uGUIPopCmd01::evCtrlDecide(cControl::Message* msg) {
-    DDON_STUB("uGUIPopCmd01::evCtrlDecide")
-    return {};
+u32 uGUIPopCmd01::evCtrlDecide(cControl::Message* msg) {
+    // Approximate from the ELF
+    if (mExecMode == EXEC_MODE_SYSTEM_MENU) {
+        setInputEvent(4u);
+    } else {
+        if (mpCtrl != nullptr) {
+            if (mItems.getBuffer()[mpCtrl->mCurrentPos] != nullptr) {
+                if (static_cast<cItem*>(mItems.getBuffer()[mpCtrl->mCurrentPos])->mMode != MODE_DISABLE) {
+                    setInputEvent(67u);
+                }
+            }
+        } else {
+            if ((*mItems.getBuffer()) != nullptr) {
+                if (static_cast<cItem*>(*mItems.getBuffer())->mMode != MODE_DISABLE) {
+                    setInputEvent(67u);
+                }
+            }
+        }
+    }
+    return 0;
 }
 
 u32 uGUIPopCmd01::evCtrlCancel(cControl::Message* msg) {
@@ -238,9 +255,26 @@ u32 uGUIPopCmd01::evCtrlMove(cControl::Message* msg) {
     return 0;
 }
 
-__attribute__((weak)) u32 uGUIPopCmd01::evCtrlClick(cControl::Message* msg) {
-    DDON_STUB("uGUIPopCmd01::evCtrlClick")
-    return {};
+u32 uGUIPopCmd01::evCtrlClick(cControl::Message* msg) {
+    // Approximate from the ELF
+    if (mExecMode == EXEC_MODE_SYSTEM_MENU) {
+        setInputEvent(4u);
+    } else {
+        if (mpCtrl != nullptr) {
+            if (mItems.getBuffer()[mpCtrl->mCurrentPos] != nullptr) {
+                if (static_cast<cItem*>(mItems.getBuffer()[mpCtrl->mCurrentPos])->mMode != MODE_DISABLE) {
+                    setInputEvent(67u);
+                }
+            }
+        } else {
+            if ((*mItems.getBuffer()) != nullptr) {
+                if (static_cast<cItem*>(*mItems.getBuffer())->mMode != MODE_DISABLE) {
+                    setInputEvent(67u);
+                }
+            }
+        }
+    }
+    return 0;
 }
 
 inline uGUIPopCmd01::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

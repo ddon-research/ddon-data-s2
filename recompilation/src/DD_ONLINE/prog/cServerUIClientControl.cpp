@@ -16,8 +16,10 @@
 #include "sNetworkExt.h"
 #include "../../XFramework/sUnit.h"
 #include "sUnitExt.h"
+#include "uGUIBase.h"
 #include "uGUIServerUIBase.h"
 #include "uGUIServerUIDialog.h"
+#include "uGUIServerUITimeEvent.h"
 #ifndef DDON_STUB
 #define DDON_STUB(name)
 #endif
@@ -52,9 +54,368 @@ void cServerUIClientControl::openServerUI(u32 UIId) {
     }
 }
 
-__attribute__((weak)) void cServerUIClientControl::catchServerUINtc(nUserSession::CPacket_S2C_OPEN_UI_NTC* packet) {
-    DDON_STUB("cServerUIClientControl::catchServerUINtc")
-    /* stub */
+void cServerUIClientControl::catchServerUINtc(nUserSession::CPacket_S2C_OPEN_UI_NTC* packet) {
+    // Approximate from the ELF
+    if (mServerUIList.mLength <= 4u) {
+        switch (static_cast<unsigned int>(packet->m_usType - 1)) {
+            case 0:
+            {
+                uGUIServerUIDialog* t0 = new (16u) uGUIServerUIDialog(0u);
+                if (t0 != nullptr) {
+                    t0->initServerUI(this, packet);
+                    if (mpCurrentUI != nullptr) {
+                        mpCurrentUI->disableControl();
+                        mpCurrentUI = static_cast<uGUIServerUIBase*>(t0);
+                        t0->enableControl();
+                        u32 t4 = mServerUIList.mLength;
+                        u32 t5 = mServerUIList.mBufsiz;
+                        if (t4 < t5) {
+                            mServerUIList.mLength = t4 + 1u;
+                            mServerUIList.mpArray[t4] = static_cast<MtObject*>(t0);
+                            if (mpParentUI == nullptr) {
+                                if (static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu != nullptr) {
+                                    sUnit::getInstance()->addBottom(LINE_19, static_cast<cUnit*>(t0), sUnitExt::GPT_UI_SUB);
+                                } else {
+                                    mpParentUI = static_cast<uGUIServerUIBase*>(t0);
+                                    static_cast<sGUIExt*>(sGUI::getInstance())->setSingletonMenu(static_cast<uGUIBase*>(t0));
+                                }
+                            } else {
+                                sUnit::getInstance()->addBottom(LINE_19, static_cast<cUnit*>(t0), sUnitExt::GPT_UI_SUB);
+                            }
+                        } else {
+                            void* t6 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t5 + 32u) * 8, 16u);
+                            memset(t6, 0, static_cast<size_t>(t5 + 32u) * 8);
+                            memcpy(t6, static_cast<const void*>(mServerUIList.mpArray), static_cast<size_t>(mServerUIList.mLength) * 8);
+                            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mServerUIList.mpArray));
+                            mServerUIList.mpArray = static_cast<MtObject* *>(t6);
+                            mServerUIList.mBufsiz = t5 + 32u;
+                            u32 t7 = mServerUIList.mLength;
+                            mServerUIList.mLength = t7 + 1u;
+                            mServerUIList.mpArray[t7] = static_cast<MtObject*>(t0);
+                            if (mpParentUI == nullptr) {
+                                if (static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu != nullptr) {
+                                    sUnit::getInstance()->addBottom(LINE_19, static_cast<cUnit*>(t0), sUnitExt::GPT_UI_SUB);
+                                } else {
+                                    mpParentUI = static_cast<uGUIServerUIBase*>(t0);
+                                    static_cast<sGUIExt*>(sGUI::getInstance())->setSingletonMenu(static_cast<uGUIBase*>(t0));
+                                }
+                            } else {
+                                sUnit::getInstance()->addBottom(LINE_19, static_cast<cUnit*>(t0), sUnitExt::GPT_UI_SUB);
+                            }
+                        }
+                    } else {
+                        mpCurrentUI = static_cast<uGUIServerUIBase*>(t0);
+                        t0->enableControl();
+                        u32 t4 = mServerUIList.mLength;
+                        u32 t5 = mServerUIList.mBufsiz;
+                        if (t4 < t5) {
+                            mServerUIList.mLength = t4 + 1u;
+                            mServerUIList.mpArray[t4] = static_cast<MtObject*>(t0);
+                            if (mpParentUI == nullptr) {
+                                if (static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu != nullptr) {
+                                    sUnit::getInstance()->addBottom(LINE_19, static_cast<cUnit*>(t0), sUnitExt::GPT_UI_SUB);
+                                } else {
+                                    mpParentUI = static_cast<uGUIServerUIBase*>(t0);
+                                    static_cast<sGUIExt*>(sGUI::getInstance())->setSingletonMenu(static_cast<uGUIBase*>(t0));
+                                }
+                            } else {
+                                sUnit::getInstance()->addBottom(LINE_19, static_cast<cUnit*>(t0), sUnitExt::GPT_UI_SUB);
+                            }
+                        } else {
+                            void* t6 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t5 + 32u) * 8, 16u);
+                            memset(t6, 0, static_cast<size_t>(t5 + 32u) * 8);
+                            memcpy(t6, static_cast<const void*>(mServerUIList.mpArray), static_cast<size_t>(mServerUIList.mLength) * 8);
+                            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mServerUIList.mpArray));
+                            mServerUIList.mpArray = static_cast<MtObject* *>(t6);
+                            mServerUIList.mBufsiz = t5 + 32u;
+                            u32 t7 = mServerUIList.mLength;
+                            mServerUIList.mLength = t7 + 1u;
+                            mServerUIList.mpArray[t7] = static_cast<MtObject*>(t0);
+                            if (mpParentUI == nullptr) {
+                                if (static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu != nullptr) {
+                                    sUnit::getInstance()->addBottom(LINE_19, static_cast<cUnit*>(t0), sUnitExt::GPT_UI_SUB);
+                                } else {
+                                    mpParentUI = static_cast<uGUIServerUIBase*>(t0);
+                                    static_cast<sGUIExt*>(sGUI::getInstance())->setSingletonMenu(static_cast<uGUIBase*>(t0));
+                                }
+                            } else {
+                                sUnit::getInstance()->addBottom(LINE_19, static_cast<cUnit*>(t0), sUnitExt::GPT_UI_SUB);
+                            }
+                        }
+                    }
+                }
+                break;
+            }
+            case 1:
+            {
+                uGUIServerUIDialog* t1 = new (16u) uGUIServerUIDialog(2u);
+                if (t1 != nullptr) {
+                    t1->initServerUI(this, packet);
+                    if (mpCurrentUI != nullptr) {
+                        mpCurrentUI->disableControl();
+                        mpCurrentUI = static_cast<uGUIServerUIBase*>(t1);
+                        t1->enableControl();
+                        u32 t4 = mServerUIList.mLength;
+                        u32 t5 = mServerUIList.mBufsiz;
+                        if (t4 < t5) {
+                            mServerUIList.mLength = t4 + 1u;
+                            mServerUIList.mpArray[t4] = static_cast<MtObject*>(t1);
+                            if (mpParentUI == nullptr) {
+                                if (static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu != nullptr) {
+                                    sUnit::getInstance()->addBottom(LINE_19, static_cast<cUnit*>(t1), sUnitExt::GPT_UI_SUB);
+                                } else {
+                                    mpParentUI = static_cast<uGUIServerUIBase*>(t1);
+                                    static_cast<sGUIExt*>(sGUI::getInstance())->setSingletonMenu(static_cast<uGUIBase*>(t1));
+                                }
+                            } else {
+                                sUnit::getInstance()->addBottom(LINE_19, static_cast<cUnit*>(t1), sUnitExt::GPT_UI_SUB);
+                            }
+                        } else {
+                            void* t6 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t5 + 32u) * 8, 16u);
+                            memset(t6, 0, static_cast<size_t>(t5 + 32u) * 8);
+                            memcpy(t6, static_cast<const void*>(mServerUIList.mpArray), static_cast<size_t>(mServerUIList.mLength) * 8);
+                            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mServerUIList.mpArray));
+                            mServerUIList.mpArray = static_cast<MtObject* *>(t6);
+                            mServerUIList.mBufsiz = t5 + 32u;
+                            u32 t7 = mServerUIList.mLength;
+                            mServerUIList.mLength = t7 + 1u;
+                            mServerUIList.mpArray[t7] = static_cast<MtObject*>(t1);
+                            if (mpParentUI == nullptr) {
+                                if (static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu != nullptr) {
+                                    sUnit::getInstance()->addBottom(LINE_19, static_cast<cUnit*>(t1), sUnitExt::GPT_UI_SUB);
+                                } else {
+                                    mpParentUI = static_cast<uGUIServerUIBase*>(t1);
+                                    static_cast<sGUIExt*>(sGUI::getInstance())->setSingletonMenu(static_cast<uGUIBase*>(t1));
+                                }
+                            } else {
+                                sUnit::getInstance()->addBottom(LINE_19, static_cast<cUnit*>(t1), sUnitExt::GPT_UI_SUB);
+                            }
+                        }
+                    } else {
+                        mpCurrentUI = static_cast<uGUIServerUIBase*>(t1);
+                        t1->enableControl();
+                        u32 t4 = mServerUIList.mLength;
+                        u32 t5 = mServerUIList.mBufsiz;
+                        if (t4 < t5) {
+                            mServerUIList.mLength = t4 + 1u;
+                            mServerUIList.mpArray[t4] = static_cast<MtObject*>(t1);
+                            if (mpParentUI == nullptr) {
+                                if (static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu != nullptr) {
+                                    sUnit::getInstance()->addBottom(LINE_19, static_cast<cUnit*>(t1), sUnitExt::GPT_UI_SUB);
+                                } else {
+                                    mpParentUI = static_cast<uGUIServerUIBase*>(t1);
+                                    static_cast<sGUIExt*>(sGUI::getInstance())->setSingletonMenu(static_cast<uGUIBase*>(t1));
+                                }
+                            } else {
+                                sUnit::getInstance()->addBottom(LINE_19, static_cast<cUnit*>(t1), sUnitExt::GPT_UI_SUB);
+                            }
+                        } else {
+                            void* t6 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t5 + 32u) * 8, 16u);
+                            memset(t6, 0, static_cast<size_t>(t5 + 32u) * 8);
+                            memcpy(t6, static_cast<const void*>(mServerUIList.mpArray), static_cast<size_t>(mServerUIList.mLength) * 8);
+                            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mServerUIList.mpArray));
+                            mServerUIList.mpArray = static_cast<MtObject* *>(t6);
+                            mServerUIList.mBufsiz = t5 + 32u;
+                            u32 t7 = mServerUIList.mLength;
+                            mServerUIList.mLength = t7 + 1u;
+                            mServerUIList.mpArray[t7] = static_cast<MtObject*>(t1);
+                            if (mpParentUI == nullptr) {
+                                if (static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu != nullptr) {
+                                    sUnit::getInstance()->addBottom(LINE_19, static_cast<cUnit*>(t1), sUnitExt::GPT_UI_SUB);
+                                } else {
+                                    mpParentUI = static_cast<uGUIServerUIBase*>(t1);
+                                    static_cast<sGUIExt*>(sGUI::getInstance())->setSingletonMenu(static_cast<uGUIBase*>(t1));
+                                }
+                            } else {
+                                sUnit::getInstance()->addBottom(LINE_19, static_cast<cUnit*>(t1), sUnitExt::GPT_UI_SUB);
+                            }
+                        }
+                    }
+                }
+                break;
+            }
+            case 2:
+            {
+                uGUIServerUIDialog* t2 = new (16u) uGUIServerUIDialog(1u);
+                if (t2 != nullptr) {
+                    t2->initServerUI(this, packet);
+                    if (mpCurrentUI != nullptr) {
+                        mpCurrentUI->disableControl();
+                        mpCurrentUI = static_cast<uGUIServerUIBase*>(t2);
+                        t2->enableControl();
+                        u32 t4 = mServerUIList.mLength;
+                        u32 t5 = mServerUIList.mBufsiz;
+                        if (t4 < t5) {
+                            mServerUIList.mLength = t4 + 1u;
+                            mServerUIList.mpArray[t4] = static_cast<MtObject*>(t2);
+                            if (mpParentUI == nullptr) {
+                                if (static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu != nullptr) {
+                                    sUnit::getInstance()->addBottom(LINE_19, static_cast<cUnit*>(t2), sUnitExt::GPT_UI_SUB);
+                                } else {
+                                    mpParentUI = static_cast<uGUIServerUIBase*>(t2);
+                                    static_cast<sGUIExt*>(sGUI::getInstance())->setSingletonMenu(static_cast<uGUIBase*>(t2));
+                                }
+                            } else {
+                                sUnit::getInstance()->addBottom(LINE_19, static_cast<cUnit*>(t2), sUnitExt::GPT_UI_SUB);
+                            }
+                        } else {
+                            void* t6 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t5 + 32u) * 8, 16u);
+                            memset(t6, 0, static_cast<size_t>(t5 + 32u) * 8);
+                            memcpy(t6, static_cast<const void*>(mServerUIList.mpArray), static_cast<size_t>(mServerUIList.mLength) * 8);
+                            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mServerUIList.mpArray));
+                            mServerUIList.mpArray = static_cast<MtObject* *>(t6);
+                            mServerUIList.mBufsiz = t5 + 32u;
+                            u32 t7 = mServerUIList.mLength;
+                            mServerUIList.mLength = t7 + 1u;
+                            mServerUIList.mpArray[t7] = static_cast<MtObject*>(t2);
+                            if (mpParentUI == nullptr) {
+                                if (static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu != nullptr) {
+                                    sUnit::getInstance()->addBottom(LINE_19, static_cast<cUnit*>(t2), sUnitExt::GPT_UI_SUB);
+                                } else {
+                                    mpParentUI = static_cast<uGUIServerUIBase*>(t2);
+                                    static_cast<sGUIExt*>(sGUI::getInstance())->setSingletonMenu(static_cast<uGUIBase*>(t2));
+                                }
+                            } else {
+                                sUnit::getInstance()->addBottom(LINE_19, static_cast<cUnit*>(t2), sUnitExt::GPT_UI_SUB);
+                            }
+                        }
+                    } else {
+                        mpCurrentUI = static_cast<uGUIServerUIBase*>(t2);
+                        t2->enableControl();
+                        u32 t4 = mServerUIList.mLength;
+                        u32 t5 = mServerUIList.mBufsiz;
+                        if (t4 < t5) {
+                            mServerUIList.mLength = t4 + 1u;
+                            mServerUIList.mpArray[t4] = static_cast<MtObject*>(t2);
+                            if (mpParentUI == nullptr) {
+                                if (static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu != nullptr) {
+                                    sUnit::getInstance()->addBottom(LINE_19, static_cast<cUnit*>(t2), sUnitExt::GPT_UI_SUB);
+                                } else {
+                                    mpParentUI = static_cast<uGUIServerUIBase*>(t2);
+                                    static_cast<sGUIExt*>(sGUI::getInstance())->setSingletonMenu(static_cast<uGUIBase*>(t2));
+                                }
+                            } else {
+                                sUnit::getInstance()->addBottom(LINE_19, static_cast<cUnit*>(t2), sUnitExt::GPT_UI_SUB);
+                            }
+                        } else {
+                            void* t6 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t5 + 32u) * 8, 16u);
+                            memset(t6, 0, static_cast<size_t>(t5 + 32u) * 8);
+                            memcpy(t6, static_cast<const void*>(mServerUIList.mpArray), static_cast<size_t>(mServerUIList.mLength) * 8);
+                            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mServerUIList.mpArray));
+                            mServerUIList.mpArray = static_cast<MtObject* *>(t6);
+                            mServerUIList.mBufsiz = t5 + 32u;
+                            u32 t7 = mServerUIList.mLength;
+                            mServerUIList.mLength = t7 + 1u;
+                            mServerUIList.mpArray[t7] = static_cast<MtObject*>(t2);
+                            if (mpParentUI == nullptr) {
+                                if (static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu != nullptr) {
+                                    sUnit::getInstance()->addBottom(LINE_19, static_cast<cUnit*>(t2), sUnitExt::GPT_UI_SUB);
+                                } else {
+                                    mpParentUI = static_cast<uGUIServerUIBase*>(t2);
+                                    static_cast<sGUIExt*>(sGUI::getInstance())->setSingletonMenu(static_cast<uGUIBase*>(t2));
+                                }
+                            } else {
+                                sUnit::getInstance()->addBottom(LINE_19, static_cast<cUnit*>(t2), sUnitExt::GPT_UI_SUB);
+                            }
+                        }
+                    }
+                }
+                break;
+            }
+            case 5:
+            {
+                uGUIServerUITimeEvent* t3 = new (16u) uGUIServerUITimeEvent;
+                if (t3 != nullptr) {
+                    t3->initServerUI(this, packet);
+                    if (mpCurrentUI != nullptr) {
+                        mpCurrentUI->disableControl();
+                        mpCurrentUI = static_cast<uGUIServerUIBase*>(t3);
+                        t3->enableControl();
+                        u32 t4 = mServerUIList.mLength;
+                        u32 t5 = mServerUIList.mBufsiz;
+                        if (t4 < t5) {
+                            mServerUIList.mLength = t4 + 1u;
+                            mServerUIList.mpArray[t4] = static_cast<MtObject*>(t3);
+                            if (mpParentUI == nullptr) {
+                                if (static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu != nullptr) {
+                                    sUnit::getInstance()->addBottom(LINE_19, static_cast<cUnit*>(t3), sUnitExt::GPT_UI_SUB);
+                                } else {
+                                    mpParentUI = static_cast<uGUIServerUIBase*>(t3);
+                                    static_cast<sGUIExt*>(sGUI::getInstance())->setSingletonMenu(static_cast<uGUIBase*>(t3));
+                                }
+                            } else {
+                                sUnit::getInstance()->addBottom(LINE_19, static_cast<cUnit*>(t3), sUnitExt::GPT_UI_SUB);
+                            }
+                        } else {
+                            void* t6 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t5 + 32u) * 8, 16u);
+                            memset(t6, 0, static_cast<size_t>(t5 + 32u) * 8);
+                            memcpy(t6, static_cast<const void*>(mServerUIList.mpArray), static_cast<size_t>(mServerUIList.mLength) * 8);
+                            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mServerUIList.mpArray));
+                            mServerUIList.mpArray = static_cast<MtObject* *>(t6);
+                            mServerUIList.mBufsiz = t5 + 32u;
+                            u32 t7 = mServerUIList.mLength;
+                            mServerUIList.mLength = t7 + 1u;
+                            mServerUIList.mpArray[t7] = static_cast<MtObject*>(t3);
+                            if (mpParentUI == nullptr) {
+                                if (static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu != nullptr) {
+                                    sUnit::getInstance()->addBottom(LINE_19, static_cast<cUnit*>(t3), sUnitExt::GPT_UI_SUB);
+                                } else {
+                                    mpParentUI = static_cast<uGUIServerUIBase*>(t3);
+                                    static_cast<sGUIExt*>(sGUI::getInstance())->setSingletonMenu(static_cast<uGUIBase*>(t3));
+                                }
+                            } else {
+                                sUnit::getInstance()->addBottom(LINE_19, static_cast<cUnit*>(t3), sUnitExt::GPT_UI_SUB);
+                            }
+                        }
+                    } else {
+                        mpCurrentUI = static_cast<uGUIServerUIBase*>(t3);
+                        t3->enableControl();
+                        u32 t4 = mServerUIList.mLength;
+                        u32 t5 = mServerUIList.mBufsiz;
+                        if (t4 < t5) {
+                            mServerUIList.mLength = t4 + 1u;
+                            mServerUIList.mpArray[t4] = static_cast<MtObject*>(t3);
+                            if (mpParentUI == nullptr) {
+                                if (static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu != nullptr) {
+                                    sUnit::getInstance()->addBottom(LINE_19, static_cast<cUnit*>(t3), sUnitExt::GPT_UI_SUB);
+                                } else {
+                                    mpParentUI = static_cast<uGUIServerUIBase*>(t3);
+                                    static_cast<sGUIExt*>(sGUI::getInstance())->setSingletonMenu(static_cast<uGUIBase*>(t3));
+                                }
+                            } else {
+                                sUnit::getInstance()->addBottom(LINE_19, static_cast<cUnit*>(t3), sUnitExt::GPT_UI_SUB);
+                            }
+                        } else {
+                            void* t6 = MtMemoryAllocator::getAllocator(MtArray::DTI)->memAlloc(static_cast<size_t>(t5 + 32u) * 8, 16u);
+                            memset(t6, 0, static_cast<size_t>(t5 + 32u) * 8);
+                            memcpy(t6, static_cast<const void*>(mServerUIList.mpArray), static_cast<size_t>(mServerUIList.mLength) * 8);
+                            MtMemoryAllocator::getAllocator(MtArray::DTI)->memFree(static_cast<void*>(mServerUIList.mpArray));
+                            mServerUIList.mpArray = static_cast<MtObject* *>(t6);
+                            mServerUIList.mBufsiz = t5 + 32u;
+                            u32 t7 = mServerUIList.mLength;
+                            mServerUIList.mLength = t7 + 1u;
+                            mServerUIList.mpArray[t7] = static_cast<MtObject*>(t3);
+                            if (mpParentUI == nullptr) {
+                                if (static_cast<sGUIExt*>(sGUI::getInstance())->mpSingletonMenu != nullptr) {
+                                    sUnit::getInstance()->addBottom(LINE_19, static_cast<cUnit*>(t3), sUnitExt::GPT_UI_SUB);
+                                } else {
+                                    mpParentUI = static_cast<uGUIServerUIBase*>(t3);
+                                    static_cast<sGUIExt*>(sGUI::getInstance())->setSingletonMenu(static_cast<uGUIBase*>(t3));
+                                }
+                            } else {
+                                sUnit::getInstance()->addBottom(LINE_19, static_cast<cUnit*>(t3), sUnitExt::GPT_UI_SUB);
+                            }
+                        }
+                    }
+                }
+                break;
+            }
+            default:
+            {
+                break;
+            }
+        }
+    }
 }
 
 void cServerUIClientControl::closeServerUI(uGUIServerUIBase* pUI) {

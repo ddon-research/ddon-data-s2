@@ -113,9 +113,12 @@ u32 rTutorialQuestGroup::cGroup::getQuestIdNum() const {
     return mQuestIds.mLength;
 }
 
-__attribute__((weak)) u32 rTutorialQuestGroup::cGroup::getQuestId(u32 idx) const {
-    DDON_STUB("rTutorialQuestGroup::cGroup::getQuestId")
-    return {};
+u32 rTutorialQuestGroup::cGroup::getQuestId(u32 idx) const {
+    if (idx < mQuestIds.mLength) {
+        return static_cast<rTutorialQuestGroup::cGroup::cQuestId*>(mQuestIds.mpArray[idx])->getId();
+    } else {
+        return nQuest::INVALID_QUEST_ID.nQuest::QUEST_ID::operator unsigned int();
+    }
 }
 
 rTutorialQuestGroup::cGroup::~cGroup() {

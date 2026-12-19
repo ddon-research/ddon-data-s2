@@ -940,6 +940,26 @@ inline void* uGodRaysFilter::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline void uGodRaysFilter::setUsePoint(bool b) {
+    this->mParam.mUsePoint = b;
+}
+
+inline void uGodRaysFilter::setUseLDR(bool b) {
+    this->mParam.mUseLDR = b;
+}
+
+inline void uGodRaysFilter::setCutoff(bool b) {
+    this->mParam.mCutoff = b;
+}
+
+inline void uGodRaysFilter::setIterativeNum(u32 IterativeNum) {
+    this->mParam.mIterativeNum = IterativeNum;
+}
+
+inline void uGodRaysFilter::setGray(bool b) {
+    this->mParam.mGray = b;
+}
+
 inline void* uMotionBlurFilter::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -950,6 +970,18 @@ inline bool uMotionBlurFilter::isReconstructBlur() const {
 
 inline void* uRadialBlurFilter::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline void uRadialBlurFilter::setMode(u32 m) {
+    this->mParam.mMode = m;
+}
+
+inline void uRadialBlurFilter::setSamples(u32 n) {
+    this->mParam.mSamples = n;
+}
+
+inline void uRadialBlurFilter::setBlendStateType(u32 t) {
+    this->mParam.mBlendStateType = t;
 }
 
 inline rTexture* uRadialBlurFilter::getMaskTexture() {
@@ -964,6 +996,14 @@ inline void uRadialBlurFilter::setMaskLT(const MtFloat2& v) {
 inline void uRadialBlurFilter::setMaskRB(const MtFloat2& v) {
     this->mParam.mMaskRectUV.z = v.x;
     this->mParam.mMaskRectUV.w = v.y;
+}
+
+inline void uRadialBlurFilter::setOcclusionBlurWidthEnable(bool b) {
+    this->mParam.mOcclusionBlurWidthEnable = b;
+}
+
+inline void uRadialBlurFilter::setOcclusionAlphaEnable(bool b) {
+    this->mParam.mOcclusionAlphaEnable = b;
 }
 
 // Included after the classes: the generic bodies below need these complete.

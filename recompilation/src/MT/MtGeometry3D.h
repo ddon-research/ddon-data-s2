@@ -264,6 +264,14 @@ inline void* MtGeomConvex::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline MtGeomConvex::MtGeomConvex(MtGeometry::Type type) : MtGeometry(type) {
+    this->mMargin = ::MtGeomConvex::DISTANCE_DEFAULT_MARGIN;
+}
+
 inline void* MtGeometry::operator new(size_t sz, void* p_addr) {
     return p_addr;
+}
+
+inline MtGeometry::MtGeometry(MtGeometry::Type type) {
+    this->mType = static_cast<u32>(type);
 }

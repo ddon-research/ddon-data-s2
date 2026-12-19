@@ -34,9 +34,13 @@ via::module::http_patch::FileControlManager::~FileControlManager() {
     /* stub */
 }
 
-__attribute__((weak)) via::module::http_patch::FileController* via::module::http_patch::FileControlManager::getFileControlPtr(size_t task_index) {
-    DDON_STUB("via::module::http_patch::FileControlManager::getFileControlPtr")
-    return nullptr;
+via::module::http_patch::FileController* via::module::http_patch::FileControlManager::getFileControlPtr(size_t task_index) {
+    // Approximate from the ELF
+    if (task_index < MaxFileController) {
+        return mFileControlPtr[task_index];
+    } else {
+        return *mFileControlPtr;
+    }
 }
 
 const MtDTI& via::module::http_patch::FileController::getDTI() const {

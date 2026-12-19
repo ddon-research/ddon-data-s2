@@ -649,6 +649,11 @@ inline void* uGUICommunityList::cScrollItemList::operator new(size_t sz, void* p
     return p_addr;
 }
 
+inline uGUICommunityList::cScrollItemList::cScrollItemList() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->mIndex = 0;
+    this->mListType = 0;
+}
+
 inline void* uGUICommunityList::cTabDataFriendList::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
@@ -699,6 +704,10 @@ inline void* uGUICommunityList::cScrollDispList::operator new(size_t sz, u32 ali
 
 inline void uGUICommunityList::cScrollDispList::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUICommunityList::cScrollDispList::DTI)->memFree(p_addr);
+}
+
+inline void* uGUICommunityList::cScrollItemList::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUICommunityList::cScrollItemList::DTI)->memAlloc(sz, align, ::uGUICommunityList::cScrollItemList::DTI.::MtDTI::getID());
 }
 
 inline void uGUICommunityList::cScrollItemList::operator delete(void* p_addr) {

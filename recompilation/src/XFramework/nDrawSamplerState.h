@@ -92,6 +92,10 @@ inline void* nDraw::SamplerState::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline const nDraw::SAMPLER_DESC* nDraw::SamplerState::getDesc() const {
+    return &this->mDesc;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"

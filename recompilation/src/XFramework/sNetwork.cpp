@@ -99,14 +99,45 @@ MtUI* sNetwork::createUI(MtProperty& prop) {
     return this->cSystem::createUI(prop);
 }
 
-__attribute__((weak)) u32 sNetwork::getServiceUserIndex() const {
-    DDON_STUB("sNetwork::getServiceUserIndex")
-    return {};
+u32 sNetwork::getServiceUserIndex() const {
+    // Approximate from the ELF
+    unsigned int i0_1 = 0;
+    unsigned int v1_1;
+    for (;;) {
+        if ((mContext[i0_1].mState | 2) != 2) {
+            v1_1 = i0_1;
+            break;
+        } else {
+            if ((i0_1 + 1u) <= 3u) {
+                i0_1 = i0_1 + 1u;
+            } else {
+                v1_1 = 0;
+                break;
+            }
+        }
+    }
+    return mContext[v1_1].mUserIndex;
 }
 
-__attribute__((weak)) bool sNetwork::isServiceStart() const {
-    DDON_STUB("sNetwork::isServiceStart")
-    return {};
+bool sNetwork::isServiceStart() const {
+    // Approximate from the ELF
+    const nNetwork::Context* p0_0 = &mContext[0];
+    unsigned int i0_1 = 0;
+    unsigned int v1_1;
+    for (;;) {
+        if ((p0_0->mState | 2) != 2) {
+            v1_1 = i0_1;
+            break;
+        } else {
+            p0_0 += 1;
+            i0_1 = i0_1 + 1u;
+            if (i0_1 > 3u) {
+                v1_1 = 0;
+                break;
+            }
+        }
+    }
+    return (static_cast<unsigned int>(mContext[v1_1].mState) - 3) <= 1u;
 }
 
 s32 sNetwork::getServiceState(u32 user_index, s32 service) const {
@@ -309,9 +340,24 @@ __attribute__((weak)) void sNetwork::shutdownContext(u32 user_index, s32 service
     /* stub */
 }
 
-__attribute__((weak)) MtNetContext* sNetwork::getContext() {
-    DDON_STUB("sNetwork::getContext")
-    return nullptr;
+MtNetContext* sNetwork::getContext() {
+    // Approximate from the ELF
+    unsigned int i0_1 = 0;
+    unsigned int v1_1;
+    for (;;) {
+        if ((mContext[i0_1].mState | 2) != 2) {
+            v1_1 = i0_1;
+            break;
+        } else {
+            if ((i0_1 + 1u) <= 3u) {
+                i0_1 = i0_1 + 1u;
+            } else {
+                v1_1 = 0;
+                break;
+            }
+        }
+    }
+    return mContext[v1_1].mpContext;
 }
 
 MtNetFriendList* sNetwork::getFriendList() {
@@ -517,12 +563,12 @@ __attribute__((weak)) void sNetwork::bootupSessionEx(u32 session_num, const MtDT
     /* stub */
 }
 
-__attribute__((weak)) void sNetwork::bootupRanking() {
-    if (mpRanking != nullptr) {
-        return;
+void sNetwork::bootupRanking() {
+    if (mpRanking == nullptr) {
+        nNetwork::nRanking::Object* t0 = new (16u) nNetwork::nRanking::Object;
+        mpRanking = t0;
+        t0->setup();
     }
-    mpRanking = new (16u) nNetwork::nRanking::Object;
-    mpRanking->setup();
 }
 
 void sNetwork::shutdownRanking() {
@@ -575,9 +621,12 @@ nNetwork::Storage* sNetwork::getStorage() {
     return mpStorage;
 }
 
-__attribute__((weak)) void sNetwork::bootupVoiceChat() {
-    DDON_STUB("sNetwork::bootupVoiceChat")
-    /* stub */
+void sNetwork::bootupVoiceChat() {
+    if (mpVoiceChat == nullptr) {
+        nNetwork::VoiceChat* t0 = new (16u) nNetwork::VoiceChat;
+        mpVoiceChat = t0;
+        t0->init();
+    }
 }
 
 void sNetwork::shutdownVoiceChat() {

@@ -277,9 +277,31 @@ void uGUIMenuAreaInfo::evEnd() {
     setFlowId(7u);
 }
 
-__attribute__((weak)) u32 uGUIMenuAreaInfo::evCtrlDecide(cControl::Message* msg) {
-    DDON_STUB("uGUIMenuAreaInfo::evCtrlDecide")
-    return {};
+u32 uGUIMenuAreaInfo::evCtrlDecide(cControl::Message* msg) {
+    // Approximate from the ELF
+    if (mScrollList.mpVCtrl != nullptr) {
+        if (static_cast<unsigned int>(mScrollList.mpVCtrl->getCurrentPos()) < mScrollList.mInfoArray.mLength) {
+            if (mScrollList.mInfoArray.mpArray[mScrollList.mpVCtrl->getCurrentPos()] != nullptr) {
+                if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mScrollList.mInfoArray.mpArray[mScrollList.mpVCtrl->getCurrentPos()]) + 77)) != 0) {
+                    setInputEvent(66u);
+                    return 1;
+                }
+            }
+        }
+    } else {
+        if (mScrollList.mInfoArray.mLength > 0u) {
+            if ((*mScrollList.mInfoArray.mpArray) != nullptr) {
+                if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(*mScrollList.mInfoArray.mpArray) + 77)) != 0) {
+                    setInputEvent(66u);
+                    return 1;
+                }
+            }
+        }
+    }
+    if (msg != nullptr) {
+        msg->changeSE = 20;
+    }
+    return 0;
 }
 
 u32 uGUIMenuAreaInfo::evCtrlCancel(cControl::Message* msg) {
@@ -297,9 +319,35 @@ u32 uGUIMenuAreaInfo::evCtrlChangeList(cControl::Message* msg) {
     return 1;
 }
 
-__attribute__((weak)) bool uGUIMenuAreaInfo::evCtrlScrlMouseClick(cControl::Message* msg) {
-    DDON_STUB("uGUIMenuAreaInfo::evCtrlScrlMouseClick")
-    return {};
+bool uGUIMenuAreaInfo::evCtrlScrlMouseClick(cControl::Message* msg) {
+    // Approximate from the ELF
+    if (msg != nullptr) {
+        if (msg->reason == nGUIExt::MOUSE_LCLICK) {
+            if (mFlowId == 2) {
+                if (mScrollList.mpVCtrl != nullptr) {
+                    if (static_cast<unsigned int>(mScrollList.mpVCtrl->getCurrentPos()) < mScrollList.mInfoArray.mLength) {
+                        if (mScrollList.mInfoArray.mpArray[mScrollList.mpVCtrl->getCurrentPos()] != nullptr) {
+                            if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(mScrollList.mInfoArray.mpArray[mScrollList.mpVCtrl->getCurrentPos()]) + 77)) != 0) {
+                                setInputEvent(66u);
+                                return false;
+                            }
+                        }
+                    }
+                } else {
+                    if (mScrollList.mInfoArray.mLength > 0u) {
+                        if ((*mScrollList.mInfoArray.mpArray) != nullptr) {
+                            if ((*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(*mScrollList.mInfoArray.mpArray) + 77)) != 0) {
+                                setInputEvent(66u);
+                                return false;
+                            }
+                        }
+                    }
+                }
+                msg->changeSE = 20;
+            }
+        }
+    }
+    return true;
 }
 
 u32 uGUIMenuAreaInfo::callbackCmd00(MtObject* pCaller, MtObject* pDummy) {
@@ -368,9 +416,8 @@ inline uGUIMenuAreaInfo::cListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps,
 
 uGUIMenuAreaInfo::cListInfo::MyDTI uGUIMenuAreaInfo::cListInfo::DTI("uGUIMenuAreaInfo::cListInfo", &::uGUIBase::cScrollListInfoBase::DTI, 80ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIMenuAreaInfo::cListInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUIMenuAreaInfo::cListInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIMenuAreaInfo::cListInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIMenuAreaInfo::cListInfo;
 }
 
 const MtDTI& uGUIMenuAreaInfo::cHeaderInfo::getDTI() const {
@@ -381,8 +428,7 @@ inline uGUIMenuAreaInfo::cHeaderInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* p
 
 uGUIMenuAreaInfo::cHeaderInfo::MyDTI uGUIMenuAreaInfo::cHeaderInfo::DTI("uGUIMenuAreaInfo::cHeaderInfo", &::uGUIBase::cScrollListInfoBase::DTI, 48ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIMenuAreaInfo::cHeaderInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUIMenuAreaInfo::cHeaderInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIMenuAreaInfo::cHeaderInfo::MyDTI::newInstance() const {
+    return new (16u) uGUIMenuAreaInfo::cHeaderInfo;
 }
 

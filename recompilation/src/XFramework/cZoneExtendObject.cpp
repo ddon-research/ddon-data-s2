@@ -2,7 +2,6 @@
 #include <new>
 #include "cZoneExtendObject.h"
 #include "../MT/MtDTI.h"
-#include "../MT/MtMemoryAllocator.h"
 #include "../MT/MtObject.h"
 #include "../MT/MtProperty.h"
 #include "../MT/MtPropertyList.h"
@@ -30,9 +29,7 @@ inline cZoneExtendObject::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t si
 
 cZoneExtendObject::MyDTI cZoneExtendObject::DTI("cZoneExtendObject", &::nZone::cAllocaterIntermediate::DTI, 16ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* cZoneExtendObject::MyDTI::newInstance() const {
-    // workaround
-    void* t1 = MtMemoryAllocator::getAllocator(cZoneExtendObject::DTI)->memAlloc(sizeof(cZoneExtendObject), 16, cZoneExtendObject::DTI.getID());
-    return new (t1) cZoneExtendObject;
+MtObject* cZoneExtendObject::MyDTI::newInstance() const {
+    return new (16u) cZoneExtendObject;
 }
 

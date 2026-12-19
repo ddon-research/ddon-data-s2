@@ -386,6 +386,10 @@ inline void* uGUIPresetEquip::cListInfo::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline uGUIPresetEquip::cListInfo::cListInfo() : uGUIBase::cScrollListInfoBase(0.0f, 0.0f) {
+    this->mPresetNo = 0;
+}
+
 // Included after the classes: the generic bodies below need these complete.
 #include "../../MT/MtAllocator.h"
 #include "../../MT/MtMemoryAllocator.h"
@@ -404,6 +408,10 @@ inline void* uGUIPresetEquip::cListItem::operator new(size_t sz, u32 align) {
 
 inline void uGUIPresetEquip::cListItem::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::uGUIPresetEquip::cListItem::DTI)->memFree(p_addr);
+}
+
+inline void* uGUIPresetEquip::cListInfo::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::uGUIPresetEquip::cListInfo::DTI)->memAlloc(sz, align, ::uGUIPresetEquip::cListInfo::DTI.::MtDTI::getID());
 }
 
 inline void uGUIPresetEquip::cListInfo::operator delete(void* p_addr) {

@@ -7,48 +7,21 @@
 #define DDON_STUB(name)
 #endif
 
-__attribute__((weak)) const sce::Gnmx::GsShader* nPS4::GeometryShaderObject::getGsCode() const {
-    DDON_STUB("nPS4::GeometryShaderObject::getGsCode")
-    return nullptr;
-}
+static auto ddon_emit_0x01bbc6a0 __attribute__((used)) = &nPS4::GeometryShaderObject::getGsCode;
 
-__attribute__((weak)) const sce::Gnmx::InputResourceOffsets* nPS4::GeometryShaderObject::getInputResourceOffsets() const {
-    DDON_STUB("nPS4::GeometryShaderObject::getInputResourceOffsets")
-    return nullptr;
-}
+static auto ddon_emit_0x01bbc6f0 __attribute__((used)) = &nPS4::GeometryShaderObject::getInputResourceOffsets;
 
-__attribute__((weak)) const sce::Gnmx::PsShader* nPS4::PixelShaderObject::getPsCode() const {
-    DDON_STUB("nPS4::PixelShaderObject::getPsCode")
-    return nullptr;
-}
+static auto ddon_emit_0x01bbc710 __attribute__((used)) = &nPS4::PixelShaderObject::getPsCode;
 
-__attribute__((weak)) const sce::Gnmx::InputResourceOffsets* nPS4::PixelShaderObject::getInputResourceOffsets() const {
-    DDON_STUB("nPS4::PixelShaderObject::getInputResourceOffsets")
-    return nullptr;
-}
+static auto ddon_emit_0x01bbc720 __attribute__((used)) = &nPS4::PixelShaderObject::getInputResourceOffsets;
 
-__attribute__((weak)) const sce::Gnmx::VsShader* nPS4::VertexShaderObject::getVsCode() const {
-    DDON_STUB("nPS4::VertexShaderObject::getVsCode")
-    return nullptr;
-}
+static auto ddon_emit_0x01bbc740 __attribute__((used)) = &nPS4::VertexShaderObject::getVsCode;
 
-__attribute__((weak)) const sce::Gnmx::EsShader* nPS4::VertexShaderObject::getEsCode() const {
-    DDON_STUB("nPS4::VertexShaderObject::getEsCode")
-    return nullptr;
-}
+static auto ddon_emit_0x01bbc5c0 __attribute__((used)) = &nPS4::VertexShaderObject::getEsCode;
 
-__attribute__((weak)) const void* nPS4::VertexShaderObject::getFetchShader() const {
-    DDON_STUB("nPS4::VertexShaderObject::getFetchShader")
-    return nullptr;
-}
+static auto ddon_emit_0x01bbc6c0 __attribute__((used)) = &nPS4::VertexShaderObject::getFetchShader;
 
-__attribute__((weak)) u32 nPS4::VertexShaderObject::getShaderModifier() const {
-    DDON_STUB("nPS4::VertexShaderObject::getShaderModifier")
-    return {};
-}
+static auto ddon_emit_0x01bbc6b0 __attribute__((used)) = &nPS4::VertexShaderObject::getShaderModifier;
 
-__attribute__((weak)) const sce::Gnmx::InputResourceOffsets* nPS4::VertexShaderObject::getInputResourceOffsets() const {
-    DDON_STUB("nPS4::VertexShaderObject::getInputResourceOffsets")
-    return nullptr;
-}
+static auto ddon_emit_0x01bbc6d0 __attribute__((used)) = &nPS4::VertexShaderObject::getInputResourceOffsets;
 

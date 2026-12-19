@@ -214,9 +214,72 @@ __attribute__((weak)) void uGUIClanStatus::moveInput() {
     /* stub */
 }
 
-__attribute__((weak)) void uGUIClanStatus::moveEvent() {
-    DDON_STUB("uGUIClanStatus::moveEvent")
-    /* stub */
+void uGUIClanStatus::moveEvent() {
+    mScrollListMember.moveEvent();
+    mHistoryList.mScrollList.moveEvent();
+    switch (getInputEvent() - 66u) {
+        case 0:
+        {
+            if (mMemberDispMode == MEMBER_DISP_MODE_LOGIN) {
+                mMemberDispMode = MEMBER_DISP_MODE_COMMENT;
+            } else {
+                if (mMemberDispMode == MEMBER_DISP_MODE_DEFAULT) {
+                    mMemberDispMode = MEMBER_DISP_MODE_LOGIN;
+                } else {
+                    mMemberDispMode = MEMBER_DISP_MODE_DEFAULT;
+                }
+            }
+            setColumnNames(COLUMN_TYPE_MEMBER);
+            mScrollListMember.resetListItem();
+            break;
+        }
+        case 1:
+        {
+            s32 t0 = mControlMgr.getCurrentPos(0u);
+            if (t0 == 2) {
+                setFlowAndInit(8u, false);
+                mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t0), true, true);
+                setColumnNames(static_cast<COLUMN_TYPE>(t0));
+            } else {
+                if (t0 == 1) {
+                    setFlowAndInit(5u, false);
+                    mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t0), true, true);
+                    setColumnNames(static_cast<COLUMN_TYPE>(t0));
+                } else {
+                    setFlowAndInit(3u, false);
+                    mTab.uGUIBase::cReferenceUITab::setFocus(static_cast<u32>(t0), true, true);
+                    setColumnNames(COLUMN_TYPE_NONE);
+                }
+            }
+            break;
+        }
+        case 2:
+        {
+            if (sMenu::getInstance()->mMenuClanInfoDisp.getClanParam() != nullptr) {
+                static_cast<sNetworkExt*>(sNetwork::getInstance())->getGameServer()->copyClanParam(*sMenu::getInstance()->mMenuClanInfoDisp.getClanParam(), mEditClanParam);
+                sMenu::getInstance()->mMenuEditClan.initEditClan(1, mEditClanParam, static_cast<uGUIBase*>(nullptr));
+                (sMenu::mpInstance)->mMenuEditClan.cMenuBase::setGUIBasePointerPriority(mBasePointerPrio - mPointerPrioRange);
+                mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIClanStatus::updateEdit);
+            }
+            break;
+        }
+        case 3:
+        {
+            uGUIMenuAreaInfo* t1 = new (16u) uGUIMenuAreaInfo;
+            if ((mpGUIAreaInfo = t1) != nullptr) {
+                t1->mMode = 2;
+                sUnit* t2 = sUnit::getInstance();
+                t2->addBottom(static_cast<MOVE_LINE>(t2->getNextMoveLineId(mMoveLine)), static_cast<cUnit*>(mpGUIAreaInfo), getUnitGroup());
+                mpGUIAreaInfo->mBasePointerPrio = mBasePointerPrio - mPointerPrioRange;
+                mpCurrentFunc = static_cast<void(uGUIBase::*)()>(&::uGUIClanStatus::updateAreaInfo);
+            }
+            break;
+        }
+        default:
+        {
+            break;
+        }
+    }
 }
 
 u32 uGUIClanStatus::evCtrlChangeTab(cControl::Message* msg) {
@@ -840,21 +903,7 @@ inline uGUIClanStatusBase::cScrollListInfoMember::MyDTI::MyDTI(MT_CTSTR class_na
 
 uGUIClanStatusBase::cScrollListInfoMember::MyDTI uGUIClanStatusBase::cScrollListInfoMember::DTI("uGUIClanStatusBase::cScrollListInfoMember", &::uGUIBase::cScrollListInfoBase::DTI, 40ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIClanStatusBase::cScrollListInfoMember::MyDTI::newInstance() const {
-    uGUIClanStatusBase::cScrollListInfoMember* t1 = static_cast<uGUIClanStatusBase::cScrollListInfoMember*>(
-        MtMemoryAllocator::getAllocator(uGUIClanStatusBase::cScrollListInfoMember::DTI)->memAlloc(
-            sizeof(uGUIClanStatusBase::cScrollListInfoMember), 16u, uGUIClanStatusBase::cScrollListInfoMember::DTI.getID()));
-    t1->mIsMouseCheck = false;
-    t1->mItemType = 0;
-    t1->mIsVisible = false;
-    t1->mMouseTopPos = 0.0f;
-    t1->mMouseBottomPos = 0.0f;
-    t1->mTopPos = 0.0f;
-    t1->mBottomPos = 0.0f;
-    t1->mpItem = nullptr;
-    t1->mIsCheckScroll = true;
-    t1->mIsDisable = false;
-    new (t1) uGUIClanStatusBase::cScrollListInfoMember(*t1);
-    return t1;
+MtObject* uGUIClanStatusBase::cScrollListInfoMember::MyDTI::newInstance() const {
+    return new (16u) uGUIClanStatusBase::cScrollListInfoMember;
 }
 

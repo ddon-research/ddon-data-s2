@@ -313,8 +313,7 @@ inline uGUIMail::cScrollItemList::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, s
 
 uGUIMail::cScrollItemList::MyDTI uGUIMail::cScrollItemList::DTI("uGUIMail::cScrollItemList", &::uGUIBase::cScrollListInfoBase::DTI, 48ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUIMail::cScrollItemList::MyDTI::newInstance() const {
-    DDON_STUB("uGUIMail::cScrollItemList::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUIMail::cScrollItemList::MyDTI::newInstance() const {
+    return new (16u) uGUIMail::cScrollItemList;
 }
 

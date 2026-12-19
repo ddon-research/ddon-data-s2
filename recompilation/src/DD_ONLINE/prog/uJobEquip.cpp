@@ -14,8 +14,8 @@ const MtDTI& uJobEquip::getDTI() const {
 }
 
 uJobEquip::~uJobEquip() {
-    DDON_STUB("uJobEquip::~uJobEquip")
-    /* stub */
+    // Approximate from the ELF
+    return;
 }
 
 void uJobEquip::updateMatrix() {

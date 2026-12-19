@@ -107,9 +107,27 @@ u32 cCraftSkill::getSpdRate(u32 type, u32 Lv) {
     }
 }
 
-__attribute__((weak)) f32 cCraftSkill::getCostRate(u32 Total, u32 Num) {
-    DDON_STUB("cCraftSkill::getCostRate")
-    return {};
+f32 cCraftSkill::getCostRate(u32 Total, u32 Num) {
+    // Approximate from the ELF
+    if (mpCostResource != nullptr) {
+        u32 v0_10 = mpCostResource->getDataNum();
+        if (v0_10 != 0) {
+            for (unsigned int i0_3 = 0;;) {
+                cCraftSkillCostData* t0 = mpCostResource->getData(i0_3);
+                if (t0 != nullptr) {
+                    if (t0->mTotal == Total) {
+                        return t0->getRate(Num);
+                    }
+                }
+                if ((i0_3 + 1u) < v0_10) {
+                    i0_3 += 1u;
+                } else {
+                    break;
+                }
+            }
+        }
+    }
+    return 0.0f;
 }
 
 inline cCraftSkill::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

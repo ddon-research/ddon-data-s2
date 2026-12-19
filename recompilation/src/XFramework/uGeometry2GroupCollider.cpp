@@ -13,7 +13,6 @@
 #include "cUnit.h"
 #include "nCollision.h"
 #include "sCollision.h"
-#include "uGeometry2.h"
 #include "uGeometry2Base.h"
 #include "uGeometry2Collider.h"
 #include "uGeometry2Group.h"
@@ -91,8 +90,56 @@ uGeometry2Group* uGeometry2GroupCollider::getRegistGeometryGroupUnit() const {
 }
 
 __attribute__((weak)) void uGeometry2GroupCollider::restoreNodeFromGeometry() {
-    DDON_STUB("uGeometry2GroupCollider::restoreNodeFromGeometry")
-    /* stub */
+    // Approximate from the ELF
+    if (mpGeometryGroupUnit != nullptr) {
+        u32 t0 = mpGeometryGroupUnit->getGeometryGroupNum();
+        if (mNodeArray.mLength != t0) {
+            mNodeArray.resize(t0);
+        }
+        if (t0 != 0) {
+            for (u32 i = 0;;) {
+                uGeometry2* t1 = mpGeometryGroupUnit->getGeometryGroup(i);
+                if (t1 != nullptr) {
+                    if (mNodeArray.mpArray[i] != nullptr) {
+                        static_cast<uGeometry2Collider*>(mNodeArray.mpArray[i])->registAttachGeometry(t1);
+                    }
+                }
+                if (t0 != (i + 1u)) {
+                    i = i + 1u;
+                } else {
+                    break;
+                }
+            }
+        }
+    } else {
+        if (mNodeArray.mAutoDelete) {
+            u32 v6_0;
+            if (mNodeArray.mLength != 0) {
+                u32 v3_0 = mNodeArray.mLength;
+                unsigned int i3_3 = 0;
+                u32 v4_0;
+                for (;;) {
+                    if (mNodeArray.mpArray[i3_3] == nullptr) {
+                        v4_0 = v3_0;
+                    } else {
+                        delete mNodeArray.mpArray[i3_3];
+                        v4_0 = mNodeArray.mLength;
+                    }
+                    if ((i3_3 + 1u) < v4_0) {
+                        v3_0 = v4_0;
+                        i3_3 += 1u;
+                    } else {
+                        break;
+                    }
+                }
+                v6_0 = v4_0;
+            } else {
+                v6_0 = 0;
+            }
+            memset(static_cast<void*>(mNodeArray.mpArray), 0, static_cast<size_t>(v6_0) * 8);
+        }
+        mNodeArray.mLength = 0;
+    }
 }
 
 inline uGeometry2GroupCollider::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI* ps, size_t size, u32 id, u32 attr) : MtDTI(class_name, ps, size, id, attr, 0u) {}

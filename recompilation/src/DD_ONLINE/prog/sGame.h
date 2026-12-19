@@ -102,6 +102,7 @@ class uGUIMapMini;
 class uGUIOption;
 class uGUIPhoto;
 class uHuman;
+class uResetFlag;
 
 // Declarations
 class cChargeEffectUID;
@@ -219,6 +220,7 @@ class sGame : public cSystem
     friend class uGUIMapMini;
     friend class uGUIOption;
     friend class uGUIPhoto;
+    friend class uResetFlag;
 public:
     enum ANNOUNCE_TIME
     {

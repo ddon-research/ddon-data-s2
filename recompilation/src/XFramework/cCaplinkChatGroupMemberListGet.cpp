@@ -37,9 +37,42 @@ void* nCaplink::ChatGroupMemberListGetReqCtx::operator new(size_t sz, u32 align)
     return ::MtMemoryAllocator::getAllocator(::nCaplink::ChatGroupMemberListGetReqCtx::DTI)->memAlloc(sz, align, ::nCaplink::ChatGroupMemberListGetReqCtx::DTI.mID);
 }
 
-nCaplink::ChatGroupMemberListGetReqCtx::ChatGroupMemberListGetReqCtx(MT_CTSTR group_id, s32 offset, s32 count) {
-    DDON_STUB("nCaplink::ChatGroupMemberListGetReqCtx::ChatGroupMemberListGetReqCtx")
-    /* stub */
+nCaplink::ChatGroupMemberListGetReqCtx::ChatGroupMemberListGetReqCtx(MT_CTSTR group_id, s32 offset, s32 count) : nCaplink::HttpRequestContext(49) {
+    // Approximate from the ELF
+    mUniqueId.value = nullptr;
+    mGroupName.value = nullptr;
+    mOwnerIcon.value = nullptr;
+    mOwnerNickname.value = nullptr;
+    mOwnerUniqueId.value = nullptr;
+    if (group_id != "") {
+        if (group_id != nullptr) {
+            size_t t0 = ::strlen(group_id);
+            if (static_cast<unsigned int>(t0) != 0) {
+                void* t1 = (::MtString::mpAllocator)->memAlloc(static_cast<size_t>(static_cast<unsigned int>(t0)) + 12, 16u);
+                mUniqueId.value = static_cast<MtString::STRING*>(t1);
+                mUniqueId.value->ref = 1;
+                mUniqueId.value->length = static_cast<unsigned int>(t0);
+                ::strcpy(reinterpret_cast<char*>(mUniqueId.value->str), group_id);
+                mOffset = offset;
+                mCount = count;
+                mUserInfoTbl.mAutoDelete = true;
+            } else {
+                mUniqueId.value = nullptr;
+                mOffset = offset;
+                mCount = count;
+                mUserInfoTbl.mAutoDelete = true;
+            }
+        } else {
+            mUniqueId.value = nullptr;
+            mOffset = offset;
+            mCount = count;
+            mUserInfoTbl.mAutoDelete = true;
+        }
+    } else {
+        mOffset = offset;
+        mCount = count;
+        mUserInfoTbl.mAutoDelete = true;
+    }
 }
 
 __attribute__((weak)) void nCaplink::ChatGroupMemberListGetReqCtx::update() {

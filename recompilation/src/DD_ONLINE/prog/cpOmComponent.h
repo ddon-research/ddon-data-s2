@@ -3442,6 +3442,10 @@ inline MtAllocator* cpOmBadStatus::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmBadStatus::DTI);
 }
 
+inline void* cpOmBase::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cpOmBase::DTI)->memAlloc(sz, align, ::cpOmBase::DTI.::MtDTI::getID());
+}
+
 inline MtAllocator* cpOmBaseEx::getAllocator() {
     return ::MtMemoryAllocator::getAllocator(::cpOmBaseEx::DTI);
 }

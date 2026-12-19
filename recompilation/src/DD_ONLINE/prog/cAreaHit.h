@@ -361,14 +361,8 @@ inline cAreaHit::cAreaHit() {
     this->mDetect = 0;
     this->mpShape = nullptr;
     this->mAttr = 0;
-    this->mWorld.x = ::MtVector3::Zero.x;
-    this->mWorld.y = ::MtVector3::Zero.y;
-    this->mWorld.z = ::MtVector3::Zero.z;
-    this->mWorld.pad_ = 0.0f;
-    this->mLocal.x = ::MtVector3::Zero.x;
-    this->mLocal.y = ::MtVector3::Zero.y;
-    this->mLocal.z = ::MtVector3::Zero.z;
-    this->mLocal.pad_ = 0.0f;
+    this->mWorld = ::MtVector3::Zero;
+    this->mLocal = ::MtVector3::Zero;
     this->mRotate.x = ::MtVector3::Zero.x;
     this->mRotate.y = ::MtVector3::Zero.y;
     this->mRotate.z = ::MtVector3::Zero.z;
@@ -377,10 +371,7 @@ inline cAreaHit::cAreaHit() {
     this->mCkToward = 0.0f;
     this->mRotate.pad_ = 0.0f;
     this->mCkAngle = 0.0f;
-    this->mRefPos.x = ::MtVector3::Zero.x;
-    this->mRefPos.y = ::MtVector3::Zero.y;
-    this->mRefPos.z = ::MtVector3::Zero.z;
-    this->mRefPos.pad_ = 0.0f;
+    this->mRefPos = ::MtVector3::Zero;
     this->mRefJointNo = 0;
     this->mOwnerJointNo = 0;
 }

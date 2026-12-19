@@ -1,5 +1,6 @@
 // Reconstructed from the game's DWARF debug information.
 #include <new>
+#include <sce_atomic.h>
 #include <stdio.h>
 #include <string.h>
 #include "cGUIUtility.h"
@@ -258,9 +259,19 @@ void cGUIUtility::makePointString(s32 num, u32 type, MtString& rStr, bool bSigne
     }
 }
 
-__attribute__((weak)) void cGUIUtility::makeItemName(MtString& rStr, cItemParam* pParam) {
-    DDON_STUB("cGUIUtility::makeItemName")
-    /* stub */
+void cGUIUtility::makeItemName(MtString& rStr, cItemParam* pParam) {
+    if (pParam != nullptr) {
+        cGUIUtility::makeItemName(rStr, pParam->getItemName(), pParam->mCraftParam.mCraftPlusParam);
+    } else {
+        if (rStr.value != nullptr) {
+            if ("" != rStr.ptr()) {
+                if (sceAtomicAdd32Relaxed(&rStr.value->ref, -1) == 1) {
+                    (MtString::mpAllocator)->memFree(static_cast<void*>(rStr.value));
+                }
+                rStr.value = nullptr;
+            }
+        }
+    }
 }
 
 __attribute__((weak)) void cGUIUtility::makeItemName(MtString& rStr, u32 item_id, u32 plus_value) {
@@ -1499,8 +1510,153 @@ void cGUIUtility::setItemAddURL(MtString& Str, u32 Type, u32 LineupID, u32 ItemI
 }
 
 __attribute__((weak)) bool cGUIUtility::replaceNGWord(MtString& DestStr, MT_CTSTR pSrcStr, u32 Length) {
-    DDON_STUB("cGUIUtility::replaceNGWord")
-    return {};
+    // Approximate from the ELF
+    if (Length == 0) {
+        size_t t0 = strlen(pSrcStr);
+        MT_STR pstr = static_cast<MT_STR>(MtMemory::mpAllocatorType[7]->memAlloc(static_cast<unsigned int>((t0 * 4ul) + 4ul), 16u));
+        if (pstr != nullptr) {
+            bool t1 = static_cast<sGUIExt*>(sGUI::getInstance())->replaceNGWord(nGUIExt::NG_WORD_CHAT, pstr, pSrcStr, static_cast<unsigned int>(t0));
+            if (pstr != DestStr.ptr()) {
+                if (DestStr.value != nullptr) {
+                    if (sceAtomicAdd32Relaxed(&DestStr.value->ref, -1) == 1) {
+                        (MtString::mpAllocator)->memFree(static_cast<void*>(DestStr.value));
+                        DestStr.value = nullptr;
+                        size_t t2 = strlen(pstr);
+                        if (static_cast<unsigned int>(t2) != 0) {
+                            void* t3 = (MtString::mpAllocator)->memAlloc(static_cast<size_t>(static_cast<unsigned int>(t2)) + 12, 16u);
+                            DestStr.value = static_cast<MtString::STRING*>(t3);
+                            DestStr.value->ref = 1;
+                            DestStr.value->length = static_cast<unsigned int>(t2);
+                            strcpy(reinterpret_cast<char*>(DestStr.value->str), pstr);
+                            MtMemory::mpAllocatorType[7]->memFree(static_cast<void*>(pstr));
+                            return t1;
+                        } else {
+                            DestStr.value = nullptr;
+                            MtMemory::mpAllocatorType[7]->memFree(static_cast<void*>(pstr));
+                            return t1;
+                        }
+                    } else {
+                        DestStr.value = nullptr;
+                        size_t t2 = strlen(pstr);
+                        if (static_cast<unsigned int>(t2) != 0) {
+                            void* t3 = (MtString::mpAllocator)->memAlloc(static_cast<size_t>(static_cast<unsigned int>(t2)) + 12, 16u);
+                            DestStr.value = static_cast<MtString::STRING*>(t3);
+                            DestStr.value->ref = 1;
+                            DestStr.value->length = static_cast<unsigned int>(t2);
+                            strcpy(reinterpret_cast<char*>(DestStr.value->str), pstr);
+                            MtMemory::mpAllocatorType[7]->memFree(static_cast<void*>(pstr));
+                            return t1;
+                        } else {
+                            DestStr.value = nullptr;
+                            MtMemory::mpAllocatorType[7]->memFree(static_cast<void*>(pstr));
+                            return t1;
+                        }
+                    }
+                } else {
+                    size_t t2 = strlen(pstr);
+                    if (static_cast<unsigned int>(t2) != 0) {
+                        void* t3 = (MtString::mpAllocator)->memAlloc(static_cast<size_t>(static_cast<unsigned int>(t2)) + 12, 16u);
+                        DestStr.value = static_cast<MtString::STRING*>(t3);
+                        DestStr.value->ref = 1;
+                        DestStr.value->length = static_cast<unsigned int>(t2);
+                        strcpy(reinterpret_cast<char*>(DestStr.value->str), pstr);
+                        MtMemory::mpAllocatorType[7]->memFree(static_cast<void*>(pstr));
+                        return t1;
+                    } else {
+                        DestStr.value = nullptr;
+                        MtMemory::mpAllocatorType[7]->memFree(static_cast<void*>(pstr));
+                        return t1;
+                    }
+                }
+            } else {
+                MtMemory::mpAllocatorType[7]->memFree(static_cast<void*>(pstr));
+                return t1;
+            }
+        } else {
+            if (DestStr.value != nullptr) {
+                if ("" != DestStr.ptr()) {
+                    if (sceAtomicAdd32Relaxed(&DestStr.value->ref, -1) == 1) {
+                        (MtString::mpAllocator)->memFree(static_cast<void*>(DestStr.value));
+                    }
+                    DestStr.value = nullptr;
+                }
+            }
+            MtMemory::mpAllocatorType[7]->memFree(static_cast<void*>(pstr));
+            return false;
+        }
+    } else {
+        MT_STR pstr = static_cast<MT_STR>(MtMemory::mpAllocatorType[7]->memAlloc((Length * 4u) + 4u, 16u));
+        if (pstr != nullptr) {
+            bool t1 = static_cast<sGUIExt*>(sGUI::getInstance())->replaceNGWord(nGUIExt::NG_WORD_CHAT, pstr, pSrcStr, Length);
+            if (pstr != DestStr.ptr()) {
+                if (DestStr.value != nullptr) {
+                    if (sceAtomicAdd32Relaxed(&DestStr.value->ref, -1) == 1) {
+                        (MtString::mpAllocator)->memFree(static_cast<void*>(DestStr.value));
+                        DestStr.value = nullptr;
+                        size_t t2 = strlen(pstr);
+                        if (static_cast<unsigned int>(t2) != 0) {
+                            void* t3 = (MtString::mpAllocator)->memAlloc(static_cast<size_t>(static_cast<unsigned int>(t2)) + 12, 16u);
+                            DestStr.value = static_cast<MtString::STRING*>(t3);
+                            DestStr.value->ref = 1;
+                            DestStr.value->length = static_cast<unsigned int>(t2);
+                            strcpy(reinterpret_cast<char*>(DestStr.value->str), pstr);
+                            MtMemory::mpAllocatorType[7]->memFree(static_cast<void*>(pstr));
+                            return t1;
+                        } else {
+                            DestStr.value = nullptr;
+                            MtMemory::mpAllocatorType[7]->memFree(static_cast<void*>(pstr));
+                            return t1;
+                        }
+                    } else {
+                        DestStr.value = nullptr;
+                        size_t t2 = strlen(pstr);
+                        if (static_cast<unsigned int>(t2) != 0) {
+                            void* t3 = (MtString::mpAllocator)->memAlloc(static_cast<size_t>(static_cast<unsigned int>(t2)) + 12, 16u);
+                            DestStr.value = static_cast<MtString::STRING*>(t3);
+                            DestStr.value->ref = 1;
+                            DestStr.value->length = static_cast<unsigned int>(t2);
+                            strcpy(reinterpret_cast<char*>(DestStr.value->str), pstr);
+                            MtMemory::mpAllocatorType[7]->memFree(static_cast<void*>(pstr));
+                            return t1;
+                        } else {
+                            DestStr.value = nullptr;
+                            MtMemory::mpAllocatorType[7]->memFree(static_cast<void*>(pstr));
+                            return t1;
+                        }
+                    }
+                } else {
+                    size_t t2 = strlen(pstr);
+                    if (static_cast<unsigned int>(t2) != 0) {
+                        void* t3 = (MtString::mpAllocator)->memAlloc(static_cast<size_t>(static_cast<unsigned int>(t2)) + 12, 16u);
+                        DestStr.value = static_cast<MtString::STRING*>(t3);
+                        DestStr.value->ref = 1;
+                        DestStr.value->length = static_cast<unsigned int>(t2);
+                        strcpy(reinterpret_cast<char*>(DestStr.value->str), pstr);
+                        MtMemory::mpAllocatorType[7]->memFree(static_cast<void*>(pstr));
+                        return t1;
+                    } else {
+                        DestStr.value = nullptr;
+                        MtMemory::mpAllocatorType[7]->memFree(static_cast<void*>(pstr));
+                        return t1;
+                    }
+                }
+            } else {
+                MtMemory::mpAllocatorType[7]->memFree(static_cast<void*>(pstr));
+                return t1;
+            }
+        } else {
+            if (DestStr.value != nullptr) {
+                if ("" != DestStr.ptr()) {
+                    if (sceAtomicAdd32Relaxed(&DestStr.value->ref, -1) == 1) {
+                        (MtString::mpAllocator)->memFree(static_cast<void*>(DestStr.value));
+                    }
+                    DestStr.value = nullptr;
+                }
+            }
+            MtMemory::mpAllocatorType[7]->memFree(static_cast<void*>(pstr));
+            return false;
+        }
+    }
 }
 
 bool cGUIUtility::replaceNGWord(MtString& DestStr, const MtString& SrcStr) {

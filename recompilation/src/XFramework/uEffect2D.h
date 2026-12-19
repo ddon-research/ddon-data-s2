@@ -335,6 +335,22 @@ inline u32 uEffect2D::getFlagBitNum() const {
     return 32;
 }
 
+inline void uEffect2D::setGroupFlagBit(bool Flag, u32 No) {
+    if (Flag) {
+        this->mGroupFlag = this->mGroupFlag | static_cast<u32>(1ul << (No & 31u));
+    } else {
+        this->mGroupFlag = this->mGroupFlag & (static_cast<u32>(1ul << (No & 31u)) ^ 0xFFFFFFFFu);
+    }
+}
+
+inline void uEffect2D::setMaterialFlagBit(bool Flag, u32 No) {
+    if (Flag) {
+        this->mMaterialFlag = this->mMaterialFlag | static_cast<u32>(1ul << (No & 31u));
+    } else {
+        this->mMaterialFlag = this->mMaterialFlag & (static_cast<u32>(1ul << (No & 31u)) ^ 0xFFFFFFFFu);
+    }
+}
+
 inline u32 uEffect2D::getRTMaskMapAlpha() const {
     return this->mRTMaskMapAlpha;
 }

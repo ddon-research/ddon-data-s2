@@ -138,6 +138,10 @@ inline void* cColliderGeometryParam::operator new(size_t sz, void* p_addr) {
     return p_addr;
 }
 
+inline cColliderGeometryParam::cColliderGeometryParam() {
+    this->mAttribute = 0xFFFFFFFF;
+}
+
 inline u16 cColliderGeometryParam::getVersion() const {
     return 1;
 }
@@ -165,6 +169,10 @@ inline u16 cColliderNodeParam::getVersion() const {
 // Included after the classes: the generic bodies below need these complete.
 #include "../MT/MtAllocator.h"
 #include "../MT/MtMemoryAllocator.h"
+
+inline void* cColliderGeometryParam::operator new(size_t sz, u32 align) {
+    return ::MtMemoryAllocator::getAllocator(::cColliderGeometryParam::DTI)->memAlloc(sz, align, ::cColliderGeometryParam::DTI.::MtDTI::mID);
+}
 
 inline void cColliderGeometryParam::operator delete(void* p_addr) {
     ::MtMemoryAllocator::getAllocator(::cColliderGeometryParam::DTI)->memFree(p_addr);

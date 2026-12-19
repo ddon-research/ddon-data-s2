@@ -189,8 +189,7 @@ inline uGUICaplinkTrophyList::cListInfo::MyDTI::MyDTI(MT_CTSTR class_name, MtDTI
 
 uGUICaplinkTrophyList::cListInfo::MyDTI uGUICaplinkTrophyList::cListInfo::DTI("uGUICaplinkTrophyList::cListInfo", &::uGUIBase::cScrollListInfoBase::DTI, 48ul, 0u, 0u);
 
-__attribute__((weak)) MtObject* uGUICaplinkTrophyList::cListInfo::MyDTI::newInstance() const {
-    DDON_STUB("uGUICaplinkTrophyList::cListInfo::MyDTI::newInstance")
-    return nullptr;
+MtObject* uGUICaplinkTrophyList::cListInfo::MyDTI::newInstance() const {
+    return new (16u) uGUICaplinkTrophyList::cListInfo;
 }
 

@@ -86,8 +86,10 @@ def rotations(archive, indexes):
 def pools(archive, indexes):
     items, titles = indexes
     [(_, body)] = pages(archive, r"https://donutland.jp/edl/lestips/boardquests.html")
-    # Stop at Manun, the first Season 3 location. Preserve independent choice lists.
-    section = body.split('<section id="QuestList">')[1].split('<section id="Manun">')[0]
+    # Manun and Ivanos are present in March. Rasnite starts the later boards.
+    section = body.split('<section id="QuestList">')[1].split('<section id="Rasnite">')[
+        0
+    ]
     result = {}
     for location in section.split('<section id="')[1:]:
         board = re.search(r"<h1>(.*?)</h1>", location)[1].replace("　", " ")
@@ -115,7 +117,9 @@ def pools(archive, indexes):
                         {
                             "level": int(lv),
                             "name": n,
-                            "candidates": items.get(n, []),
+                            "candidates": items.get(
+                                "発泡水" if n == "発砲水" else n, []
+                            ),
                             "ap": int(ap),
                         }
                         for lv, n, ap in zip(*[iter(materials)] * 3, strict=True)
@@ -124,9 +128,59 @@ def pools(archive, indexes):
                 }
             )
         result[board] = groups
-    if len(result) != 21 or sum(map(len, result.values())) != 74:
+    if len(result) != 23 or sum(map(len, result.values())) != 80:
         raise ValueError("Check Lestips location boundaries")
     return result
+
+
+def kingal(archive, _):
+    [(_, body)] = pages(archive, r"https://h1g.jp/dd-on/\?ボードクエスト/キンガル峡谷")
+    tables = re.findall(r"<table\b[^>]*>(.*?)</table>", body, re.DOTALL)
+    targets = cells(tables[1])
+    result = {}
+    for location, table in zip(
+        ("グリンデュア", "イヴァノスの塔"), tables[2:4], strict=True
+    ):
+        rows = cells(table)
+        if rows[:5] != ["内容", "XP", "G", "R", "AP"] or len(rows) != 35:
+            raise ValueError(location)
+        start = targets.index(location) + 1
+        result[location] = {
+            "hunts": targets[start : start + 8 : 2],
+            "legacy_rewards": [
+                {"kind": k, "exp": int(e), "gold": int(g), "rim": int(r), "ap": int(ap)}
+                for k, e, g, r, ap in zip(*[iter(rows[5:])] * 5, strict=True)
+            ],
+        }
+    return result
+
+
+def early_hunts(archive, _):
+    result = []
+    for match, body in pages(
+        archive, r"https://dogmaonlineyyy.wiki.fc2.com/wiki/ボードクエスト / (.*)"
+    ):
+        tables = re.findall(r"<table\b[^>]*>(.*?)</table>", body, re.DOTALL)
+        for table in tables[::2]:
+            for title, level, target, e, g, r, ap, _ in zip(
+                *[iter(cells(table))] * 8, strict=True
+            ):
+                m = re.fullmatch(r"(.+?)×(\d+)[をの]討伐", target)
+                if m and all(s.isdigit() for s in (level, e, g, r, ap)):
+                    result.append(
+                        {
+                            "region": match[1],
+                            "title": title,
+                            "name": m[1],
+                            "min_level": int(level),
+                            "count": int(m[2]),
+                            "exp": int(e),
+                            "gold": int(g),
+                            "rim": int(r),
+                            "ap": int(ap),
+                        }
+                    )
+    return sorted(result, key=lambda r: (r["region"], r["title"], r["name"]))
 
 
 def main():
@@ -173,7 +227,14 @@ def main():
                     ]
     args.output.write_text(
         json.dumps(
-            {"rotations": daily, "delivery_groups": groups},
+            {
+                "rotations": daily,
+                "delivery_groups": groups,
+                "kingal": wiki(args.archives, "h1g-dd-on", kingal, args.seven, None),
+                "early_hunts": wiki(
+                    args.archives, "fc2-dogmaonlineyyy", early_hunts, args.seven, None
+                ),
+            },
             ensure_ascii=False,
             indent=2,
         )

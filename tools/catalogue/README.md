@@ -16,8 +16,8 @@ Three hunts lack a count in the source and carry JSON null. The 05:00 JST
 reset agrees with the server's 20:00 UTC boundary. These pages predate March.
 
 The [Lestips calculator](https://donutland.jp/edl/lestips/boardquests.html)
-includes later updates. Only the locations before Manun are included. Its
-74 groups list title choices, reward tuples, materials with level and AP,
+includes later updates. Stop at Rasnite, after Manun and Ivanos. Its
+80 groups list title choices, reward tuples, materials with level and AP,
 and quantity choices independently. Never zip these lists by position.
 Lestips describes multipliers of 1, 1.04 and 1.12 with exceptions. Their
 selection rule is unknown. Use the tabulated amounts as recorded.
@@ -47,20 +47,40 @@ python -X utf8 -I tools/catalogue/board_rotation.py D:/DDON-translation/gmd.csv 
 The generator takes board IDs and areas from quest board objects in the
 stage layouts. Stage 801 has two boards, with south at the larger Z.
 Japanese delivery titles identify a block of 20 templates per location.
-All 420 March templates must have the expected hunt or delivery marker.
+All 460 March templates must have the expected hunt or delivery marker.
+Of 229 Lestips delivery title occurrences, 223 match a Japanese message
+in the corresponding March block after whitespace normalization. Six
+documented spelling variants resolve the rest. A match establishes a
+possible title within the group, not its selection on a particular date.
 Japanese ENEMY_NAME labels joined to the March enemy groups resolve all
-78 hunt names. The first enemy represents the group on the board.
+78 dated hunt names and the additional Ivanos targets. The first enemy
+represents the group on the board.
 
-The 630 schedule IDs distinguish day, board, kind and slot. The five-day
+The 690 schedule IDs distinguish day, board, kind and slot. The five-day
 repeat and daily title assignments are local choices. The largest count
 per kind wins the area slot, with ties in source order. Three unknown
 hunt counts use one. The first reward tuple in the selected pool sets
 gold, XP and rift crystals. Prefer exact delivery quantities, then match
 the material alone. For White Wood x14 at Mysree Grove use the level 31
-area rate. Hunt payouts borrow the closest delivery level for that board
-and order type. These are estimates pending historical packet evidence.
-The March client walkthrough covered the temple and Lynwood boards.
-Manun and Ivanos lack listings in this sample and remain outside the loop.
+area rate. The FC2 archive provides 23 complete hunt examples. Nine temple
+slots match a title in the correct block plus target, level and count.
+The [Kingal tables](https://h1g.jp/dd-on/?ボードクエスト/キンガル峡谷)
+label their payouts as old information. Use the hunt rates for Grindua
+and Ivanos separately. Other hunts borrow the nearest delivery tier.
+
+Keep the 60 supplemental slots out of the dated observations. Manun uses
+Dana's regional hunts. Ivanos uses four H1G targets with Grindua counts.
+The level 70 floor agrees with Arrowgene's LightQuests settings. Its
+generated schedules are excluded. Both boards take normal deliveries
+from groups A and B and one area delivery from the published area pool.
+Pairing area reward tiers by item level and cycling through the pools
+are local choices. The Manun spelling 発砲水 resolves to 発泡水 (15945).
+
+Season 3 stream 51 lobby packet 10188 carries flags 2245 and 2246 on
+world order 70023001 (schedule 176391). The generated server fragment
+registers that holder and lists both personal flags for developer unlocks.
+The sole board list in the decoded sample, stream 85 packet 11308, is
+for base 28. It cannot verify March title draws or rewards.
 
 ## March equipment enhancement
 

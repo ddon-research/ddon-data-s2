@@ -28,6 +28,8 @@ STAGES = {
     "ダナ・セントラム": (930, "ダナ"),
     "モルフォール・セントラム": (920, "モルフォール"),
     "グリンデュア・セントラム": (921, "グリンデュア"),
+    "マヌンの集落": (810, None),
+    "イヴァノスの塔": (905, None),
 }
 
 
@@ -109,7 +111,70 @@ def delivery_pool(row, pools, special, slot):
     return choices[slot % len(choices)]
 
 
-def entries(index, pools, tasks, day, base, area, first):
+def supplemental_tasks(boards, location, day, locations):
+    # These boards have no dated listing. Use the same region's observed
+    # quantities and keep the result separate from the H1G observations.
+    ivanos = location == "イヴァノスの塔"
+    nearby = locations["グリンデュア・セントラム" if ivanos else "ダナ・セントラム"]
+    hunts = []
+    for slot, sample in enumerate(nearby["hunts"]):
+        row = dict(sample, min_level=max(70, sample["min_level"]))
+        if ivanos:
+            names = boards["kingal"][location]["hunts"]
+            row["name"] = names[(day + slot) % len(names)]
+        hunts.append(row)
+    deliveries = []
+    for pool in boards["delivery_groups"][location]:
+        item = pool["items"][day % len(pool["items"])]
+        deliveries.append(
+            dict(
+                item,
+                count=pool["quantities"][day % len(pool["quantities"])],
+                area_order=pool is boards["delivery_groups"][location][-1],
+            )
+        )
+    return {"hunts": hunts, "deliveries": deliveries}
+
+
+def quest_titles(translation):
+    return {
+        int(q): " ".join(name.split())
+        for q, name in re.findall(
+            r"^0,q(40\d{6})_00_\d+,([^,]+),",
+            translation.read_text(encoding="utf-8-sig"),
+            re.MULTILINE,
+        )
+    }
+
+
+def hunt_samples(boards, titles):
+    return {
+        (q, r["name"], r["min_level"], r["count"]): r
+        for r in boards["early_hunts"]
+        for q, name in titles.items()
+        if name == r["title"]
+    }
+
+
+def match_deliveries(pools, first, titles):
+    # Six spelling differences in Lestips. Only resolve within this board.
+    variants = {
+        "本当は自分でいくんだが――": "本当は自分で行くんだが――",
+        "今日ノ王ヘノ捧ゲ物 小遣イアリ": "今日ノ王へノ捧ゲ物 小遣イアリ",
+        "今日ノ王ヘノ捧ゲ物 報酬アリ": "今日ノ王へノ捧ゲ物 報酬アリ",
+        "報告に沿えるサンプル分": "報告に添えるサンプル分",
+        "少女の探求心": "少女の探究心",
+        "採取のためのであっても": "採取のためであっても",
+    }
+    for pool in pools:
+        for title in pool["quests"]:
+            name = variants.get(title["name"], title["name"])
+            [title["id"]] = [
+                q for q in range(first + 10, first + 20) if titles[q] == name
+            ]
+
+
+def entries(index, pools, tasks, day, base, area, first, kingal, samples):
     # The dated tables give targets but no title assignment. Reserve the final
     # title of each ten for the area order. Break hunt count ties in page order.
     used = set()
@@ -117,7 +182,7 @@ def entries(index, pools, tasks, day, base, area, first):
         rows = tasks[key]
         special = max(range(3), key=lambda i: rows[i]["count"] or 0)
         for slot, row in enumerate(rows):
-            order = slot == special
+            order = row.get("area_order", slot == special)
             count = row["count"] or 1
             if kind == 1:
                 [(group, enemy)] = index[row["name"]]
@@ -139,22 +204,34 @@ def entries(index, pools, tasks, day, base, area, first):
             if kind == 2 and not order:
                 # Match titles within this base, including repeated regional names.
                 matched = [
-                    q
-                    for title in pool["quests"]
-                    for q in title["candidates"]
-                    if q in titles
+                    title["id"] for title in pool["quests"] if title["id"] in titles
                 ]
                 if set(matched) - used:
                     titles = matched
             choices = [q for q in titles if q not in used]
-            quest = choices[(day + slot) % len(choices)]
+            exact = {
+                q: samples[q, row["name"], level, count]
+                for q in choices
+                if kind == 1 and (q, row["name"], level, count) in samples
+            }
+            quest = next(iter(exact)) if exact else choices[(day + slot) % len(choices)]
             used.add(quest)
             reward = pool["rewards"][0]
+            ap = item["ap"]
+            if exact or (kind == 1 and kingal):
+                reward = (
+                    exact[quest]
+                    if exact
+                    else kingal["legacy_rewards"][2 if order else 0]
+                )
+                ap = reward["ap"]
+            elif kind == 2 and order and len(pool["rewards"]) == 2 and level == 75:
+                reward = pool["rewards"][1]
             schedule = 41000000 + day * 10000 + base * 100 + kind * 10 + slot
             yield f"\n[[light_quest]]\nrotation_day = {day}\nbase_id = {base}\narea_id = {area}"
             yield f"quest_id = {quest}\nschedule_id = {schedule}\nbase_level = {level}"
             yield "name_msg_id = 0\ndetail_msg_id = 1\norder_limit = 1"
-            yield f"gold = {reward['gold']}\nexp = {reward['exp']}\nrim = {reward['rim']}\narea_point = {item['ap']}"
+            yield f"gold = {reward['gold']}\nexp = {reward['exp']}\nrim = {reward['rim']}\narea_point = {ap}"
             if kind == 1:
                 yield f"enemy_group = {group}"
             yield f"contents = {{ kind = {kind}, params = {params} }}"
@@ -171,12 +248,19 @@ def main():
         (repo / "research/02030004/boards.json").read_text(encoding="utf8")
     )
     enemies = enemy_index(client, args.translation)
+    titles = quest_titles(args.translation)
+    samples = hunt_samples(boards, titles)
     lines = [
-        "# Generated by ddon-data-s2/tools/catalogue/board_rotation.py. Day 0 starts 2017-01-28 at 05:00 JST."
+        "# Generated by ddon-data-s2/tools/catalogue/board_rotation.py. Day 0 starts 2017-01-28 at 05:00 JST.",
+        "[world_manage_quest.70023001]",
+        "schedule_id = 176391",
+        "release_all_flags = [2245, 2246]",
+        'source = "season3-lead: stream51 10188 WorldManageQuestOrderList, March st0810 and st0905 quest boards"',
     ]
     for location, (stage, alias) in STAGES.items():
         pools = boards["delivery_groups"][alias or location]
         first = title_block(client, pools)
+        match_deliveries(pools, first, titles)
         sites = board_locations(client, stage)
         if stage == 801:
             south, north = sites
@@ -184,8 +268,23 @@ def main():
         else:
             [(base, area)] = sites
         for day, (_, locations) in enumerate(sorted(boards["rotations"].items())):
+            tasks = (
+                locations[location]
+                if location in locations
+                else supplemental_tasks(boards, location, day, locations)
+            )
             lines.extend(
-                entries(enemies, pools, locations[location], day, base, area, first)
+                entries(
+                    enemies,
+                    pools,
+                    tasks,
+                    day,
+                    base,
+                    area,
+                    first,
+                    boards["kingal"].get(alias or location),
+                    samples,
+                )
             )
     args.output.write_text("\n".join(lines) + "\n", encoding="utf8", newline="\n")
 

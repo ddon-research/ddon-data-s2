@@ -27,15 +27,15 @@ resource classes' load and save graph, with the types they reach.
 
 How much of the binary this reconstruction holds, counted when the export was made.
 
-- **Methods:** 63,780 of the 80,178 methods the sources define are rendered, with a body (80%); the binary has 81,692 functions with code. Rendered is the sum of the first five counts:
-  - proven: 29,779, equal to the binary by recompiling them with the game's own compiler release;
-  - approximate: 6,424, rendered from the binary but not proven equal to it;
-  - recorded: 3,161, written by hand and checked against the binary (2,674, and 332 instances of recorded templates) or by loading their resources' files (152), and 3 inline bodies placed in their class's header;
-  - empty: 2,544, where the binary's is a single return;
-  - no code in the binary: 21,872 (21,725 inline bodies checked where they are inlined, and 147 saves derived from a load);
-  - without a body: 16,398, of them 15,913 stubs and 485 not written.
+- **Methods:** 64,642 of the 80,470 methods the sources define are rendered, with a body (80%); the binary has 81,692 functions with code. Rendered is the sum of the first five counts:
+  - proven: 30,000, equal to the binary by recompiling them with the game's own compiler release;
+  - approximate: 6,856, rendered from the binary but not proven equal to it;
+  - recorded: 3,129, written by hand and checked against the binary (2,644, and 332 instances of recorded templates) or by loading their resources' files (150), and 3 inline bodies placed in their class's header;
+  - empty: 2,550, where the binary's is a single return;
+  - no code in the binary: 22,107 (21,960 inline bodies checked where they are inlined, and 147 saves derived from a load);
+  - without a body: 15,828, of them 15,348 stubs and 480 not written.
 - **Telling them apart:** an approximate body opens with the line `// Approximate from the ELF`, and a stub holds `DDON_STUB("…")` and nothing else; the other bodies carry no mark. `export.json`'s `methods` gives each method with code its tier by its address in the binary.
-- **Classes:** of the 11,461 classes with methods in the sources, 6,794 are complete (every method has a body, 59%), 3,115 partial and 1,552 left; the binary defines 19,734 classes.
+- **Classes:** of the 11,476 classes with methods in the sources, 6,981 are complete (every method has a body, 61%), 3,101 partial and 1,394 left; the binary defines 19,734 classes.
 - **Resources:** 288 of the 290 resource classes tested load every file of theirs (99%), of the 291 the sources hold; 245,509 of their 245,909 files load whole (99.8%). 65,575 files save back byte for byte through their class's own save, and 185,696 through a save derived from its load.
 
 ## Building

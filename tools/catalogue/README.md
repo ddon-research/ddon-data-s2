@@ -1,5 +1,67 @@
 # Season 2 catalogue adaptation
 
+## Ordinary board quests
+
+From the data repository, regenerate the research file with Python 3.11+ and
+7-Zip. The archive directory may contain the unpacked WACZ files instead.
+
+```powershell
+python -B -X utf8 tools/catalogue/boards.py D:/research/wiki-backups research/02030004/boards.json --seven 'C:/Program Files/7-Zip/7z.exe'
+```
+
+The [H1G board index](https://h1g.jp/dd-on/?ボードクエスト) describes two ordinary
+slots and one area order for each of hunts and deliveries. The daily pages
+from 2017-01-28 through 2017-02-01 record 21 boards each. Preserve duplicates.
+Three hunts lack a count in the source and carry JSON null. The 05:00 JST
+reset agrees with the server's 20:00 UTC boundary. These pages predate March.
+
+The [Lestips calculator](https://donutland.jp/edl/lestips/boardquests.html)
+includes later updates. Only the locations before Manun are included. Its
+74 groups list title choices, reward tuples, materials with level and AP,
+and quantity choices independently. Never zip these lists by position.
+Lestips describes multipliers of 1, 1.04 and 1.12 with exceptions. Their
+selection rule is unknown. Use the tabulated amounts as recorded.
+
+The candidate arrays contain exact Japanese label matches after whitespace
+normalization. Items must also exist at grade zero in the March item table.
+The [names reference](../../docs/reference/names/index.md) explains the
+older Japanese labels and incomplete enemy coverage. Of 315 deliveries, all
+resolve to one item. Of 315 hunts, 184 resolve to one enemy, 30 to several
+and 101 to none. A unique enemy name alone cannot establish the group used
+by the kill counter.
+
+For identical board labels, `matching_groups` compares item and quantity.
+193 deliveries match one group, 13 match two and four match none. The field
+is absent for 105 observations across seven differently named locations.
+Verify those aliases, especially north versus south outposts, before linking.
+For example, on January 28 the temple requests three insect venoms (7836)
+and two separate single small horns (7750). The venom fits the area order.
+Either horn fits A or B, whose rewards differ.
+
+Build the server fragment from the research file and March client exports.
+
+```powershell
+python -X utf8 -I tools/catalogue/board_rotation.py D:/DDON-translation/gmd.csv D:/ddon-s2-server/data/boards.rotation
+```
+
+The generator takes board IDs and areas from quest board objects in the
+stage layouts. Stage 801 has two boards, with south at the larger Z.
+Japanese delivery titles identify a block of 20 templates per location.
+All 420 March templates must have the expected hunt or delivery marker.
+Japanese ENEMY_NAME labels joined to the March enemy groups resolve all
+78 hunt names. The first enemy represents the group on the board.
+
+The 630 schedule IDs distinguish day, board, kind and slot. The five-day
+repeat and daily title assignments are local choices. The largest count
+per kind wins the area slot, with ties in source order. Three unknown
+hunt counts use one. The first reward tuple in the selected pool sets
+gold, XP and rift crystals. Prefer exact delivery quantities, then match
+the material alone. For White Wood x14 at Mysree Grove use the level 31
+area rate. Hunt payouts borrow the closest delivery level for that board
+and order type. These are estimates pending historical packet evidence.
+The March client walkthrough covered the temple and Lynwood boards.
+Manun and Ivanos lack listings in this sample and remain outside the loop.
+
 ## March equipment enhancement
 
 Run from the data repository with Python 3.11+. The first argument is the

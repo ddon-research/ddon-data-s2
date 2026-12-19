@@ -1,48 +1,54 @@
 {
   "offers": {
     "532": {
-      "item": 13653,
-      "count": 1,
+      "items": {
+        "13653": 1
+      },
       "gp": 2,
       "displays": [
         7277
       ]
     },
     "533": {
-      "item": 13654,
-      "count": 1,
+      "items": {
+        "13654": 1
+      },
       "gp": 2,
       "displays": [
         7278
       ]
     },
     "534": {
-      "item": 13655,
-      "count": 1,
+      "items": {
+        "13655": 1
+      },
       "gp": 2,
       "displays": [
         7279
       ]
     },
     "535": {
-      "item": 13656,
-      "count": 1,
+      "items": {
+        "13656": 1
+      },
       "gp": 2,
       "displays": [
         7280
       ]
     },
     "536": {
-      "item": 13657,
-      "count": 1,
+      "items": {
+        "13657": 1
+      },
       "gp": 2,
       "displays": [
         7281
       ]
     },
     "537": {
-      "item": 13658,
-      "count": 1,
+      "items": {
+        "13658": 1
+      },
       "gp": 2,
       "displays": [
         7282,
@@ -50,8 +56,9 @@
       ]
     },
     "538": {
-      "item": 13659,
-      "count": 1,
+      "items": {
+        "13659": 1
+      },
       "gp": 2,
       "displays": [
         7283,
@@ -59,117 +66,294 @@
       ]
     },
     "539": {
-      "item": 11719,
-      "count": 1,
+      "items": {
+        "11719": 1
+      },
       "gp": 1,
       "displays": [
         7284
       ]
     },
     "540": {
-      "item": 11720,
-      "count": 1,
+      "items": {
+        "11720": 1
+      },
       "gp": 1,
       "displays": [
         7285
       ]
     },
     "541": {
-      "item": 16078,
-      "count": 1,
+      "items": {
+        "16078": 1
+      },
       "gp": 2,
       "displays": [
         7286
       ]
     },
     "542": {
-      "item": 14186,
-      "count": 1,
+      "items": {
+        "14186": 1
+      },
       "gp": 2,
       "displays": [
         7287
       ]
     },
     "543": {
-      "item": 14187,
-      "count": 1,
+      "items": {
+        "14187": 1
+      },
       "gp": 2,
       "displays": [
         7288
       ]
     },
     "544": {
-      "item": 13678,
-      "count": 1,
+      "items": {
+        "13678": 1
+      },
       "gp": 2,
       "displays": [
         7289
       ]
     },
     "545": {
-      "item": 14188,
-      "count": 1,
+      "items": {
+        "14188": 1
+      },
       "gp": 2,
       "displays": [
         7290
       ]
     },
     "546": {
-      "item": 11740,
-      "count": 1,
+      "items": {
+        "11740": 1
+      },
       "gp": 1,
       "displays": [
         7291
       ]
     },
     "547": {
-      "item": 11741,
-      "count": 1,
+      "items": {
+        "11741": 1
+      },
       "gp": 1,
       "displays": [
         7292
       ]
     },
     "548": {
-      "item": 9286,
-      "count": 1,
+      "items": {
+        "9286": 1
+      },
       "gp": 1,
       "displays": [
         7293
       ]
     },
     "180": {
-      "item": 8052,
-      "count": 1,
+      "items": {
+        "8052": 1
+      },
       "gp": 1,
       "displays": [
         7407
       ]
     },
     "181": {
-      "item": 8052,
-      "count": 4,
+      "items": {
+        "8052": 4
+      },
       "gp": 3,
       "displays": [
         7408
       ]
     },
     "182": {
-      "item": 8084,
-      "count": 1,
+      "items": {
+        "8084": 1
+      },
       "gp": 1,
       "displays": [
         7409
       ]
     },
     "183": {
-      "item": 8084,
-      "count": 4,
+      "items": {
+        "8084": 4
+      },
       "gp": 3,
       "displays": [
         7410,
         7459
       ]
+    },
+    "184": {
+      "items": {
+        "9404": 5,
+        "9405": 5,
+        "9406": 5
+      },
+      "gp": 1,
+      "displays": [
+        7411
+      ],
+      "name": "採取・採掘・開錠セット（5個）"
+    },
+    "185": {
+      "items": {
+        "9404": 20,
+        "9405": 20,
+        "9406": 20
+      },
+      "gp": 3,
+      "displays": [
+        7412
+      ],
+      "name": "採取・採掘・開錠セット（20個）"
+    },
+    "186": {
+      "items": {
+        "54": 10,
+        "56": 10,
+        "41": 10
+      },
+      "gp": 1,
+      "displays": [
+        7413
+      ],
+      "name": "回復薬・万能薬セット（10個）"
+    },
+    "187": {
+      "items": {
+        "54": 40,
+        "56": 40,
+        "41": 40
+      },
+      "gp": 3,
+      "displays": [
+        7414
+      ],
+      "name": "回復薬・万能薬セット（40個）"
+    },
+    "570": {
+      "items": {
+        "15683": 1,
+        "15703": 1
+      },
+      "gp": 10,
+      "displays": [
+        7415
+      ],
+      "name": "「紅蓮の護剣」武器（ファイター）"
+    },
+    "571": {
+      "items": {
+        "15803": 1
+      },
+      "gp": 10,
+      "displays": [
+        7416
+      ],
+      "name": "「紅蓮の護剣」武器（ハンター）"
+    },
+    "572": {
+      "items": {
+        "15863": 1
+      },
+      "gp": 10,
+      "displays": [
+        7417
+      ],
+      "name": "「紅蓮の護剣」武器（プリースト）"
+    },
+    "573": {
+      "items": {
+        "15743": 1,
+        "15763": 1
+      },
+      "gp": 10,
+      "displays": [
+        7418
+      ],
+      "name": "「紅蓮の護剣」武器（シールドセージ）"
+    },
+    "574": {
+      "items": {
+        "15883": 1
+      },
+      "gp": 10,
+      "displays": [
+        7419
+      ],
+      "name": "「紅蓮の護剣」武器（ソーサラー）"
+    },
+    "575": {
+      "items": {
+        "15783": 1
+      },
+      "gp": 10,
+      "displays": [
+        7420
+      ],
+      "name": "「紅蓮の護剣」武器（シーカー）"
+    },
+    "576": {
+      "items": {
+        "15843": 1
+      },
+      "gp": 10,
+      "displays": [
+        7421
+      ],
+      "name": "「紅蓮の護剣」武器（Eアーチャー）"
+    },
+    "577": {
+      "items": {
+        "15723": 1
+      },
+      "gp": 10,
+      "displays": [
+        7422
+      ],
+      "name": "「紅蓮の護剣」武器（ウォリアー）"
+    },
+    "578": {
+      "items": {
+        "15823": 1
+      },
+      "gp": 10,
+      "displays": [
+        7423
+      ],
+      "name": "「紅蓮の護剣」武器（アルケミスト）"
+    },
+    "579": {
+      "items": {
+        "15903": 1
+      },
+      "gp": 10,
+      "displays": [
+        7424
+      ],
+      "name": "「紅蓮の護剣」武器（Sランサー）"
+    },
+    "197": {
+      "items": {
+        "10426": 1,
+        "10456": 1,
+        "10461": 1,
+        "10481": 1
+      },
+      "gp": 10,
+      "displays": [
+        7425
+      ],
+      "name": "執行者【紅蓮】防具（全ジョブ）"
     }
   },
   "excluded": [
@@ -238,21 +422,6 @@
     7182,
     7184,
     7185,
-    7411,
-    7412,
-    7413,
-    7414,
-    7415,
-    7416,
-    7417,
-    7418,
-    7419,
-    7420,
-    7421,
-    7422,
-    7423,
-    7424,
-    7425,
     7426,
     7427,
     7428,
@@ -3193,6 +3362,2693 @@
         }
       ],
       "missing": []
+    }
+  },
+  "archive": {
+    "1": {
+      "name": "白竜の閃光",
+      "prices": [
+        "1回：3黄金石 または シルバーチケット30枚",
+        "11連続：30黄金石"
+      ],
+      "tiers": [
+        {
+          "rank": "S",
+          "expected": 6,
+          "percent": "5",
+          "found": 6
+        },
+        {
+          "rank": "A",
+          "expected": 12,
+          "percent": "35",
+          "found": 12
+        },
+        {
+          "rank": "B",
+          "expected": 12,
+          "percent": "60",
+          "found": 12
+        }
+      ],
+      "local_id": 1001
+    },
+    "10": {
+      "name": "退魔の真打【近接】",
+      "prices": [
+        "1回：20黄金石"
+      ],
+      "tiers": [],
+      "gap": "no complete ranked table"
+    },
+    "11": {
+      "name": "退魔の真打【遠距離】",
+      "prices": [
+        "1回：20黄金石"
+      ],
+      "tiers": [],
+      "gap": "no complete ranked table"
+    },
+    "12": {
+      "name": "円環の竜脈",
+      "prices": [
+        "1回：3黄金石 または シルバーチケット30枚",
+        "11連続+1：30黄金石"
+      ],
+      "tiers": [
+        {
+          "rank": "S",
+          "expected": 12,
+          "percent": "5",
+          "found": 12
+        },
+        {
+          "rank": "A",
+          "expected": 12,
+          "percent": "35",
+          "found": 12
+        },
+        {
+          "rank": "B",
+          "expected": 12,
+          "percent": "60",
+          "found": 12
+        }
+      ],
+      "local_id": 1012
+    },
+    "13": {
+      "name": "いにしえの鼓動",
+      "prices": [
+        "1回：3黄金石 または シルバーチケット30枚",
+        "10連続+1：30黄金石"
+      ],
+      "tiers": [
+        {
+          "rank": "S",
+          "expected": 12,
+          "percent": "5",
+          "found": 9
+        },
+        {
+          "rank": "A",
+          "expected": 12,
+          "percent": "35",
+          "found": 12
+        },
+        {
+          "rank": "B",
+          "expected": 12,
+          "percent": "60",
+          "found": 12
+        }
+      ],
+      "gap": "tier size mismatch"
+    },
+    "14": {
+      "name": "古種族戦士の装い",
+      "prices": [
+        "1回：3黄金石 または シルバーチケット30枚",
+        "10連続+1：30黄金石"
+      ],
+      "tiers": [
+        {
+          "rank": "S",
+          "expected": 2,
+          "percent": "2",
+          "found": 2
+        },
+        {
+          "rank": "A",
+          "expected": 4,
+          "percent": "10",
+          "found": 4
+        },
+        {
+          "rank": "B",
+          "expected": 16,
+          "percent": "88",
+          "found": 16
+        }
+      ],
+      "local_id": 1014
+    },
+    "15": {
+      "name": "古種族少女の装い",
+      "prices": [
+        "1回：3黄金石 または シルバーチケット30枚",
+        "10連続+1：30黄金石"
+      ],
+      "tiers": [
+        {
+          "rank": "S",
+          "expected": 2,
+          "percent": "2",
+          "found": 2
+        },
+        {
+          "rank": "A",
+          "expected": 4,
+          "percent": "10",
+          "found": 4
+        },
+        {
+          "rank": "B",
+          "expected": 16,
+          "percent": "88",
+          "found": 16
+        }
+      ],
+      "local_id": 1015
+    },
+    "17": {
+      "name": "古種族戦士の装い（再配信キャンペーン）",
+      "prices": [
+        "1回：黄金石3個 または シルバーチケット30枚"
+      ],
+      "tiers": [],
+      "gap": "no complete ranked table"
+    },
+    "18": {
+      "name": "古種族少女の装い（再配信キャンペーン）",
+      "prices": [
+        "1回：黄金石3個 または シルバーチケット30枚"
+      ],
+      "tiers": [],
+      "gap": "no complete ranked table"
+    },
+    "19": {
+      "name": "いにしえの鼓動",
+      "prices": [
+        "1回：3黄金石 または シルバーチケット30枚",
+        "10連続+1：30黄金石"
+      ],
+      "tiers": [
+        {
+          "rank": "S",
+          "expected": 13,
+          "percent": "10",
+          "found": 13
+        },
+        {
+          "rank": "A",
+          "expected": 12,
+          "percent": "35",
+          "found": 12
+        },
+        {
+          "rank": "B",
+          "expected": 12,
+          "percent": "55",
+          "found": 12
+        }
+      ],
+      "local_id": 1019
+    },
+    "2": {
+      "name": "邪印の戎具",
+      "prices": [
+        "1回：3黄金石 または シルバーチケット30枚",
+        "11連続：30黄金石"
+      ],
+      "tiers": [
+        {
+          "rank": "S",
+          "expected": 7,
+          "percent": "5",
+          "found": 7
+        },
+        {
+          "rank": "A",
+          "expected": 12,
+          "percent": "35",
+          "found": 12
+        },
+        {
+          "rank": "B",
+          "expected": 12,
+          "percent": "60",
+          "found": 12
+        }
+      ],
+      "local_id": 1002
+    },
+    "22": {
+      "name": "聖浄の鉄槌",
+      "prices": [
+        "1回：3黄金石 または シルバーチケット30枚",
+        "10連続+1：30黄金石"
+      ],
+      "tiers": [
+        {
+          "rank": "S",
+          "expected": 9,
+          "percent": "5",
+          "found": 9
+        },
+        {
+          "rank": "A",
+          "expected": 12,
+          "percent": "35",
+          "found": 12
+        },
+        {
+          "rank": "B",
+          "expected": 12,
+          "percent": "60",
+          "found": 12
+        }
+      ],
+      "local_id": 1022
+    },
+    "23": {
+      "name": "神官見習いのお楽しみ袋",
+      "prices": [
+        "5プレイ：30黄金石"
+      ],
+      "tiers": [],
+      "gap": "no complete ranked table"
+    },
+    "24": {
+      "name": "おてんば覚者のお楽しみ袋",
+      "prices": [
+        "5プレイ：30黄金石"
+      ],
+      "tiers": [],
+      "gap": "no complete ranked table"
+    },
+    "25": {
+      "name": "魅惑の水着",
+      "prices": [
+        "1プレイ：3黄金石 / 8プレイ：20黄金石"
+      ],
+      "tiers": [
+        {
+          "rank": "S",
+          "expected": 12,
+          "percent": "7",
+          "found": 0
+        },
+        {
+          "rank": "A",
+          "expected": 4,
+          "percent": "3",
+          "found": 0
+        },
+        {
+          "rank": "B",
+          "expected": 12,
+          "percent": "40",
+          "found": 0
+        },
+        {
+          "rank": "C",
+          "expected": 12,
+          "percent": "50",
+          "found": 0
+        },
+        {
+          "rank": "S",
+          "expected": 12,
+          "percent": "7",
+          "found": 0
+        },
+        {
+          "rank": "A",
+          "expected": 4,
+          "percent": "3",
+          "found": 0
+        }
+      ],
+      "gap": "no single draw price"
+    },
+    "27": {
+      "name": "豪傑の波動",
+      "prices": [
+        "1回：7黄金石"
+      ],
+      "tiers": [],
+      "gap": "no complete ranked table"
+    },
+    "28": {
+      "name": "アニバーサリーロット",
+      "prices": [
+        "1プレイ：7黄金石 / 6プレイ：30黄金石"
+      ],
+      "tiers": [],
+      "gap": "no complete ranked table"
+    },
+    "35": {
+      "name": "真・放蕩覚者のお楽しみ袋",
+      "prices": [
+        "1回：30黄金石"
+      ],
+      "tiers": [],
+      "gap": "no complete ranked table"
+    },
+    "36": {
+      "name": "真・乙女のお楽しみ袋",
+      "prices": [
+        "1回：30黄金石"
+      ],
+      "tiers": [],
+      "gap": "no complete ranked table"
+    },
+    "37": {
+      "name": "黒耀の剣閃",
+      "prices": [
+        "1回：3黄金石",
+        "10連続+1：30黄金石"
+      ],
+      "tiers": [
+        {
+          "rank": "S",
+          "expected": 9,
+          "percent": "5",
+          "found": 9
+        },
+        {
+          "rank": "A",
+          "expected": 2,
+          "percent": "5",
+          "found": 2
+        },
+        {
+          "rank": "B",
+          "expected": 12,
+          "percent": "35",
+          "found": 12
+        },
+        {
+          "rank": "C",
+          "expected": 12,
+          "percent": "55",
+          "found": 12
+        }
+      ],
+      "local_id": 1037
+    },
+    "41": {
+      "name": "遺宝の戦器",
+      "prices": [
+        "1回：7黄金石"
+      ],
+      "tiers": [],
+      "gap": "no complete ranked table"
+    },
+    "44": {
+      "name": "紅蓮の護剣",
+      "prices": [
+        "1プレイ：3黄金石",
+        "11プレイ：30黄金石"
+      ],
+      "tiers": [
+        {
+          "rank": "S",
+          "expected": 10,
+          "percent": "10",
+          "found": 10
+        },
+        {
+          "rank": "A",
+          "expected": 2,
+          "percent": "5",
+          "found": 2
+        },
+        {
+          "rank": "B",
+          "expected": 12,
+          "percent": "35",
+          "found": 11
+        },
+        {
+          "rank": "C",
+          "expected": 12,
+          "percent": "55",
+          "found": 12
+        }
+      ],
+      "gap": "tier probabilities do not sum to 100"
+    },
+    "45": {
+      "name": "騎士団長のお楽しみ袋",
+      "prices": [
+        "1回：30黄金石"
+      ],
+      "tiers": [],
+      "gap": "no complete ranked table"
+    },
+    "46": {
+      "name": "副団長のお楽しみ袋",
+      "prices": [
+        "1回：30黄金石"
+      ],
+      "tiers": [],
+      "gap": "no complete ranked table"
+    },
+    "47": {
+      "name": "猛炎の追憶",
+      "prices": [
+        "1プレイ：7黄金石 / 6プレイ：30黄金石"
+      ],
+      "tiers": [],
+      "gap": "no complete ranked table"
+    },
+    "48": {
+      "name": "翠玉の輝刃",
+      "prices": [
+        "1プレイ：3黄金石",
+        "11プレイ：30黄金石"
+      ],
+      "tiers": [
+        {
+          "rank": "S",
+          "expected": 10,
+          "percent": "10",
+          "found": 10
+        },
+        {
+          "rank": "A",
+          "expected": 2,
+          "percent": "5",
+          "found": 2
+        },
+        {
+          "rank": "B",
+          "expected": 12,
+          "percent": "35",
+          "found": 12
+        },
+        {
+          "rank": "C",
+          "expected": 12,
+          "percent": "50",
+          "found": 12
+        }
+      ],
+      "local_id": 1048
+    },
+    "49": {
+      "name": "真・古種族戦士のお楽しみ袋",
+      "prices": [
+        "1回：30黄金石"
+      ],
+      "tiers": [],
+      "gap": "no complete ranked table"
+    },
+    "5": {
+      "name": "円環の竜脈",
+      "prices": [
+        "1回：3黄金石 または シルバーチケット30枚",
+        "11連続：30黄金石"
+      ],
+      "tiers": [
+        {
+          "rank": "S",
+          "expected": 12,
+          "percent": "5",
+          "found": 12
+        },
+        {
+          "rank": "A",
+          "expected": 12,
+          "percent": "35",
+          "found": 12
+        },
+        {
+          "rank": "B",
+          "expected": 12,
+          "percent": "60",
+          "found": 12
+        }
+      ],
+      "local_id": 1012
+    },
+    "50": {
+      "name": "真・古種族少女のお楽しみ袋",
+      "prices": [
+        "1回：30黄金石"
+      ],
+      "tiers": [],
+      "gap": "no complete ranked table"
+    },
+    "51": {
+      "name": "破光の暴君",
+      "prices": [
+        "1プレイ：7黄金石",
+        "12プレイ：30黄金石"
+      ],
+      "tiers": [],
+      "gap": "no complete ranked table"
+    },
+    "52": {
+      "name": "ジャスティス学園コラボロット",
+      "prices": [
+        "1プレイ：1黄金石",
+        "11プレイ：10黄金石"
+      ],
+      "tiers": [],
+      "gap": "no complete ranked table"
+    },
+    "53": {
+      "name": "魅惑の水着2017",
+      "prices": [
+        "1プレイ：1黄金石",
+        "11プレイ：10黄金石"
+      ],
+      "tiers": [],
+      "gap": "no complete ranked table"
+    },
+    "54": {
+      "name": "魅惑の水着2016",
+      "prices": [
+        "1プレイ：1黄金石",
+        "11プレイ：10黄金石"
+      ],
+      "tiers": [],
+      "gap": "no complete ranked table"
+    },
+    "55": {
+      "name": "蒼嵐の先駆者",
+      "prices": [
+        "1プレイ：3黄金石",
+        "12プレイ：30黄金石"
+      ],
+      "tiers": [
+        {
+          "rank": "S",
+          "expected": 20,
+          "percent": "13",
+          "found": 0
+        },
+        {
+          "rank": "A",
+          "expected": 2,
+          "percent": "10",
+          "found": 0
+        },
+        {
+          "rank": "B",
+          "expected": 12,
+          "percent": "30",
+          "found": 12
+        },
+        {
+          "rank": "C",
+          "expected": 12,
+          "percent": "47",
+          "found": 12
+        }
+      ],
+      "gap": "tier size mismatch"
+    },
+    "56": {
+      "name": "広漠の暴風雨",
+      "prices": [
+        "5プレイ：30黄金石"
+      ],
+      "tiers": [],
+      "gap": "no complete ranked table"
+    },
+    "57": {
+      "name": "覇王の煌き",
+      "prices": [
+        "1プレイ：7黄金石 / 7プレイ：30黄金石"
+      ],
+      "tiers": [],
+      "gap": "no complete ranked table"
+    },
+    "58": {
+      "name": "黎明の彩光(男性用)",
+      "prices": [
+        "5プレイ：30黄金石"
+      ],
+      "tiers": [],
+      "gap": "no complete ranked table"
+    },
+    "59": {
+      "name": "黎明の彩光(女性用)",
+      "prices": [
+        "5プレイ：30黄金石"
+      ],
+      "tiers": [],
+      "gap": "no complete ranked table"
+    },
+    "6": {
+      "name": "放蕩覚者のお楽しみ袋",
+      "prices": [
+        "1回：10黄金石"
+      ],
+      "tiers": [],
+      "gap": "no complete ranked table"
+    },
+    "60": {
+      "name": "征戦の扇動者",
+      "prices": [
+        "1プレイ：3黄金石 / 12プレイ：30黄金石"
+      ],
+      "tiers": [],
+      "gap": "no complete ranked table"
+    },
+    "61": {
+      "name": "巨匠の戎衣",
+      "prices": [
+        "13プレイ：30黄金石"
+      ],
+      "tiers": [],
+      "gap": "no complete ranked table"
+    },
+    "62": {
+      "name": "蛇翼の闘争",
+      "prices": [
+        "1プレイ：7黄金石",
+        "7プレイ：30黄金石"
+      ],
+      "tiers": [],
+      "gap": "no complete ranked table"
+    },
+    "63": {
+      "name": "至高の神官見習い(男性用)",
+      "prices": [
+        "5プレイ：30黄金石"
+      ],
+      "tiers": [],
+      "gap": "no complete ranked table"
+    },
+    "63_campaign": {
+      "name": "【1回限定】S級品1種確定！至高の神官見習い(男性用)",
+      "prices": [
+        "5プレイ：30黄金石"
+      ],
+      "tiers": [],
+      "gap": "campaign supplement"
+    },
+    "64": {
+      "name": "至高のおてんば覚者(女性用)",
+      "prices": [
+        "5プレイ：30黄金石"
+      ],
+      "tiers": [],
+      "gap": "no complete ranked table"
+    },
+    "64_campaign": {
+      "name": "【1回限定】S級品1種確定！至高のおてんば覚者(女性用)",
+      "prices": [
+        "5プレイ：30黄金石"
+      ],
+      "tiers": [],
+      "gap": "campaign supplement"
+    },
+    "65": {
+      "name": "賢竜の智識",
+      "prices": [
+        "2プレイ：3黄金石",
+        "13プレイ：30黄金石"
+      ],
+      "tiers": [
+        {
+          "rank": "S",
+          "expected": 22,
+          "percent": "20.9",
+          "found": 0
+        },
+        {
+          "rank": "A",
+          "expected": 4,
+          "percent": "14",
+          "found": 0
+        },
+        {
+          "rank": "B",
+          "expected": 12,
+          "percent": "30",
+          "found": 12
+        },
+        {
+          "rank": "C",
+          "expected": 12,
+          "percent": "35.1",
+          "found": 12
+        }
+      ],
+      "gap": "no single draw price"
+    },
+    "66": {
+      "name": "若き智将のお楽しみ袋",
+      "prices": [
+        "6プレイ：30黄金石"
+      ],
+      "tiers": [],
+      "gap": "no complete ranked table"
+    },
+    "67": {
+      "name": "赤き猛将のお楽しみ袋",
+      "prices": [
+        "6プレイ：30黄金石"
+      ],
+      "tiers": [],
+      "gap": "no complete ranked table"
+    },
+    "68": {
+      "name": "熾火の境地",
+      "prices": [
+        "1プレイ：7黄金石 / 7プレイ：30黄金石"
+      ],
+      "tiers": [],
+      "gap": "no complete ranked table"
+    },
+    "69": {
+      "name": "真紅騎士の戦装",
+      "prices": [
+        "8プレイ：30黄金石"
+      ],
+      "tiers": [],
+      "gap": "no complete ranked table"
+    },
+    "7": {
+      "name": "乙女のお楽しみ袋",
+      "prices": [
+        "1回：10黄金石"
+      ],
+      "tiers": [],
+      "gap": "no complete ranked table"
+    },
+    "70": {
+      "name": "【男性用】魅惑の水着2018",
+      "prices": [
+        "1プレイ：1黄金石",
+        "11プレイ：10黄金石"
+      ],
+      "tiers": [],
+      "gap": "no complete ranked table"
+    },
+    "71": {
+      "name": "【女性用】魅惑の水着2018",
+      "prices": [
+        "1プレイ：1黄金石",
+        "11プレイ：10黄金石"
+      ],
+      "tiers": [],
+      "gap": "no complete ranked table"
+    },
+    "72": {
+      "name": "忠誠の刃",
+      "prices": [
+        "1プレイ：3黄金石",
+        "13プレイ：30黄金石"
+      ],
+      "tiers": [
+        {
+          "rank": "S",
+          "expected": 22,
+          "percent": "20.9",
+          "found": 0
+        }
+      ],
+      "gap": "tier probabilities do not sum to 100"
+    },
+    "73": {
+      "name": "【男性用】白衛騎士団のお楽しみ袋",
+      "prices": [
+        "6プレイ：30黄金石"
+      ],
+      "tiers": [],
+      "gap": "no complete ranked table"
+    },
+    "74": {
+      "name": "【女性用】白衛騎士団のお楽しみ袋",
+      "prices": [
+        "6プレイ：30黄金石"
+      ],
+      "tiers": [],
+      "gap": "no complete ranked table"
+    },
+    "75": {
+      "name": "滅竜の聖刃",
+      "prices": [
+        "1プレイ：3黄金石",
+        "11プレイ：30黄金石"
+      ],
+      "tiers": [],
+      "gap": "no complete ranked table"
+    },
+    "76": {
+      "name": "白銀の戦装",
+      "prices": [
+        "4プレイ：30黄金石"
+      ],
+      "tiers": [],
+      "gap": "no complete ranked table"
+    },
+    "77": {
+      "name": "水神の兵仗",
+      "prices": [
+        "1プレイ：7黄金石 / 7プレイ：30黄金石"
+      ],
+      "tiers": [],
+      "gap": "no complete ranked table"
+    },
+    "78": {
+      "name": "【男性用】総大将のお楽しみ袋",
+      "prices": [
+        "5プレイ：30黄金石"
+      ],
+      "tiers": [],
+      "gap": "no complete ranked table"
+    },
+    "79": {
+      "name": "【女性用】女戦士のお楽しみ袋",
+      "prices": [
+        "5プレイ：30黄金石"
+      ],
+      "tiers": [],
+      "gap": "no complete ranked table"
+    }
+  },
+  "archived_pools": {
+    "1001": {
+      "name": "白竜の閃光",
+      "prizes": {
+        "10206": {
+          "count": 1,
+          "rank": 1,
+          "weight": 10
+        },
+        "10336": {
+          "count": 1,
+          "rank": 1,
+          "weight": 10
+        },
+        "10291": {
+          "count": 1,
+          "rank": 1,
+          "weight": 10
+        },
+        "10386": {
+          "count": 1,
+          "rank": 1,
+          "weight": 10
+        },
+        "10406": {
+          "count": 1,
+          "rank": 1,
+          "weight": 10
+        },
+        "10321": {
+          "count": 1,
+          "rank": 1,
+          "weight": 10
+        },
+        "9210": {
+          "count": 1,
+          "rank": 2,
+          "weight": 35
+        },
+        "9212": {
+          "count": 1,
+          "rank": 2,
+          "weight": 35
+        },
+        "9214": {
+          "count": 1,
+          "rank": 2,
+          "weight": 35
+        },
+        "9216": {
+          "count": 1,
+          "rank": 2,
+          "weight": 35
+        },
+        "9218": {
+          "count": 1,
+          "rank": 2,
+          "weight": 35
+        },
+        "9220": {
+          "count": 1,
+          "rank": 2,
+          "weight": 35
+        },
+        "9222": {
+          "count": 1,
+          "rank": 2,
+          "weight": 35
+        },
+        "9224": {
+          "count": 1,
+          "rank": 2,
+          "weight": 35
+        },
+        "9226": {
+          "count": 1,
+          "rank": 2,
+          "weight": 35
+        },
+        "9232": {
+          "count": 1,
+          "rank": 2,
+          "weight": 35
+        },
+        "9240": {
+          "count": 1,
+          "rank": 2,
+          "weight": 35
+        },
+        "9242": {
+          "count": 1,
+          "rank": 2,
+          "weight": 35
+        },
+        "8052": {
+          "count": 1,
+          "rank": 3,
+          "weight": 60
+        },
+        "8084": {
+          "count": 1,
+          "rank": 3,
+          "weight": 60
+        },
+        "54": {
+          "count": 5,
+          "rank": 3,
+          "weight": 60
+        },
+        "56": {
+          "count": 5,
+          "rank": 3,
+          "weight": 60
+        },
+        "9379": {
+          "count": 3,
+          "rank": 3,
+          "weight": 60
+        },
+        "9380": {
+          "count": 3,
+          "rank": 3,
+          "weight": 60
+        },
+        "9400": {
+          "count": 3,
+          "rank": 3,
+          "weight": 60
+        },
+        "9404": {
+          "count": 2,
+          "rank": 3,
+          "weight": 60
+        },
+        "9405": {
+          "count": 2,
+          "rank": 3,
+          "weight": 60
+        },
+        "9406": {
+          "count": 2,
+          "rank": 3,
+          "weight": 60
+        },
+        "8141": {
+          "count": 1,
+          "rank": 3,
+          "weight": 60
+        },
+        "8142": {
+          "count": 1,
+          "rank": 3,
+          "weight": 60
+        }
+      },
+      "draws": {
+        "1": {
+          "count": 1,
+          "gp": 3,
+          "tickets": 30
+        }
+      }
+    },
+    "1012": {
+      "name": "円環の竜脈",
+      "prizes": {
+        "10201": {
+          "count": 1,
+          "rank": 1,
+          "weight": 5
+        },
+        "10196": {
+          "count": 1,
+          "rank": 1,
+          "weight": 5
+        },
+        "10251": {
+          "count": 1,
+          "rank": 1,
+          "weight": 5
+        },
+        "10677": {
+          "count": 1,
+          "rank": 1,
+          "weight": 5
+        },
+        "10271": {
+          "count": 1,
+          "rank": 1,
+          "weight": 5
+        },
+        "10286": {
+          "count": 1,
+          "rank": 1,
+          "weight": 5
+        },
+        "10306": {
+          "count": 1,
+          "rank": 1,
+          "weight": 5
+        },
+        "10316": {
+          "count": 1,
+          "rank": 1,
+          "weight": 5
+        },
+        "10331": {
+          "count": 1,
+          "rank": 1,
+          "weight": 5
+        },
+        "10366": {
+          "count": 1,
+          "rank": 1,
+          "weight": 5
+        },
+        "10381": {
+          "count": 1,
+          "rank": 1,
+          "weight": 5
+        },
+        "10401": {
+          "count": 1,
+          "rank": 1,
+          "weight": 5
+        },
+        "9210": {
+          "count": 1,
+          "rank": 2,
+          "weight": 35
+        },
+        "9212": {
+          "count": 1,
+          "rank": 2,
+          "weight": 35
+        },
+        "9214": {
+          "count": 1,
+          "rank": 2,
+          "weight": 35
+        },
+        "9216": {
+          "count": 1,
+          "rank": 2,
+          "weight": 35
+        },
+        "9218": {
+          "count": 1,
+          "rank": 2,
+          "weight": 35
+        },
+        "9220": {
+          "count": 1,
+          "rank": 2,
+          "weight": 35
+        },
+        "9222": {
+          "count": 1,
+          "rank": 2,
+          "weight": 35
+        },
+        "9224": {
+          "count": 1,
+          "rank": 2,
+          "weight": 35
+        },
+        "9226": {
+          "count": 1,
+          "rank": 2,
+          "weight": 35
+        },
+        "9232": {
+          "count": 1,
+          "rank": 2,
+          "weight": 35
+        },
+        "9240": {
+          "count": 1,
+          "rank": 2,
+          "weight": 35
+        },
+        "9242": {
+          "count": 1,
+          "rank": 2,
+          "weight": 35
+        },
+        "8052": {
+          "count": 1,
+          "rank": 3,
+          "weight": 60
+        },
+        "8084": {
+          "count": 1,
+          "rank": 3,
+          "weight": 60
+        },
+        "54": {
+          "count": 5,
+          "rank": 3,
+          "weight": 60
+        },
+        "56": {
+          "count": 5,
+          "rank": 3,
+          "weight": 60
+        },
+        "9379": {
+          "count": 3,
+          "rank": 3,
+          "weight": 60
+        },
+        "9380": {
+          "count": 3,
+          "rank": 3,
+          "weight": 60
+        },
+        "9400": {
+          "count": 3,
+          "rank": 3,
+          "weight": 60
+        },
+        "9404": {
+          "count": 2,
+          "rank": 3,
+          "weight": 60
+        },
+        "9405": {
+          "count": 2,
+          "rank": 3,
+          "weight": 60
+        },
+        "9406": {
+          "count": 2,
+          "rank": 3,
+          "weight": 60
+        },
+        "8141": {
+          "count": 1,
+          "rank": 3,
+          "weight": 60
+        },
+        "8142": {
+          "count": 1,
+          "rank": 3,
+          "weight": 60
+        }
+      },
+      "draws": {
+        "1": {
+          "count": 1,
+          "gp": 3,
+          "tickets": 30
+        }
+      }
+    },
+    "1014": {
+      "name": "古種族戦士の装い",
+      "prizes": {
+        "10544": {
+          "count": 1,
+          "rank": 1,
+          "weight": 16
+        },
+        "10549": {
+          "count": 1,
+          "rank": 1,
+          "weight": 16
+        },
+        "10426": {
+          "count": 1,
+          "rank": 2,
+          "weight": 40
+        },
+        "10456": {
+          "count": 1,
+          "rank": 2,
+          "weight": 40
+        },
+        "10461": {
+          "count": 1,
+          "rank": 2,
+          "weight": 40
+        },
+        "10481": {
+          "count": 1,
+          "rank": 2,
+          "weight": 40
+        },
+        "9290": {
+          "count": 1,
+          "rank": 3,
+          "weight": 88
+        },
+        "9294": {
+          "count": 1,
+          "rank": 3,
+          "weight": 88
+        },
+        "9296": {
+          "count": 1,
+          "rank": 3,
+          "weight": 88
+        },
+        "9298": {
+          "count": 1,
+          "rank": 3,
+          "weight": 88
+        },
+        "8052": {
+          "count": 1,
+          "rank": 3,
+          "weight": 88
+        },
+        "8084": {
+          "count": 1,
+          "rank": 3,
+          "weight": 88
+        },
+        "54": {
+          "count": 5,
+          "rank": 3,
+          "weight": 88
+        },
+        "56": {
+          "count": 5,
+          "rank": 3,
+          "weight": 88
+        },
+        "9379": {
+          "count": 3,
+          "rank": 3,
+          "weight": 88
+        },
+        "9380": {
+          "count": 3,
+          "rank": 3,
+          "weight": 88
+        },
+        "9400": {
+          "count": 3,
+          "rank": 3,
+          "weight": 88
+        },
+        "9404": {
+          "count": 2,
+          "rank": 3,
+          "weight": 88
+        },
+        "9405": {
+          "count": 2,
+          "rank": 3,
+          "weight": 88
+        },
+        "9406": {
+          "count": 2,
+          "rank": 3,
+          "weight": 88
+        },
+        "8141": {
+          "count": 1,
+          "rank": 3,
+          "weight": 88
+        },
+        "8142": {
+          "count": 1,
+          "rank": 3,
+          "weight": 88
+        }
+      },
+      "draws": {
+        "1": {
+          "count": 1,
+          "gp": 3,
+          "tickets": 30
+        }
+      }
+    },
+    "1015": {
+      "name": "古種族少女の装い",
+      "prizes": {
+        "10594": {
+          "count": 1,
+          "rank": 1,
+          "weight": 16
+        },
+        "10599": {
+          "count": 1,
+          "rank": 1,
+          "weight": 16
+        },
+        "10426": {
+          "count": 1,
+          "rank": 2,
+          "weight": 40
+        },
+        "10456": {
+          "count": 1,
+          "rank": 2,
+          "weight": 40
+        },
+        "10461": {
+          "count": 1,
+          "rank": 2,
+          "weight": 40
+        },
+        "10481": {
+          "count": 1,
+          "rank": 2,
+          "weight": 40
+        },
+        "9290": {
+          "count": 1,
+          "rank": 3,
+          "weight": 88
+        },
+        "9294": {
+          "count": 1,
+          "rank": 3,
+          "weight": 88
+        },
+        "9296": {
+          "count": 1,
+          "rank": 3,
+          "weight": 88
+        },
+        "9298": {
+          "count": 1,
+          "rank": 3,
+          "weight": 88
+        },
+        "8052": {
+          "count": 1,
+          "rank": 3,
+          "weight": 88
+        },
+        "8084": {
+          "count": 1,
+          "rank": 3,
+          "weight": 88
+        },
+        "54": {
+          "count": 5,
+          "rank": 3,
+          "weight": 88
+        },
+        "56": {
+          "count": 5,
+          "rank": 3,
+          "weight": 88
+        },
+        "9379": {
+          "count": 3,
+          "rank": 3,
+          "weight": 88
+        },
+        "9380": {
+          "count": 3,
+          "rank": 3,
+          "weight": 88
+        },
+        "9400": {
+          "count": 3,
+          "rank": 3,
+          "weight": 88
+        },
+        "9404": {
+          "count": 2,
+          "rank": 3,
+          "weight": 88
+        },
+        "9405": {
+          "count": 2,
+          "rank": 3,
+          "weight": 88
+        },
+        "9406": {
+          "count": 2,
+          "rank": 3,
+          "weight": 88
+        },
+        "8141": {
+          "count": 1,
+          "rank": 3,
+          "weight": 88
+        },
+        "8142": {
+          "count": 1,
+          "rank": 3,
+          "weight": 88
+        }
+      },
+      "draws": {
+        "1": {
+          "count": 1,
+          "gp": 3,
+          "tickets": 30
+        }
+      }
+    },
+    "1019": {
+      "name": "いにしえの鼓動",
+      "prizes": {
+        "11658": {
+          "count": 1,
+          "rank": 1,
+          "weight": 120
+        },
+        "11653": {
+          "count": 1,
+          "rank": 1,
+          "weight": 120
+        },
+        "11663": {
+          "count": 1,
+          "rank": 1,
+          "weight": 120
+        },
+        "11673": {
+          "count": 1,
+          "rank": 1,
+          "weight": 120
+        },
+        "11668": {
+          "count": 1,
+          "rank": 1,
+          "weight": 120
+        },
+        "11678": {
+          "count": 1,
+          "rank": 1,
+          "weight": 120
+        },
+        "11683": {
+          "count": 1,
+          "rank": 1,
+          "weight": 120
+        },
+        "11688": {
+          "count": 1,
+          "rank": 1,
+          "weight": 120
+        },
+        "11693": {
+          "count": 1,
+          "rank": 1,
+          "weight": 120
+        },
+        "11698": {
+          "count": 1,
+          "rank": 1,
+          "weight": 120
+        },
+        "11703": {
+          "count": 1,
+          "rank": 1,
+          "weight": 120
+        },
+        "11708": {
+          "count": 1,
+          "rank": 1,
+          "weight": 120
+        },
+        "11713": {
+          "count": 1,
+          "rank": 1,
+          "weight": 120
+        },
+        "9210": {
+          "count": 1,
+          "rank": 2,
+          "weight": 455
+        },
+        "9212": {
+          "count": 1,
+          "rank": 2,
+          "weight": 455
+        },
+        "9214": {
+          "count": 1,
+          "rank": 2,
+          "weight": 455
+        },
+        "9216": {
+          "count": 1,
+          "rank": 2,
+          "weight": 455
+        },
+        "9218": {
+          "count": 1,
+          "rank": 2,
+          "weight": 455
+        },
+        "9220": {
+          "count": 1,
+          "rank": 2,
+          "weight": 455
+        },
+        "9222": {
+          "count": 1,
+          "rank": 2,
+          "weight": 455
+        },
+        "9224": {
+          "count": 1,
+          "rank": 2,
+          "weight": 455
+        },
+        "9226": {
+          "count": 1,
+          "rank": 2,
+          "weight": 455
+        },
+        "9232": {
+          "count": 1,
+          "rank": 2,
+          "weight": 455
+        },
+        "9240": {
+          "count": 1,
+          "rank": 2,
+          "weight": 455
+        },
+        "9242": {
+          "count": 1,
+          "rank": 2,
+          "weight": 455
+        },
+        "8052": {
+          "count": 1,
+          "rank": 3,
+          "weight": 715
+        },
+        "8084": {
+          "count": 1,
+          "rank": 3,
+          "weight": 715
+        },
+        "54": {
+          "count": 5,
+          "rank": 3,
+          "weight": 715
+        },
+        "56": {
+          "count": 5,
+          "rank": 3,
+          "weight": 715
+        },
+        "9379": {
+          "count": 3,
+          "rank": 3,
+          "weight": 715
+        },
+        "9380": {
+          "count": 3,
+          "rank": 3,
+          "weight": 715
+        },
+        "9400": {
+          "count": 3,
+          "rank": 3,
+          "weight": 715
+        },
+        "9404": {
+          "count": 2,
+          "rank": 3,
+          "weight": 715
+        },
+        "9405": {
+          "count": 2,
+          "rank": 3,
+          "weight": 715
+        },
+        "9406": {
+          "count": 2,
+          "rank": 3,
+          "weight": 715
+        },
+        "8141": {
+          "count": 1,
+          "rank": 3,
+          "weight": 715
+        },
+        "8142": {
+          "count": 1,
+          "rank": 3,
+          "weight": 715
+        }
+      },
+      "draws": {
+        "1": {
+          "count": 1,
+          "gp": 3,
+          "tickets": 30
+        }
+      }
+    },
+    "1002": {
+      "name": "邪印の戎具",
+      "prizes": {
+        "10211": {
+          "count": 1,
+          "rank": 1,
+          "weight": 60
+        },
+        "10341": {
+          "count": 1,
+          "rank": 1,
+          "weight": 60
+        },
+        "10296": {
+          "count": 1,
+          "rank": 1,
+          "weight": 60
+        },
+        "10391": {
+          "count": 1,
+          "rank": 1,
+          "weight": 60
+        },
+        "10411": {
+          "count": 1,
+          "rank": 1,
+          "weight": 60
+        },
+        "10326": {
+          "count": 1,
+          "rank": 1,
+          "weight": 60
+        },
+        "10376": {
+          "count": 1,
+          "rank": 1,
+          "weight": 60
+        },
+        "9210": {
+          "count": 1,
+          "rank": 2,
+          "weight": 245
+        },
+        "9212": {
+          "count": 1,
+          "rank": 2,
+          "weight": 245
+        },
+        "9214": {
+          "count": 1,
+          "rank": 2,
+          "weight": 245
+        },
+        "9216": {
+          "count": 1,
+          "rank": 2,
+          "weight": 245
+        },
+        "9218": {
+          "count": 1,
+          "rank": 2,
+          "weight": 245
+        },
+        "9220": {
+          "count": 1,
+          "rank": 2,
+          "weight": 245
+        },
+        "9222": {
+          "count": 1,
+          "rank": 2,
+          "weight": 245
+        },
+        "9224": {
+          "count": 1,
+          "rank": 2,
+          "weight": 245
+        },
+        "9226": {
+          "count": 1,
+          "rank": 2,
+          "weight": 245
+        },
+        "9232": {
+          "count": 1,
+          "rank": 2,
+          "weight": 245
+        },
+        "9240": {
+          "count": 1,
+          "rank": 2,
+          "weight": 245
+        },
+        "9242": {
+          "count": 1,
+          "rank": 2,
+          "weight": 245
+        },
+        "8052": {
+          "count": 1,
+          "rank": 3,
+          "weight": 420
+        },
+        "8084": {
+          "count": 1,
+          "rank": 3,
+          "weight": 420
+        },
+        "54": {
+          "count": 5,
+          "rank": 3,
+          "weight": 420
+        },
+        "56": {
+          "count": 5,
+          "rank": 3,
+          "weight": 420
+        },
+        "9379": {
+          "count": 3,
+          "rank": 3,
+          "weight": 420
+        },
+        "9380": {
+          "count": 3,
+          "rank": 3,
+          "weight": 420
+        },
+        "9400": {
+          "count": 3,
+          "rank": 3,
+          "weight": 420
+        },
+        "9404": {
+          "count": 2,
+          "rank": 3,
+          "weight": 420
+        },
+        "9405": {
+          "count": 2,
+          "rank": 3,
+          "weight": 420
+        },
+        "9406": {
+          "count": 2,
+          "rank": 3,
+          "weight": 420
+        },
+        "8141": {
+          "count": 1,
+          "rank": 3,
+          "weight": 420
+        },
+        "8142": {
+          "count": 1,
+          "rank": 3,
+          "weight": 420
+        }
+      },
+      "draws": {
+        "1": {
+          "count": 1,
+          "gp": 3,
+          "tickets": 30
+        }
+      }
+    },
+    "1022": {
+      "name": "聖浄の鉄槌",
+      "prizes": {
+        "14023": {
+          "count": 1,
+          "rank": 1,
+          "weight": 20
+        },
+        "14045": {
+          "count": 1,
+          "rank": 1,
+          "weight": 20
+        },
+        "14057": {
+          "count": 1,
+          "rank": 1,
+          "weight": 20
+        },
+        "14079": {
+          "count": 1,
+          "rank": 1,
+          "weight": 20
+        },
+        "14091": {
+          "count": 1,
+          "rank": 1,
+          "weight": 20
+        },
+        "14103": {
+          "count": 1,
+          "rank": 1,
+          "weight": 20
+        },
+        "14115": {
+          "count": 1,
+          "rank": 1,
+          "weight": 20
+        },
+        "14127": {
+          "count": 1,
+          "rank": 1,
+          "weight": 20
+        },
+        "14139": {
+          "count": 1,
+          "rank": 1,
+          "weight": 20
+        },
+        "13800": {
+          "count": 5,
+          "rank": 2,
+          "weight": 105
+        },
+        "13801": {
+          "count": 5,
+          "rank": 2,
+          "weight": 105
+        },
+        "13807": {
+          "count": 3,
+          "rank": 2,
+          "weight": 105
+        },
+        "13802": {
+          "count": 3,
+          "rank": 2,
+          "weight": 105
+        },
+        "13803": {
+          "count": 3,
+          "rank": 2,
+          "weight": 105
+        },
+        "13804": {
+          "count": 3,
+          "rank": 2,
+          "weight": 105
+        },
+        "13808": {
+          "count": 3,
+          "rank": 2,
+          "weight": 105
+        },
+        "13809": {
+          "count": 3,
+          "rank": 2,
+          "weight": 105
+        },
+        "13805": {
+          "count": 3,
+          "rank": 2,
+          "weight": 105
+        },
+        "13806": {
+          "count": 3,
+          "rank": 2,
+          "weight": 105
+        },
+        "13660": {
+          "count": 1,
+          "rank": 2,
+          "weight": 105
+        },
+        "13661": {
+          "count": 1,
+          "rank": 2,
+          "weight": 105
+        },
+        "8052": {
+          "count": 1,
+          "rank": 3,
+          "weight": 180
+        },
+        "8084": {
+          "count": 1,
+          "rank": 3,
+          "weight": 180
+        },
+        "54": {
+          "count": 5,
+          "rank": 3,
+          "weight": 180
+        },
+        "56": {
+          "count": 5,
+          "rank": 3,
+          "weight": 180
+        },
+        "9379": {
+          "count": 5,
+          "rank": 3,
+          "weight": 180
+        },
+        "9380": {
+          "count": 5,
+          "rank": 3,
+          "weight": 180
+        },
+        "9400": {
+          "count": 10,
+          "rank": 3,
+          "weight": 180
+        },
+        "9404": {
+          "count": 5,
+          "rank": 3,
+          "weight": 180
+        },
+        "9405": {
+          "count": 5,
+          "rank": 3,
+          "weight": 180
+        },
+        "9406": {
+          "count": 5,
+          "rank": 3,
+          "weight": 180
+        },
+        "8141": {
+          "count": 1,
+          "rank": 3,
+          "weight": 180
+        },
+        "8142": {
+          "count": 1,
+          "rank": 3,
+          "weight": 180
+        }
+      },
+      "draws": {
+        "1": {
+          "count": 1,
+          "gp": 3,
+          "tickets": 30
+        }
+      }
+    },
+    "1037": {
+      "name": "黒耀の剣閃",
+      "prizes": {
+        "14029": {
+          "count": 1,
+          "rank": 1,
+          "weight": 20
+        },
+        "14051": {
+          "count": 1,
+          "rank": 1,
+          "weight": 20
+        },
+        "14063": {
+          "count": 1,
+          "rank": 1,
+          "weight": 20
+        },
+        "14085": {
+          "count": 1,
+          "rank": 1,
+          "weight": 20
+        },
+        "14097": {
+          "count": 1,
+          "rank": 1,
+          "weight": 20
+        },
+        "14109": {
+          "count": 1,
+          "rank": 1,
+          "weight": 20
+        },
+        "14121": {
+          "count": 1,
+          "rank": 1,
+          "weight": 20
+        },
+        "14133": {
+          "count": 1,
+          "rank": 1,
+          "weight": 20
+        },
+        "14145": {
+          "count": 1,
+          "rank": 1,
+          "weight": 20
+        },
+        "14040": {
+          "count": 1,
+          "rank": 2,
+          "weight": 90
+        },
+        "14074": {
+          "count": 1,
+          "rank": 2,
+          "weight": 90
+        },
+        "13800": {
+          "count": 5,
+          "rank": 3,
+          "weight": 105
+        },
+        "13801": {
+          "count": 5,
+          "rank": 3,
+          "weight": 105
+        },
+        "13807": {
+          "count": 3,
+          "rank": 3,
+          "weight": 105
+        },
+        "13802": {
+          "count": 3,
+          "rank": 3,
+          "weight": 105
+        },
+        "13803": {
+          "count": 3,
+          "rank": 3,
+          "weight": 105
+        },
+        "13804": {
+          "count": 3,
+          "rank": 3,
+          "weight": 105
+        },
+        "13808": {
+          "count": 3,
+          "rank": 3,
+          "weight": 105
+        },
+        "13809": {
+          "count": 3,
+          "rank": 3,
+          "weight": 105
+        },
+        "13805": {
+          "count": 3,
+          "rank": 3,
+          "weight": 105
+        },
+        "13806": {
+          "count": 3,
+          "rank": 3,
+          "weight": 105
+        },
+        "13660": {
+          "count": 1,
+          "rank": 3,
+          "weight": 105
+        },
+        "13661": {
+          "count": 1,
+          "rank": 3,
+          "weight": 105
+        },
+        "8052": {
+          "count": 1,
+          "rank": 4,
+          "weight": 165
+        },
+        "8084": {
+          "count": 1,
+          "rank": 4,
+          "weight": 165
+        },
+        "54": {
+          "count": 5,
+          "rank": 4,
+          "weight": 165
+        },
+        "56": {
+          "count": 5,
+          "rank": 4,
+          "weight": 165
+        },
+        "9379": {
+          "count": 5,
+          "rank": 4,
+          "weight": 165
+        },
+        "9380": {
+          "count": 5,
+          "rank": 4,
+          "weight": 165
+        },
+        "9400": {
+          "count": 10,
+          "rank": 4,
+          "weight": 165
+        },
+        "9404": {
+          "count": 5,
+          "rank": 4,
+          "weight": 165
+        },
+        "9405": {
+          "count": 5,
+          "rank": 4,
+          "weight": 165
+        },
+        "9406": {
+          "count": 5,
+          "rank": 4,
+          "weight": 165
+        },
+        "8141": {
+          "count": 1,
+          "rank": 4,
+          "weight": 165
+        },
+        "8142": {
+          "count": 1,
+          "rank": 4,
+          "weight": 165
+        }
+      },
+      "draws": {
+        "1": {
+          "count": 1,
+          "gp": 3
+        }
+      }
+    },
+    "1048": {
+      "name": "翠玉の輝刃",
+      "prizes": {
+        "15908": {
+          "count": 1,
+          "rank": 1,
+          "weight": 60
+        },
+        "15688": {
+          "count": 1,
+          "rank": 1,
+          "weight": 60
+        },
+        "15728": {
+          "count": 1,
+          "rank": 1,
+          "weight": 60
+        },
+        "15748": {
+          "count": 1,
+          "rank": 1,
+          "weight": 60
+        },
+        "15788": {
+          "count": 1,
+          "rank": 1,
+          "weight": 60
+        },
+        "15808": {
+          "count": 1,
+          "rank": 1,
+          "weight": 60
+        },
+        "15828": {
+          "count": 1,
+          "rank": 1,
+          "weight": 60
+        },
+        "15848": {
+          "count": 1,
+          "rank": 1,
+          "weight": 60
+        },
+        "15868": {
+          "count": 1,
+          "rank": 1,
+          "weight": 60
+        },
+        "15888": {
+          "count": 1,
+          "rank": 1,
+          "weight": 60
+        },
+        "15708": {
+          "count": 1,
+          "rank": 2,
+          "weight": 150
+        },
+        "15768": {
+          "count": 1,
+          "rank": 2,
+          "weight": 150
+        },
+        "13800": {
+          "count": 5,
+          "rank": 3,
+          "weight": 175
+        },
+        "13801": {
+          "count": 5,
+          "rank": 3,
+          "weight": 175
+        },
+        "13807": {
+          "count": 3,
+          "rank": 3,
+          "weight": 175
+        },
+        "13802": {
+          "count": 3,
+          "rank": 3,
+          "weight": 175
+        },
+        "13803": {
+          "count": 3,
+          "rank": 3,
+          "weight": 175
+        },
+        "13804": {
+          "count": 3,
+          "rank": 3,
+          "weight": 175
+        },
+        "13808": {
+          "count": 3,
+          "rank": 3,
+          "weight": 175
+        },
+        "13809": {
+          "count": 3,
+          "rank": 3,
+          "weight": 175
+        },
+        "13805": {
+          "count": 3,
+          "rank": 3,
+          "weight": 175
+        },
+        "13806": {
+          "count": 3,
+          "rank": 3,
+          "weight": 175
+        },
+        "13660": {
+          "count": 1,
+          "rank": 3,
+          "weight": 175
+        },
+        "13661": {
+          "count": 1,
+          "rank": 3,
+          "weight": 175
+        },
+        "8052": {
+          "count": 1,
+          "rank": 4,
+          "weight": 250
+        },
+        "8084": {
+          "count": 1,
+          "rank": 4,
+          "weight": 250
+        },
+        "54": {
+          "count": 5,
+          "rank": 4,
+          "weight": 250
+        },
+        "56": {
+          "count": 5,
+          "rank": 4,
+          "weight": 250
+        },
+        "9379": {
+          "count": 5,
+          "rank": 4,
+          "weight": 250
+        },
+        "9380": {
+          "count": 5,
+          "rank": 4,
+          "weight": 250
+        },
+        "9400": {
+          "count": 10,
+          "rank": 4,
+          "weight": 250
+        },
+        "9404": {
+          "count": 5,
+          "rank": 4,
+          "weight": 250
+        },
+        "9405": {
+          "count": 5,
+          "rank": 4,
+          "weight": 250
+        },
+        "9406": {
+          "count": 5,
+          "rank": 4,
+          "weight": 250
+        },
+        "8141": {
+          "count": 1,
+          "rank": 4,
+          "weight": 250
+        },
+        "8142": {
+          "count": 1,
+          "rank": 4,
+          "weight": 250
+        }
+      },
+      "draws": {
+        "1": {
+          "count": 1,
+          "gp": 3
+        }
+      }
+    }
+  },
+  "unmapped_displays": {
+    "3248": {
+      "lineup": 463,
+      "category": 19,
+      "name": "ボイス定型文セット「あいさつⅡ」",
+      "gp": 7
+    },
+    "3249": {
+      "lineup": 464,
+      "category": 19,
+      "name": "ボイス定型文セット「戦術Ⅱ」",
+      "gp": 7
+    },
+    "3250": {
+      "lineup": 461,
+      "category": 21,
+      "name": "定型文ショートカット枠追加1",
+      "gp": 5
+    },
+    "3251": {
+      "lineup": 462,
+      "category": 21,
+      "name": "定型文ショートカット枠追加2",
+      "gp": 5
+    },
+    "3281": {
+      "lineup": 839,
+      "category": 2,
+      "name": "ジョブ修練全解放【ファイター】",
+      "gp": 56
+    },
+    "3282": {
+      "lineup": 842,
+      "category": 2,
+      "name": "ジョブ修練全解放【ハンター】",
+      "gp": 56
+    },
+    "3283": {
+      "lineup": 845,
+      "category": 2,
+      "name": "ジョブ修練全解放【プリースト】",
+      "gp": 56
+    },
+    "3284": {
+      "lineup": 848,
+      "category": 2,
+      "name": "ジョブ修練全解放【Sセージ】",
+      "gp": 56
+    },
+    "3285": {
+      "lineup": 851,
+      "category": 2,
+      "name": "ジョブ修練全解放【シーカー】",
+      "gp": 56
+    },
+    "3286": {
+      "lineup": 854,
+      "category": 2,
+      "name": "ジョブ修練全解放【ソーサラー】",
+      "gp": 56
+    },
+    "3287": {
+      "lineup": 857,
+      "category": 2,
+      "name": "ジョブ修練全解放【Eアーチャー】",
+      "gp": 56
+    },
+    "3288": {
+      "lineup": 860,
+      "category": 2,
+      "name": "ジョブ修練全解放【ウォリアー】",
+      "gp": 56
+    },
+    "3289": {
+      "lineup": 863,
+      "category": 2,
+      "name": "ジョブ修練全解放【アルケミスト】",
+      "gp": 56
+    },
+    "3290": {
+      "lineup": 866,
+      "category": 2,
+      "name": "ジョブ修練全解放【Sランサー】",
+      "gp": 56
+    },
+    "3467": {
+      "lineup": 875,
+      "category": 7,
+      "name": "ポーンボイス（早見沙織）",
+      "gp": 9
+    },
+    "3468": {
+      "lineup": 874,
+      "category": 7,
+      "name": "ポーンボイス（梶裕貴）",
+      "gp": 9
+    },
+    "5578": {
+      "lineup": 1165,
+      "category": 2,
+      "name": "Lv.100＆ジョブ修練セット【ファイター】",
+      "gp": 78
+    },
+    "5579": {
+      "lineup": 1167,
+      "category": 2,
+      "name": "Lv.100＆ジョブ修練セット【ハンター】",
+      "gp": 78
+    },
+    "5580": {
+      "lineup": 1169,
+      "category": 2,
+      "name": "Lv.100＆ジョブ修練セット【プリースト】",
+      "gp": 78
+    },
+    "5581": {
+      "lineup": 1171,
+      "category": 2,
+      "name": "Lv.100＆ジョブ修練セット【Sセージ】",
+      "gp": 78
+    },
+    "5582": {
+      "lineup": 1173,
+      "category": 2,
+      "name": "Lv.100＆ジョブ修練セット【シーカー】",
+      "gp": 78
+    },
+    "5583": {
+      "lineup": 1175,
+      "category": 2,
+      "name": "Lv.100＆ジョブ修練セット【ソーサラー】",
+      "gp": 78
+    },
+    "5584": {
+      "lineup": 1177,
+      "category": 2,
+      "name": "Lv.100＆ジョブ修練セット【Eアーチャー】",
+      "gp": 78
+    },
+    "5585": {
+      "lineup": 1179,
+      "category": 2,
+      "name": "Lv.100＆ジョブ修練セット【ウォリアー】",
+      "gp": 78
+    },
+    "5586": {
+      "lineup": 1181,
+      "category": 2,
+      "name": "Lv.100＆ジョブ修練セット【アルケミスト】",
+      "gp": 78
+    },
+    "5587": {
+      "lineup": 1183,
+      "category": 2,
+      "name": "Lv.100＆ジョブ修練セット【Sランサー】",
+      "gp": 78
+    },
+    "5589": {
+      "lineup": 1166,
+      "category": 2,
+      "name": "Lv.100になる宝珠【ファイター】",
+      "gp": 38
+    },
+    "5590": {
+      "lineup": 1168,
+      "category": 2,
+      "name": "Lv.100になる宝珠【ハンター】",
+      "gp": 38
+    },
+    "5591": {
+      "lineup": 1170,
+      "category": 2,
+      "name": "Lv.100になる宝珠【プリースト】",
+      "gp": 38
+    },
+    "5592": {
+      "lineup": 1172,
+      "category": 2,
+      "name": "Lv.100になる宝珠【Sセージ】",
+      "gp": 38
+    },
+    "5593": {
+      "lineup": 1174,
+      "category": 2,
+      "name": "Lv.100になる宝珠【シーカー】",
+      "gp": 38
+    },
+    "5594": {
+      "lineup": 1176,
+      "category": 2,
+      "name": "Lv.100になる宝珠【ソーサラー】",
+      "gp": 38
+    },
+    "5595": {
+      "lineup": 1178,
+      "category": 2,
+      "name": "Lv.100になる宝珠【Eアーチャー】",
+      "gp": 38
+    },
+    "5596": {
+      "lineup": 1180,
+      "category": 2,
+      "name": "Lv.100になる宝珠【ウォリアー】",
+      "gp": 38
+    },
+    "5597": {
+      "lineup": 1182,
+      "category": 2,
+      "name": "Lv.100になる宝珠【アルケミスト】",
+      "gp": 38
+    },
+    "5598": {
+      "lineup": 1184,
+      "category": 2,
+      "name": "Lv.100になる宝珠【Sランサー】",
+      "gp": 38
+    },
+    "5599": {
+      "lineup": 1185,
+      "category": 2,
+      "name": "Lv.100になる宝珠【ハイセプター】",
+      "gp": 38
+    },
+    "6578": {
+      "lineup": 127,
+      "category": 9,
+      "name": "クラフトスキルリセット",
+      "gp": 8
+    },
+    "6600": {
+      "lineup": 457,
+      "category": 1,
+      "name": "格納チェストパスポート2（30日）",
+      "gp": 5
+    },
+    "6601": {
+      "lineup": 458,
+      "category": 1,
+      "name": "格納チェストパスポート3（30日）",
+      "gp": 5
+    },
+    "7426": {
+      "lineup": 218,
+      "category": 2,
+      "name": "白翼覚者隊武器セット",
+      "gp": 6
+    },
+    "7427": {
+      "lineup": 219,
+      "category": 2,
+      "name": "白翼覚者隊正装【重装系】",
+      "gp": 6
+    },
+    "7428": {
+      "lineup": 220,
+      "category": 2,
+      "name": "白翼覚者隊正装【軽装系】",
+      "gp": 6
+    },
+    "7429": {
+      "lineup": 221,
+      "category": 2,
+      "name": "白翼覚者隊正装【魔道系】",
+      "gp": 6
+    },
+    "7430": {
+      "lineup": 222,
+      "category": 2,
+      "name": "白翼覚者隊正装【魔戦系】",
+      "gp": 6
+    },
+    "7454": {
+      "lineup": 463,
+      "category": 19,
+      "name": "ボイス定型文セット「あいさつⅡ」",
+      "gp": 7
+    },
+    "7455": {
+      "lineup": 464,
+      "category": 19,
+      "name": "ボイス定型文セット「戦術Ⅱ」",
+      "gp": 7
+    },
+    "7456": {
+      "lineup": 461,
+      "category": 21,
+      "name": "定型文ショートカット枠追加1",
+      "gp": 5
+    },
+    "7464": {
+      "lineup": 1476,
+      "category": 1,
+      "name": "討伐経験値5倍コース（2時間）",
+      "gp": 8
+    },
+    "7465": {
+      "lineup": 1477,
+      "category": 1,
+      "name": "PP獲得量5倍コースⅡ（2時間）",
+      "gp": 8
+    },
+    "7466": {
+      "lineup": 1478,
+      "category": 1,
+      "name": "討伐経験値&PP獲得量5倍コースⅡセット",
+      "gp": 15
     }
   }
 }

@@ -299,20 +299,40 @@ tools/pc-products.json. Pass `--apply` to update them, then run `npm run build:s
 in ddon-shop. Use `--root` to specify the parent of the repositories.
 
 - Of 122 displays, 24 match 21 unambiguous material lineups by Japanese name,
-  quantity and undiscounted price. The other 98 display IDs are listed in excluded.
-  Two local offers bring the material count to 23. Their lineups 10001 and
+  quantity and undiscounted price. Fifteen additional descriptions list their
+  contents explicitly. Lineups 184–187 supply three stacks each, 197 supplies
+  four armor pieces and 570–579 supply job weapons including both offhands where
+  specified. Each component must have exactly one unenhanced March match.
+  The remaining 83 display IDs are listed in excluded for the physical offer filter.
+  Two local offers bring the physical count to 38. Their lineups 10001 and
   10002 keep 1 and 2 free for courses. The server uses local display IDs for items.
 - The panel generator also joins 13 selected course displays, three single-hire craft
   master tickets and 12 paid pawn
   voices to the captured display, category, lineup and price. Grand Mission
-  offer 9007 is a local addition. This makes 52 panels. The material report's
+  offer 9007 is a local addition. This makes 67 panels. The physical offer report's
   exclusions only describe the material filter. A display can still supply a
   course, ticket or voice. Duplicate sale lineups fail before any file is written.
+- Use `unmapped_displays` for the whole shop. Of 122 captured displays, 71 match
+  64 sale lineups by ID and price. Three local products bring the total to 67.
+  The remaining 51 displays represent 48 unique lineups. These include later
+  level and job unlocks, five White Wings cosmetic sets, storage and boost
+  courses, two voices, a skill reset and voice/shortcut privileges. Category 9
+  reset pricing alone does not establish how the client identifies a pawn.
+  Do not substitute generic Item Post grants for account or character rights.
 - The five normal pools keep 55, 65, 44, 38 and 34 rows whose IDs occur in
   02030010 equipment tables. A missing English translation falls back to Japanese.
   These matches do not prove historical availability. Display probabilities become
   relative integer weights after filtering. The server also retains its local lots.
 - Box 93 is checked separately against all nine stock, quantity and rank records.
+- The archived shop index covers all 62 numbered or campaign documents in
+  `ddon-shop/docs/payment/lot`. Ten pages resolve to nine distinct single draws
+  with 282 rows. Pages 5 and 12 duplicate a single draw. The local ID is 1000
+  plus the retained page number. Only offer a pool when prices, counts, unique
+  March item IDs and a 100% tier total agree. For instance page 44 totals 105%.
+  Its weapon sales can still be reconstructed from their separate GP descriptions.
+  Use the published tier probabilities with equal shares per item within each tier
+  as an explicit estimate. No multi-draw or campaign guarantee is inferred.
+  `archive` records the gaps and `archived_pools` holds the enabled rows.
 - Event 29 checks 27 material values and the 300-point Silver Ticket tier. The
   report retains missing reward IDs. The server supplies the local dates and NPCs.
   All four ranking brackets are checked against the compatible subset of the

@@ -303,21 +303,25 @@ in ddon-shop. Use `--root` to specify the parent of the repositories.
   contents explicitly. Lineups 184–187 supply three stacks each, 197 supplies
   four armor pieces and 570–579 supply job weapons including both offhands where
   specified. Each component must have exactly one unenhanced March match.
-  The remaining 83 display IDs are listed in excluded for the physical offer filter.
-  Two local offers bring the physical count to 38. Their lineups 10001 and
+  The five White Wings packs (218–222) instead use the 27 cosmetic names from
+  `ddon-members/docs/info/detail/2/1193.mdx`. The notice specifies four stars
+  and 6 GP per pack. Each name including 【飾】 matches one grade-four March ID.
+  The remaining 78 display IDs are listed in excluded for the physical offer filter.
+  Two local offers bring the physical count to 43. Their lineups 10001 and
   10002 keep 1 and 2 free for courses. The server uses local display IDs for items.
 - The panel generator also joins 13 selected course displays, three single-hire craft
   master tickets and 12 paid pawn
   voices to the captured display, category, lineup and price. Grand Mission
-  offer 9007 is a local addition. This makes 67 panels. The physical offer report's
+  offer 9007 is a local addition. Display 6578 grants one reset in wallet 8.
+  This makes 73 panels. The physical offer report's
   exclusions only describe the material filter. A display can still supply a
   course, ticket or voice. Duplicate sale lineups fail before any file is written.
-- Use `unmapped_displays` for the whole shop. Of 122 captured displays, 71 match
-  64 sale lineups by ID and price. Three local products bring the total to 67.
-  The remaining 51 displays represent 48 unique lineups. These include later
-  level and job unlocks, five White Wings cosmetic sets, storage and boost
-  courses, two voices, a skill reset and voice/shortcut privileges. Category 9
-  reset pricing alone does not establish how the client identifies a pawn.
+- Use `unmapped_displays` for the whole shop. Of 122 captured displays, 77 match
+  70 sale lineups by ID and price. Three local products bring the total to 73.
+  The remaining 45 displays represent 42 unique lineups. Each retains the
+  captured terms, price and reason for exclusion. These cover 21 level-100
+  offers, 10 job training unlocks, two chest drawers, three boosts, two pawn
+  voices, two preset phrase packs and two shortcut pages.
   Do not substitute generic Item Post grants for account or character rights.
 - The five normal pools keep 55, 65, 44, 38 and 34 rows whose IDs occur in
   02030010 equipment tables. A missing English translation falls back to Japanese.
@@ -331,8 +335,21 @@ in ddon-shop. Use `--root` to specify the parent of the repositories.
   March item IDs and a 100% tier total agree. For instance page 44 totals 105%.
   Its weapon sales can still be reconstructed from their separate GP descriptions.
   Use the published tier probabilities with equal shares per item within each tier
-  as an explicit estimate. No multi-draw or campaign guarantee is inferred.
+  as an explicit estimate. The nine 30 GP bundles each include one reserved
+  award in 11 draws. Page 5 supplies the ordinary bundle for 1012. Pages 14,
+  15 and 48 allow S or A equipment, while the other six reserve an S weapon.
+  The normal offer excludes promotions such as page 19's three weapons and
+  page 48's two S weapons. Exact conditional probabilities remain unknown.
   `archive` records the gaps and `archived_pools` holds the enabled rows.
+- Five box pages have explicit per-item quantities and limits. Page 54 resolves
+  all 25 rows to March items and supplies 132 draws in `archived_boxes` (1054).
+  Pages 52, 53, 70 and 71 retain full stock tables in `archive` with 4, 12,
+  12 and 12 unresolved names respectively. Never trim a finite box to fit.
+- The members notices in `ddon-members/docs/info/detail/2` add two complete
+  tables. Notice 1354 and the second table in 2018 agree on all 75 Chocolate
+  Fondue draws. The second table in 2055 gives 77 White Day draws, including
+  five units per supply win. Treat 2055 as rerun evidence. Their weapon and
+  supply display ranks are inferred. No extra campaign gifts are enabled.
 - Event 29 checks 27 material values and the 300-point Silver Ticket tier. The
   report retains missing reward IDs. The server supplies the local dates and NPCs.
   All four ranking brackets are checked against the compatible subset of the

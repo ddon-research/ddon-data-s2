@@ -23,15 +23,39 @@ def names(folder):
     return items, materials
 
 
-def base_items(root, items):
-    """Only unenhanced March records with a known Japanese label."""
+def base_items(root, items, grade=0):
+    """March records at the specified enhancement grade with a known Japanese label."""
     data = root / "ddon-data-s2/client/02030004/base/etc/itemlist.ipa.json"
     result = defaultdict(list)
     for row in json.loads(data.read_text(encoding="utf8"))["ItemParamList"]:
         key = row["ItemId"]
-        if row["Grade"] == 0 and key in items and items[key][1]:
+        if row["Grade"] == grade and key in items and items[key][1]:
             result[items[key][1]].append(key)
     return result
+
+
+def white_wings(root, items):
+    source = root / "ddon-members/docs/info/detail/2/1193.mdx"
+    text = source.read_text(encoding="utf8")
+    if "最大強化(★4)" not in text:
+        raise ValueError("White Wings enhancement grade missing")
+    index = base_items(root, items, grade=4)
+    sets = {}
+    for row in re.findall(r"<tr[^>]*>(.*?)</tr>", text, re.S):
+        name = re.search(r"白翼覚者隊(?:武器セット|正装<[^>]+>)", row)
+        if not name:
+            continue
+        label = name[0].replace("<", "【").replace(">", "】")
+        body = " ".join(re.sub("<[^>]+>", " ", row).split())
+        parts = re.findall(r"(\S+?【飾】)", body)
+        expected = 11 if "武器" in label else 4
+        if (len(parts) != expected or len(set(parts)) != expected or not body.endswith(" 6")
+                or any(len(index[p]) != 1 for p in parts)):
+            raise ValueError(f"incomplete cosmetic pack {label}")
+        sets[label] = {index[p][0]: 1 for p in parts}
+    if len(sets) != 5:
+        raise ValueError("expected five White Wings packs")
+    return sets
 
 
 def captured_set(value, index):
@@ -55,13 +79,18 @@ def captured_set(value, index):
     return {index[label][0]: count for label in labels}
 
 
-def adapt(rows, items, materials, index):
+def adapt(rows, items, materials, index, cosmetics):
     offers, lots, events, boxes = {}, {}, {}, {}
     excluded = []
     for row in rows:
         key, value, kind = row["id"], row["value"], row["kind"]
         if kind == "offers":
-            contents = captured_set(value, index)
+            if 218 <= value["LineupID"] <= 222:
+                contents = cosmetics[value["Name"]]
+                if value["GP"] != 6:
+                    raise ValueError("White Wings price mismatch")
+            else:
+                contents = captured_set(value, index)
             if contents:
                 lineup = value["LineupID"]
                 if value["Category"] != 2 or not value["GP"] or value["DiscountType"] or lineup in offers:
@@ -117,7 +146,7 @@ def adapt(rows, items, materials, index):
 
 
 def table(row):
-    return "{ " + ", ".join(f"{key} = {value}" for key, value in row.items()) + " }"
+    return "{ " + ", ".join(f"{k} = {table(v) if isinstance(v, dict) else v}" for k, v in row.items()) + " }"
 
 
 def group_rows(body):
@@ -134,9 +163,74 @@ def group_rows(body):
     return rows
 
 
+def box_stock(text, index, info):
+    body = text.split("抽選上限", 1)[1].split("</table>", 1)[0]
+    stock, missing, records = {}, [], []
+    span = 0
+    for row in re.findall(r"<tr[^>]*>(.*?)</tr>", body, re.S):
+        cells = [html.unescape(re.sub("<[^>]+>", "", cell)).strip()
+                 for cell in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
+        if not span:
+            rank = "SABC".index(cells.pop(0).translate(str.maketrans("ＳＡＢＣ", "SABC"))) + 1
+            size = re.search(r'rowSpan="(\d+)"', row)
+            span = int(size[1]) if size else 1
+        span -= 1
+        label, quantity, copies = cells
+        records.append(dict(name=label, rank=rank, quantity=int(quantity), stock=int(copies)))
+        if min(int(quantity), int(copies)) < 1:
+            raise ValueError(f"invalid box quantity for {label}")
+        if len(index.get(label, [])) != 1:
+            missing.append(label)
+            continue
+        item = index[label][0]
+        if item in stock:
+            raise ValueError(f"invalid box stock for {label}")
+        stock[item] = dict(count=int(quantity), rank=rank, weight=int(copies))
+    if span or not stock:
+        raise ValueError("incomplete box table")
+    info["missing_box_items"] = missing
+    if missing:
+        info["stock_table"] = records
+    return None if missing else stock
+
+
+def seasonal_boxes(root, items):
+    """Members notices list copy limits and quantities but omit UI rank."""
+    index = defaultdict(list)
+    for grade in (0, 4):
+        for label, keys in base_items(root, items, grade).items():
+            index[label].extend(keys)
+    boxes = {}
+    for source, key, title, size in (
+        (1354, 1354, "チョコフォンデュロット", 75),
+        (2018, 1354, "チョコフォンデュロット", 75),
+        (2055, 2055, "ホワイトデーロット", 77),
+    ):
+        page = root / f"ddon-members/docs/info/detail/2/{source}.mdx"
+        text = " ".join(re.sub("<[^>]+>", " ", page.read_text(encoding="utf8")).split())
+        offer = text.split("1プレイ： 黄金石×1 11プレイ： 黄金石×10")[-1]
+        if offer == text or f"「{title}」で入手可能なアイテム" not in offer:
+            raise ValueError(f"unverified bundle on {source}")
+        table_text = offer.split("抽選上限回数", 1)[1]
+        prizes = {}
+        for label, weapon, count, stock in re.findall(r"(\S+?)(\([^)]+\))?×(\d+) (\d+)", table_text):
+            if len(index[label]) != 1:
+                raise ValueError(f"ambiguous seasonal prize {label}")
+            item = index[label][0]
+            if item in prizes or min(int(count), int(stock)) <= 0:
+                raise ValueError(f"invalid seasonal stock {label}")
+            prizes[item] = dict(count=int(count), rank=1 if weapon else 2, weight=int(stock))
+        if len(prizes) != 21 or sum(p["weight"] for p in prizes.values()) != size:
+            raise ValueError(f"incomplete seasonal box on {source}")
+        box = dict(name=title, prizes=prizes, draws={1: dict(count=1, gp=1), 2: dict(count=11, gp=10)})
+        if boxes.setdefault(key, box) != box:
+            raise ValueError(f"stock differs across editions of {title}")
+    return boxes
+
+
 def archived_lots(root, index):
     """Keep local IDs separate from both website numbering and captured IDs."""
-    archive, pools = {}, {}
+    archive, pools, boxes = {}, {}, {}
     pages = root / "ddon-shop/docs/payment/lot"
     pattern = r"([SABC])級品アイテム\s*\(全(\d+)種/入手確率:([\d.]+)%\)"
     for page in sorted(pages.glob("[0-9]*.mdx")):
@@ -145,6 +239,16 @@ def archived_lots(root, index):
         header = " ".join(re.sub("<[^>]*>", " ", text.split("*/}")[-1]).split())[:220]
         prices = re.findall(r"\(([^()]{1,60}黄金石[^()]{0,50})\)", header)
         info = archive[page.stem] = dict(name=title, prices=prices)
+        if "抽選上限" in text:
+            stock = box_stock(text, index, info)
+            if not stock:
+                info["gap"] = "unresolved March box items"
+                continue
+            if prices[:2] != ["1プレイ：1黄金石", "11プレイ：10黄金石"]:
+                raise ValueError(f"check box pricing on {page}")
+            key = info["local_id"] = 1000 + int(page.stem)
+            boxes[key] = dict(name=title, prizes=stock, draws={1: dict(count=1, gp=1), 2: dict(count=11, gp=10)})
+            continue
         groups = []
         for match in re.finditer(pattern, text):
             rank, size, percent = match.groups()
@@ -190,7 +294,19 @@ def archived_lots(root, index):
                 pools[info["local_id"]] = pool
     if not pools:
         raise ValueError("no compatible archived pools")
-    return archive, pools
+    # Page 5 supplies the ordinary bundle for the shared 5/12 pool.
+    for number in (1, 2, 5, 14, 15, 19, 22, 37, 48):
+        info = archive[str(number)]
+        pool = pools[info["local_id"]]
+        text = (pages / f"{number}.mdx").read_text(encoding="utf8")
+        target = "防具" if number in (14, 15) else "Sランク武器" if number == 37 else "武器"
+        if (f"必ず{target}を1種類" not in text
+                or not any(re.fullmatch(r"(11連続|10連続\+1|11プレイ)：30黄金石", p) for p in info["prices"])):
+            raise ValueError(f"check guarantee on page {number}")
+        info["guaranteed"] = target
+        cap = 2 if number in (14, 15, 48) else 1
+        pool["draws"][2] = dict(count=11, gp=30, guarantee=dict(count=1, max_rank=cap))
+    return archive, pools, boxes
 
 
 def render(report, items):
@@ -202,12 +318,17 @@ def render(report, items):
                       f'lineup = {lineup}', 'name = ' + json.dumps(name, ensure_ascii=False),
                       'comment = "Delivered to your Item Post."',
                       f'gp = {offer["gp"]}', f'items = {table(offer["items"])}', ""])
-    for key, lot in (report["lots"] | report["archived_pools"]).items():
-        archived = key in report["archived_pools"]
-        detail = ("Single draw. Published tier odds, equal chances within each tier are inferred."
-                  if archived else "Local selection. Odds are normalized over available equipment. Repeat wins are possible.")
+    for key, lot in (report["lots"] | report["archived_pools"] | report["archived_boxes"]).items():
+        section = "lots"
+        detail = "Local selection. Odds are normalized over available equipment. Repeat wins are possible."
+        if key in report["archived_boxes"]:
+            section = "boxes"
+            detail = f'{sum(p["weight"] for p in lot["prizes"].values())} draws without replacement. Reset restores all stock.'
+        elif key in report["archived_pools"]:
+            ranks = "S" if lot["draws"][2]["guarantee"]["max_rank"] == 1 else "S or A"
+            detail = f"11 draws include one {ranks} prize. Equal chances within each tier are inferred."
         icon = "lot_icon_170316_00.jpg" if key == 1048 else "icon_lot.png"
-        lines.extend([f'[online_shop.lots.{key}]', 'name = ' + json.dumps(lot["name"], ensure_ascii=False),
+        lines.extend([f'[online_shop.{section}.{key}]', 'name = ' + json.dumps(lot["name"], ensure_ascii=False),
                       f'description = "Season 2 selection of {len(lot["prizes"])} items"',
                       f'detail = "{detail}"',
                       f'icon = "img/shop/payment/{icon}"', 'image = "img/shop/payment/image_lot.jpg"'])
@@ -311,7 +432,8 @@ def product_panels(settings, items, rows):
             add(product, product["name"], contents=[
                 dict(id=int(k), jp=items[int(k)][1], count=n) for k, n in contents.items()
             ])
-    types = (("products", 1, "voucher"), ("masters", 3, "ticket"), ("voices", 7, "voice"))
+    types = (("products", 1, "voucher"), ("masters", 3, "ticket"), ("voices", 7, "voice"),
+             ("resets", 9, "reset"))
     for section, category, delivery in types:
         for key, product in settings["gp"][section].items():
             if category == 1 and key == "9007" and product["lineup"] == 9007:
@@ -328,6 +450,25 @@ def product_panels(settings, items, rows):
     return dict(sorted(panels.items()))
 
 
+def pending_benefit(lineup):
+    """Preserve unsold offers without granting substitutes on an older client."""
+    if 1165 <= lineup <= 1185:
+        return "level 100 progression outside March"
+    if lineup in range(839, 867, 3):
+        return "job training unlock and purchase eligibility"
+    if lineup in (874, 875):
+        return "voice 10 outside supported March palettes"
+    if lineup in (457, 458):
+        return "timed access to chest drawers 2 and 3"
+    if lineup in (1476, 1477, 1478):
+        return "fivefold XP or PP and stacking rules"
+    if lineup in (461, 462):
+        return "permanent character shortcut page"
+    if lineup in (463, 464):
+        return "preset voice phrase pack"
+    raise ValueError(f"unclassified GP lineup {lineup}")
+
+
 def remaining_displays(rows, panels):
     """Measure display coverage separately from the material-only filter."""
     gaps = {}
@@ -341,7 +482,8 @@ def remaining_displays(rows, panels):
                 raise ValueError(f"unmatched price variant for lineup {lineup}")
             continue
         gaps[row["id"]] = dict(lineup=lineup, category=value["Category"],
-                               name=value["Name"], gp=value["GP"])
+                               name=value["Name"], gp=value["GP"], reason=pending_benefit(lineup),
+                               terms=value["Comment"].replace("\r", ""))
     return gaps
 
 
@@ -366,8 +508,9 @@ def main():
     source = root / "ddon-data/research/03040008/catalogue/catalogue.jsonl"
     rows = list(map(json.loads, source.read_text(encoding="utf8").splitlines()))
     index = base_items(root, items)
-    report = adapt(rows, items, materials, index)
-    report["archive"], report["archived_pools"] = archived_lots(root, index)
+    report = adapt(rows, items, materials, index, white_wings(root, items))
+    report["archive"], report["archived_pools"], report["archived_boxes"] = archived_lots(root, index)
+    report["archived_boxes"].update(seasonal_boxes(root, items))
     server = root / "ddon-s2-server/data/entry.toml"
     text = server.read_text(encoding="utf8")
     start = "# Adapted PC catalogue"
@@ -405,7 +548,7 @@ def main():
         elif path.read_text(encoding="utf8") != content:
             raise SystemExit(f"stale {path}")
     print(len(panels), "panels,", len(report["unmapped_displays"]), "unmapped displays,",
-          len(report["archived_pools"]), "archived single draws,",
+          len(report["archived_boxes"]), "archived boxes,", len(report["archived_pools"]), "archived bundles,",
           sum(len(pool["prizes"]) for pool in report["archived_pools"].values()), "archived prizes")
 
 

@@ -354,6 +354,78 @@
         7425
       ],
       "name": "執行者【紅蓮】防具（全ジョブ）"
+    },
+    "218": {
+      "items": {
+        "16472": 1,
+        "16473": 1,
+        "16478": 1,
+        "16481": 1,
+        "16475": 1,
+        "16476": 1,
+        "16482": 1,
+        "16477": 1,
+        "16480": 1,
+        "16474": 1,
+        "16479": 1
+      },
+      "gp": 6,
+      "displays": [
+        7426
+      ],
+      "name": "白翼覚者隊武器セット"
+    },
+    "219": {
+      "items": {
+        "16483": 1,
+        "16487": 1,
+        "16492": 1,
+        "16496": 1
+      },
+      "gp": 6,
+      "displays": [
+        7427
+      ],
+      "name": "白翼覚者隊正装【重装系】"
+    },
+    "220": {
+      "items": {
+        "16486": 1,
+        "16490": 1,
+        "16495": 1,
+        "16499": 1
+      },
+      "gp": 6,
+      "displays": [
+        7428
+      ],
+      "name": "白翼覚者隊正装【軽装系】"
+    },
+    "221": {
+      "items": {
+        "16484": 1,
+        "16488": 1,
+        "16493": 1,
+        "16497": 1
+      },
+      "gp": 6,
+      "displays": [
+        7429
+      ],
+      "name": "白翼覚者隊正装【魔道系】"
+    },
+    "222": {
+      "items": {
+        "16485": 1,
+        "16489": 1,
+        "16494": 1,
+        "16498": 1
+      },
+      "gp": 6,
+      "displays": [
+        7430
+      ],
+      "name": "白翼覚者隊正装【魔戦系】"
     }
   },
   "excluded": [
@@ -422,11 +494,6 @@
     7182,
     7184,
     7185,
-    7426,
-    7427,
-    7428,
-    7429,
-    7430,
     7450,
     7451,
     7452,
@@ -3391,7 +3458,8 @@
           "found": 12
         }
       ],
-      "local_id": 1001
+      "local_id": 1001,
+      "guaranteed": "武器"
     },
     "10": {
       "name": "退魔の真打【近接】",
@@ -3491,7 +3559,8 @@
           "found": 16
         }
       ],
-      "local_id": 1014
+      "local_id": 1014,
+      "guaranteed": "防具"
     },
     "15": {
       "name": "古種族少女の装い",
@@ -3519,7 +3588,8 @@
           "found": 16
         }
       ],
-      "local_id": 1015
+      "local_id": 1015,
+      "guaranteed": "防具"
     },
     "17": {
       "name": "古種族戦士の装い（再配信キャンペーン）",
@@ -3563,7 +3633,8 @@
           "found": 12
         }
       ],
-      "local_id": 1019
+      "local_id": 1019,
+      "guaranteed": "武器"
     },
     "2": {
       "name": "邪印の戎具",
@@ -3591,7 +3662,8 @@
           "found": 12
         }
       ],
-      "local_id": 1002
+      "local_id": 1002,
+      "guaranteed": "武器"
     },
     "22": {
       "name": "聖浄の鉄槌",
@@ -3619,7 +3691,8 @@
           "found": 12
         }
       ],
-      "local_id": 1022
+      "local_id": 1022,
+      "guaranteed": "武器"
     },
     "23": {
       "name": "神官見習いのお楽しみ袋",
@@ -3746,7 +3819,8 @@
           "found": 12
         }
       ],
-      "local_id": 1037
+      "local_id": 1037,
+      "guaranteed": "Sランク武器"
     },
     "41": {
       "name": "遺宝の戦器",
@@ -3846,7 +3920,8 @@
           "found": 12
         }
       ],
-      "local_id": 1048
+      "local_id": 1048,
+      "guaranteed": "武器"
     },
     "49": {
       "name": "真・古種族戦士のお楽しみ袋",
@@ -3882,7 +3957,8 @@
           "found": 12
         }
       ],
-      "local_id": 1012
+      "local_id": 1012,
+      "guaranteed": "武器"
     },
     "50": {
       "name": "真・古種族少女のお楽しみ袋",
@@ -3907,8 +3983,93 @@
         "1プレイ：1黄金石",
         "11プレイ：10黄金石"
       ],
-      "tiers": [],
-      "gap": "no complete ranked table"
+      "missing_box_items": [
+        "ジャスティス学園 一文字伐A",
+        "ジャスティス学園 一文字伐B",
+        "ジャスティス学園 若葉ひなたA",
+        "ジャスティス学園 若葉ひなたB"
+      ],
+      "stock_table": [
+        {
+          "name": "ジャスティス学園 一文字伐A",
+          "rank": 1,
+          "quantity": 1,
+          "stock": 1
+        },
+        {
+          "name": "ジャスティス学園 一文字伐B",
+          "rank": 1,
+          "quantity": 1,
+          "stock": 1
+        },
+        {
+          "name": "ジャスティス学園 若葉ひなたA",
+          "rank": 1,
+          "quantity": 1,
+          "stock": 1
+        },
+        {
+          "name": "ジャスティス学園 若葉ひなたB",
+          "rank": 1,
+          "quantity": 1,
+          "stock": 1
+        },
+        {
+          "name": "白竜印の霊薬・上",
+          "rank": 2,
+          "quantity": 2,
+          "stock": 13
+        },
+        {
+          "name": "白竜印のガラエキス・上",
+          "rank": 2,
+          "quantity": 2,
+          "stock": 13
+        },
+        {
+          "name": "万能霊薬",
+          "rank": 2,
+          "quantity": 1,
+          "stock": 13
+        },
+        {
+          "name": "ガラ漬け強壮酒",
+          "rank": 2,
+          "quantity": 1,
+          "stock": 13
+        },
+        {
+          "name": "双神のタリスマン",
+          "rank": 2,
+          "quantity": 1,
+          "stock": 13
+        },
+        {
+          "name": "極上カルパッチョ",
+          "rank": 2,
+          "quantity": 1,
+          "stock": 13
+        },
+        {
+          "name": "ハーブ入りミード",
+          "rank": 2,
+          "quantity": 1,
+          "stock": 13
+        },
+        {
+          "name": "守護神の護符",
+          "rank": 2,
+          "quantity": 1,
+          "stock": 13
+        },
+        {
+          "name": "精霊の護符",
+          "rank": 2,
+          "quantity": 1,
+          "stock": 12
+        }
+      ],
+      "gap": "unresolved March box items"
     },
     "53": {
       "name": "魅惑の水着2017",
@@ -3916,8 +4077,173 @@
         "1プレイ：1黄金石",
         "11プレイ：10黄金石"
       ],
-      "tiers": [],
-      "gap": "no complete ranked table"
+      "missing_box_items": [
+        "魅惑の水着・上【翠緑】",
+        "魅惑の水着・上【藍青】",
+        "魅惑の水着・上【紫紺】",
+        "魅惑の水着・上【夜闇】",
+        "魅惑の水着・上【銀灰】",
+        "魅惑の水着・上【夕陽】",
+        "魅惑の水着・下【翠緑】",
+        "魅惑の水着・下【藍青】",
+        "魅惑の水着・下【紫紺】",
+        "魅惑の水着・下【夜闇】",
+        "魅惑の水着・下【銀灰】",
+        "魅惑の水着・下【夕陽】"
+      ],
+      "stock_table": [
+        {
+          "name": "魅惑の水着・上【翠緑】",
+          "rank": 1,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "魅惑の水着・上【藍青】",
+          "rank": 1,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "魅惑の水着・上【紫紺】",
+          "rank": 1,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "魅惑の水着・上【夜闇】",
+          "rank": 1,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "魅惑の水着・上【銀灰】",
+          "rank": 1,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "魅惑の水着・上【夕陽】",
+          "rank": 1,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "魅惑の水着・下【翠緑】",
+          "rank": 1,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "魅惑の水着・下【藍青】",
+          "rank": 1,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "魅惑の水着・下【紫紺】",
+          "rank": 1,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "魅惑の水着・下【夜闇】",
+          "rank": 1,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "魅惑の水着・下【銀灰】",
+          "rank": 1,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "魅惑の水着・下【夕陽】",
+          "rank": 1,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "無形のコート",
+          "rank": 2,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "無形のグローブ",
+          "rank": 2,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "無形のブーツ",
+          "rank": 2,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "無形のマント",
+          "rank": 2,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "白竜印の霊薬・上",
+          "rank": 3,
+          "quantity": 3,
+          "stock": 11
+        },
+        {
+          "name": "白竜印のガラエキス・上",
+          "rank": 3,
+          "quantity": 3,
+          "stock": 11
+        },
+        {
+          "name": "万能霊薬",
+          "rank": 3,
+          "quantity": 1,
+          "stock": 12
+        },
+        {
+          "name": "ガラ漬け強壮酒",
+          "rank": 3,
+          "quantity": 1,
+          "stock": 11
+        },
+        {
+          "name": "双神のタリスマン",
+          "rank": 3,
+          "quantity": 1,
+          "stock": 11
+        },
+        {
+          "name": "極上カルパッチョ",
+          "rank": 3,
+          "quantity": 1,
+          "stock": 11
+        },
+        {
+          "name": "ハーブ入りミード",
+          "rank": 3,
+          "quantity": 1,
+          "stock": 11
+        },
+        {
+          "name": "守護神の護符",
+          "rank": 3,
+          "quantity": 1,
+          "stock": 11
+        },
+        {
+          "name": "精霊の護符",
+          "rank": 3,
+          "quantity": 1,
+          "stock": 11
+        }
+      ],
+      "gap": "unresolved March box items"
     },
     "54": {
       "name": "魅惑の水着2016",
@@ -3925,8 +4251,8 @@
         "1プレイ：1黄金石",
         "11プレイ：10黄金石"
       ],
-      "tiers": [],
-      "gap": "no complete ranked table"
+      "missing_box_items": [],
+      "local_id": 1054
     },
     "55": {
       "name": "蒼嵐の先駆者",
@@ -4139,8 +4465,179 @@
         "1プレイ：1黄金石",
         "11プレイ：10黄金石"
       ],
-      "tiers": [],
-      "gap": "no complete ranked table"
+      "missing_box_items": [
+        "真夏のフェザーネックレス【赤】",
+        "真夏のフェザーネックレス【金】",
+        "真夏のフェザーネックレス【緑】",
+        "真夏のフェザーネックレス【銀】",
+        "真夏のフェザーネックレス【銅】",
+        "真夏のフェザーネックレス【黒】",
+        "真夏のサーフパンツ【赤】",
+        "真夏のサーフパンツ【黄】",
+        "真夏のサーフパンツ【青】",
+        "真夏のサーフパンツ【紫】",
+        "真夏のサーフパンツ【白】",
+        "真夏のサーフパンツ【黒】"
+      ],
+      "stock_table": [
+        {
+          "name": "真夏のフェザーネックレス【赤】",
+          "rank": 1,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "真夏のフェザーネックレス【金】",
+          "rank": 1,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "真夏のフェザーネックレス【緑】",
+          "rank": 1,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "真夏のフェザーネックレス【銀】",
+          "rank": 1,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "真夏のフェザーネックレス【銅】",
+          "rank": 1,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "真夏のフェザーネックレス【黒】",
+          "rank": 1,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "真夏のサーフパンツ【赤】",
+          "rank": 1,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "真夏のサーフパンツ【黄】",
+          "rank": 1,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "真夏のサーフパンツ【青】",
+          "rank": 1,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "真夏のサーフパンツ【紫】",
+          "rank": 1,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "真夏のサーフパンツ【白】",
+          "rank": 1,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "真夏のサーフパンツ【黒】",
+          "rank": 1,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "無形のグローブ",
+          "rank": 2,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "無形のコート",
+          "rank": 2,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "無形のブーツ",
+          "rank": 2,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "無形のアンダーパンツ",
+          "rank": 2,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "無形のマント",
+          "rank": 2,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "白竜印の霊薬・上",
+          "rank": 3,
+          "quantity": 5,
+          "stock": 11
+        },
+        {
+          "name": "白竜印のガラエキス・上",
+          "rank": 3,
+          "quantity": 5,
+          "stock": 11
+        },
+        {
+          "name": "万能霊薬",
+          "rank": 3,
+          "quantity": 5,
+          "stock": 11
+        },
+        {
+          "name": "ガラ漬け強壮酒",
+          "rank": 3,
+          "quantity": 5,
+          "stock": 11
+        },
+        {
+          "name": "双神のタリスマン",
+          "rank": 3,
+          "quantity": 5,
+          "stock": 11
+        },
+        {
+          "name": "極上カルパッチョ",
+          "rank": 3,
+          "quantity": 5,
+          "stock": 11
+        },
+        {
+          "name": "ハーブ入りミード",
+          "rank": 3,
+          "quantity": 5,
+          "stock": 11
+        },
+        {
+          "name": "守護神の護符",
+          "rank": 3,
+          "quantity": 5,
+          "stock": 11
+        },
+        {
+          "name": "精霊の護符",
+          "rank": 3,
+          "quantity": 5,
+          "stock": 10
+        }
+      ],
+      "gap": "unresolved March box items"
     },
     "71": {
       "name": "【女性用】魅惑の水着2018",
@@ -4148,8 +4645,179 @@
         "1プレイ：1黄金石",
         "11プレイ：10黄金石"
       ],
-      "tiers": [],
-      "gap": "no complete ranked table"
+      "missing_box_items": [
+        "真夏のグラマラスビキニ【赤】",
+        "真夏のグラマラスビキニ【桃】",
+        "真夏のグラマラスビキニ【青】",
+        "真夏のグラマラスビキニ【紫】",
+        "真夏のグラマラスビキニ【白】",
+        "真夏のグラマラスビキニ【黒】",
+        "真夏のグラマラスパンツ【赤】",
+        "真夏のグラマラスパンツ【桃】",
+        "真夏のグラマラスパンツ【青】",
+        "真夏のグラマラスパンツ【紫】",
+        "真夏のグラマラスパンツ【白】",
+        "真夏のグラマラスパンツ【黒】"
+      ],
+      "stock_table": [
+        {
+          "name": "真夏のグラマラスビキニ【赤】",
+          "rank": 1,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "真夏のグラマラスビキニ【桃】",
+          "rank": 1,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "真夏のグラマラスビキニ【青】",
+          "rank": 1,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "真夏のグラマラスビキニ【紫】",
+          "rank": 1,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "真夏のグラマラスビキニ【白】",
+          "rank": 1,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "真夏のグラマラスビキニ【黒】",
+          "rank": 1,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "真夏のグラマラスパンツ【赤】",
+          "rank": 1,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "真夏のグラマラスパンツ【桃】",
+          "rank": 1,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "真夏のグラマラスパンツ【青】",
+          "rank": 1,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "真夏のグラマラスパンツ【紫】",
+          "rank": 1,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "真夏のグラマラスパンツ【白】",
+          "rank": 1,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "真夏のグラマラスパンツ【黒】",
+          "rank": 1,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "無形のグローブ",
+          "rank": 2,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "無形のコート",
+          "rank": 2,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "無形のブーツ",
+          "rank": 2,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "無形のアンダーパンツ",
+          "rank": 2,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "無形のマント",
+          "rank": 2,
+          "quantity": 1,
+          "stock": 2
+        },
+        {
+          "name": "白竜印の霊薬・上",
+          "rank": 3,
+          "quantity": 5,
+          "stock": 11
+        },
+        {
+          "name": "白竜印のガラエキス・上",
+          "rank": 3,
+          "quantity": 5,
+          "stock": 11
+        },
+        {
+          "name": "万能霊薬",
+          "rank": 3,
+          "quantity": 5,
+          "stock": 11
+        },
+        {
+          "name": "ガラ漬け強壮酒",
+          "rank": 3,
+          "quantity": 5,
+          "stock": 11
+        },
+        {
+          "name": "双神のタリスマン",
+          "rank": 3,
+          "quantity": 5,
+          "stock": 11
+        },
+        {
+          "name": "極上カルパッチョ",
+          "rank": 3,
+          "quantity": 5,
+          "stock": 11
+        },
+        {
+          "name": "ハーブ入りミード",
+          "rank": 3,
+          "quantity": 5,
+          "stock": 11
+        },
+        {
+          "name": "守護神の護符",
+          "rank": 3,
+          "quantity": 5,
+          "stock": 11
+        },
+        {
+          "name": "精霊の護符",
+          "rank": 3,
+          "quantity": 5,
+          "stock": 10
+        }
+      ],
+      "gap": "unresolved March box items"
     },
     "72": {
       "name": "忠誠の刃",
@@ -4385,6 +5053,14 @@
           "count": 1,
           "gp": 3,
           "tickets": 30
+        },
+        "2": {
+          "count": 11,
+          "gp": 30,
+          "guarantee": {
+            "count": 1,
+            "max_rank": 1
+          }
         }
       }
     },
@@ -4577,6 +5253,14 @@
           "count": 1,
           "gp": 3,
           "tickets": 30
+        },
+        "2": {
+          "count": 11,
+          "gp": 30,
+          "guarantee": {
+            "count": 1,
+            "max_rank": 1
+          }
         }
       }
     },
@@ -4699,6 +5383,14 @@
           "count": 1,
           "gp": 3,
           "tickets": 30
+        },
+        "2": {
+          "count": 11,
+          "gp": 30,
+          "guarantee": {
+            "count": 1,
+            "max_rank": 2
+          }
         }
       }
     },
@@ -4821,6 +5513,14 @@
           "count": 1,
           "gp": 3,
           "tickets": 30
+        },
+        "2": {
+          "count": 11,
+          "gp": 30,
+          "guarantee": {
+            "count": 1,
+            "max_rank": 2
+          }
         }
       }
     },
@@ -5018,6 +5718,14 @@
           "count": 1,
           "gp": 3,
           "tickets": 30
+        },
+        "2": {
+          "count": 11,
+          "gp": 30,
+          "guarantee": {
+            "count": 1,
+            "max_rank": 1
+          }
         }
       }
     },
@@ -5185,6 +5893,14 @@
           "count": 1,
           "gp": 3,
           "tickets": 30
+        },
+        "2": {
+          "count": 11,
+          "gp": 30,
+          "guarantee": {
+            "count": 1,
+            "max_rank": 1
+          }
         }
       }
     },
@@ -5362,6 +6078,14 @@
           "count": 1,
           "gp": 3,
           "tickets": 30
+        },
+        "2": {
+          "count": 11,
+          "gp": 30,
+          "guarantee": {
+            "count": 1,
+            "max_rank": 1
+          }
         }
       }
     },
@@ -5548,6 +6272,14 @@
         "1": {
           "count": 1,
           "gp": 3
+        },
+        "2": {
+          "count": 11,
+          "gp": 30,
+          "guarantee": {
+            "count": 1,
+            "max_rank": 1
+          }
         }
       }
     },
@@ -5739,6 +6471,396 @@
         "1": {
           "count": 1,
           "gp": 3
+        },
+        "2": {
+          "count": 11,
+          "gp": 30,
+          "guarantee": {
+            "count": 1,
+            "max_rank": 2
+          }
+        }
+      }
+    }
+  },
+  "archived_boxes": {
+    "1054": {
+      "name": "魅惑の水着2016",
+      "prizes": {
+        "14151": {
+          "count": 1,
+          "rank": 1,
+          "weight": 2
+        },
+        "14153": {
+          "count": 1,
+          "rank": 1,
+          "weight": 2
+        },
+        "14155": {
+          "count": 1,
+          "rank": 1,
+          "weight": 2
+        },
+        "14157": {
+          "count": 1,
+          "rank": 1,
+          "weight": 2
+        },
+        "14159": {
+          "count": 1,
+          "rank": 1,
+          "weight": 2
+        },
+        "14161": {
+          "count": 1,
+          "rank": 1,
+          "weight": 2
+        },
+        "14152": {
+          "count": 1,
+          "rank": 1,
+          "weight": 2
+        },
+        "14154": {
+          "count": 1,
+          "rank": 1,
+          "weight": 2
+        },
+        "14156": {
+          "count": 1,
+          "rank": 1,
+          "weight": 2
+        },
+        "14158": {
+          "count": 1,
+          "rank": 1,
+          "weight": 2
+        },
+        "14160": {
+          "count": 1,
+          "rank": 1,
+          "weight": 2
+        },
+        "14162": {
+          "count": 1,
+          "rank": 1,
+          "weight": 2
+        },
+        "11750": {
+          "count": 1,
+          "rank": 2,
+          "weight": 2
+        },
+        "11752": {
+          "count": 1,
+          "rank": 2,
+          "weight": 2
+        },
+        "11753": {
+          "count": 1,
+          "rank": 2,
+          "weight": 2
+        },
+        "11755": {
+          "count": 1,
+          "rank": 2,
+          "weight": 2
+        },
+        "13800": {
+          "count": 3,
+          "rank": 3,
+          "weight": 11
+        },
+        "13801": {
+          "count": 3,
+          "rank": 3,
+          "weight": 11
+        },
+        "13807": {
+          "count": 1,
+          "rank": 3,
+          "weight": 12
+        },
+        "13803": {
+          "count": 1,
+          "rank": 3,
+          "weight": 11
+        },
+        "13804": {
+          "count": 1,
+          "rank": 3,
+          "weight": 11
+        },
+        "13805": {
+          "count": 1,
+          "rank": 3,
+          "weight": 11
+        },
+        "13806": {
+          "count": 1,
+          "rank": 3,
+          "weight": 11
+        },
+        "13808": {
+          "count": 1,
+          "rank": 3,
+          "weight": 11
+        },
+        "13809": {
+          "count": 1,
+          "rank": 3,
+          "weight": 11
+        }
+      },
+      "draws": {
+        "1": {
+          "count": 1,
+          "gp": 1
+        },
+        "2": {
+          "count": 11,
+          "gp": 10
+        }
+      }
+    },
+    "1354": {
+      "name": "チョコフォンデュロット",
+      "prizes": {
+        "16764": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16766": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16768": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16770": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16772": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16774": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16776": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16778": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16780": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16782": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16784": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16786": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "13800": {
+          "count": 1,
+          "rank": 2,
+          "weight": 7
+        },
+        "13801": {
+          "count": 1,
+          "rank": 2,
+          "weight": 7
+        },
+        "13807": {
+          "count": 1,
+          "rank": 2,
+          "weight": 7
+        },
+        "13803": {
+          "count": 1,
+          "rank": 2,
+          "weight": 7
+        },
+        "13804": {
+          "count": 1,
+          "rank": 2,
+          "weight": 7
+        },
+        "13805": {
+          "count": 1,
+          "rank": 2,
+          "weight": 7
+        },
+        "13806": {
+          "count": 1,
+          "rank": 2,
+          "weight": 7
+        },
+        "13808": {
+          "count": 1,
+          "rank": 2,
+          "weight": 7
+        },
+        "13809": {
+          "count": 1,
+          "rank": 2,
+          "weight": 7
+        }
+      },
+      "draws": {
+        "1": {
+          "count": 1,
+          "gp": 1
+        },
+        "2": {
+          "count": 11,
+          "gp": 10
+        }
+      }
+    },
+    "2055": {
+      "name": "ホワイトデーロット",
+      "prizes": {
+        "16765": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16767": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16769": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16771": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16773": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16775": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16777": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16779": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16781": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16783": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16785": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16787": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "13800": {
+          "count": 5,
+          "rank": 2,
+          "weight": 8
+        },
+        "13801": {
+          "count": 5,
+          "rank": 2,
+          "weight": 8
+        },
+        "13807": {
+          "count": 5,
+          "rank": 2,
+          "weight": 7
+        },
+        "13803": {
+          "count": 5,
+          "rank": 2,
+          "weight": 7
+        },
+        "13804": {
+          "count": 5,
+          "rank": 2,
+          "weight": 7
+        },
+        "13805": {
+          "count": 5,
+          "rank": 2,
+          "weight": 7
+        },
+        "13806": {
+          "count": 5,
+          "rank": 2,
+          "weight": 7
+        },
+        "13808": {
+          "count": 5,
+          "rank": 2,
+          "weight": 7
+        },
+        "13809": {
+          "count": 5,
+          "rank": 2,
+          "weight": 7
+        }
+      },
+      "draws": {
+        "1": {
+          "count": 1,
+          "gp": 1
+        },
+        "2": {
+          "count": 11,
+          "gp": 10
         }
       }
     }
@@ -5748,307 +6870,361 @@
       "lineup": 463,
       "category": 19,
       "name": "ボイス定型文セット「あいさつⅡ」",
-      "gp": 7
+      "gp": 7,
+      "reason": "preset voice phrase pack",
+      "terms": "ボイス定型文<COL ffff00>「あいさつⅡ」</COL>が使用可能になります。\nボイスはスタートメニューのエモート「定型文」タブ\nから視聴をすることができます。\n\n<COL ff0000>本商品は、1度ご購入いただくと\n永続的に効果が反映されます。\nまた、購入いただいたキャラクターにのみ\n反映されます。</COL>"
     },
     "3249": {
       "lineup": 464,
       "category": 19,
       "name": "ボイス定型文セット「戦術Ⅱ」",
-      "gp": 7
+      "gp": 7,
+      "reason": "preset voice phrase pack",
+      "terms": "ボイス定型文<COL ffff00>「戦術Ⅱ」</COL>が使用可能になります。\nボイスはスタートメニューのエモート「定型文」タブ\nから視聴をすることができます。\n\n<COL ff0000>本商品は、1度ご購入いただくと\n永続的に効果が反映されます。\nまた、購入いただいたキャラクターにのみ\n反映されます。</COL>"
     },
     "3250": {
       "lineup": 461,
       "category": 21,
       "name": "定型文ショートカット枠追加1",
-      "gp": 5
+      "gp": 5,
+      "reason": "permanent character shortcut page",
+      "terms": "定型文ショートカットが1ページ増加します。\n\n<COL ff0000>本商品は、1度ご購入いただくと\n永続的に効果が反映されます。\nまた、購入いただいたキャラクターにのみ\n反映されます。</COL>"
     },
     "3251": {
       "lineup": 462,
       "category": 21,
       "name": "定型文ショートカット枠追加2",
-      "gp": 5
+      "gp": 5,
+      "reason": "permanent character shortcut page",
+      "terms": "定型文ショートカットが1ページ増加します。\n\n<COL ff0000>本商品は、1度ご購入いただくと\n永続的に効果が反映されます。\nまた、購入いただいたキャラクターにのみ\n反映されます。</COL>"
     },
     "3281": {
       "lineup": 839,
       "category": 2,
       "name": "ジョブ修練全解放【ファイター】",
-      "gp": 56
+      "gp": 56,
+      "reason": "job training unlock and purchase eligibility",
+      "terms": "「シーズン1～2戦技・ジョブ修練全解放\n　【ファイター】」が入手できます。\n\n<COL ffff00>※ご注意※</COL>\n本商品には、\n『LV100＆ジョブ修練セット【ファイター】』\nの商品が含まれます。各アイテムは1キャラクターに\nつき1回までしかご利用いただけませんので、\n<COL ff0000>重複購入にご注意ください。</COL>"
     },
     "3282": {
       "lineup": 842,
       "category": 2,
       "name": "ジョブ修練全解放【ハンター】",
-      "gp": 56
+      "gp": 56,
+      "reason": "job training unlock and purchase eligibility",
+      "terms": "「シーズン1～2戦技・ジョブ修練全解放\n　【ハンター】」が入手できます。\n\n<COL ffff00>※ご注意※</COL>\n本商品には、\n『LV100＆ジョブ修練セット【ハンター】』\nの商品が含まれます。各アイテムは1キャラクターに\nつき1回までしかご利用いただけませんので、\n<COL ff0000>重複購入にご注意ください。</COL>"
     },
     "3283": {
       "lineup": 845,
       "category": 2,
       "name": "ジョブ修練全解放【プリースト】",
-      "gp": 56
+      "gp": 56,
+      "reason": "job training unlock and purchase eligibility",
+      "terms": "「シーズン1～2戦技・ジョブ修練全解放\n　【プリースト】」が入手できます。\n\n<COL ffff00>※ご注意※</COL>\n本商品には、\n『LV100＆ジョブ修練セット【プリースト】』\nの商品が含まれます。各アイテムは1キャラクターに\nつき1回までしかご利用いただけませんので、\n<COL ff0000>重複購入にご注意ください。</COL>"
     },
     "3284": {
       "lineup": 848,
       "category": 2,
       "name": "ジョブ修練全解放【Sセージ】",
-      "gp": 56
+      "gp": 56,
+      "reason": "job training unlock and purchase eligibility",
+      "terms": "「シーズン1～2戦技・ジョブ修練全解放\n　【Sセージ】」が入手できます。\n\n<COL ffff00>※ご注意※</COL>\n本商品には、\n『LV100＆ジョブ修練セット【Sセージ】』\nの商品が含まれます。各アイテムは1キャラクターに\nつき1回までしかご利用いただけませんので、\n<COL ff0000>重複購入にご注意ください。</COL>"
     },
     "3285": {
       "lineup": 851,
       "category": 2,
       "name": "ジョブ修練全解放【シーカー】",
-      "gp": 56
+      "gp": 56,
+      "reason": "job training unlock and purchase eligibility",
+      "terms": "「シーズン1～2戦技・ジョブ修練全解放\n　【シーカー】」が入手できます。\n\n<COL ffff00>※ご注意※</COL>\n本商品には、\n『LV100＆ジョブ修練セット【シーカー】』\nの商品が含まれます。各アイテムは1キャラクターに\nつき1回までしかご利用いただけませんので、\n<COL ff0000>重複購入にご注意ください。</COL>"
     },
     "3286": {
       "lineup": 854,
       "category": 2,
       "name": "ジョブ修練全解放【ソーサラー】",
-      "gp": 56
+      "gp": 56,
+      "reason": "job training unlock and purchase eligibility",
+      "terms": "「シーズン1～2戦技・ジョブ修練全解放\n　【ソーサラー】」が入手できます。\n\n<COL ffff00>※ご注意※</COL>\n本商品には、\n『LV100＆ジョブ修練セット【ソーサラー】』\nの商品が含まれます。各アイテムは1キャラクターに\nつき1回までしかご利用いただけませんので、\n<COL ff0000>重複購入にご注意ください。</COL>"
     },
     "3287": {
       "lineup": 857,
       "category": 2,
       "name": "ジョブ修練全解放【Eアーチャー】",
-      "gp": 56
+      "gp": 56,
+      "reason": "job training unlock and purchase eligibility",
+      "terms": "「シーズン1～2戦技・ジョブ修練全解放\n　【Eアーチャー】」が入手できます。\n\n<COL ffff00>※ご注意※</COL>\n本商品には、\n『LV100＆ジョブ修練セット【Eアーチャー】』\nの商品が含まれます。各アイテムは1キャラクターに\nつき1回までしかご利用いただけませんので、\n<COL ff0000>重複購入にご注意ください。</COL>"
     },
     "3288": {
       "lineup": 860,
       "category": 2,
       "name": "ジョブ修練全解放【ウォリアー】",
-      "gp": 56
+      "gp": 56,
+      "reason": "job training unlock and purchase eligibility",
+      "terms": "「シーズン1～2戦技・ジョブ修練全解放\n　【ウォリアー】」が入手できます。\n\n<COL ffff00>※ご注意※</COL>\n本商品には、\n『LV100＆ジョブ修練セット【ウォリアー】』\nの商品が含まれます。各アイテムは1キャラクターに\nつき1回までしかご利用いただけませんので、\n<COL ff0000>重複購入にご注意ください。</COL>"
     },
     "3289": {
       "lineup": 863,
       "category": 2,
       "name": "ジョブ修練全解放【アルケミスト】",
-      "gp": 56
+      "gp": 56,
+      "reason": "job training unlock and purchase eligibility",
+      "terms": "「シーズン1～2戦技・ジョブ修練全解放\n　【アルケミスト】」が入手できます。\n\n<COL ffff00>※ご注意※</COL>\n本商品には、\n『LV100＆ジョブ修練セット【アルケミスト】』\nの商品が含まれます。各アイテムは1キャラクターに\nつき1回までしかご利用いただけませんので、\n<COL ff0000>重複購入にご注意ください。</COL>"
     },
     "3290": {
       "lineup": 866,
       "category": 2,
       "name": "ジョブ修練全解放【Sランサー】",
-      "gp": 56
+      "gp": 56,
+      "reason": "job training unlock and purchase eligibility",
+      "terms": "「シーズン1～2戦技・ジョブ修練全解放\n　【Sランサー】」が入手できます。\n\n<COL ffff00>※ご注意※</COL>\n本商品には、\n『LV100＆ジョブ修練セット【Sランサー】』\nの商品が含まれます。各アイテムは1キャラクターに\nつき1回までしかご利用いただけませんので、\n<COL ff0000>重複購入にご注意ください。</COL>"
     },
     "3467": {
       "lineup": 875,
       "category": 7,
       "name": "ポーンボイス（早見沙織）",
-      "gp": 9
+      "gp": 9,
+      "reason": "voice 10 outside supported March palettes",
+      "terms": "女性ポーン用ボイス10（早見沙織）が\n使用可能になります。\n\n<COL ff0000>※購入後、“美容院”で何度でも無料で変更できます</COL>"
     },
     "3468": {
       "lineup": 874,
       "category": 7,
       "name": "ポーンボイス（梶裕貴）",
-      "gp": 9
+      "gp": 9,
+      "reason": "voice 10 outside supported March palettes",
+      "terms": "男性ポーン用ボイス10（梶裕貴）が\n使用可能になります。\n\n<COL ff0000>※購入後、“美容院”で何度でも無料で変更できます</COL>"
     },
     "5578": {
       "lineup": 1165,
       "category": 2,
       "name": "Lv.100＆ジョブ修練セット【ファイター】",
-      "gp": 78
+      "gp": 78,
+      "reason": "level 100 progression outside March",
+      "terms": "『Lv.100になる宝珠【ファイター】』、\n『ジョブ修練全解放【ファイター】』\nのセット商品。\n\n<COL ff0000>■購入済みの商品に応じて割引されます</COL>\n\n<COL ffff00>※ご注意※</COL>\n本商品には\n『Lv.100になる宝珠【ファイター】』\n『ジョブ修練全解放【ファイター】』\nの商品が含まれます。\n各アイテムは1キャラクターにつき\n1回までしかご利用できませんので、\n<COL ff0000>重複購入にご注意ください。</COL>"
     },
     "5579": {
       "lineup": 1167,
       "category": 2,
       "name": "Lv.100＆ジョブ修練セット【ハンター】",
-      "gp": 78
+      "gp": 78,
+      "reason": "level 100 progression outside March",
+      "terms": "『Lv.100になる宝珠【ハンター】』、\n『ジョブ修練全解放【ハンター】』\nのセット商品。\n\n<COL ff0000>■購入済みの商品に応じて割引されます</COL>\n\n<COL ffff00>※ご注意※</COL>\n本商品には\n『Lv.100になる宝珠【ハンター】』\n『ジョブ修練全解放【ハンター】』\nの商品が含まれます。\n各アイテムは1キャラクターにつき\n1回までしかご利用できませんので、\n<COL ff0000>重複購入にご注意ください。</COL>"
     },
     "5580": {
       "lineup": 1169,
       "category": 2,
       "name": "Lv.100＆ジョブ修練セット【プリースト】",
-      "gp": 78
+      "gp": 78,
+      "reason": "level 100 progression outside March",
+      "terms": "『Lv.100になる宝珠【プリースト】』、\n『ジョブ修練全解放【プリースト】』\nのセット商品。\n\n<COL ff0000>■購入済みの商品に応じて割引されます</COL>\n\n<COL ffff00>※ご注意※</COL>\n本商品には\n『Lv.100になる宝珠【プリースト】』\n『ジョブ修練全解放【プリースト】』\nの商品が含まれます。\n各アイテムは1キャラクターにつき\n1回までしかご利用できませんので、\n<COL ff0000>重複購入にご注意ください。</COL>"
     },
     "5581": {
       "lineup": 1171,
       "category": 2,
       "name": "Lv.100＆ジョブ修練セット【Sセージ】",
-      "gp": 78
+      "gp": 78,
+      "reason": "level 100 progression outside March",
+      "terms": "『Lv.100になる宝珠【Sセージ】』、\n『ジョブ修練全解放【Sセージ】』\nのセット商品。\n\n<COL ff0000>■購入済みの商品に応じて割引されます</COL>\n\n<COL ffff00>※ご注意※</COL>\n本商品には\n『Lv.100になる宝珠【Sセージ】』\n『ジョブ修練全解放【Sセージ】』\nの商品が含まれます。\n各アイテムは1キャラクターにつき\n1回までしかご利用できませんので、\n<COL ff0000>重複購入にご注意ください。</COL>"
     },
     "5582": {
       "lineup": 1173,
       "category": 2,
       "name": "Lv.100＆ジョブ修練セット【シーカー】",
-      "gp": 78
+      "gp": 78,
+      "reason": "level 100 progression outside March",
+      "terms": "『Lv.100になる宝珠【シーカー】』、\n『ジョブ修練全解放【シーカー】』\nのセット商品。\n\n<COL ff0000>■購入済みの商品に応じて割引されます</COL>\n\n<COL ffff00>※ご注意※</COL>\n本商品には\n『Lv.100になる宝珠【シーカー】』\n『ジョブ修練全解放【シーカー】』\nの商品が含まれます。\n各アイテムは1キャラクターにつき\n1回までしかご利用できませんので、\n<COL ff0000>重複購入にご注意ください。</COL>"
     },
     "5583": {
       "lineup": 1175,
       "category": 2,
       "name": "Lv.100＆ジョブ修練セット【ソーサラー】",
-      "gp": 78
+      "gp": 78,
+      "reason": "level 100 progression outside March",
+      "terms": "『Lv.100になる宝珠【ソーサラー】』、\n『ジョブ修練全解放【ソーサラー】』\nのセット商品。\n\n<COL ff0000>■購入済みの商品に応じて割引されます</COL>\n\n<COL ffff00>※ご注意※</COL>\n本商品には\n『Lv.100になる宝珠【ソーサラー】』\n『ジョブ修練全解放【ソーサラー】』\nの商品が含まれます。\n各アイテムは1キャラクターにつき\n1回までしかご利用できませんので、\n<COL ff0000>重複購入にご注意ください。</COL>"
     },
     "5584": {
       "lineup": 1177,
       "category": 2,
       "name": "Lv.100＆ジョブ修練セット【Eアーチャー】",
-      "gp": 78
+      "gp": 78,
+      "reason": "level 100 progression outside March",
+      "terms": "『Lv.100になる宝珠【Eアーチャー】』、\n『ジョブ修練全解放【Eアーチャー】』\nのセット商品。\n\n<COL ff0000>■購入済みの商品に応じて割引されます</COL>\n\n<COL ffff00>※ご注意※</COL>\n本商品には\n『Lv.100になる宝珠【Eアーチャー】』\n『ジョブ修練全解放【Eアーチャー】』\nの商品が含まれます。\n各アイテムは1キャラクターにつき\n1回までしかご利用できませんので、\n<COL ff0000>重複購入にご注意ください。</COL>"
     },
     "5585": {
       "lineup": 1179,
       "category": 2,
       "name": "Lv.100＆ジョブ修練セット【ウォリアー】",
-      "gp": 78
+      "gp": 78,
+      "reason": "level 100 progression outside March",
+      "terms": "『Lv.100になる宝珠【ウォリアー】』、\n『ジョブ修練全解放【ウォリアー】』\nのセット商品。\n\n<COL ff0000>■購入済みの商品に応じて割引されます</COL>\n\n<COL ffff00>※ご注意※</COL>\n本商品には\n『Lv.100になる宝珠【ウォリアー】』\n『ジョブ修練全解放【ウォリアー】』\nの商品が含まれます。\n各アイテムは1キャラクターにつき\n1回までしかご利用できませんので、\n<COL ff0000>重複購入にご注意ください。</COL>"
     },
     "5586": {
       "lineup": 1181,
       "category": 2,
       "name": "Lv.100＆ジョブ修練セット【アルケミスト】",
-      "gp": 78
+      "gp": 78,
+      "reason": "level 100 progression outside March",
+      "terms": "『Lv.100になる宝珠【アルケミスト】』、\n『ジョブ修練全解放【アルケミスト】』\nのセット商品。\n\n<COL ff0000>■購入済みの商品に応じて割引されます</COL>\n\n<COL ffff00>※ご注意※</COL>\n本商品には\n『Lv.100になる宝珠【アルケミスト】』\n『ジョブ修練全解放【アルケミスト】』\nの商品が含まれます。\n各アイテムは1キャラクターにつき\n1回までしかご利用できませんので、\n<COL ff0000>重複購入にご注意ください。</COL>"
     },
     "5587": {
       "lineup": 1183,
       "category": 2,
       "name": "Lv.100＆ジョブ修練セット【Sランサー】",
-      "gp": 78
+      "gp": 78,
+      "reason": "level 100 progression outside March",
+      "terms": "『Lv.100になる宝珠【Sランサー】』、\n『ジョブ修練全解放【Sランサー】』\nのセット商品。\n\n<COL ff0000>■購入済みの商品に応じて割引されます</COL>\n\n<COL ffff00>※ご注意※</COL>\n本商品には\n『Lv.100になる宝珠【Sランサー】』\n『ジョブ修練全解放【Sランサー】』\nの商品が含まれます。\n各アイテムは1キャラクターにつき\n1回までしかご利用できませんので、\n<COL ff0000>重複購入にご注意ください。</COL>"
     },
     "5589": {
       "lineup": 1166,
       "category": 2,
       "name": "Lv.100になる宝珠【ファイター】",
-      "gp": 38
+      "gp": 38,
+      "reason": "level 100 progression outside March",
+      "terms": "『Lv.100になる宝珠【ファイター】』\n『「竜力継承」全解放の宝珠』のセット。\n\n<COL ff0000>■購入済みの商品に応じて割引されます</COL>\n割引の詳細は商品詳細ページをご確認ください。\n\n<COL ffff00>※ご注意※</COL>\n本商品には\n『Lv.100＆ジョブ修練セット【ファイター】』\nの商品が含まれます。\n各アイテムは1キャラクターにつき\n1回までしかご利用できませんので、\n<COL ff0000>重複購入にご注意ください。</COL>"
     },
     "5590": {
       "lineup": 1168,
       "category": 2,
       "name": "Lv.100になる宝珠【ハンター】",
-      "gp": 38
+      "gp": 38,
+      "reason": "level 100 progression outside March",
+      "terms": "『Lv.100になる宝珠【ハンター】』\n『「竜力継承」全解放の宝珠』のセット。\n\n<COL ff0000>■購入済みの商品に応じて割引されます</COL>\n割引の詳細は商品詳細ページをご確認ください。\n\n<COL ffff00>※ご注意※</COL>\n本商品には\n『Lv.100＆ジョブ修練セット【ハンター】』\nの商品が含まれます。\n各アイテムは1キャラクターにつき\n1回までしかご利用できませんので、\n<COL ff0000>重複購入にご注意ください。</COL>"
     },
     "5591": {
       "lineup": 1170,
       "category": 2,
       "name": "Lv.100になる宝珠【プリースト】",
-      "gp": 38
+      "gp": 38,
+      "reason": "level 100 progression outside March",
+      "terms": "『Lv.100になる宝珠【プリースト】』\n『「竜力継承」全解放の宝珠』のセット。\n\n<COL ff0000>■購入済みの商品に応じて割引されます</COL>\n割引の詳細は商品詳細ページをご確認ください。\n\n<COL ffff00>※ご注意※</COL>\n本商品には\n『Lv.100＆ジョブ修練セット【プリースト】』\nの商品が含まれます。\n各アイテムは1キャラクターにつき\n1回までしかご利用できませんので、\n<COL ff0000>重複購入にご注意ください。</COL>"
     },
     "5592": {
       "lineup": 1172,
       "category": 2,
       "name": "Lv.100になる宝珠【Sセージ】",
-      "gp": 38
+      "gp": 38,
+      "reason": "level 100 progression outside March",
+      "terms": "『Lv.100になる宝珠【Sセージ】』\n『「竜力継承」全解放の宝珠』のセット。\n\n<COL ff0000>■購入済みの商品に応じて割引されます</COL>\n割引の詳細は商品詳細ページをご確認ください。\n\n<COL ffff00>※ご注意※</COL>\n本商品には\n『Lv.100＆ジョブ修練セット【Sセージ】』\nの商品が含まれます。\n各アイテムは1キャラクターにつき\n1回までしかご利用できませんので、\n<COL ff0000>重複購入にご注意ください。</COL>"
     },
     "5593": {
       "lineup": 1174,
       "category": 2,
       "name": "Lv.100になる宝珠【シーカー】",
-      "gp": 38
+      "gp": 38,
+      "reason": "level 100 progression outside March",
+      "terms": "『Lv.100になる宝珠【シーカー】』\n『「竜力継承」全解放の宝珠』のセット。\n\n<COL ff0000>■購入済みの商品に応じて割引されます</COL>\n割引の詳細は商品詳細ページをご確認ください。\n\n<COL ffff00>※ご注意※</COL>\n本商品には\n『Lv.100＆ジョブ修練セット【シーカー】』\nの商品が含まれます。\n各アイテムは1キャラクターにつき\n1回までしかご利用できませんので、\n<COL ff0000>重複購入にご注意ください。</COL>"
     },
     "5594": {
       "lineup": 1176,
       "category": 2,
       "name": "Lv.100になる宝珠【ソーサラー】",
-      "gp": 38
+      "gp": 38,
+      "reason": "level 100 progression outside March",
+      "terms": "『Lv.100になる宝珠【ソーサラー】』\n『「竜力継承」全解放の宝珠』のセット。\n\n<COL ff0000>■購入済みの商品に応じて割引されます</COL>\n割引の詳細は商品詳細ページをご確認ください。\n\n<COL ffff00>※ご注意※</COL>\n本商品には\n『Lv.100＆ジョブ修練セット【ソーサラー】』\nの商品が含まれます。\n各アイテムは1キャラクターにつき\n1回までしかご利用できませんので、\n<COL ff0000>重複購入にご注意ください。</COL>"
     },
     "5595": {
       "lineup": 1178,
       "category": 2,
       "name": "Lv.100になる宝珠【Eアーチャー】",
-      "gp": 38
+      "gp": 38,
+      "reason": "level 100 progression outside March",
+      "terms": "『Lv.100になる宝珠【Eアーチャー】』\n『「竜力継承」全解放の宝珠』のセット。\n\n<COL ff0000>■購入済みの商品に応じて割引されます</COL>\n割引の詳細は商品詳細ページをご確認ください。\n\n<COL ffff00>※ご注意※</COL>\n本商品には\n『Lv.100＆ジョブ修練セット【Eアーチャー】』\nの商品が含まれます。\n各アイテムは1キャラクターにつき\n1回までしかご利用できませんので、\n<COL ff0000>重複購入にご注意ください。</COL>"
     },
     "5596": {
       "lineup": 1180,
       "category": 2,
       "name": "Lv.100になる宝珠【ウォリアー】",
-      "gp": 38
+      "gp": 38,
+      "reason": "level 100 progression outside March",
+      "terms": "『Lv.100になる宝珠【ウォリアー】』\n『「竜力継承」全解放の宝珠』のセット。\n\n<COL ff0000>■購入済みの商品に応じて割引されます</COL>\n割引の詳細は商品詳細ページをご確認ください。\n\n<COL ffff00>※ご注意※</COL>\n本商品には\n『Lv.100＆ジョブ修練セット【ウォリアー】』\nの商品が含まれます。\n各アイテムは1キャラクターにつき\n1回までしかご利用できませんので、\n<COL ff0000>重複購入にご注意ください。</COL>"
     },
     "5597": {
       "lineup": 1182,
       "category": 2,
       "name": "Lv.100になる宝珠【アルケミスト】",
-      "gp": 38
+      "gp": 38,
+      "reason": "level 100 progression outside March",
+      "terms": "『Lv.100になる宝珠【アルケミスト】』\n『「竜力継承」全解放の宝珠』のセット。\n\n<COL ff0000>■購入済みの商品に応じて割引されます</COL>\n割引の詳細は商品詳細ページをご確認ください。\n\n<COL ffff00>※ご注意※</COL>\n本商品には\n『Lv.100＆ジョブ修練セット【アルケミスト】』\nの商品が含まれます。\n各アイテムは1キャラクターにつき\n1回までしかご利用できませんので、\n<COL ff0000>重複購入にご注意ください。</COL>"
     },
     "5598": {
       "lineup": 1184,
       "category": 2,
       "name": "Lv.100になる宝珠【Sランサー】",
-      "gp": 38
+      "gp": 38,
+      "reason": "level 100 progression outside March",
+      "terms": "『Lv.100になる宝珠【Sランサー】』\n『「竜力継承」全解放の宝珠』のセット。\n\n<COL ff0000>■購入済みの商品に応じて割引されます</COL>\n割引の詳細は商品詳細ページをご確認ください。\n\n<COL ffff00>※ご注意※</COL>\n本商品には\n『Lv.100＆ジョブ修練セット【Sランサー】』\nの商品が含まれます。\n各アイテムは1キャラクターにつき\n1回までしかご利用できませんので、\n<COL ff0000>重複購入にご注意ください。</COL>"
     },
     "5599": {
       "lineup": 1185,
       "category": 2,
       "name": "Lv.100になる宝珠【ハイセプター】",
-      "gp": 38
-    },
-    "6578": {
-      "lineup": 127,
-      "category": 9,
-      "name": "クラフトスキルリセット",
-      "gp": 8
+      "gp": 38,
+      "reason": "level 100 progression outside March",
+      "terms": "『Lv.100になる宝珠【ハイセプター】』\n『「竜力継承」全解放の宝珠』のセット。"
     },
     "6600": {
       "lineup": 457,
       "category": 1,
       "name": "格納チェストパスポート2（30日）",
-      "gp": 5
+      "gp": 5,
+      "reason": "timed access to chest drawers 2 and 3",
+      "terms": "30日間、「格納チェスト引出し2」が\n使えるようになるパスポート。\n40マス×10ページ（計400アイテム分）を\n格納できるようになります。\n\n格納チェストはゲームを進めることで解放される\n「覚者の自室」よりアクセス可能です。\n\n<COL ff0000>効果の有効期限は\n2019年12月5日（木）9:59までです。\n購入の際には上記有効期限にご注意ください。</COL>\n\n<COL ffff00>（有効期限の詳細や特典詳細は商品紹介ページにてご確認ください）</COL>"
     },
     "6601": {
       "lineup": 458,
       "category": 1,
       "name": "格納チェストパスポート3（30日）",
-      "gp": 5
-    },
-    "7426": {
-      "lineup": 218,
-      "category": 2,
-      "name": "白翼覚者隊武器セット",
-      "gp": 6
-    },
-    "7427": {
-      "lineup": 219,
-      "category": 2,
-      "name": "白翼覚者隊正装【重装系】",
-      "gp": 6
-    },
-    "7428": {
-      "lineup": 220,
-      "category": 2,
-      "name": "白翼覚者隊正装【軽装系】",
-      "gp": 6
-    },
-    "7429": {
-      "lineup": 221,
-      "category": 2,
-      "name": "白翼覚者隊正装【魔道系】",
-      "gp": 6
-    },
-    "7430": {
-      "lineup": 222,
-      "category": 2,
-      "name": "白翼覚者隊正装【魔戦系】",
-      "gp": 6
+      "gp": 5,
+      "reason": "timed access to chest drawers 2 and 3",
+      "terms": "30日間、「格納チェスト引出し3」が\n使えるようになるパスポート。\n40マス×10ページ（計400アイテム分）を\n格納できるようになります。\n\n格納チェストはゲームを進めることで解放される\n「覚者の自室」よりアクセス可能です。\n\n<COL ff0000>効果の有効期限は\n2019年12月5日（木）9:59までです。\n購入の際には上記有効期限にご注意ください。</COL>\n\n<COL ffff00>（有効期限の詳細や特典詳細は商品紹介ページにてご確認ください）</COL>"
     },
     "7454": {
       "lineup": 463,
       "category": 19,
       "name": "ボイス定型文セット「あいさつⅡ」",
-      "gp": 7
+      "gp": 7,
+      "reason": "preset voice phrase pack",
+      "terms": "ボイス定型文<COL ffff00>「あいさつⅡ」</COL>が使用可能になります。\nボイスはスタートメニューのエモート「定型文」タブ\nから視聴をすることができます。\n\n<COL ff0000>本商品は、1度ご購入いただくと\n永続的に効果が反映されます。\nまた、購入いただいたキャラクターにのみ\n反映されます。</COL>"
     },
     "7455": {
       "lineup": 464,
       "category": 19,
       "name": "ボイス定型文セット「戦術Ⅱ」",
-      "gp": 7
+      "gp": 7,
+      "reason": "preset voice phrase pack",
+      "terms": "ボイス定型文<COL ffff00>「戦術Ⅱ」</COL>が使用可能になります。\nボイスはスタートメニューのエモート「定型文」タブ\nから視聴をすることができます。\n\n<COL ff0000>本商品は、1度ご購入いただくと\n永続的に効果が反映されます。\nまた、購入いただいたキャラクターにのみ\n反映されます。</COL>"
     },
     "7456": {
       "lineup": 461,
       "category": 21,
       "name": "定型文ショートカット枠追加1",
-      "gp": 5
+      "gp": 5,
+      "reason": "permanent character shortcut page",
+      "terms": "定型文ショートカットが1ページ増加します。\n\n<COL ff0000>本商品は、1度ご購入いただくと\n永続的に効果が反映されます。\nまた、購入いただいたキャラクターにのみ\n反映されます。</COL>"
     },
     "7464": {
       "lineup": 1476,
       "category": 1,
       "name": "討伐経験値5倍コース（2時間）",
-      "gp": 8
+      "gp": 8,
+      "reason": "fivefold XP or PP and stacking rules",
+      "terms": "2時間、モンスター討伐時に得られる経験値が\n<COL ff0000>5倍</COL>になるオプションコースです。\n\n成長サポートコースと同時に発動させても、\nモンスター討伐時の経験値は5倍までしか増えません\nご注意ください。\n\n<COL ff0000>効果の有効期限は\n2019年12月5日（木）9:59までです。\n購入の際には上記有効期限にご注意ください。</COL>\n\n<COL ffff00>（有効期限の詳細や特典詳細は商品紹介ページにてご確認ください）</COL>"
     },
     "7465": {
       "lineup": 1477,
       "category": 1,
       "name": "PP獲得量5倍コースⅡ（2時間）",
-      "gp": 8
+      "gp": 8,
+      "reason": "fivefold XP or PP and stacking rules",
+      "terms": "2時間、モンスター討伐時や\nワイルドハント達成時に得られるプレイポイントが\n<COL ff0000>5倍</COL>になるオプションコースです。\n\n成長サポートコースと同時に発動させても、\n得られるプレイポイントは5倍までしか増えません。\n\n<COL ff0000>効果の有効期限は\n2019年12月5日（木）9:59までです。\n購入の際には上記有効期限にご注意ください。</COL>\n\n<COL ffff00>（有効期限の詳細や特典詳細は商品紹介ページにてご確認ください）</COL>"
     },
     "7466": {
       "lineup": 1478,
       "category": 1,
       "name": "討伐経験値&PP獲得量5倍コースⅡセット",
-      "gp": 15
+      "gp": 15,
+      "reason": "fivefold XP or PP and stacking rules",
+      "terms": "「討伐経験値5倍コース」と\n「PP獲得量5倍コースⅡ」のセット商品です。\n\n■セット内容\n討伐経験値5倍コース（2時間）×1\nPP獲得量5倍コースⅡ（2時間）×1\n\n<COL ff0000>効果の有効期限は\n2019年12月5日（木）9:59までです。\n購入の際には上記有効期限にご注意ください。</COL>\n\n<COL ffff00>（有効期限の詳細や特典詳細は商品紹介ページにてご確認ください）</COL>"
     }
   }
 }

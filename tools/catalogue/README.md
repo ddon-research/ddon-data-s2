@@ -339,7 +339,8 @@ in ddon-shop. Use `--root` to specify the parent of the repositories.
   award in 11 draws. Page 5 supplies the ordinary bundle for 1012. Pages 14,
   15 and 48 allow S or A equipment, while the other six reserve an S weapon.
   The normal offer excludes promotions such as page 19's three weapons and
-  page 48's two S weapons. Exact conditional probabilities remain unknown.
+  page 48's two S weapons. The latter promotion is offered separately as 1550.
+  Exact conditional probabilities remain unknown.
   `archive` records the gaps and `archived_pools` holds the enabled rows.
 - Five box pages have explicit per-item quantities and limits. Page 54 resolves
   all 25 rows to March items and supplies 132 draws in `archived_boxes` (1054).
@@ -358,6 +359,30 @@ in ddon-shop. Use `--root` to specify the parent of the repositories.
 
 The March client exercised a purchase and both draw types. See ddon-data
 specs/011-commerce-recovery/tasks.md for the test boundaries.
+
+### Season 2 draw evidence
+
+The 28 archived normal offers include 668 prize rows. The six archived
+boxes contain 479 draws before resets. These counts exclude the later
+packet pools. Run `python -X utf8 -I adapt.py` to check the report and the
+server entry file. Add `--apply` to regenerate both. The source paths below
+are relative to `ddon-shop/docs/payment/lot` and `ddon-members/docs/info/detail/2`.
+
+| Source | Recovered terms |
+|---|---|
+| Shop 27, 41, 47, 51 | Four sets of grade-four weapons and armour. Slot sizes and quantities follow the purchase tables. Notice 1327 confirms the 4+2 split and records a correction to positions 5 and 6. Page 47 is a community reconstruction, so those positions still need independent confirmation. Page 51 uses the July 2017 double bundle. |
+| Shop 23–24, 35–36, 45–46, 49–50 | One outfit from two alternatives plus all eleven fixed stacks. The first four pages are community reconstructions. Use their 30 GP purchase descriptions over the generic headers. Base outfit grade and equal selection odds are assumptions. |
+| Notices 1156, 1550 | Variants of 1037 and 1048. Two S rolls and one A roll follow eight ordinary rolls. For 1550, double S to 20% and proportionally divide the remaining 80% among A/B/C. The notice only specifies the S increase. |
+| Notices 1159, 1296, 1386 | Halloween, New Year and Crimson sets. Suffix 1 or 2 selects the outfit row in source order. The Crimson table explicitly states uniform odds within a slot and allows repeats. Display rank S for unranked groups and uniform odds elsewhere are local choices. |
+| Notices 1104, 1180, 1544 | Jewellery and two crest boxes sell 45, 100 and 50 draws respectively. Every row has a published limit of five, four or two wins. Only paid draws are enabled. Daily free plays, cumulative gifts and appraisal outcomes are separate. |
+
+`incomplete_tables` preserves IDs without making the following offers
+purchasable. Notice 1367 names 22 of 24 promised crests. Notice 1478 and
+both tables in 1587 give the quantity per win but lack per-item stock.
+The later defence rerun cannot fill the February gap. Anniversary page 28
+lists 59 prizes but conflicts on price. The IDs use base grade where
+available. Shop page 25 omits the B and C rows, and 44 totals 105%.
+Boxes 52 and 53 still require later items absent from the March catalogue.
 
 ### Season boundary for the last 42 GP lineups
 

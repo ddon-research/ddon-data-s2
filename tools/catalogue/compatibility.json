@@ -3699,16 +3699,14 @@
       "prices": [
         "5プレイ：30黄金石"
       ],
-      "tiers": [],
-      "gap": "no complete ranked table"
+      "local_id": 1023
     },
     "24": {
       "name": "おてんば覚者のお楽しみ袋",
       "prices": [
         "5プレイ：30黄金石"
       ],
-      "tiers": [],
-      "gap": "no complete ranked table"
+      "local_id": 1024
     },
     "25": {
       "name": "魅惑の水着",
@@ -3760,8 +3758,7 @@
       "prices": [
         "1回：7黄金石"
       ],
-      "tiers": [],
-      "gap": "no complete ranked table"
+      "local_id": 1027
     },
     "28": {
       "name": "アニバーサリーロット",
@@ -3776,16 +3773,14 @@
       "prices": [
         "1回：30黄金石"
       ],
-      "tiers": [],
-      "gap": "no complete ranked table"
+      "local_id": 1035
     },
     "36": {
       "name": "真・乙女のお楽しみ袋",
       "prices": [
         "1回：30黄金石"
       ],
-      "tiers": [],
-      "gap": "no complete ranked table"
+      "local_id": 1036
     },
     "37": {
       "name": "黒耀の剣閃",
@@ -3827,8 +3822,7 @@
       "prices": [
         "1回：7黄金石"
       ],
-      "tiers": [],
-      "gap": "no complete ranked table"
+      "local_id": 1041
     },
     "44": {
       "name": "紅蓮の護剣",
@@ -3869,24 +3863,21 @@
       "prices": [
         "1回：30黄金石"
       ],
-      "tiers": [],
-      "gap": "no complete ranked table"
+      "local_id": 1045
     },
     "46": {
       "name": "副団長のお楽しみ袋",
       "prices": [
         "1回：30黄金石"
       ],
-      "tiers": [],
-      "gap": "no complete ranked table"
+      "local_id": 1046
     },
     "47": {
       "name": "猛炎の追憶",
       "prices": [
         "1プレイ：7黄金石 / 6プレイ：30黄金石"
       ],
-      "tiers": [],
-      "gap": "no complete ranked table"
+      "local_id": 1047
     },
     "48": {
       "name": "翠玉の輝刃",
@@ -3928,8 +3919,7 @@
       "prices": [
         "1回：30黄金石"
       ],
-      "tiers": [],
-      "gap": "no complete ranked table"
+      "local_id": 1049
     },
     "5": {
       "name": "円環の竜脈",
@@ -3965,8 +3955,7 @@
       "prices": [
         "1回：30黄金石"
       ],
-      "tiers": [],
-      "gap": "no complete ranked table"
+      "local_id": 1050
     },
     "51": {
       "name": "破光の暴君",
@@ -3974,8 +3963,7 @@
         "1プレイ：7黄金石",
         "12プレイ：30黄金石"
       ],
-      "tiers": [],
-      "gap": "no complete ranked table"
+      "local_id": 1051
     },
     "52": {
       "name": "ジャスティス学園コラボロット",
@@ -6089,6 +6077,730 @@
         }
       }
     },
+    "1023": {
+      "name": "神官見習いのお楽しみ袋",
+      "prizes": {
+        "13515": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "13520": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "9286": {
+          "count": 1,
+          "rank": 2,
+          "weight": 1
+        },
+        "11740": {
+          "count": 1,
+          "rank": 2,
+          "weight": 1
+        },
+        "11741": {
+          "count": 1,
+          "rank": 2,
+          "weight": 1
+        },
+        "11743": {
+          "count": 1,
+          "rank": 2,
+          "weight": 1
+        },
+        "13800": {
+          "count": 5,
+          "rank": 3,
+          "weight": 1
+        },
+        "13801": {
+          "count": 5,
+          "rank": 3,
+          "weight": 1
+        },
+        "13807": {
+          "count": 3,
+          "rank": 3,
+          "weight": 1
+        },
+        "13802": {
+          "count": 3,
+          "rank": 3,
+          "weight": 1
+        },
+        "13803": {
+          "count": 3,
+          "rank": 3,
+          "weight": 1
+        },
+        "13808": {
+          "count": 3,
+          "rank": 3,
+          "weight": 1
+        },
+        "13809": {
+          "count": 3,
+          "rank": 3,
+          "weight": 1
+        }
+      },
+      "draws": {
+        "1": {
+          "count": 12,
+          "gp": 30,
+          "slots": [
+            {
+              "count": 1,
+              "items": [
+                13515,
+                13520
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                9286
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                11740
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                11741
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                11743
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13800
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13801
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13807
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13802
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13803
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13808
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13809
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "1024": {
+      "name": "おてんば覚者のお楽しみ袋",
+      "prizes": {
+        "13525": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "13530": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "9286": {
+          "count": 1,
+          "rank": 2,
+          "weight": 1
+        },
+        "11740": {
+          "count": 1,
+          "rank": 2,
+          "weight": 1
+        },
+        "11741": {
+          "count": 1,
+          "rank": 2,
+          "weight": 1
+        },
+        "11743": {
+          "count": 1,
+          "rank": 2,
+          "weight": 1
+        },
+        "13800": {
+          "count": 5,
+          "rank": 3,
+          "weight": 1
+        },
+        "13801": {
+          "count": 5,
+          "rank": 3,
+          "weight": 1
+        },
+        "13807": {
+          "count": 3,
+          "rank": 3,
+          "weight": 1
+        },
+        "13802": {
+          "count": 3,
+          "rank": 3,
+          "weight": 1
+        },
+        "13803": {
+          "count": 3,
+          "rank": 3,
+          "weight": 1
+        },
+        "13808": {
+          "count": 3,
+          "rank": 3,
+          "weight": 1
+        },
+        "13809": {
+          "count": 3,
+          "rank": 3,
+          "weight": 1
+        }
+      },
+      "draws": {
+        "1": {
+          "count": 12,
+          "gp": 30,
+          "slots": [
+            {
+              "count": 1,
+              "items": [
+                13525,
+                13530
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                9286
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                11740
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                11741
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                11743
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13800
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13801
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13807
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13802
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13803
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13808
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13809
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "1027": {
+      "name": "豪傑の波動",
+      "prizes": {
+        "14028": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "14050": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "14096": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "14084": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "14120": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "14144": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "14108": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "14062": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "14132": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "10435": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "10470": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "10512": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "10490": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        }
+      },
+      "draws": {
+        "1": {
+          "count": 1,
+          "gp": 7
+        },
+        "2": {
+          "count": 5,
+          "gp": 30,
+          "slots": [
+            {
+              "count": 1,
+              "items": [
+                14028,
+                14050,
+                14096
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                14084,
+                14120,
+                14144
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                14108,
+                14062,
+                14132
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                10435,
+                10470
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                10512,
+                10490
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "1035": {
+      "name": "真・放蕩覚者のお楽しみ袋",
+      "prizes": {
+        "13535": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "13540": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "9286": {
+          "count": 1,
+          "rank": 2,
+          "weight": 1
+        },
+        "11740": {
+          "count": 1,
+          "rank": 2,
+          "weight": 1
+        },
+        "11741": {
+          "count": 1,
+          "rank": 2,
+          "weight": 1
+        },
+        "11743": {
+          "count": 1,
+          "rank": 2,
+          "weight": 1
+        },
+        "13800": {
+          "count": 5,
+          "rank": 3,
+          "weight": 1
+        },
+        "13801": {
+          "count": 5,
+          "rank": 3,
+          "weight": 1
+        },
+        "13807": {
+          "count": 3,
+          "rank": 3,
+          "weight": 1
+        },
+        "13802": {
+          "count": 3,
+          "rank": 3,
+          "weight": 1
+        },
+        "13803": {
+          "count": 3,
+          "rank": 3,
+          "weight": 1
+        },
+        "13808": {
+          "count": 3,
+          "rank": 3,
+          "weight": 1
+        },
+        "13809": {
+          "count": 3,
+          "rank": 3,
+          "weight": 1
+        }
+      },
+      "draws": {
+        "1": {
+          "count": 12,
+          "gp": 30,
+          "slots": [
+            {
+              "count": 1,
+              "items": [
+                13535,
+                13540
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                9286
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                11740
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                11741
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                11743
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13800
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13801
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13807
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13802
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13803
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13808
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13809
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "1036": {
+      "name": "真・乙女のお楽しみ袋",
+      "prizes": {
+        "13545": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "13550": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "9286": {
+          "count": 1,
+          "rank": 2,
+          "weight": 1
+        },
+        "11740": {
+          "count": 1,
+          "rank": 2,
+          "weight": 1
+        },
+        "11741": {
+          "count": 1,
+          "rank": 2,
+          "weight": 1
+        },
+        "11743": {
+          "count": 1,
+          "rank": 2,
+          "weight": 1
+        },
+        "13800": {
+          "count": 5,
+          "rank": 3,
+          "weight": 1
+        },
+        "13801": {
+          "count": 5,
+          "rank": 3,
+          "weight": 1
+        },
+        "13807": {
+          "count": 3,
+          "rank": 3,
+          "weight": 1
+        },
+        "13802": {
+          "count": 3,
+          "rank": 3,
+          "weight": 1
+        },
+        "13803": {
+          "count": 3,
+          "rank": 3,
+          "weight": 1
+        },
+        "13808": {
+          "count": 3,
+          "rank": 3,
+          "weight": 1
+        },
+        "13809": {
+          "count": 3,
+          "rank": 3,
+          "weight": 1
+        }
+      },
+      "draws": {
+        "1": {
+          "count": 12,
+          "gp": 30,
+          "slots": [
+            {
+              "count": 1,
+              "items": [
+                13545,
+                13550
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                9286
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                11740
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                11741
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                11743
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13800
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13801
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13807
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13802
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13803
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13808
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13809
+              ]
+            }
+          ]
+        }
+      }
+    },
     "1037": {
       "name": "黒耀の剣閃",
       "prizes": {
@@ -6280,6 +6992,549 @@
             "count": 1,
             "max_rank": 1
           }
+        }
+      }
+    },
+    "1041": {
+      "name": "遺宝の戦器",
+      "prizes": {
+        "14034": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "14056": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "14102": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "14090": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "14126": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "14150": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "14068": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "14138": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "14114": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "10440": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "10475": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "10517": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "10495": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        }
+      },
+      "draws": {
+        "1": {
+          "count": 1,
+          "gp": 7
+        },
+        "2": {
+          "count": 5,
+          "gp": 30,
+          "slots": [
+            {
+              "count": 1,
+              "items": [
+                14034,
+                14056,
+                14102
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                14090,
+                14126,
+                14150
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                14068,
+                14138,
+                14114
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                10440,
+                10475
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                10517,
+                10495
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "1045": {
+      "name": "騎士団長のお楽しみ袋",
+      "prizes": {
+        "15615": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15620": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "9286": {
+          "count": 1,
+          "rank": 2,
+          "weight": 1
+        },
+        "11740": {
+          "count": 1,
+          "rank": 2,
+          "weight": 1
+        },
+        "11741": {
+          "count": 1,
+          "rank": 2,
+          "weight": 1
+        },
+        "11743": {
+          "count": 1,
+          "rank": 2,
+          "weight": 1
+        },
+        "13800": {
+          "count": 5,
+          "rank": 3,
+          "weight": 1
+        },
+        "13801": {
+          "count": 5,
+          "rank": 3,
+          "weight": 1
+        },
+        "13807": {
+          "count": 3,
+          "rank": 3,
+          "weight": 1
+        },
+        "13802": {
+          "count": 3,
+          "rank": 3,
+          "weight": 1
+        },
+        "13803": {
+          "count": 3,
+          "rank": 3,
+          "weight": 1
+        },
+        "13808": {
+          "count": 3,
+          "rank": 3,
+          "weight": 1
+        },
+        "13809": {
+          "count": 3,
+          "rank": 3,
+          "weight": 1
+        }
+      },
+      "draws": {
+        "1": {
+          "count": 12,
+          "gp": 30,
+          "slots": [
+            {
+              "count": 1,
+              "items": [
+                15615,
+                15620
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                9286
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                11740
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                11741
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                11743
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13800
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13801
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13807
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13802
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13803
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13808
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13809
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "1046": {
+      "name": "副団長のお楽しみ袋",
+      "prizes": {
+        "15625": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15630": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "9286": {
+          "count": 1,
+          "rank": 2,
+          "weight": 1
+        },
+        "11740": {
+          "count": 1,
+          "rank": 2,
+          "weight": 1
+        },
+        "11741": {
+          "count": 1,
+          "rank": 2,
+          "weight": 1
+        },
+        "11743": {
+          "count": 1,
+          "rank": 2,
+          "weight": 1
+        },
+        "13800": {
+          "count": 5,
+          "rank": 3,
+          "weight": 1
+        },
+        "13801": {
+          "count": 5,
+          "rank": 3,
+          "weight": 1
+        },
+        "13807": {
+          "count": 3,
+          "rank": 3,
+          "weight": 1
+        },
+        "13802": {
+          "count": 3,
+          "rank": 3,
+          "weight": 1
+        },
+        "13803": {
+          "count": 3,
+          "rank": 3,
+          "weight": 1
+        },
+        "13808": {
+          "count": 3,
+          "rank": 3,
+          "weight": 1
+        },
+        "13809": {
+          "count": 3,
+          "rank": 3,
+          "weight": 1
+        }
+      },
+      "draws": {
+        "1": {
+          "count": 12,
+          "gp": 30,
+          "slots": [
+            {
+              "count": 1,
+              "items": [
+                15625,
+                15630
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                9286
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                11740
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                11741
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                11743
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13800
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13801
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13807
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13802
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13803
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13808
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13809
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "1047": {
+      "name": "猛炎の追憶",
+      "prizes": {
+        "16502": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16504": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16510": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16508": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16518": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16506": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16516": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16512": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16514": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16520": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "14998": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15188": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15369": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15559": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        }
+      },
+      "draws": {
+        "1": {
+          "count": 1,
+          "gp": 7
+        },
+        "2": {
+          "count": 6,
+          "gp": 30,
+          "slots": [
+            {
+              "count": 2,
+              "items": [
+                16502,
+                16504,
+                16510,
+                16508,
+                16518
+              ]
+            },
+            {
+              "count": 2,
+              "items": [
+                16506,
+                16516,
+                16512,
+                16514,
+                16520
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                14998,
+                15188
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                15369,
+                15559
+              ]
+            }
+          ]
         }
       }
     },
@@ -6481,6 +7736,2039 @@
           }
         }
       }
+    },
+    "1049": {
+      "name": "真・古種族戦士のお楽しみ袋",
+      "prizes": {
+        "15647": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15652": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "9286": {
+          "count": 1,
+          "rank": 2,
+          "weight": 1
+        },
+        "11740": {
+          "count": 1,
+          "rank": 2,
+          "weight": 1
+        },
+        "11741": {
+          "count": 1,
+          "rank": 2,
+          "weight": 1
+        },
+        "11743": {
+          "count": 1,
+          "rank": 2,
+          "weight": 1
+        },
+        "13800": {
+          "count": 5,
+          "rank": 3,
+          "weight": 1
+        },
+        "13801": {
+          "count": 5,
+          "rank": 3,
+          "weight": 1
+        },
+        "13807": {
+          "count": 3,
+          "rank": 3,
+          "weight": 1
+        },
+        "13802": {
+          "count": 3,
+          "rank": 3,
+          "weight": 1
+        },
+        "13803": {
+          "count": 3,
+          "rank": 3,
+          "weight": 1
+        },
+        "13808": {
+          "count": 3,
+          "rank": 3,
+          "weight": 1
+        },
+        "13809": {
+          "count": 3,
+          "rank": 3,
+          "weight": 1
+        }
+      },
+      "draws": {
+        "1": {
+          "count": 12,
+          "gp": 30,
+          "slots": [
+            {
+              "count": 1,
+              "items": [
+                15647,
+                15652
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                9286
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                11740
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                11741
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                11743
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13800
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13801
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13807
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13802
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13803
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13808
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13809
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "1050": {
+      "name": "真・古種族少女のお楽しみ袋",
+      "prizes": {
+        "15657": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15662": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "9286": {
+          "count": 1,
+          "rank": 2,
+          "weight": 1
+        },
+        "11740": {
+          "count": 1,
+          "rank": 2,
+          "weight": 1
+        },
+        "11741": {
+          "count": 1,
+          "rank": 2,
+          "weight": 1
+        },
+        "11743": {
+          "count": 1,
+          "rank": 2,
+          "weight": 1
+        },
+        "13800": {
+          "count": 5,
+          "rank": 3,
+          "weight": 1
+        },
+        "13801": {
+          "count": 5,
+          "rank": 3,
+          "weight": 1
+        },
+        "13807": {
+          "count": 3,
+          "rank": 3,
+          "weight": 1
+        },
+        "13802": {
+          "count": 3,
+          "rank": 3,
+          "weight": 1
+        },
+        "13803": {
+          "count": 3,
+          "rank": 3,
+          "weight": 1
+        },
+        "13808": {
+          "count": 3,
+          "rank": 3,
+          "weight": 1
+        },
+        "13809": {
+          "count": 3,
+          "rank": 3,
+          "weight": 1
+        }
+      },
+      "draws": {
+        "1": {
+          "count": 12,
+          "gp": 30,
+          "slots": [
+            {
+              "count": 1,
+              "items": [
+                15657,
+                15662
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                9286
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                11740
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                11741
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                11743
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13800
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13801
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13807
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13802
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13803
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13808
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                13809
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "1051": {
+      "name": "破光の暴君",
+      "prizes": {
+        "16503": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16505": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16507": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16509": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16511": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16513": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16515": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16517": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16519": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16521": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15003": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15374": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15193": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15564": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        }
+      },
+      "draws": {
+        "1": {
+          "count": 1,
+          "gp": 7
+        },
+        "2": {
+          "count": 12,
+          "gp": 30,
+          "slots": [
+            {
+              "count": 4,
+              "items": [
+                16503,
+                16505,
+                16507,
+                16509,
+                16511
+              ]
+            },
+            {
+              "count": 4,
+              "items": [
+                16513,
+                16515,
+                16517,
+                16519,
+                16521
+              ]
+            },
+            {
+              "count": 2,
+              "items": [
+                15003,
+                15374
+              ]
+            },
+            {
+              "count": 2,
+              "items": [
+                15193,
+                15564
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "1550": {
+      "name": "翠玉の輝刃【武器3本確定】",
+      "prizes": {
+        "15908": {
+          "count": 1,
+          "rank": 1,
+          "weight": 540
+        },
+        "15688": {
+          "count": 1,
+          "rank": 1,
+          "weight": 540
+        },
+        "15728": {
+          "count": 1,
+          "rank": 1,
+          "weight": 540
+        },
+        "15748": {
+          "count": 1,
+          "rank": 1,
+          "weight": 540
+        },
+        "15788": {
+          "count": 1,
+          "rank": 1,
+          "weight": 540
+        },
+        "15808": {
+          "count": 1,
+          "rank": 1,
+          "weight": 540
+        },
+        "15828": {
+          "count": 1,
+          "rank": 1,
+          "weight": 540
+        },
+        "15848": {
+          "count": 1,
+          "rank": 1,
+          "weight": 540
+        },
+        "15868": {
+          "count": 1,
+          "rank": 1,
+          "weight": 540
+        },
+        "15888": {
+          "count": 1,
+          "rank": 1,
+          "weight": 540
+        },
+        "15708": {
+          "count": 1,
+          "rank": 2,
+          "weight": 600
+        },
+        "15768": {
+          "count": 1,
+          "rank": 2,
+          "weight": 600
+        },
+        "13800": {
+          "count": 5,
+          "rank": 3,
+          "weight": 700
+        },
+        "13801": {
+          "count": 5,
+          "rank": 3,
+          "weight": 700
+        },
+        "13807": {
+          "count": 3,
+          "rank": 3,
+          "weight": 700
+        },
+        "13802": {
+          "count": 3,
+          "rank": 3,
+          "weight": 700
+        },
+        "13803": {
+          "count": 3,
+          "rank": 3,
+          "weight": 700
+        },
+        "13804": {
+          "count": 3,
+          "rank": 3,
+          "weight": 700
+        },
+        "13808": {
+          "count": 3,
+          "rank": 3,
+          "weight": 700
+        },
+        "13809": {
+          "count": 3,
+          "rank": 3,
+          "weight": 700
+        },
+        "13805": {
+          "count": 3,
+          "rank": 3,
+          "weight": 700
+        },
+        "13806": {
+          "count": 3,
+          "rank": 3,
+          "weight": 700
+        },
+        "13660": {
+          "count": 1,
+          "rank": 3,
+          "weight": 700
+        },
+        "13661": {
+          "count": 1,
+          "rank": 3,
+          "weight": 700
+        },
+        "8052": {
+          "count": 1,
+          "rank": 4,
+          "weight": 1000
+        },
+        "8084": {
+          "count": 1,
+          "rank": 4,
+          "weight": 1000
+        },
+        "54": {
+          "count": 5,
+          "rank": 4,
+          "weight": 1000
+        },
+        "56": {
+          "count": 5,
+          "rank": 4,
+          "weight": 1000
+        },
+        "9379": {
+          "count": 5,
+          "rank": 4,
+          "weight": 1000
+        },
+        "9380": {
+          "count": 5,
+          "rank": 4,
+          "weight": 1000
+        },
+        "9400": {
+          "count": 10,
+          "rank": 4,
+          "weight": 1000
+        },
+        "9404": {
+          "count": 5,
+          "rank": 4,
+          "weight": 1000
+        },
+        "9405": {
+          "count": 5,
+          "rank": 4,
+          "weight": 1000
+        },
+        "9406": {
+          "count": 5,
+          "rank": 4,
+          "weight": 1000
+        },
+        "8141": {
+          "count": 1,
+          "rank": 4,
+          "weight": 1000
+        },
+        "8142": {
+          "count": 1,
+          "rank": 4,
+          "weight": 1000
+        }
+      },
+      "draws": {
+        "2": {
+          "count": 11,
+          "gp": 30,
+          "slots": [
+            {
+              "count": 2,
+              "items": [
+                15908,
+                15688,
+                15728,
+                15748,
+                15788,
+                15808,
+                15828,
+                15848,
+                15868,
+                15888
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                15708,
+                15768
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "1156": {
+      "name": "黒耀の剣閃【武器3本確定】",
+      "prizes": {
+        "14029": {
+          "count": 1,
+          "rank": 1,
+          "weight": 20
+        },
+        "14051": {
+          "count": 1,
+          "rank": 1,
+          "weight": 20
+        },
+        "14063": {
+          "count": 1,
+          "rank": 1,
+          "weight": 20
+        },
+        "14085": {
+          "count": 1,
+          "rank": 1,
+          "weight": 20
+        },
+        "14097": {
+          "count": 1,
+          "rank": 1,
+          "weight": 20
+        },
+        "14109": {
+          "count": 1,
+          "rank": 1,
+          "weight": 20
+        },
+        "14121": {
+          "count": 1,
+          "rank": 1,
+          "weight": 20
+        },
+        "14133": {
+          "count": 1,
+          "rank": 1,
+          "weight": 20
+        },
+        "14145": {
+          "count": 1,
+          "rank": 1,
+          "weight": 20
+        },
+        "14040": {
+          "count": 1,
+          "rank": 2,
+          "weight": 90
+        },
+        "14074": {
+          "count": 1,
+          "rank": 2,
+          "weight": 90
+        },
+        "13800": {
+          "count": 5,
+          "rank": 3,
+          "weight": 105
+        },
+        "13801": {
+          "count": 5,
+          "rank": 3,
+          "weight": 105
+        },
+        "13807": {
+          "count": 3,
+          "rank": 3,
+          "weight": 105
+        },
+        "13802": {
+          "count": 3,
+          "rank": 3,
+          "weight": 105
+        },
+        "13803": {
+          "count": 3,
+          "rank": 3,
+          "weight": 105
+        },
+        "13804": {
+          "count": 3,
+          "rank": 3,
+          "weight": 105
+        },
+        "13808": {
+          "count": 3,
+          "rank": 3,
+          "weight": 105
+        },
+        "13809": {
+          "count": 3,
+          "rank": 3,
+          "weight": 105
+        },
+        "13805": {
+          "count": 3,
+          "rank": 3,
+          "weight": 105
+        },
+        "13806": {
+          "count": 3,
+          "rank": 3,
+          "weight": 105
+        },
+        "13660": {
+          "count": 1,
+          "rank": 3,
+          "weight": 105
+        },
+        "13661": {
+          "count": 1,
+          "rank": 3,
+          "weight": 105
+        },
+        "8052": {
+          "count": 1,
+          "rank": 4,
+          "weight": 165
+        },
+        "8084": {
+          "count": 1,
+          "rank": 4,
+          "weight": 165
+        },
+        "54": {
+          "count": 5,
+          "rank": 4,
+          "weight": 165
+        },
+        "56": {
+          "count": 5,
+          "rank": 4,
+          "weight": 165
+        },
+        "9379": {
+          "count": 5,
+          "rank": 4,
+          "weight": 165
+        },
+        "9380": {
+          "count": 5,
+          "rank": 4,
+          "weight": 165
+        },
+        "9400": {
+          "count": 10,
+          "rank": 4,
+          "weight": 165
+        },
+        "9404": {
+          "count": 5,
+          "rank": 4,
+          "weight": 165
+        },
+        "9405": {
+          "count": 5,
+          "rank": 4,
+          "weight": 165
+        },
+        "9406": {
+          "count": 5,
+          "rank": 4,
+          "weight": 165
+        },
+        "8141": {
+          "count": 1,
+          "rank": 4,
+          "weight": 165
+        },
+        "8142": {
+          "count": 1,
+          "rank": 4,
+          "weight": 165
+        }
+      },
+      "draws": {
+        "2": {
+          "count": 11,
+          "gp": 30,
+          "slots": [
+            {
+              "count": 2,
+              "items": [
+                14029,
+                14051,
+                14063,
+                14085,
+                14097,
+                14109,
+                14121,
+                14133,
+                14145
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                14040,
+                14074
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "1159": {
+      "name": "仮装パーティの招待状",
+      "prizes": {
+        "16730": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16729": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16728": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16732": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16731": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "11750": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "11753": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "11751": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "11754": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "11752": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "11755": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "8141": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "8142": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        }
+      },
+      "draws": {
+        "1": {
+          "count": 7,
+          "gp": 18,
+          "slots": [
+            {
+              "count": 1,
+              "items": [
+                16730,
+                16729,
+                16728
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                16732,
+                16731
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                11750,
+                11753
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                11751,
+                11754
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                11752,
+                11755
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                8141
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                8142
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "12961": {
+      "name": "おしゃれ女子の福袋",
+      "prizes": {
+        "15641": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15642": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15643": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15644": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15645": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15646": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "14151": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "14153": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "14155": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "14157": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "14159": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "14161": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "14152": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "14154": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "14156": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "14158": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "14160": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "14162": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16728": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16729": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16730": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16731": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16732": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16135": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16136": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16137": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16138": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16139": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16140": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16141": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16142": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16143": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "11750": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "11753": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "11754": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "11751": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "11752": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "11755": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "8135": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "8136": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "8137": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "8138": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "8139": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "8140": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "8141": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "8142": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        }
+      },
+      "draws": {
+        "1": {
+          "count": 11,
+          "gp": 30,
+          "slots": [
+            {
+              "count": 1,
+              "items": [
+                15641,
+                15642,
+                15643,
+                15644,
+                15645,
+                15646
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                14151,
+                14153,
+                14155,
+                14157,
+                14159,
+                14161
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                14152,
+                14154,
+                14156,
+                14158,
+                14160,
+                14162
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                16728,
+                16729,
+                16730,
+                16731,
+                16732
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                16135,
+                16136,
+                16137,
+                16138,
+                16139,
+                16140,
+                16141,
+                16142,
+                16143
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                11750,
+                11753
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                11754,
+                11751
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                11752,
+                11755
+              ]
+            },
+            {
+              "count": 3,
+              "items": [
+                8135,
+                8136,
+                8137,
+                8138,
+                8139,
+                8140,
+                8141,
+                8142
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "12962": {
+      "name": "おしゃれ男子の福袋",
+      "prizes": {
+        "15635": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15636": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15637": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15638": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15639": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15640": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "14151": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "14153": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "14155": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "14157": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "14159": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "14161": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "14152": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "14154": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "14156": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "14158": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "14160": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "14162": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16728": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16729": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16730": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16731": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16732": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16135": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16136": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16137": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16138": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16139": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16140": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16141": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16142": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "16143": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "11750": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "11753": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "11754": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "11751": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "11752": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "11755": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "8135": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "8136": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "8137": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "8138": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "8139": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "8140": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "8141": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "8142": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        }
+      },
+      "draws": {
+        "1": {
+          "count": 11,
+          "gp": 30,
+          "slots": [
+            {
+              "count": 1,
+              "items": [
+                15635,
+                15636,
+                15637,
+                15638,
+                15639,
+                15640
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                14151,
+                14153,
+                14155,
+                14157,
+                14159,
+                14161
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                14152,
+                14154,
+                14156,
+                14158,
+                14160,
+                14162
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                16728,
+                16729,
+                16730,
+                16731,
+                16732
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                16135,
+                16136,
+                16137,
+                16138,
+                16139,
+                16140,
+                16141,
+                16142,
+                16143
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                11750,
+                11753
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                11754,
+                11751
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                11752,
+                11755
+              ]
+            },
+            {
+              "count": 3,
+              "items": [
+                8135,
+                8136,
+                8137,
+                8138,
+                8139,
+                8140,
+                8141,
+                8142
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "13861": {
+      "name": "紅蓮＆騎士団長セット",
+      "prizes": {
+        "15687": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15807": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15727": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15787": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15887": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15867": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15747": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15847": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15827": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15907": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15619": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15624": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15707": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15767": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "13800": {
+          "count": 5,
+          "rank": 1,
+          "weight": 1
+        },
+        "13801": {
+          "count": 5,
+          "rank": 1,
+          "weight": 1
+        },
+        "13807": {
+          "count": 3,
+          "rank": 1,
+          "weight": 1
+        },
+        "13802": {
+          "count": 3,
+          "rank": 1,
+          "weight": 1
+        },
+        "13803": {
+          "count": 3,
+          "rank": 1,
+          "weight": 1
+        },
+        "13804": {
+          "count": 3,
+          "rank": 1,
+          "weight": 1
+        },
+        "13808": {
+          "count": 3,
+          "rank": 1,
+          "weight": 1
+        },
+        "13809": {
+          "count": 3,
+          "rank": 1,
+          "weight": 1
+        },
+        "13805": {
+          "count": 3,
+          "rank": 1,
+          "weight": 1
+        },
+        "13806": {
+          "count": 3,
+          "rank": 1,
+          "weight": 1
+        },
+        "13660": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "13661": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        }
+      },
+      "draws": {
+        "1": {
+          "count": 11,
+          "gp": 30,
+          "slots": [
+            {
+              "count": 2,
+              "items": [
+                15687,
+                15807,
+                15727,
+                15787,
+                15887
+              ]
+            },
+            {
+              "count": 2,
+              "items": [
+                15867,
+                15747,
+                15847,
+                15827,
+                15907
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                15619,
+                15624
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                15707,
+                15767
+              ]
+            },
+            {
+              "count": 5,
+              "items": [
+                15707,
+                15767,
+                13800,
+                13801,
+                13807,
+                13802,
+                13803,
+                13804,
+                13808,
+                13809,
+                13805,
+                13806,
+                13660,
+                13661
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "13862": {
+      "name": "紅蓮＆副団長セット",
+      "prizes": {
+        "15687": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15807": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15727": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15787": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15887": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15867": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15747": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15847": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15827": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15907": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15629": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15634": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15707": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "15767": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "13800": {
+          "count": 5,
+          "rank": 1,
+          "weight": 1
+        },
+        "13801": {
+          "count": 5,
+          "rank": 1,
+          "weight": 1
+        },
+        "13807": {
+          "count": 3,
+          "rank": 1,
+          "weight": 1
+        },
+        "13802": {
+          "count": 3,
+          "rank": 1,
+          "weight": 1
+        },
+        "13803": {
+          "count": 3,
+          "rank": 1,
+          "weight": 1
+        },
+        "13804": {
+          "count": 3,
+          "rank": 1,
+          "weight": 1
+        },
+        "13808": {
+          "count": 3,
+          "rank": 1,
+          "weight": 1
+        },
+        "13809": {
+          "count": 3,
+          "rank": 1,
+          "weight": 1
+        },
+        "13805": {
+          "count": 3,
+          "rank": 1,
+          "weight": 1
+        },
+        "13806": {
+          "count": 3,
+          "rank": 1,
+          "weight": 1
+        },
+        "13660": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        },
+        "13661": {
+          "count": 1,
+          "rank": 1,
+          "weight": 1
+        }
+      },
+      "draws": {
+        "1": {
+          "count": 11,
+          "gp": 30,
+          "slots": [
+            {
+              "count": 2,
+              "items": [
+                15687,
+                15807,
+                15727,
+                15787,
+                15887
+              ]
+            },
+            {
+              "count": 2,
+              "items": [
+                15867,
+                15747,
+                15847,
+                15827,
+                15907
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                15629,
+                15634
+              ]
+            },
+            {
+              "count": 1,
+              "items": [
+                15707,
+                15767
+              ]
+            },
+            {
+              "count": 5,
+              "items": [
+                15707,
+                15767,
+                13800,
+                13801,
+                13807,
+                13802,
+                13803,
+                13804,
+                13808,
+                13809,
+                13805,
+                13806,
+                13660,
+                13661
+              ]
+            }
+          ]
+        }
+      }
     }
   },
   "archived_boxes": {
@@ -6620,6 +9908,350 @@
         },
         "2": {
           "count": 11,
+          "gp": 10
+        }
+      }
+    },
+    "1104": {
+      "name": "1回1黄金石！ジュエリーつかみ取り！",
+      "prizes": {
+        "12776": {
+          "count": 1,
+          "rank": 1,
+          "weight": 5
+        },
+        "12777": {
+          "count": 1,
+          "rank": 1,
+          "weight": 5
+        },
+        "12778": {
+          "count": 1,
+          "rank": 1,
+          "weight": 5
+        },
+        "12779": {
+          "count": 1,
+          "rank": 1,
+          "weight": 5
+        },
+        "12780": {
+          "count": 1,
+          "rank": 1,
+          "weight": 5
+        },
+        "12781": {
+          "count": 1,
+          "rank": 1,
+          "weight": 5
+        },
+        "12782": {
+          "count": 1,
+          "rank": 1,
+          "weight": 5
+        },
+        "12783": {
+          "count": 1,
+          "rank": 1,
+          "weight": 5
+        },
+        "13481": {
+          "count": 1,
+          "rank": 1,
+          "weight": 5
+        }
+      },
+      "draws": {
+        "1": {
+          "count": 1,
+          "gp": 1
+        },
+        "2": {
+          "count": 11,
+          "gp": 10
+        }
+      }
+    },
+    "1180": {
+      "name": "双力双魔・改クレストロット",
+      "prizes": {
+        "13658": {
+          "count": 1,
+          "rank": 1,
+          "weight": 4
+        },
+        "13659": {
+          "count": 1,
+          "rank": 1,
+          "weight": 4
+        },
+        "16050": {
+          "count": 1,
+          "rank": 1,
+          "weight": 4
+        },
+        "16058": {
+          "count": 1,
+          "rank": 1,
+          "weight": 4
+        },
+        "16061": {
+          "count": 1,
+          "rank": 1,
+          "weight": 4
+        },
+        "16062": {
+          "count": 1,
+          "rank": 1,
+          "weight": 4
+        },
+        "16063": {
+          "count": 1,
+          "rank": 1,
+          "weight": 4
+        },
+        "16064": {
+          "count": 1,
+          "rank": 1,
+          "weight": 4
+        },
+        "16065": {
+          "count": 1,
+          "rank": 1,
+          "weight": 4
+        },
+        "11719": {
+          "count": 1,
+          "rank": 1,
+          "weight": 4
+        },
+        "11720": {
+          "count": 1,
+          "rank": 1,
+          "weight": 4
+        },
+        "11740": {
+          "count": 1,
+          "rank": 1,
+          "weight": 4
+        },
+        "11741": {
+          "count": 1,
+          "rank": 1,
+          "weight": 4
+        },
+        "9286": {
+          "count": 1,
+          "rank": 1,
+          "weight": 4
+        },
+        "16070": {
+          "count": 1,
+          "rank": 1,
+          "weight": 4
+        },
+        "16071": {
+          "count": 1,
+          "rank": 1,
+          "weight": 4
+        },
+        "16072": {
+          "count": 1,
+          "rank": 1,
+          "weight": 4
+        },
+        "16074": {
+          "count": 1,
+          "rank": 1,
+          "weight": 4
+        },
+        "16075": {
+          "count": 1,
+          "rank": 1,
+          "weight": 4
+        },
+        "16076": {
+          "count": 1,
+          "rank": 1,
+          "weight": 4
+        },
+        "16078": {
+          "count": 1,
+          "rank": 1,
+          "weight": 4
+        },
+        "16096": {
+          "count": 1,
+          "rank": 1,
+          "weight": 4
+        },
+        "16097": {
+          "count": 1,
+          "rank": 1,
+          "weight": 4
+        },
+        "16098": {
+          "count": 1,
+          "rank": 1,
+          "weight": 4
+        },
+        "16099": {
+          "count": 1,
+          "rank": 1,
+          "weight": 4
+        }
+      },
+      "draws": {
+        "1": {
+          "count": 1,
+          "gp": 1
+        },
+        "2": {
+          "count": 10,
+          "gp": 10
+        },
+        "3": {
+          "count": 30,
+          "gp": 30
+        }
+      }
+    },
+    "1544": {
+      "name": "渾身のクレストロット",
+      "prizes": {
+        "13658": {
+          "count": 1,
+          "rank": 1,
+          "weight": 2
+        },
+        "13659": {
+          "count": 1,
+          "rank": 1,
+          "weight": 2
+        },
+        "13653": {
+          "count": 1,
+          "rank": 1,
+          "weight": 2
+        },
+        "13654": {
+          "count": 1,
+          "rank": 1,
+          "weight": 2
+        },
+        "13655": {
+          "count": 1,
+          "rank": 1,
+          "weight": 2
+        },
+        "13656": {
+          "count": 1,
+          "rank": 1,
+          "weight": 2
+        },
+        "13657": {
+          "count": 1,
+          "rank": 1,
+          "weight": 2
+        },
+        "14186": {
+          "count": 1,
+          "rank": 1,
+          "weight": 2
+        },
+        "14187": {
+          "count": 1,
+          "rank": 1,
+          "weight": 2
+        },
+        "13678": {
+          "count": 1,
+          "rank": 1,
+          "weight": 2
+        },
+        "16059": {
+          "count": 1,
+          "rank": 1,
+          "weight": 2
+        },
+        "16060": {
+          "count": 1,
+          "rank": 1,
+          "weight": 2
+        },
+        "16030": {
+          "count": 1,
+          "rank": 1,
+          "weight": 2
+        },
+        "16035": {
+          "count": 1,
+          "rank": 1,
+          "weight": 2
+        },
+        "16031": {
+          "count": 1,
+          "rank": 1,
+          "weight": 2
+        },
+        "16036": {
+          "count": 1,
+          "rank": 1,
+          "weight": 2
+        },
+        "16032": {
+          "count": 1,
+          "rank": 1,
+          "weight": 2
+        },
+        "16040": {
+          "count": 1,
+          "rank": 1,
+          "weight": 2
+        },
+        "16080": {
+          "count": 1,
+          "rank": 1,
+          "weight": 2
+        },
+        "16081": {
+          "count": 1,
+          "rank": 1,
+          "weight": 2
+        },
+        "16082": {
+          "count": 1,
+          "rank": 1,
+          "weight": 2
+        },
+        "16083": {
+          "count": 1,
+          "rank": 1,
+          "weight": 2
+        },
+        "16084": {
+          "count": 1,
+          "rank": 1,
+          "weight": 2
+        },
+        "11740": {
+          "count": 1,
+          "rank": 1,
+          "weight": 2
+        },
+        "11741": {
+          "count": 1,
+          "rank": 1,
+          "weight": 2
+        }
+      },
+      "draws": {
+        "1": {
+          "count": 1,
+          "gp": 1
+        },
+        "2": {
+          "count": 10,
           "gp": 10
         }
       }
@@ -6863,6 +10495,190 @@
           "gp": 10
         }
       }
+    }
+  },
+  "incomplete_tables": {
+    "members/1367/1": {
+      "items": [
+        14186,
+        14187,
+        13678,
+        14188,
+        11740,
+        11741,
+        16070,
+        16074,
+        16071,
+        16075,
+        16072,
+        16076,
+        16073,
+        16077,
+        16078,
+        16079,
+        16080,
+        16081,
+        16082,
+        16083,
+        16084,
+        16099
+      ],
+      "count": 3,
+      "gap": "22 of 24 named"
+    },
+    "members/1478/1": {
+      "items": [
+        13658,
+        13659,
+        13653,
+        13654,
+        13655,
+        13656,
+        13657,
+        16030,
+        16035,
+        16031,
+        16036,
+        16032,
+        16040,
+        16033,
+        16041,
+        16034,
+        16042,
+        16061,
+        16062,
+        16063,
+        16064,
+        16065
+      ],
+      "count": 3,
+      "gap": "copy limits unknown"
+    },
+    "members/1587/1": {
+      "items": [
+        13658,
+        13659,
+        13653,
+        13654,
+        13655,
+        13656,
+        13657,
+        11719,
+        11720,
+        13670,
+        16030,
+        16031,
+        16032,
+        16033,
+        16034,
+        16035,
+        16036,
+        16040,
+        16041,
+        16042,
+        16061,
+        16062,
+        16063,
+        16064,
+        16065
+      ],
+      "count": 3,
+      "gap": "copy limits unknown"
+    },
+    "members/1587/2": {
+      "items": [
+        14186,
+        14187,
+        13678,
+        14188,
+        11740,
+        11741,
+        16091,
+        16092,
+        16093,
+        16094,
+        16095,
+        16078,
+        16080,
+        16081,
+        16082,
+        16083,
+        16084,
+        16099,
+        16070,
+        16071,
+        16074,
+        16075,
+        16096,
+        16097,
+        16098
+      ],
+      "count": 3,
+      "gap": "copy limits unknown"
+    },
+    "shop/28": {
+      "items": [
+        10206,
+        10291,
+        10321,
+        10336,
+        10386,
+        10406,
+        10211,
+        10296,
+        10326,
+        10341,
+        10376,
+        10391,
+        10411,
+        10196,
+        10201,
+        10251,
+        10271,
+        10677,
+        10286,
+        10306,
+        10316,
+        10331,
+        10351,
+        10366,
+        10381,
+        10401,
+        12785,
+        12786,
+        12787,
+        12788,
+        12789,
+        12790,
+        12791,
+        12792,
+        11653,
+        11658,
+        11663,
+        11668,
+        11673,
+        11678,
+        11683,
+        11688,
+        11693,
+        11698,
+        11703,
+        11708,
+        11713,
+        10584,
+        10589,
+        10594,
+        10599,
+        10534,
+        10539,
+        10544,
+        10549,
+        10426,
+        10456,
+        10461,
+        10481
+      ],
+      "gap": "header 7 GP contradicts body 2 GP or 20 tickets"
     }
   },
   "unmapped_displays": {

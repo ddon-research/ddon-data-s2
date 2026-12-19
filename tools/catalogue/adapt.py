@@ -146,7 +146,11 @@ def adapt(rows, items, materials, index, cosmetics):
 
 
 def table(row):
-    return "{ " + ", ".join(f"{k} = {table(v) if isinstance(v, dict) else v}" for k, v in row.items()) + " }"
+    if isinstance(row, list):
+        return "[" + ", ".join(map(table, row)) + "]"
+    if isinstance(row, dict):
+        return "{ " + ", ".join(f"{k} = {table(v)}" for k, v in row.items()) + " }"
+    return str(row)
 
 
 def group_rows(body):
@@ -228,7 +232,187 @@ def seasonal_boxes(root, items):
     return boxes
 
 
-def archived_lots(root, index):
+def notice(root, number):
+    return (root / f"ddon-members/docs/info/detail/2/{number}.mdx").read_text(encoding="utf8")
+
+
+def plain(text):
+    return " ".join(re.sub("<[^>]+>", " ", text).split())
+
+
+def incomplete_tables(root, index, upgraded):
+    """Keep known item IDs even where a safe checkout cannot be derived."""
+    pending = {}
+    for source in (1367, 1478, 1587):
+        page = notice(root, source)
+        if "3個ずつ" not in plain(page):
+            raise ValueError(f"unverified crest quantity {source}")
+        tables = [t for t in re.findall(r"<table[^>]*>(.*?)</table>", page, re.S)
+                  if "クレストの性能" in t]
+        for i, body in enumerate(tables, 1):
+            ids = []
+            for row in re.findall(r"<tr[^>]*>(.*?)</tr>", body, re.S)[1:]:
+                label = plain(row).split()[0].removesuffix("×3").replace("クレスト4", "クレスト４")
+                item, = index[label]
+                ids.append(item)
+            gap = "22 of 24 named" if source == 1367 else "copy limits unknown"
+            pending[f"members/{source}/{i}"] = dict(items=ids, count=3, gap=gap)
+    text = plain((root / "ddon-shop/docs/payment/lot/28.mdx").read_text(encoding="utf8"))
+    fields = text.split("性能LV ")[1].split()
+    ids = []
+    for label in fields[::4]:
+        item, = index.get(label) or upgraded[label]
+        ids.append(item)
+    if len(fields) != 236 or len(set(ids)) != 59:
+        raise ValueError("incomplete anniversary list")
+    pending["shop/28"] = dict(items=ids, gap="header 7 GP contradicts body 2 GP or 20 tickets")
+    return pending
+
+
+def fixed_boxes(root, index):
+    boxes = {}
+    for key, title, size, stock, prices, terms in (
+        (1104, "1回1黄金石！ジュエリーつかみ取り！", 9, 5, [(1, 1), (11, 10)], "1回： 1黄金石 11連続： 10黄金石"),
+        (1180, "双力双魔・改クレストロット", 25, 4, [(1, 1), (10, 10), (30, 30)],
+         '1プレイ： 1黄金石 10プレイ： 10黄金石 {" 30プレイ:"} 30黄金石'),
+        (1544, "渾身のクレストロット", 25, 2, [(1, 1), (10, 10)],
+         "1プレイ： 1黄金石 (1日1回無料でプレイ可能/毎日0時にリセット) 10プレイ： 10黄金石"),
+    ):
+        page = notice(root, key)
+        text = plain(page)
+        if title not in text or terms not in text or not re.search(
+                rf"それぞれ\s*{stock}個\s*ずつ入っており、\s*全部で{stock*size}個", text):
+            raise ValueError(f"unverified box terms on {key}")
+        body, = (t for t in re.findall(r"<table[^>]*>(.*?)</table>", page, re.S)
+                 if "アイテム概要" in t or "クレストの性能" in t)
+        prizes = {}
+        for row in re.findall(r"<tr[^>]*>(.*?)</tr>", body, re.S)[1:]:
+            label = plain(row).split()[0].removesuffix("×1")
+            item, = index[label]
+            prizes[item] = dict(count=1, rank=1, weight=stock)
+        if len(prizes) != size:
+            raise ValueError(f"invalid prize count on {key}")
+        draws = {i: dict(count=n, gp=gp) for i, (n, gp) in enumerate(prices, 1)}
+        boxes[key] = dict(name=title, prizes=prizes, draws=draws)
+    return boxes
+
+
+def equipment_pool(root, number, text, title, upgraded):
+    """The published slot table groups max-grade items by position, not rarity."""
+    body = plain(text)
+    sizes = [5, 5, 2, 2] if number in (47, 51) else [3, 3, 3, 2, 2]
+    counts = {47: [2, 2, 1, 1], 51: [4, 4, 2, 2]}.get(number, [1] * 5)
+    evidence = plain(notice(root, 1327)) if number == 47 else body
+    if ("最大強化" not in evidence or not re.search(r"1(?:回|プレイ)：7黄金石", body)
+            or not re.search(rf"{sum(counts)}(?:連|プレイ)：30黄金石", body)):
+        raise ValueError(f"invalid equipment terms on {number}")
+    rows = body.split("抽選アイテム 部位 ", 1)[1].split(" このトレジャーズ", 1)[0]
+    groups = re.findall(r"(\d+)(?:～(\d+))?枠目 (.*?)(?= \d+|$)", rows)
+    slots, prizes = [], {}
+    start = 1
+    for (first, last, group), size, count in zip(groups, sizes, counts, strict=True):
+        fields = group.split()
+        if len(fields) != size * 2 or int(first) != start or int(last or first) != start + count - 1:
+            raise ValueError(f"invalid slot range on {number}")
+        ids = []
+        for label in fields[::2]:
+            item, = upgraded[label]
+            if item in prizes:
+                raise ValueError(f"repeated prize {item}")
+            prizes[item] = dict(count=1, rank=1, weight=1)
+            ids.append(item)
+        slots.append(dict(count=count, items=ids))
+        start += count
+    draws = {1: dict(count=1, gp=7), 2: dict(count=sum(counts), gp=30, slots=slots)}
+    return dict(name=title, prizes=prizes, draws=draws)
+
+
+def seasonal_sets(root, index, upgraded):
+    """Split gender-specific rows while keeping repeated and overlapping groups."""
+    pools = {}
+    for source, gp, sizes, variants in (
+        (1159, 18, [3, 2, 2, 2, 2, 1, 1], [(1159, "仮装パーティの招待状", "")]),
+        (1296, 30, [6, 6, 6, 5, 9, 2, 2, 2, 8],
+         [(12961, "おしゃれ女子の福袋", "女性用"), (12962, "おしゃれ男子の福袋", "男性用")]),
+        (1386, 30, [5, 5, 2, 2, 14],
+         [(13861, "紅蓮＆騎士団長セット", "男性用"), (13862, "紅蓮＆副団長セット", "女性用")]),
+    ):
+        page = notice(root, source)
+        body, = (t for t in re.findall(r"<table[^>]*>(.*?)</table>", page, re.S) if "抽選枠" in t)
+        for key, name, gender in variants:
+            if name not in page or not re.search(rf"1回：? {gp}黄金石", plain(page)):
+                raise ValueError(f"unverified set {name}")
+            slots, prizes = [], {}
+            skip = False
+            start = 1
+            for row in re.findall(r"<tr[^>]*>(.*?)</tr>", body, re.S)[1:]:
+                cells = [plain(c) for c in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
+                match = re.match(r"(\d+)枠目(?:～(\d+)枠目)?", cells[0])
+                if match:
+                    header = cells.pop(0)
+                    skip = "性用" in header and gender not in header
+                    if not skip:
+                        if int(match[1]) != start:
+                            raise ValueError(f"slot gap in {name}")
+                        end = int(match[2] or match[1])
+                        slots.append(dict(count=end-start+1, items=[]))
+                        start = end + 1
+                if skip:
+                    continue
+                label, count = re.fullmatch(r"([^()×]+)(?:\([^)]+\))?×(\d+)(?: .*)?", cells[0]).groups()
+                label = label.replace(" ", "　")
+                choices = upgraded.get(label) if source == 1386 or label.startswith("仮装") else None
+                item, = choices or index[label]
+                prize = dict(count=int(count), rank=1, weight=1)
+                if prizes.setdefault(item, prize) != prize or item in slots[-1]["items"]:
+                    raise ValueError(f"inconsistent prize {label}")
+                slots[-1]["items"].append(item)
+            if [len(s["items"]) for s in slots] != sizes or start != (8 if source == 1159 else 12):
+                raise ValueError(f"incomplete set {name}")
+            pools[key] = dict(name=name, prizes=prizes, draws={1: dict(count=start-1, gp=gp, slots=slots)})
+    return pools
+
+
+def outfit_bag(text, title, index):
+    body = plain(text)
+    if "1回：30黄金石" not in body:
+        raise ValueError(f"unverified bag {title}")
+    tables = [t for t in re.findall(r"<table[^>]*>(.*?)</table>", text, re.S) if "アイテム名" in t]
+    groups = []
+    if not tables:
+        # Community restorations use a flat prize list, sometimes with an "or" heading.
+        rows = re.findall(r"(\S+?)\s*×(\d+)", body)
+        if pair := re.search(r"主なアイテム (\S+) or (\S+)", body):
+            rows = [(label, "1") for label in pair.groups()] + rows
+        elif body.count("全て入手") != 2:
+            raise ValueError(f"incomplete guarantee {title}")
+        groups = [rows[:2], rows[2:6], rows[6:]]
+    else:
+        if body.count("以下のものを全て") != 2:
+            raise ValueError(f"unverified contents {title}")
+        for i, t in enumerate(tables):
+            rows = []
+            for row in re.findall(r"<tr[^>]*>(.*?)</tr>", t, re.S)[1:]:
+                cells = [plain(c) for c in re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)]
+                rows.append((cells[0], cells[-1] if i == 2 else "1"))
+            groups.append(rows)
+    prizes, slots = {}, []
+    for group, (rows, size) in enumerate(zip(groups, (2, 4, 7), strict=True)):
+        if len(rows) != size:
+            raise ValueError(f"incomplete bag {title}")
+        ids = []
+        for label, amount in rows:
+            item, = index[label]
+            quantity = int(amount)
+            if item in prizes or quantity < 1:
+                raise ValueError(f"invalid bag item {item}")
+            prizes[item] = dict(count=quantity, rank=group+1, weight=1)
+            ids.append(item)
+        slots.extend(dict(count=1, items=pool) for pool in ([ids] if group == 0 else [[i] for i in ids]))
+    return dict(name=title, prizes=prizes, draws={1: dict(count=len(slots), gp=30, slots=slots)})
+
+
+def archived_lots(root, index, upgraded):
     """Keep local IDs separate from both website numbering and captured IDs."""
     archive, pools, boxes = {}, {}, {}
     pages = root / "ddon-shop/docs/payment/lot"
@@ -239,6 +423,14 @@ def archived_lots(root, index):
         header = " ".join(re.sub("<[^>]*>", " ", text.split("*/}")[-1]).split())[:220]
         prices = re.findall(r"\(([^()]{1,60}黄金石[^()]{0,50})\)", header)
         info = archive[page.stem] = dict(name=title, prices=prices)
+        if page.stem in ("23", "24", "35", "36", "45", "46", "49", "50"):
+            key = info["local_id"] = 1000 + int(page.stem)
+            pools[key] = outfit_bag(text, title, index)
+            continue
+        if page.stem in ("27", "41", "47", "51"):
+            key = info["local_id"] = 1000 + int(page.stem)
+            pools[key] = equipment_pool(root, int(page.stem), text, title, upgraded)
+            continue
         if "抽選上限" in text:
             stock = box_stock(text, index, info)
             if not stock:
@@ -306,6 +498,30 @@ def archived_lots(root, index):
         info["guaranteed"] = target
         cap = 2 if number in (14, 15, 48) else 1
         pool["draws"][2] = dict(count=11, gp=30, guarantee=dict(count=1, max_rank=cap))
+    campaign = plain(notice(root, 1550))
+    if ("メイン武器10種の中から2本、A級品アイテムのサブ武器2種の中から1本" not in campaign
+            or "通常枠でも、 S級品アイテムの入手確率が2倍" not in campaign):
+        raise ValueError("unverified May campaign")
+    base = pools[1048]
+    # Double S from 10% to 20%, sharing the remaining 80% proportionally.
+    prizes = {k: dict(p, weight=p["weight"] * (9 if p["rank"] == 1 else 4))
+              for k, p in base["prizes"].items()}
+    slots = [dict(count=n, items=[k for k, p in prizes.items() if p["rank"] == rank])
+             for rank, n in [(1, 2), (2, 1)]]
+    if [len(s["items"]) for s in slots] != [10, 2] or sum(
+            p["weight"] for p in prizes.values() if p["rank"] == 1) * 5 != sum(
+                p["weight"] for p in prizes.values()):
+        raise ValueError("unexpected campaign distribution")
+    pools[1550] = dict(name=base["name"] + "【武器3本確定】", prizes=prizes,
+                       draws={2: dict(count=11, gp=30, slots=slots)})
+    base = pools[1037]
+    if "S級品の武器を2本、A級品のサブ武器を1本" not in plain(notice(root, 1156)):
+        raise ValueError("unverified October campaign")
+    slots = [dict(count=n, items=[k for k, p in base["prizes"].items() if p["rank"] == rank])
+             for rank, n in [(1, 2), (2, 1)]]
+    pools[1156] = dict(name=base["name"] + "【武器3本確定】", prizes=base["prizes"],
+                       draws={2: dict(count=11, gp=30, slots=slots)})
+    pools.update(seasonal_sets(root, index, upgraded))
     return archive, pools, boxes
 
 
@@ -324,6 +540,18 @@ def render(report, items):
         if key in report["archived_boxes"]:
             section = "boxes"
             detail = f'{sum(p["weight"] for p in lot["prizes"].values())} draws without replacement. Reset restores all stock.'
+        elif key == 1550:
+            detail = "8 draws at 20% S, then two S weapons and one A weapon. Other odds inferred."
+        elif key == 1156:
+            detail = "8 ordinary draws, then two S weapons and one A weapon."
+        elif key in report["archived_pools"] and 2 not in lot["draws"]:
+            detail = "One prize per published slot. Equal weights within each slot."
+        elif key in (1027, 1041, 1047, 1051):
+            n = lot["draws"][2]["count"]
+            armor = 4 if n == 12 else 2
+            detail = f"Maximum grade. Equal odds per slot inferred. {n} draws include {n-armor} weapons and {armor} armor pieces."
+        elif key in (1023, 1024, 1035, 1036, 1045, 1046, 1049, 1050):
+            detail = "One of two outfits, all four crests and seven supply stacks."
         elif key in report["archived_pools"]:
             ranks = "S" if lot["draws"][2]["guarantee"]["max_rank"] == 1 else "S or A"
             detail = f"11 draws include one {ranks} prize. Equal chances within each tier are inferred."
@@ -521,7 +749,11 @@ def main():
     rows = list(map(json.loads, source.read_text(encoding="utf8").splitlines()))
     index = base_items(root, items)
     report = adapt(rows, items, materials, index, white_wings(root, items))
-    report["archive"], report["archived_pools"], report["archived_boxes"] = archived_lots(root, index)
+    upgraded = base_items(root, items, 4)
+    report["archive"], report["archived_pools"], report["archived_boxes"] = archived_lots(
+        root, index, upgraded)
+    report["incomplete_tables"] = incomplete_tables(root, index, upgraded)
+    report["archived_boxes"].update(fixed_boxes(root, index))
     report["archived_boxes"].update(seasonal_boxes(root, items))
     server = root / "ddon-s2-server/data/entry.toml"
     text = server.read_text(encoding="utf8")

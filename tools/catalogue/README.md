@@ -309,18 +309,18 @@ in ddon-shop. Use `--root` to specify the parent of the repositories.
   The remaining 78 display IDs are listed in excluded for the physical offer filter.
   Two local offers bring the physical count to 43. Their lineups 10001 and
   10002 keep 1 and 2 free for courses. The server uses local display IDs for items.
-- The panel generator also joins 13 selected course displays, three single-hire craft
+- The panel generator also joins 14 selected course displays, three single-hire craft
   master tickets and 12 paid pawn
   voices to the captured display, category, lineup and price. Grand Mission
   offer 9007 is a local addition. Display 6578 grants one reset in wallet 8.
-  This makes 73 panels. The physical offer report's
+  This makes 74 panels. The physical offer report's
   exclusions only describe the material filter. A display can still supply a
   course, ticket or voice. Duplicate sale lineups fail before any file is written.
-- Use `unmapped_displays` for the whole shop. Of 122 captured displays, 77 match
-  70 sale lineups by ID and price. Three local products bring the total to 73.
-  The remaining 45 displays represent 42 unique lineups. Each retains the
+- Use `unmapped_displays` for the whole shop. Of 122 captured displays, 78 match
+  71 sale lineups by ID and price. Three local products bring the total to 74.
+  The remaining 44 displays represent 41 unique lineups. Each retains the
   captured terms, price and reason for exclusion. These cover 21 level-100
-  offers, 10 job training unlocks, two chest drawers, three boosts, two pawn
+  offers, 10 job training unlocks, two chest drawers, two PP offers, two pawn
   voices, two preset phrase packs and two shortcut pages.
   Do not substitute generic Item Post grants for account or character rights.
 - The five normal pools keep 55, 65, 44, 38 and 34 rows whose IDs occur in
@@ -358,3 +358,23 @@ in ddon-shop. Use `--root` to specify the parent of the repositories.
 
 The March client exercised a purchase and both draw types. See ddon-data
 specs/011-commerce-recovery/tasks.md for the test boundaries.
+
+### Season boundary for the last 42 GP lineups
+
+The dated sales notices are in `ddon-members/docs/info/detail/2/<number>.mdx`.
+Season 3 began on 17 August 2017 (`detail/3/1687.mdx`). A captured ID alone
+cannot date a sale.
+
+| Lineups | Product | Evidence and decision |
+|---|---|---|
+| 1476 | Enemy EXP ×5 | 1192 excludes PP in November 2016. Notice 1697 sells two hours for 8 GP, effective immediately, on 10–17 August 2017. Use these terms with later display 7464. |
+| 457–458 | Chest drawers 2 and 3 | Introduced in 3.0 by 1687. The earlier passport corresponds to drawer 1. |
+| 461–464 | Two shortcut pages and two voiced phrase sets | New in 3.0 per 1713. |
+| 839–866 in steps of three | Ten job training unlocks | 2132 introduces the products in 3.2. The reference to Seasons 1 and 2 describes the training they unlock. |
+| 874–875 | Pawn voices 10 | The [Season 3.2 developer interview](https://dengekionline.com/elem/000/001/708/1708769/) identifies both additions. |
+| 1165–1185 | Level 100 orbs and bundles | 2505 announces the level 100 sale with 3.4 in December 2018. |
+| 1477–1478 | PP ×5 II and its bundle | 2607 describes Wild Hunt support in March 2019. The earlier EXP sale does not entitle the buyer to PP. |
+
+Keep the 41 later lineups out of the Season 2 sale list. The local server
+keeps 1476 on sale year-round. The historical sale window and the service
+shutdown deadline in the later capture do not run on the local calendar.

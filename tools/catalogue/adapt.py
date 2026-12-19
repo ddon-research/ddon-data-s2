@@ -411,6 +411,18 @@ def valentine(repo, items):
     )
 
 
+def check_enemy_exp_sale(root, settings):
+    """The later display supplies IDs. The 2017 sale determines activation."""
+    page = root / "ddon-members/docs/info/detail/2/1697.mdx"
+    text = " ".join(re.sub("<[^>]+>", " ", page.read_text(encoding="utf8")).split())
+    offer = settings["gp"]["products"]["7464"]
+    if ("【即時発動】討伐経験値5倍コース(2時間)： 8黄金石" not in text
+            or "覚者とポーンの獲得経験値が5倍" not in text
+            or not offer.get("immediate") or offer["seconds"] != 7200 or offer["count"] != 1
+            or offer["courses"] != [10] or offer["gp"] != 8 or offer["lineup"] != 1476):
+        raise ValueError("enemy EXP sale disagrees with members notice 1697")
+
+
 def product_panels(settings, items, rows):
     """Match the server's selected display variants, indexed by sale lineup."""
     displays = {str(r["id"]): r["value"] for r in rows if r["kind"] == "offers"}
@@ -460,8 +472,8 @@ def pending_benefit(lineup):
         return "voice 10 outside supported March palettes"
     if lineup in (457, 458):
         return "timed access to chest drawers 2 and 3"
-    if lineup in (1476, 1477, 1478):
-        return "fivefold XP or PP and stacking rules"
+    if lineup in (1477, 1478):
+        return "PP x5 II includes Wild Hunt, introduced after Season 2"
     if lineup in (461, 462):
         return "permanent character shortcut page"
     if lineup in (463, 464):
@@ -537,6 +549,7 @@ def main():
         actual = shop["boxes"][str(key)]["prizes"]
         if {int(k): v for k, v in actual.items()} != prizes or not prizes.keys() <= items.keys():
             raise ValueError(f"box {key} stock mismatch")
+    check_enemy_exp_sale(root, settings)
     panels = product_panels(settings, items, rows)
     report["unmapped_displays"] = remaining_displays(rows, panels)
     outputs = {server: updated, Path(__file__).with_name("compatibility.json"): report,

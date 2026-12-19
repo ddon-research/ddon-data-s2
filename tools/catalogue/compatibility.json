@@ -7202,20 +7202,12 @@
       "reason": "permanent character shortcut page",
       "terms": "定型文ショートカットが1ページ増加します。\n\n<COL ff0000>本商品は、1度ご購入いただくと\n永続的に効果が反映されます。\nまた、購入いただいたキャラクターにのみ\n反映されます。</COL>"
     },
-    "7464": {
-      "lineup": 1476,
-      "category": 1,
-      "name": "討伐経験値5倍コース（2時間）",
-      "gp": 8,
-      "reason": "fivefold XP or PP and stacking rules",
-      "terms": "2時間、モンスター討伐時に得られる経験値が\n<COL ff0000>5倍</COL>になるオプションコースです。\n\n成長サポートコースと同時に発動させても、\nモンスター討伐時の経験値は5倍までしか増えません\nご注意ください。\n\n<COL ff0000>効果の有効期限は\n2019年12月5日（木）9:59までです。\n購入の際には上記有効期限にご注意ください。</COL>\n\n<COL ffff00>（有効期限の詳細や特典詳細は商品紹介ページにてご確認ください）</COL>"
-    },
     "7465": {
       "lineup": 1477,
       "category": 1,
       "name": "PP獲得量5倍コースⅡ（2時間）",
       "gp": 8,
-      "reason": "fivefold XP or PP and stacking rules",
+      "reason": "PP x5 II includes Wild Hunt, introduced after Season 2",
       "terms": "2時間、モンスター討伐時や\nワイルドハント達成時に得られるプレイポイントが\n<COL ff0000>5倍</COL>になるオプションコースです。\n\n成長サポートコースと同時に発動させても、\n得られるプレイポイントは5倍までしか増えません。\n\n<COL ff0000>効果の有効期限は\n2019年12月5日（木）9:59までです。\n購入の際には上記有効期限にご注意ください。</COL>\n\n<COL ffff00>（有効期限の詳細や特典詳細は商品紹介ページにてご確認ください）</COL>"
     },
     "7466": {
@@ -7223,7 +7215,7 @@
       "category": 1,
       "name": "討伐経験値&PP獲得量5倍コースⅡセット",
       "gp": 15,
-      "reason": "fivefold XP or PP and stacking rules",
+      "reason": "PP x5 II includes Wild Hunt, introduced after Season 2",
       "terms": "「討伐経験値5倍コース」と\n「PP獲得量5倍コースⅡ」のセット商品です。\n\n■セット内容\n討伐経験値5倍コース（2時間）×1\nPP獲得量5倍コースⅡ（2時間）×1\n\n<COL ff0000>効果の有効期限は\n2019年12月5日（木）9:59までです。\n購入の際には上記有効期限にご注意ください。</COL>\n\n<COL ffff00>（有効期限の詳細や特典詳細は商品紹介ページにてご確認ください）</COL>"
     }
   }

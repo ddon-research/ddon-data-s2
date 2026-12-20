@@ -150,6 +150,10 @@ def furniture(pages, layouts, goals, jp, index, mats):
         if any(len(mats.get(mat.strip(), [])) != 1 for mat, _ in parts):
             continue
         materials = tuple((mats[mat.strip()][0], int(n)) for mat, n in parts)
+        if k == 13245:
+            # March exits while listing Light Meal Set in wiki order. The client
+            # displayed and consumed all four ingredients in ascending ID order.
+            materials = tuple(sorted(materials))
         layout = layouts[k]
         result.append(
             (

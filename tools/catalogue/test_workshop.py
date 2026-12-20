@@ -55,6 +55,22 @@ class SwordTest(unittest.TestCase):
 
 
 class FurnitureTest(unittest.TestCase):
+    def test_light_meal_set_preserves_quantities_in_march_display_order(self):
+        pages = {
+            "クラフト/特殊/家具": "<tr><td>食事</td><td>8</td><td>10000</td><td>00:30:00</td>"
+            "<td>サラダ×2 肉×2 茸×2 銀×2</td></tr>",
+            "アチーブメント/家具レシピ": "<tr><td>食事</td><td>達成</td><td>条件</td></tr>",
+        }
+        result = furniture(
+            pages,
+            {13245: {"LayoutId": 19, "OmId": 502949}},
+            {"達成": 2308},
+            {13245: "食事", 13366: "レシピ:食事"},
+            {13245: {"ItemCategory": 6}, 13366: {"ItemCategory": 7}},
+            {"サラダ": [9414], "肉": [9416], "茸": [9415], "銀": [7857]},
+        )
+        self.assertEqual(result[13245][3], ((7857, 2), (9414, 2), (9415, 2), (9416, 2)))
+
     def test_require_complete_unambiguous_materials_and_unlock(self):
         for text, ids, goal, accepted in (
             ("木 ×2<br>水 ×1", [3], 90, True),

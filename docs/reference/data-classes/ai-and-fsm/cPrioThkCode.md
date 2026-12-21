@@ -23,7 +23,15 @@
 
 ## Values
 
-The reconstruction's own `load` ran over 1 file of the resource classes that hold `cPrioThkCode`; no value of `cPrioThkCode` is recorded from them. Generated from the client's files; do not edit by hand.
+Over every file in which the reconstruction's own `load`, run over the client's files, stored `cPrioThkCode` records: 192 records in 1 file. Generated from the client's files; do not edit by hand.
+
+### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mPrio` | 0x28 | 192 | 146 | `4600` | `19100` | `10800` (12), `6000` (8), `13300` (6) |
+| `mID` | 0x2c | 192 | 9 | `184288121` | `4294967295` | `4294967295` (179), `763396170` (5), `607571041` (2) |
+| `mCodeFlag` | 0x54 | 192 | 3 | `0` | `3` | `0` (103), `1` (88), `3` (1) |
 
 ## Where the code reads it
 
@@ -52,7 +60,7 @@ The reconstruction's own `load` ran over 1 file of the resource classes that hol
 - `cPrioThkCmdAddPartyStatus::checkEx` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
 - `cPrioThkCmdConCureSpot::check` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
 - `cPrioThkCmdConEventOmElf::check` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
-- and 73 more
+- and 74 more
 
 ## Related
 

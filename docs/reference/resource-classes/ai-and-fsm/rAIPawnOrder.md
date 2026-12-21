@@ -96,6 +96,7 @@ No data members.
 - `cPawnAIAction::isActInterGroup` (`recompilation/src/DD_ONLINE/prog/rPawnAI.cpp`)
 - `cPawnAIAction::load` (`recompilation/src/DD_ONLINE/prog/rPawnAI.cpp`)
 - `cPrioThkCmd::addEnableActID` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdRetActInter::check` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
 - `cPrioThkCmdRetOrder::findPawnAIAction` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
 - `cpPawnThink::isPawnOrderTargetOn` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
 - `cpPawnThink::isPawnOrderTargetPowerDnOcd` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)

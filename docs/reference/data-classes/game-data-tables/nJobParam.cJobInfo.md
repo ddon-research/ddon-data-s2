@@ -125,6 +125,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rJobBaseParam`, which the export leaves out
 - `uGUIArisenCard::initStatus` (`recompilation/src/DD_ONLINE/prog/uGUIArisenCard.cpp`)
 - `uGUIBase::setExpGauge` (`recompilation/src/DD_ONLINE/prog/uGUIBase.cpp`)
+- `uGUIPresetEquip::isEnableItem` (`recompilation/src/DD_ONLINE/prog/uGUIPresetEquip.cpp`)
 
 ## Related
 

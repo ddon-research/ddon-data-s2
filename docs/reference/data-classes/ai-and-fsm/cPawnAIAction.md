@@ -47,7 +47,7 @@
 
 ## Values
 
-The reconstruction's own `load` ran over no file of the resource classes that hold `cPawnAIAction`, so no value of it is recorded. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 1 file of the resource classes that hold `cPawnAIAction`; no value of `cPawnAIAction` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
@@ -60,6 +60,7 @@ The reconstruction's own `load` ran over no file of the resource classes that ho
 - `cPrioThkCmd::isEnableActInterSupportPartyNoEnchant` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
 - `cPrioThkCmd::isEnableActInterSupportPre` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
 - `cPrioThkCmd::isEnableActInterSupportSameElemWithOrder` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
+- `cPrioThkCmdRetActInter::check` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
 - `cPrioThkCmdRetOrder::findPawnAIAction` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
 - `cpPawnThink::isPawnOrderTargetCure` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)
 - `cpPawnThink::isPawnOrderTargetEnchant` (`recompilation/src/DD_ONLINE/prog/cpPawnThink.cpp`)

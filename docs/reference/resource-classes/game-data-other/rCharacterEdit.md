@@ -80,6 +80,11 @@ No data members.
 - `cNetGameServer::updateCharacterEditInfo` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
 - `cNetGameServer::updatePawnEditInfo` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
 - `cPlayerLoadManager::loadRequest` (`recompilation/src/DD_ONLINE/prog/cPlayerLoadManager.cpp`)
+- `cSeedGameSvConnection::OnPacket_S2C_UPDATE_CHARACTER_EDIT_PARAM_RES` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
+- `cSeedGameSvConnection::OnPacket_S2C_UPDATE_PAWN_EDIT_PARAM_RES` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
+- `cpCharacterEdit::calcMimi` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
+- `cpCharacterEdit::calcShitahoho` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
+- `cpCharacterEdit::calcUehoho` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
 - `cpCharacterEdit::createBodyPresetResource` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
 - `cpCharacterEdit::setResource` (`recompilation/src/DD_ONLINE/prog/cpCharacterEdit.cpp`)
 - `sPlayerManager::playerSyncLoadCoreSub` (`recompilation/src/DD_ONLINE/prog/sPlayerManager.cpp`)
@@ -92,15 +97,10 @@ No data members.
 - `uCharacterEdit::getEditValue` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
 - `uCharacterEdit::getEditValueParameter` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
 - `uCharacterEdit::getPropertyEditParameter` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
+- `uCharacterEdit::loadEditData` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
 - `uCharacterEdit::randamFace` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
 - `uCharacterEdit::searchDiffEditParam` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
-- `uCharacterEdit::setParlorEditParam` (`recompilation/src/DD_ONLINE/prog/uCharacterEdit.cpp`)
-- `uEditSaveLoadFlow::setEditParam` (`recompilation/src/DD_ONLINE/prog/uEditSaveLoadFlow.cpp`)
-- `uGUICharaEditPartsWrap::cPartsColorEye::evInputPartsOpen` (`recompilation/src/DD_ONLINE/prog/uGUICharaEditPartsWrap.cpp`)
-- `uGUICharacterEdit::evInputEditDefault` (`recompilation/src/DD_ONLINE/prog/uGUICharacterEdit.cpp`)
-- `uGUICharacterEdit::getSliderPosFromVal` (`recompilation/src/DD_ONLINE/prog/uGUICharacterEdit.cpp`)
-- `uGUICharacterEdit::moveSaveLoad` (`recompilation/src/DD_ONLINE/prog/uGUICharacterEdit.cpp`)
-- and 2 more
+- and 11 more
 
 <!-- data-model:generated end -->
 

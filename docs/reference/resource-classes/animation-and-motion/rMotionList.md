@@ -96,10 +96,14 @@ No data members.
 
 ### Readers
 
+- `cStaminaCtrl::stProcParam::convertFromSequence` (`recompilation/src/DD_ONLINE/prog/cStaminaCtrl.cpp`)
+- `cpJobBase::setJobMotion` (`recompilation/src/DD_ONLINE/prog/cpJobBase.cpp`)
 - `nMotion::setupParam` (`recompilation/src/XFramework/nMotion.cpp`)
 - `rCameraList::load` (`recompilation/src/XFramework/rCameraList.cpp`)
+- `rGeometry2::cGeometryArray::move` (`recompilation/src/XFramework/rGeometry2.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rCameraList`, which the export leaves out
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rMotionList`, which the export leaves out
+- `uCharacterSelect::moveLoadUnit` (`recompilation/src/DD_ONLINE/prog/uCharacterSelect.cpp`)
 - `uCharacterSelect::updateModel` (`recompilation/src/DD_ONLINE/prog/uCharacterSelect.cpp`)
 - `uDDOModel::getMotionInfo` (`recompilation/src/DD_ONLINE/prog/uDDOModel.cpp`)
 - `uMockUpModel::getMotionMaxFrame` (`recompilation/src/DD_ONLINE/prog/uMockUpModel.cpp`)
@@ -108,6 +112,9 @@ No data members.
 - `uModel::setMotionList` (`recompilation/src/XFramework/uModel.cpp`)
 - `uModel::setupMotionParam` (`recompilation/src/XFramework/uModel.cpp`)
 - `uUIMockUp::setupFromSaveData` (`recompilation/src/DD_ONLINE/prog/uUIMockUp.cpp`)
+- `uUIMockUp::setupModelContext` (`recompilation/src/DD_ONLINE/prog/uUIMockUp.cpp`)
+- `uUIMockUp::setupMyPlayerModel` (`recompilation/src/DD_ONLINE/prog/uUIMockUp.cpp`)
+- `uUIMockUp::setupPawnModel` (`recompilation/src/DD_ONLINE/prog/uUIMockUp.cpp`)
 
 <!-- data-model:generated end -->
 

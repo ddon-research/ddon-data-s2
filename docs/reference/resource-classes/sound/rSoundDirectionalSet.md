@@ -106,6 +106,8 @@ No data members.
 
 ### Readers
 
+- `nSoundTrigger::cDirectionalSetContents::copyAToB` (`recompilation/src/DD_ONLINE/prog/uSoundTrigger.cpp`)
+- `nSoundTrigger::cDirectionalSetContents::copyBToA` (`recompilation/src/DD_ONLINE/prog/uSoundTrigger.cpp`)
 - `sSound::setSoundDirectionalSet` (`recompilation/src/XFramework/sSound.cpp`)
 - `sSoundExt::releaseCommonData` (`recompilation/src/DD_ONLINE/prog/sSoundExt.cpp`)
 

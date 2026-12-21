@@ -54,6 +54,8 @@ The names come from the game's message files (`spot_name.gmd`, `stage_list.gmd`)
 
 - `rAreaMasterSpotData::loadData` (`recompilation/src/DD_ONLINE/prog/rAreaMasterSpotData.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rAreaMasterSpotData`, which the export leaves out
+- `uGUIAreaMaster::evCtrlCheck` (`recompilation/src/DD_ONLINE/prog/uGUIAreaMaster.cpp`)
+- `uGUIAreaMaster::setupSpotMap` (`recompilation/src/DD_ONLINE/prog/uGUIAreaMaster.cpp`)
 
 ## Related
 

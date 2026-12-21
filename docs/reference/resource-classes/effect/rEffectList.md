@@ -910,6 +910,7 @@ A class of 120 bytes (0x78); no base.
 ### Readers
 
 - `cParticleGenerator::setCollEffect` (`recompilation/src/XFramework/cParticleGenerator.cpp`)
+- `cParticleGeneratorPolyline::constructParam` (`recompilation/src/XFramework/cParticleGeneratorPolyline.cpp`)
 - `rEffectProvider::EffectElement::setEffectList` (`recompilation/src/DD_ONLINE/prog/rEffectProvider.cpp`)
 - `rEffectProvider::load` (`recompilation/src/DD_ONLINE/prog/rEffectProvider.cpp`)
 - `rEffectProvider::save` (`recompilation/src/DD_ONLINE/prog/rEffectProvider.cpp`)
@@ -932,7 +933,7 @@ A class of 120 bytes (0x78); no base.
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load` ran over no file of this class, and ddon-extractor's JSON has none. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over 17,181 files of this class, and no value of them is recorded; ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

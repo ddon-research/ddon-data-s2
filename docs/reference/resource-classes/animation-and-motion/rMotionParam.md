@@ -84,6 +84,7 @@ No data members.
 
 ### Readers
 
+- `cpJobBase::setJobMotionParam` (`recompilation/src/DD_ONLINE/prog/cpJobBase.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rMotionParam`, which the export leaves out
 - `uCharacter::setMotionParam` (`recompilation/src/DD_ONLINE/prog/uCharacter.cpp`)
 - `uHuman::callbackPreSetMotion` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)

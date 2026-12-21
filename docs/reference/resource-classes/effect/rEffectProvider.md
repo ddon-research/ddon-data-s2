@@ -626,6 +626,7 @@ No data members.
 - `cPlActWpnBow::setEffect` (`recompilation/src/DD_ONLINE/prog/cHumanActBow.cpp`)
 - `cPlayerLoadManager::setWeaponEPV` (`recompilation/src/DD_ONLINE/prog/cPlayerLoadManager.cpp`)
 - `cStageEpvCtrl::setEffectProvider` (`recompilation/src/DD_ONLINE/prog/cStageEpvCtrl.cpp`)
+- `cWSCEpv::updateCmd` (`recompilation/src/DD_ONLINE/prog/rWeatherScript.cpp`)
 - `cpEffectProvider::getResource` (`recompilation/src/DD_ONLINE/prog/cpEffectProvider.cpp`)
 - `cpEffectProvider::setResource` (`recompilation/src/DD_ONLINE/prog/cpEffectProvider.cpp`)
 - `cpEffectStatusManager::setSynchronizeEffect` (`recompilation/src/DD_ONLINE/prog/cpEffectStatusManager.cpp`)
@@ -645,8 +646,7 @@ No data members.
 - `sEffectExt::setEffectParamAfter_setEffect` (`recompilation/src/DD_ONLINE/prog/sEffectExt.cpp`)
 - `sEffectExt::setEflEffectEPV` (`recompilation/src/DD_ONLINE/prog/sEffectExt.cpp`)
 - `sEffectExt::setScrEffect` (`recompilation/src/DD_ONLINE/prog/sEffectExt.cpp`)
-- `sEffectExt::setTypeEffect` (`recompilation/src/DD_ONLINE/prog/sEffectExt.cpp`)
-- and 5 more
+- and 9 more
 
 <!-- data-model:generated end -->
 

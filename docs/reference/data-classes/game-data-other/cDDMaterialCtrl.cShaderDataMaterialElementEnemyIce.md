@@ -17,7 +17,7 @@ No data members.
 
 ## Values
 
-The reconstruction's own `load` ran over no file of the resource classes that hold `cDDMaterialCtrl::cShaderDataMaterialElementEnemyIce`, so no value of it is recorded. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 3 files of the resource classes that hold `cDDMaterialCtrl::cShaderDataMaterialElementEnemyIce`; no value of `cDDMaterialCtrl::cShaderDataMaterialElementEnemyIce` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 

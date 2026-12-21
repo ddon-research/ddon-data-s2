@@ -195,6 +195,8 @@ A struct of 12 bytes (0xc); no base.
 
 ### Readers
 
+- `GetFitStringWidth` (`recompilation/src/DD_ONLINE/prog/cGUIUtility.cpp`)
+- `cGUIInstMessage::getFont` (`recompilation/src/XFramework/cGUIInstMessage.cpp`)
 - `cGUIMessageAnalyzer::pushTagFont` (`recompilation/src/XFramework/cGUIMessageAnalyzer.cpp`)
 - `cGUIObjMessage::getFont` (`recompilation/src/XFramework/cGUIObject.cpp`)
 - `rGUI::clear` (`recompilation/src/XFramework/rGUI.cpp`)

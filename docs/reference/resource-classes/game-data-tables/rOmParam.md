@@ -146,8 +146,10 @@ No data members.
 - `cOmComponent::initMotionSe` (`recompilation/src/DD_ONLINE/prog/cOmComponent.cpp`)
 - `cOmControl::getOmParam` (`recompilation/src/DD_ONLINE/prog/cOmControl.cpp`)
 - `cOmControl::initLot` (`recompilation/src/DD_ONLINE/prog/cOmControl.cpp`)
+- `cpOmDoor::setTouchCol` (`recompilation/src/DD_ONLINE/prog/cpOmComponent.cpp`)
 - `sOmManager::findOmParam` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
 - `sOmManager::getGatherGrp` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
+- `sOmManager::isInAtkOm` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
 - `sOmManager::setOMPResource` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
 - `uOmModel::getOmParam` (`recompilation/src/DD_ONLINE/prog/uOmModel.cpp`)
 

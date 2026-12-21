@@ -21,7 +21,7 @@ The reconstruction's own `load` ran over 1 file of the resource classes that hol
 
 ## Where the code reads it
 
-No function outside the class's own methods names it.
+- the reconstruction's [derived save](../../glossary.md#derived-save) of `rPriorityThink`, which the export leaves out
 
 ## Related
 

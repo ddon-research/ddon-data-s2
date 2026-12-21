@@ -36,6 +36,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
+- `cSeedGameSvConnection::OnPacket_S2C_ACHIEVEMENT_COMPLETE_NTC` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
 - `rAchievement::loadData` (`recompilation/src/DD_ONLINE/prog/rAchievement.cpp`)
 - `sGUIExt::getAchievementData` (`recompilation/src/DD_ONLINE/prog/sGUIExt.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rAchievement`, which the export leaves out

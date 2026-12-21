@@ -176,6 +176,7 @@ No data members.
 - `rSoundSubMixerSet::BasicSubMixers::setResource5` (`recompilation/src/DD_ONLINE/prog/rSoundSubMixerSet.cpp`)
 - `rSoundSubMixerSet::BasicSubMixers::setResource6` (`recompilation/src/DD_ONLINE/prog/rSoundSubMixerSet.cpp`)
 - `rSoundSubMixerSet::BasicSubMixers::setResource7` (`recompilation/src/DD_ONLINE/prog/rSoundSubMixerSet.cpp`)
+- `sSoundExt::setSubMixerResource` (`recompilation/src/DD_ONLINE/prog/sSoundExt.cpp`)
 - `uSoundSubMixer::CurrentSubMixer::CurrentFader::getAbs` (`recompilation/src/DD_ONLINE/prog/uSoundSubMixer.cpp`)
 - `uSoundSubMixer::CurrentSubMixer::CurrentFader::getCurve` (`recompilation/src/DD_ONLINE/prog/uSoundSubMixer.cpp`)
 - `uSoundSubMixer::CurrentSubMixer::CurrentFader::getEffectNo` (`recompilation/src/DD_ONLINE/prog/uSoundSubMixer.cpp`)
@@ -183,9 +184,8 @@ No data members.
 - `uSoundSubMixer::CurrentSubMixer::CurrentFader::getReleaseTime` (`recompilation/src/DD_ONLINE/prog/uSoundSubMixer.cpp`)
 - `uSoundSubMixer::CurrentSubMixer::CurrentFader::getSustainTime` (`recompilation/src/DD_ONLINE/prog/uSoundSubMixer.cpp`)
 - `uSoundSubMixer::CurrentSubMixer::CurrentFader::getTransitionTime` (`recompilation/src/DD_ONLINE/prog/uSoundSubMixer.cpp`)
-- `uSoundSubMixer::CurrentSubMixer::CurrentFader::setAbs` (`recompilation/src/DD_ONLINE/prog/uSoundSubMixer.cpp`)
-- `uSoundSubMixer::CurrentSubMixer::CurrentFader::setVol` (`recompilation/src/DD_ONLINE/prog/uSoundSubMixer.cpp`)
-- and 26 more
+- `uSoundSubMixer::CurrentSubMixer::CurrentFader::getVol` (`recompilation/src/DD_ONLINE/prog/uSoundSubMixer.cpp`)
+- and 30 more
 
 <!-- data-model:generated end -->
 

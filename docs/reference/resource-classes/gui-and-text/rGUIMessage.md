@@ -135,6 +135,7 @@ No data members.
 
 ### Readers
 
+- `cAcquirement::cCustomSkillData::loadResource` (`recompilation/src/DD_ONLINE/prog/cAcquirementData.cpp`)
 - `cAcquirement::cNormalSkillData::loadResource` (`recompilation/src/DD_ONLINE/prog/cAcquirementData.cpp`)
 - `cAcquirement::cSkillDataBase::getMsg` (`recompilation/src/DD_ONLINE/prog/cAcquirementData.cpp`)
 - `cFurnitureMenuFlow::start` (`recompilation/src/DD_ONLINE/prog/cFurnitureMenuFlow.cpp`)
@@ -151,16 +152,15 @@ No data members.
 - `cQuestResourceManager::getCycleContentsOrderPlace` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
 - `cQuestResourceManager::initGame` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
 - `cQuestSvRequestManager::canRequest` (`recompilation/src/DD_ONLINE/prog/cQuestSvRequestManager.cpp`)
+- `cSeedGameSvConnection::OnPacket_S2C_CLAN_JOIN_MEMBER_NTC` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
+- `cSeedGameSvConnection::OnPacket_S2C_CLAN_REGISTER_JOIN_NTC` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
 - `cSystemCheck::loadResource` (`recompilation/src/DD_ONLINE/prog/cSystemCheck.cpp`)
 - `cTalkMsgData::setMsgData` (`recompilation/src/DD_ONLINE/prog/cTalkMsgData.cpp`)
 - `nFurnitureMenuFlow::cFurnitureGroupListItems::init` (`recompilation/src/DD_ONLINE/prog/nFurnitureMenuFlow.cpp`)
 - `nFurnitureMenuFlow::cFurnitureListItems::init` (`recompilation/src/DD_ONLINE/prog/nFurnitureMenuFlow.cpp`)
 - `nQuest::cGUIAreaMasterData::getRepeatBonusMsg` (`recompilation/src/DD_ONLINE/prog/nQuest.cpp`)
 - `nQuest::cGUIInfoData::getRepeatBonusMsg` (`recompilation/src/DD_ONLINE/prog/nQuest.cpp`)
-- `nQuest::cGUIListData::setupRepeatBonusMsg` (`recompilation/src/DD_ONLINE/prog/nQuest.cpp`)
-- `rGUI::setData` (`recompilation/src/XFramework/rGUI.cpp`)
-- `rItemList::rItemParam::getItemInfo` (`recompilation/src/DD_ONLINE/prog/rItemList.cpp`)
-- and 86 more
+- and 101 more
 
 <!-- data-model:generated end -->
 

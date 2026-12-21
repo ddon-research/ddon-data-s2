@@ -103,6 +103,8 @@ No data members.
 ### Readers
 
 - `cOcdBase::setup` (`recompilation/src/DD_ONLINE/prog/cOcdBase.cpp`)
+- `sObjCondition::checkAnnihilation` (`recompilation/src/DD_ONLINE/prog/sObjCondition.cpp`)
+- `sObjCondition::createProperty` (`recompilation/src/DD_ONLINE/prog/sObjCondition.cpp`)
 - `sObjCondition::createResource` (`recompilation/src/DD_ONLINE/prog/sObjCondition.cpp`)
 - `sObjCondition::getPriorityData` (`recompilation/src/DD_ONLINE/prog/sObjCondition.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rOcdPriorityParam`, which the export leaves out

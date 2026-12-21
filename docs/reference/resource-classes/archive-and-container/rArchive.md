@@ -182,6 +182,7 @@ No data members.
 - `cArcLoaderBase::setArcPtrIndex` (`recompilation/src/DD_ONLINE/prog/cArcLoader.cpp`)
 - `cArcLoaderBase::updateLoadFilishRes` (`recompilation/src/DD_ONLINE/prog/cArcLoader.cpp`)
 - `sGame::keepArc` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
+- `sGame::keepArcOm` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
 - `sGame::releaseKeepArc` (`recompilation/src/DD_ONLINE/prog/sGame.cpp`)
 - `sResource::executeDecode` (`recompilation/src/XFramework/sResource.cpp`)
 - `uDDOModel::setArcPtr` (`recompilation/src/DD_ONLINE/prog/uDDOModel.cpp`)

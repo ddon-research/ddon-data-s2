@@ -216,6 +216,7 @@ Every extension a resource class page names, with its class and the class's [DTI
 | `.peg` | [`rEmoteGroup`](resource-classes/animation-and-motion/rEmoteGroup.md) | `0x447f4b2c` |
 | `.pen` | [`rkThinkData`](resource-classes/ai-and-fsm/rkThinkData.md) | `0x593653d3` |
 | `.pep` | [`rAIPawnEmParam`](resource-classes/ai-and-fsm/rAIPawnEmParam.md) | `0x7eec78aa` |
+| `.pho` | [`rGUIPhotoFrame`](resource-classes/gui-and-text/rGUIPhotoFrame.md) *(more)* | `0x689cd6d5` |
 | `.phs` | [`rPrologueHmStatus`](resource-classes/game-data-tables/rPrologueHmStatus.md) | `0x56d164d4` |
 | `.plt` | [`rPlantTree`](resource-classes/stage-and-map/rPlantTree.md) | `0x3efa7724` |
 | `.ppr` | [`rPartnerReactParam`](resource-classes/game-data-tables/rPartnerReactParam.md) | `0x0875d1c5` |

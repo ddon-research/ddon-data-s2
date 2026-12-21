@@ -36,6 +36,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
+- `cpErosionEnemySmall::setErosionSmallInfoRes` (`recompilation/src/DD_ONLINE/prog/cpErosionEnemySmall.cpp`)
 - `rErosionSmallInfoRes::loadData` (`recompilation/src/DD_ONLINE/prog/rErosionRegion.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rErosionSmallInfoRes`, which the export leaves out
 

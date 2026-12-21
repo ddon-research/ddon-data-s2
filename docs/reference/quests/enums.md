@@ -29,7 +29,7 @@ Generated from the client's files; do not edit by hand.
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `CYCLE_CONTENTS_CATEGORY_NONE` | 0 | 1 | `cCycleQuestManagerBase::getCycleContentsCategory` |
-| `CYCLE_CONTENTS_CATEGORY_FORT_DEFENSE` | 1 | 1 | `sQuestManagerExt::getCycleContentsMgr` |
+| `CYCLE_CONTENTS_CATEGORY_FORT_DEFENSE` | 1 | 2 | `cCycle01QuestManager::getCycleContentsCategory`, `sQuestManagerExt::getCycleContentsMgr` |
 | `CYCLE_CONTENTS_CATEGORY_RAID_BOSS` | 3 | 2 | `cCycle04QuestManager::getCycleContentsCategory`, `sQuestManagerExt::getCycleContentsMgr` |
 
 ### `nQuest::CYCLE_CONTENTS_NOTICE_TYPE`
@@ -54,7 +54,7 @@ Generated from the client's files; do not edit by hand.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `CYCLE_CONTENTS_PERIOD_NONE` | 0 | 3 | `cCycleQuestManagerBase::getCycleContentsPeriodFromSubCategory`, `cCycleQuestSubCategoryManager::cCycleQuestSubCategoryManager`, `nQuest::cCycleContentsInfo::getCycleContentsPeriodRealTime` |
+| `CYCLE_CONTENTS_PERIOD_NONE` | 0 | 4 | `cCycleQuestManagerBase::getCycleContentsPeriodFromSubCategory`, `cCycleQuestSubCategoryManager::cCycleQuestSubCategoryManager`, `cSeedGameSvConnection::OnPacket_S2C_CYCLE_CONTENTS_END_NOTICE` |
 | `CYCLE_CONTENTS_PERIOD_PREPARATION` | 1 | 0 |  |
 | `CYCLE_CONTENTS_PERIOD_HOLDING` | 2 | 1 | `uGUINewspaper::isEnableJoinContents` |
 | `CYCLE_CONTENTS_PERIOD_RANKING` | 3 | 0 |  |
@@ -227,9 +227,9 @@ Generated from the client's files; do not edit by hand.
 | `ORDER_CONDITION_TYPE_MAX_LEVEL` | 1 | 0 |  |
 | `ORDER_CONDITION_TYPE_JOB_LEVEL` | 2 | 0 |  |
 | `ORDER_CONDITION_TYPE_SOLO` | 3 | 0 |  |
-| `ORDER_CONDITION_TYPE_MAIN_QUEST_CLEAR` | 6 | 0 |  |
-| `ORDER_CONDITION_TYPE_TUTORIAL_QUEST_CLEAR` | 7 | 0 |  |
-| `ORDER_CONDITION_TYPE_END_QUEST_CLEAR` | 8 | 0 |  |
+| `ORDER_CONDITION_TYPE_MAIN_QUEST_CLEAR` | 6 | 2 | `nQuest::cOrderCondition::loadConditionInfo`, `nQuest::cOrderCondition::updateConditionMessage` |
+| `ORDER_CONDITION_TYPE_TUTORIAL_QUEST_CLEAR` | 7 | 1 | `nQuest::cOrderCondition::updateConditionMessage` |
+| `ORDER_CONDITION_TYPE_END_QUEST_CLEAR` | 8 | 2 | `nQuest::cOrderCondition::loadConditionInfo`, `nQuest::cOrderCondition::updateConditionMessage` |
 | `ORDER_CONDITION_TYPE_AREAMASTER_RANK` | 9 | 0 |  |
 | `ORDER_CONDITION_TYPE_SOLO_WITH_PAWN` | 10 | 0 |  |
 | `ORDER_CONDITION_TYPE_TUTOR_QUEST_GROUP_01` | 11 | 0 |  |
@@ -286,19 +286,19 @@ Generated from the client's files; do not edit by hand.
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `QUEST_TYPE_MAIN` | 0 | 2 | `cQuestTask::cQuestProcess::resultBgmRequest`, `nQuest::cGUIListData::isEnableCancel` |
-| `QUEST_TYPE_SET` | 1 | 1 | `cQuestTask::orderQuest` |
-| `QUEST_TYPE_LIGHT` | 2 | 7 | `cQuestTask::cQuestProcess::checkEmDieLight`, `cQuestTask::cQuestProcess::checkHaveItemAllBag`, `cQuestTask::orderQuest` |
-| `QUEST_TYPE_TUTORIAL` | 3 | 0 |  |
+| `QUEST_TYPE_SET` | 1 | 3 | `cQuestPartyManager::requestGetLeaderQuestInfo`, `cQuestTask::orderQuest`, `sGUIExt::cMap::isQuestHintIcon` |
+| `QUEST_TYPE_LIGHT` | 2 | 8 | `cQuestTask::cQuestProcess::checkEmDieLight`, `cQuestTask::cQuestProcess::checkHaveItemAllBag`, `cQuestTask::orderQuest` |
+| `QUEST_TYPE_TUTORIAL` | 3 | 1 | `nQuest::isDispActiveQuest` |
 | `QUEST_TYPE_TIME_LIMITED` | 4 | 1 | `uGUIContentsBoard::updateInit` |
 | `QUEST_TYPE_NUM` | 5 | 0 |  |
-| `QUEST_TYPE_WORLD_SETTING` | 5 | 0 |  |
-| `QUEST_TYPE_CYCLE_01` | 6 | 5 | `cQuestTask::cQuestProcess::checkIsEndCycle`, `cQuestTask::cQuestProcess::checkIsFailedCycle`, `cQuestTask::cQuestProcess::checkIsInterruptCycle` |
-| `QUEST_TYPE_CYCLE_04` | 7 | 5 | `cQuestTask::cQuestProcess::checkIsEndCycle`, `cQuestTask::cQuestProcess::checkIsFailedCycle`, `cQuestTask::cQuestProcess::checkIsInterruptCycle` |
-| `QUEST_TYPE_END_CONTENTS` | 8 | 6 | `cMenuPartyMemberList::checkMenuPartsParam`, `cQuestTask::cQuestProcess::checkEventEnd`, `cQuestTask::cQuestProcess::resultAddEndContentsPurpose` |
+| `QUEST_TYPE_WORLD_SETTING` | 5 | 1 | `cQuestTask::cQuestProcess::checkWorldManageQuestFlagOff` |
+| `QUEST_TYPE_CYCLE_01` | 6 | 10 | `cQuestTask::cQuestProcess::checkIsEndCycle`, `cQuestTask::cQuestProcess::checkIsFailedCycle`, `cQuestTask::cQuestProcess::checkIsInterruptCycle` |
+| `QUEST_TYPE_CYCLE_04` | 7 | 10 | `cQuestTask::cQuestProcess::checkIsEndCycle`, `cQuestTask::cQuestProcess::checkIsFailedCycle`, `cQuestTask::cQuestProcess::checkIsInterruptCycle` |
+| `QUEST_TYPE_END_CONTENTS` | 8 | 11 | `cMenuPartyMemberList::checkMenuPartsParam`, `cQuestTask::cQuestProcess::checkEventEnd`, `cQuestTask::cQuestProcess::resultAddEndContentsPurpose` |
 | `QUEST_TYPE_CCYCLE_SUB_CATEGORY` | 9 | 0 |  |
 | `QUEST_TYPE_PAWN` | 10 | 2 | `cQuestTask::cQuestProcess::checkEmDieLight`, `cQuestTask::cQuestProcess::resultSwitchPawnQuestTalk` |
 | `QUEST_TYPE_DEBUG_TOOL` | 11 | 0 |  |
-| `QUEST_TYPE_MANAGER_NUM` | 12 | 0 |  |
+| `QUEST_TYPE_MANAGER_NUM` | 12 | 1 | `nQuest::isDispActiveQuest` |
 
 ### `nQuest::QUEST_UI_DISP_TYPE`
 
@@ -360,7 +360,7 @@ Generated from the client's files; do not edit by hand.
 | `SV_QUEST_TYPE_CYCLE_CONTENTS` | 6 | 0 |  |
 | `SV_QUEST_TYPE_CYCLE_CONTENTS_QUEST` | 7 | 0 |  |
 | `SV_QUEST_TYPE_WORLD_MANAGE` | 8 | 0 |  |
-| `SV_QUEST_TYPE_TIME_GAIN` | 9 | 0 |  |
+| `SV_QUEST_TYPE_TIME_GAIN` | 9 | 1 | `cSeedGameSvConnection::OnPacket_S2C_PLAY_END_NOTICE` |
 | `SV_QUEST_TYPE_NUM` | 10 | 0 |  |
 
 ### `nQuest::RESULT_POINT_TYPE`

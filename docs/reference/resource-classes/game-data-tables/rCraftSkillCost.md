@@ -93,6 +93,7 @@ No data members.
 
 ### Readers
 
+- `cCraftSkill::getCostRate` (`recompilation/src/DD_ONLINE/prog/cCraftSkill.cpp`)
 - `cCraftSkill::getCostResource` (`recompilation/src/DD_ONLINE/prog/cCraftSkill.cpp`)
 - `cCraftSkill::setCostResource` (`recompilation/src/DD_ONLINE/prog/cCraftSkill.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rCraftSkillCost`, which the export leaves out

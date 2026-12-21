@@ -46,7 +46,7 @@ The reconstruction's own `load` ran over 2,054 files of the resource classes tha
 
 ## Where the code reads it
 
-No function outside the class's own methods names it.
+- `nUserSession::CPacket_S2C_GET_ENEMY_SET_LIST_RES::WritePacket` (`recompilation/src/DD_ONLINE/prog/Protocol/UserSession/S2C.cpp`)
 
 ## Related
 

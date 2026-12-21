@@ -27,6 +27,7 @@ The reconstruction's own `load` ran over 484 files of the resource classes that 
 
 ## Where the code reads it
 
+- `cGUIInstMessage::getFont` (`recompilation/src/XFramework/cGUIInstMessage.cpp`)
 - `cGUIObjMessage::getFont` (`recompilation/src/XFramework/cGUIObject.cpp`)
 - `rGUI::clear` (`recompilation/src/XFramework/rGUI.cpp`)
 - `rGUI::getFontFromId` (`recompilation/src/XFramework/rGUI.cpp`)

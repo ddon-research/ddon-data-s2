@@ -16,7 +16,7 @@ No data members.
 
 ## Values
 
-The reconstruction's own `load` ran over 2,561 files of the resource classes that hold `cAIResource`; no value of `cAIResource` is recorded from them. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 2,562 files of the resource classes that hold `cAIResource`; no value of `cAIResource` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 

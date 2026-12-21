@@ -50,6 +50,7 @@ The reconstruction's own `load` ran over 11 files of the resource classes that h
 
 ## Where the code reads it
 
+- `cStaminaCtrl::stProcParam::convertFromSequence` (`recompilation/src/DD_ONLINE/prog/cStaminaCtrl.cpp`)
 - `rStaminaDecTbl::getStaminaDecList` (`recompilation/src/DD_ONLINE/prog/rStaminaDecTbl.cpp`)
 - `rStaminaDecTbl::load` (`recompilation/src/DD_ONLINE/prog/rStaminaDecTbl.cpp`)
 - `rStaminaDecTbl::save` (`recompilation/src/DD_ONLINE/prog/rStaminaDecTbl.cpp`)

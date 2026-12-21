@@ -164,10 +164,14 @@ No data members.
 - `cPlActWpnBow::requestScopeSeBgn` (`recompilation/src/DD_ONLINE/prog/cHumanActBow.cpp`)
 - `cPlActWpnBow::requestScopeSeEnd` (`recompilation/src/DD_ONLINE/prog/cHumanActBow.cpp`)
 - `cPlayerLoadManager::setWeaponMotSe` (`recompilation/src/DD_ONLINE/prog/cPlayerLoadManager.cpp`)
+- `cSoundPhysicsRigidBody::getSeRequestParam` (`recompilation/src/XFramework/cSoundPhysicsRigidBody.cpp`)
+- `cWSCSound::updateCmd` (`recompilation/src/DD_ONLINE/prog/rWeatherScript.cpp`)
 - `cpErosionEnemyBase::setErosionSoundRes` (`recompilation/src/DD_ONLINE/prog/cpErosionEnemyBase.cpp`)
 - `cpErosionSuperEnemy::setErosionSuperSoundRes` (`recompilation/src/DD_ONLINE/prog/cpErosionEnemy.cpp`)
 - `cpJob03::changeArrowType` (`recompilation/src/DD_ONLINE/prog/cpJob03.cpp`)
 - `cpJob03::setupCustomData` (`recompilation/src/DD_ONLINE/prog/cpJob03.cpp`)
+- `cpJob07::callbackCaughtTest` (`recompilation/src/DD_ONLINE/prog/cpJob07.cpp`)
+- `cpJob07::callbackDamageTest` (`recompilation/src/DD_ONLINE/prog/cpJob07.cpp`)
 - `cpJob08::setupCustomData` (`recompilation/src/DD_ONLINE/prog/cpJob08.cpp`)
 - `cpJob09::endGoldBody` (`recompilation/src/DD_ONLINE/prog/cpJob09.cpp`)
 - `cpJob09::finishAlchemyCoreEffec` (`recompilation/src/DD_ONLINE/prog/cpJob09.cpp`)
@@ -176,18 +180,14 @@ No data members.
 - `cpMotionSe::getRequest` (`recompilation/src/DD_ONLINE/prog/cpMotionSe.cpp`)
 - `cpMotionSe::setMotionSeVoice` (`recompilation/src/DD_ONLINE/prog/cpMotionSe.cpp`)
 - `cpMotionSe::setMotionSeVoicePawn` (`recompilation/src/DD_ONLINE/prog/cpMotionSe.cpp`)
-- `cpMotionSe::setRequest` (`recompilation/src/DD_ONLINE/prog/cpMotionSe.cpp`)
-- `rEffectList::ResourceInfo::createGeneratorResources` (`recompilation/src/XFramework/rEffectList.cpp`)
-- `rSoundAreaInfo::getAttributeRes` (`recompilation/src/DD_ONLINE/prog/rSoundAreaInfo.cpp`)
-- `rSoundAreaInfo::getAttributeResToScrAttr` (`recompilation/src/DD_ONLINE/prog/rSoundAreaInfo.cpp`)
-- and 105 more
+- and 126 more
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load` ran over no file of this class, and ddon-extractor's JSON has none. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over 5,811 files of this class, and no value of them is recorded; ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

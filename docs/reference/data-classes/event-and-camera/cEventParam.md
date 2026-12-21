@@ -105,6 +105,7 @@ The names come from the game's message files (`stage_list.gmd`), joined to the i
 - `sEventManager::getEventParam` (`recompilation/src/DD_ONLINE/prog/sEventManager.cpp`)
 - `sEventManager::getEventStage` (`recompilation/src/DD_ONLINE/prog/sEventManager.cpp`)
 - `sEventManager::reqPlay` (`recompilation/src/DD_ONLINE/prog/sEventManager.cpp`)
+- `sEventManager::reserveEventExec` (`recompilation/src/DD_ONLINE/prog/sEventManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rEventParam`, which the export leaves out
 
 ## Related

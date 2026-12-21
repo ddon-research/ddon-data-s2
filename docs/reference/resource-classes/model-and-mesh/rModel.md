@@ -281,7 +281,7 @@ A struct of 40 bytes (0x28); no base.
 - `cDDMaterialCtrl::cShaderDataEmissionEye::setCommonState` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
 - `cDDMaterialCtrl::cShaderDataFire::setCommonState` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
 - `cDDMaterialCtrl::cShaderDataFireDamage::isSetCommonState` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
-- and 79 more
+- and 80 more
 
 <!-- data-model:generated end -->
 

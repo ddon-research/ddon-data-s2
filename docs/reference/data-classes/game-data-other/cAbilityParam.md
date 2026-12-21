@@ -28,6 +28,7 @@ The reconstruction's own `load` ran over 1 file of the resource classes that hol
 - `cAbilityData::getAbilityParam` (`recompilation/src/DD_ONLINE/prog/rAbilityList.cpp`)
 - `cAbilityData::getAllocateSize` (`recompilation/src/DD_ONLINE/prog/rAbilityList.cpp`)
 - `cAbilityData::load` (`recompilation/src/DD_ONLINE/prog/rAbilityList.cpp`)
+- `cAbilityData::save` (`recompilation/src/DD_ONLINE/prog/rAbilityList.cpp`)
 - `cContextPlayerInfo::applyAbility` (`recompilation/src/DD_ONLINE/prog/cContextPlayerInfo.cpp`)
 - `cContextPlayerInfo::checkOwnerAbility` (`recompilation/src/DD_ONLINE/prog/cContextPlayerInfo.cpp`)
 

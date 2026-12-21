@@ -111,11 +111,11 @@ Generated from the export's headers and rendered bodies; do not edit by hand.
 
 ### `cpJob09::JOB09_SHL_TYPE`
 
-7 enumerators, 0 named by a rendered body; header `cpJob09.h`.
+7 enumerators, 1 named by a rendered body; header `cpJob09.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `J09ST_UNDEFINED` | 0 | 0 |  |
+| `J09ST_UNDEFINED` | 0 | 1 | `cpJob09::addShl` |
 | `J09ST_CS_04` | 1 | 0 |  |
 | `J09ST_CS_05` | 2 | 0 |  |
 | `J09ST_CS_06_LAND` | 3 | 0 |  |
@@ -146,12 +146,12 @@ Generated from the export's headers and rendered bodies; do not edit by hand.
 
 ### `cpJob09::SPAlCHEMY_INPUT_TYPE`
 
-2 enumerators, 0 named by a rendered body; header `cpJob09.h`.
+2 enumerators, 2 named by a rendered body; header `cpJob09.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `SPAlCHEMY_INPUT_TYPE_ATTACK1` | 0 | 0 |  |
-| `SPAlCHEMY_INPUT_TYPE_ATTACK2` | 1 | 0 |  |
+| `SPAlCHEMY_INPUT_TYPE_ATTACK1` | 0 | 1 | `cpJob09::after` |
+| `SPAlCHEMY_INPUT_TYPE_ATTACK2` | 1 | 1 | `cpJob09::after` |
 
 ### `cpJob09::SP_ALCHEMY_STAT`
 
@@ -214,7 +214,7 @@ Generated from the export's headers and rendered bodies; do not edit by hand.
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `SPIRIT_STATE_NORMAL` | 0 | 2 | `cpJob10::cSpiritManager::cSpiritState::getSpiritState`, `cpJob10::reqBoostMode` |
-| `SPIRIT_STATE_BOOST` | 1 | 4 | `cpJob10::cSpiritManager::cSpiritStateBoost::getSpiritState`, `cpJob10::convertBoostMotNo`, `cpJob10::isBoosting` |
+| `SPIRIT_STATE_BOOST` | 1 | 5 | `cpJob10::cSpiritManager::boostEndCheck`, `cpJob10::cSpiritManager::cSpiritStateBoost::getSpiritState`, `cpJob10::convertBoostMotNo` |
 
 ### `uGUISkill::SKL_GUIDE_BIT`
 
@@ -277,7 +277,7 @@ Generated from the export's headers and rendered bodies; do not edit by hand.
 
 ### `nHuman::ACT_NO_JOB`
 
-298 enumerators, 0 named by a rendered body; header `generated/shared/nHuman.h`.
+298 enumerators, 3 named by a rendered body; header `generated/shared/nHuman.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
@@ -530,15 +530,15 @@ Generated from the export's headers and rendered bodies; do not edit by hand.
 | `ACT_JOB_09_RELEASE_ALCHEMY_AIR` | 8198 | 0 |  |
 | `ACT_JOB_09_AVOID_ALCHEMY` | 8199 | 0 |  |
 | `ACT_JOB_09_AVOID_ALCHEMY_WITH_LEVER` | 8200 | 0 |  |
-| `ACT_JOB_09_SP_ALCHEMY_START` | 8201 | 0 |  |
+| `ACT_JOB_09_SP_ALCHEMY_START` | 8201 | 1 | `cpJob09::after` |
 | `ACT_JOB_09_SP_ALCHEMY_LOOP` | 8202 | 0 |  |
 | `ACT_JOB_09_SP_ALCHEMY_FINISH` | 8203 | 0 |  |
 | `ACT_JOB_09_SP_ALCHEMY_STOP` | 8204 | 0 |  |
-| `ACT_JOB_09_AIR_SP_ALCHEMY_START` | 8205 | 0 |  |
+| `ACT_JOB_09_AIR_SP_ALCHEMY_START` | 8205 | 1 | `cpJob09::after` |
 | `ACT_JOB_09_AIR_SP_ALCHEMY_LOOP` | 8206 | 0 |  |
 | `ACT_JOB_09_AIR_SP_ALCHEMY_FINISH` | 8207 | 0 |  |
 | `ACT_JOB_09_AIR_SP_ALCHEMY_STOP` | 8208 | 0 |  |
-| `ACT_JOB_09_CLIMB_SP_ALCHEMY_START` | 8209 | 0 |  |
+| `ACT_JOB_09_CLIMB_SP_ALCHEMY_START` | 8209 | 1 | `cpJob09::after` |
 | `ACT_JOB_09_CLIMB_SP_ALCHEMY_LOOP` | 8210 | 0 |  |
 | `ACT_JOB_09_CLIMB_SP_ALCHEMY_FINISH` | 8211 | 0 |  |
 | `ACT_JOB_09_CLIMB_SP_ALCHEMY_STOP` | 8212 | 0 |  |
@@ -597,9 +597,9 @@ Generated from the export's headers and rendered bodies; do not edit by hand.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `JOB_ID_NONE` | 255 | 11 | `cContextPlayerInfo::getDefenseTotal`, `cGUIUtility::GetValidJobId`, `cHumanActBase::getCustomSkillIDAndLevelFromActNo` |
+| `JOB_ID_NONE` | 255 | 31 | `cContextPlayerInfo::getDefenseTotal`, `cGUIUtility::GetValidJobId`, `cHumanActBase::getCustomSkillIDAndLevelFromActNo` |
 | `JOB_ID_ERROR` | 0 | 2 | `cContextPlayerInfo::getDefenseTotal`, `nHuman::getJobArrayIndex` |
-| `JOB_ID_TOP` | 1 | 20 | `cContextPlayerInfo::getDefenseTotal`, `cpJob01::checkCndEnableDelayCombo`, `uHuman::callbackAttack` |
+| `JOB_ID_TOP` | 1 | 22 | `cContextPlayerInfo::getDefenseTotal`, `cpJob01::checkCndEnableDelayCombo`, `uHuman::callbackAttack` |
 | `JOB_ID_01` | 1 | 0 |  |
 | `JOB_ID_02` | 2 | 6 | `cpJob02::checkCndEnableDelayCombo`, `cpJob02::checkForceTransCS12`, `cpJob02::checkSkillLevel` |
 | `JOB_ID_03` | 3 | 2 | `cPlActWpnBow::checkUp_Reload`, `uHuman::setupComponentPtr` |

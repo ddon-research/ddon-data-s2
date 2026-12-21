@@ -104,14 +104,49 @@ No data members.
 - `cPrioThkCmdAddPartyStamina::checkEx` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
 - `cPrioThkCmdAddPartyStatus::checkEx` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
 - `cPrioThkCmdConCureSpot::check` (`recompilation/src/DD_ONLINE/prog/rPriorityThink.cpp`)
-- and 73 more
+- and 74 more
 
 <!-- data-model:generated end -->
 
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load` ran over 1 file of this class, and no value of them is recorded; ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
+From the reconstruction's own `load`, run over the client's files: 192 records of `cPrioThkCode` in 1 file. Generated from the client's files; do not edit by hand.
+
+#### Records per file
+
+| Files | Records | Fewest | Median | Most |
+| --- | --- | --- | --- | --- |
+| 1 | 192 | 192 | 192 | 192 |
+
+#### Records by path
+
+Each run of digits is `#`.
+
+| Path | Files | Records |
+| --- | --- | --- |
+| `nativePC/rom/pawn/pw/*.ptk` | 1 | 192 |
+
+#### Field values
+
+| Field | Offset | Values | Distinct | Least | Greatest | Commonest |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mPrio` | 0x28 | 192 | 146 | `4600` | `19100` | `10800` (12), `6000` (8), `13300` (6) |
+| `mID` | 0x2c | 192 | 9 | `184288121` | `4294967295` | `4294967295` (179), `763396170` (5), `607571041` (2) |
+| `mCodeFlag` | 0x54 | 192 | 3 | `0` | `3` | `0` (103), `1` (88), `3` (1) |
+
+#### Decoded sample
+
+`nativePC/rom/pawn/pw/priothk.ptk` (26603 bytes): 192 records of `cPrioThkCode`, the first 5 shown, decoded by the reconstruction's own `load`.
+
+| Field | Offset | #0 | #1 | #2 | #3 | #4 |
+| --- | --- | --- | --- | --- | --- | --- |
+| `mCommands` | 0x8 | `(unprinted)` | `(unprinted)` | `(unprinted)` | `(unprinted)` | `(unprinted)` |
+| `mPrio` | 0x28 | `19100` | `19000` | `18900` | `18800` | `18700` |
+| `mID` | 0x2c | `4294967295` | `4294967295` | `4294967295` | `4294967295` | `4294967295` |
+| `mDisableOrder` | 0x30 | `(unprinted)` | `(unprinted)` | `(unprinted)` | `(unprinted)` | `(unprinted)` |
+| `mDisableTypeFlag` | 0x50 | `(unprinted)` | `(unprinted)` | `(unprinted)` | `(unprinted)` | `(unprinted)` |
+| `mCodeFlag` | 0x54 | `1` | `1` | `1` | `0` | `0` |
 
 <!-- data-model:statistics end -->
 

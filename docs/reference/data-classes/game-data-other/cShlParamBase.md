@@ -306,12 +306,15 @@ The reconstruction's own `load` ran over 329 files of the resource classes that 
 ## Where the code reads it
 
 - `cShlGroupParam::getParam` (`recompilation/src/DD_ONLINE/prog/rShlParamList.cpp`)
+- `cShlParamAlchemCol<uShlAlchemCol<uShlAlchemyTrapAttack>, cShlParamAlchemyTrapAttack>::copy` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
 - `cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::MyDTI cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::DTI` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
 - `cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::MyDTI::MyDTI` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
 - `cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::MyDTI::newInstance` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
+- `cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::copy` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
 - `cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::createProperty` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
 - `cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::createPropertyEffect` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
 - `cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::getDTI` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
+- `cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::getShlDTI` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
 - `cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::operator delete` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
 - `cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::operator new` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
 - `cShlParamAlchemy::copy` (`recompilation/src/DD_ONLINE/prog/uShlAlchemy.cpp`)
@@ -327,10 +330,7 @@ The reconstruction's own `load` ran over 329 files of the resource classes that 
 - `cShlParamComponentCtrl::copy` (`recompilation/src/DD_ONLINE/prog/uShlComponentCtrl.cpp`)
 - `cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::MyDTI cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::DTI` (`recompilation/src/DD_ONLINE/prog/uShlCondition.cpp`)
 - `cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::MyDTI::MyDTI` (`recompilation/src/DD_ONLINE/prog/uShlCondition.cpp`)
-- `cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::MyDTI::newInstance` (`recompilation/src/DD_ONLINE/prog/uShlCondition.cpp`)
-- `cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::createProperty` (`recompilation/src/DD_ONLINE/prog/uShlCondition.cpp`)
-- `cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::getDTI` (`recompilation/src/DD_ONLINE/prog/uShlCondition.cpp`)
-- and 78 more
+- and 93 more
 
 ## Related
 

@@ -222,7 +222,7 @@ A class of 4 bytes (0x4); no base.
 - `nSoundZone::getContentsFromLayout` (`recompilation/src/generated/shared/nSoundZone.cpp`)
 - `nSoundZone::getContentsFromZoneLayout` (`recompilation/src/generated/shared/nSoundZone.cpp`)
 - `nSoundZone::getLayoutInfoFromZoneLayout` (`recompilation/src/generated/shared/nSoundZone.cpp`)
-- and 109 more
+- and 111 more
 
 <!-- data-model:generated end -->
 

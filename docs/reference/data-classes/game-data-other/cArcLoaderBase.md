@@ -29,13 +29,14 @@
 
 ## Values
 
-The reconstruction's own `load` ran over no file of the resource classes that hold `cArcLoaderBase`, so no value of it is recorded. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 3 files of the resource classes that hold `cArcLoaderBase`; no value of `cArcLoaderBase` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
 - `aBase::final` (`recompilation/src/DD_ONLINE/prog/aBase.cpp`)
 - `aInit::final` (`recompilation/src/DD_ONLINE/prog/aInit.cpp`)
 - `aLobby::final` (`recompilation/src/DD_ONLINE/prog/aLobby.cpp`)
+- `cAcquirement::cSkillDataBase::load` (`recompilation/src/DD_ONLINE/prog/cAcquirementData.cpp`)
 - `cAcquirement::cSkillDataBase::release` (`recompilation/src/DD_ONLINE/prog/cAcquirementData.cpp`)
 - `cAcquirement::cSkillDataBase::updateLoad` (`recompilation/src/DD_ONLINE/prog/cAcquirementData.cpp`)
 - `cAsyncArc::cancelArc` (`recompilation/src/DD_ONLINE/prog/cArcLoader.cpp`)
@@ -57,8 +58,7 @@ The reconstruction's own `load` ran over no file of the resource classes that ho
 - `sArchiveManager::eraseArcLoader` (`recompilation/src/DD_ONLINE/prog/sArchiveManager.cpp`)
 - `sArchiveManager::isTicketLoadFinish` (`recompilation/src/DD_ONLINE/prog/sArchiveManager.cpp`)
 - `sArchiveManager::moveArcLoaderErase` (`recompilation/src/DD_ONLINE/prog/sArchiveManager.cpp`)
-- `sArchiveManager::moveArcLoaderLoadFinish` (`recompilation/src/DD_ONLINE/prog/sArchiveManager.cpp`)
-- and 32 more
+- and 37 more
 
 ## Related
 

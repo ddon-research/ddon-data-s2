@@ -79,10 +79,12 @@ The reconstruction's own `load` ran over 2 files of the resource classes that ho
 - `cOmComponent::initMotionSe` (`recompilation/src/DD_ONLINE/prog/cOmComponent.cpp`)
 - `cOmControl::getOmParam` (`recompilation/src/DD_ONLINE/prog/cOmControl.cpp`)
 - `cOmControl::initLot` (`recompilation/src/DD_ONLINE/prog/cOmControl.cpp`)
+- `cpOmDoor::setTouchCol` (`recompilation/src/DD_ONLINE/prog/cpOmComponent.cpp`)
 - `rOmParam::loadData` (`recompilation/src/DD_ONLINE/prog/rOmParam.cpp`)
 - `rOmParam::saveData` (`recompilation/src/DD_ONLINE/prog/rOmParam.cpp`)
 - `sOmManager::findOmParam` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
 - `sOmManager::getGatherGrp` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
+- `sOmManager::isInAtkOm` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
 - `uOmModel::getOmParam` (`recompilation/src/DD_ONLINE/prog/uOmModel.cpp`)
 
 ## Related

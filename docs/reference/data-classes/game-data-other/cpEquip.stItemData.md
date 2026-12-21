@@ -20,7 +20,7 @@
 
 ## Values
 
-The reconstruction's own `load` ran over no file of the resource classes that hold `cpEquip::stItemData`, so no value of it is recorded. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 3 files of the resource classes that hold `cpEquip::stItemData`; no value of `cpEquip::stItemData` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 

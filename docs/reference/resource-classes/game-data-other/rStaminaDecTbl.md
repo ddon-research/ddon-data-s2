@@ -112,6 +112,7 @@ No data members.
 
 ### Readers
 
+- `cStaminaCtrl::stProcParam::convertFromSequence` (`recompilation/src/DD_ONLINE/prog/cStaminaCtrl.cpp`)
 - `cpJobBase::setStaminaParam` (`recompilation/src/DD_ONLINE/prog/cpJobBase.cpp`)
 - `uHuman::getStaminaDecList` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)
 - `uHuman::setStaminaDecTbl` (`recompilation/src/DD_ONLINE/prog/uHuman.cpp`)

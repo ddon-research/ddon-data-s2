@@ -42,6 +42,7 @@ The reconstruction's own `load` ran over 3,141 files of the resource classes tha
 ## Where the code reads it
 
 - `sCollision::cSbcSkinMesh::getDBVTDynamicSbc` (`recompilation/src/XFramework/sCollision.cpp`)
+- `sScene::detachNode` (`recompilation/src/XFramework/sScene.cpp`)
 
 ## Related
 

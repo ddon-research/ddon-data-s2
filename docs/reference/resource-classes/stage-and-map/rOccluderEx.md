@@ -106,7 +106,7 @@ No data members.
 - `nZone::ShapeInfoCylinder::movePosition` (`recompilation/src/XFramework/nZone.cpp`)
 - `nZone::ShapeInfoCylinder::mulMatrix` (`recompilation/src/XFramework/nZone.cpp`)
 - `nZone::ShapeInfoCylinder::rotation` (`recompilation/src/XFramework/nZone.cpp`)
-- and 28 more
+- and 29 more
 
 <!-- data-model:generated end -->
 

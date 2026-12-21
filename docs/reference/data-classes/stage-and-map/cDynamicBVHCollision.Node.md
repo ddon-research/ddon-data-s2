@@ -40,6 +40,7 @@ The reconstruction's own `load` ran over 3,141 files of the resource classes tha
 - `sCollision::cSbcArrayBP::runReserveInfoRCollisionMatrixIdentity` (`recompilation/src/XFramework/sCollision.cpp`)
 - `sCollision::cSbcSkinMesh::runUnregisterUnitReserveAll` (`recompilation/src/XFramework/sCollision.cpp`)
 - `sScene::attachNode` (`recompilation/src/XFramework/sScene.cpp`)
+- `sScene::detachNode` (`recompilation/src/XFramework/sScene.cpp`)
 
 ## Related
 

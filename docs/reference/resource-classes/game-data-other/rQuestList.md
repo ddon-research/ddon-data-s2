@@ -113,7 +113,7 @@ No data members.
 - `cSetInfoOmEx::copy` (`recompilation/src/DD_ONLINE/prog/cSetInfoOm.cpp`)
 - `cSetInfoOmFall::copy` (`recompilation/src/DD_ONLINE/prog/cSetInfoOm.cpp`)
 - `cSetInfoOmGather::copy` (`recompilation/src/DD_ONLINE/prog/cSetInfoOm.cpp`)
-- and 27 more
+- and 28 more
 
 <!-- data-model:generated end -->
 

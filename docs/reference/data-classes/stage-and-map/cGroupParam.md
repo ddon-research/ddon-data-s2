@@ -96,6 +96,7 @@ The reconstruction's own `load` ran over 2,054 files of the resource classes tha
 
 - `cLayoutSetEnemy::addOmControlToDrop` (`recompilation/src/DD_ONLINE/prog/cLayoutSetEnemy.cpp`)
 - `cLayoutSetEnemy::moveSetUnitSubGroupSever` (`recompilation/src/DD_ONLINE/prog/cLayoutSetEnemy.cpp`)
+- `cpOmFell::setTouch` (`recompilation/src/DD_ONLINE/prog/cpOmGather.cpp`)
 - `rLayoutGroupParamList::destruct` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
 - `rLayoutGroupParamList::load` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
 - `sSetManager::addPartsGroup` (`recompilation/src/DD_ONLINE/prog/sSetManager.cpp`)

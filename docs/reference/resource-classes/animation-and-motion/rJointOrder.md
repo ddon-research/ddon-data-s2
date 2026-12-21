@@ -90,6 +90,7 @@ No data members.
 - `rTbl2<cJointOrder>::allocData` (`recompilation/src/DD_ONLINE/prog/rJointOrder.cpp`)
 - `rTbl2<cJointOrder>::deleteData` (`recompilation/src/DD_ONLINE/prog/rTbl2.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rJointOrder`, which the export leaves out
+- `uDDOActorModelPl::updateWorldMatrix` (`recompilation/src/DD_ONLINE/prog/uDDOActorModelPl.cpp`)
 
 <!-- data-model:generated end -->
 

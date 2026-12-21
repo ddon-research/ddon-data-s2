@@ -221,6 +221,7 @@ No data members.
 - `cBakeModelEx::issueBakedSoftModel` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
 - `cBakeModelEx::resetSoftBodyStream` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
 - `cBakeModelEx::setTransparencySortPolymorphic` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
+- `cConeVolume::draw` (`recompilation/src/XFramework/cLightVolume.cpp`)
 - `cInstancingCulling::begin` (`recompilation/src/XFramework/cInstancing.cpp`)
 - `cInstancingCulling::beginRecord` (`recompilation/src/XFramework/cInstancing.cpp`)
 - `cInstancingCulling::culling` (`recompilation/src/XFramework/cInstancing.cpp`)
@@ -235,8 +236,7 @@ No data members.
 - `cParticle2DGenerator::draw` (`recompilation/src/XFramework/cParticle2D.cpp`)
 - `cParticle2DGenerator::drawParticleLineLoop` (`recompilation/src/XFramework/cParticle2D.cpp`)
 - `cParticle2DGenerator::drawParticleModelLoop` (`recompilation/src/XFramework/cParticle2D.cpp`)
-- `cParticle2DGenerator::drawParticlePolylineLoop` (`recompilation/src/XFramework/cParticle2D.cpp`)
-- and 353 more
+- and 453 more
 
 <!-- data-model:generated end -->
 

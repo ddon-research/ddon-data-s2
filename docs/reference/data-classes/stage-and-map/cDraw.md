@@ -84,6 +84,7 @@ The reconstruction's own `load` ran over 429 files of the resource classes that 
 - `cBakeModelEx::issueBakedSoftModel` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
 - `cBakeModelEx::resetSoftBodyStream` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
 - `cBakeModelEx::setTransparencySortPolymorphic` (`recompilation/src/DD_ONLINE/prog/cBakeModel.cpp`)
+- `cConeVolume::draw` (`recompilation/src/XFramework/cLightVolume.cpp`)
 - `cInstancingCulling::begin` (`recompilation/src/XFramework/cInstancing.cpp`)
 - `cInstancingCulling::beginRecord` (`recompilation/src/XFramework/cInstancing.cpp`)
 - `cInstancingCulling::culling` (`recompilation/src/XFramework/cInstancing.cpp`)
@@ -98,8 +99,7 @@ The reconstruction's own `load` ran over 429 files of the resource classes that 
 - `cParticle2DGenerator::draw` (`recompilation/src/XFramework/cParticle2D.cpp`)
 - `cParticle2DGenerator::drawParticleLineLoop` (`recompilation/src/XFramework/cParticle2D.cpp`)
 - `cParticle2DGenerator::drawParticleModelLoop` (`recompilation/src/XFramework/cParticle2D.cpp`)
-- `cParticle2DGenerator::drawParticlePolylineLoop` (`recompilation/src/XFramework/cParticle2D.cpp`)
-- and 354 more
+- and 454 more
 
 ## Related
 

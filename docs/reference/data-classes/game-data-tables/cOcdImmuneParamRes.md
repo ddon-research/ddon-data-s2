@@ -34,6 +34,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 - `cOcdBase::setImuuneParamRes` (`recompilation/src/DD_ONLINE/prog/cOcdBase.cpp`)
 - `cOcdInfo::setImuuneParamRes` (`recompilation/src/DD_ONLINE/prog/cOcdInfo.cpp`)
+- `cpOcdCtrl::setImmuneParamRes` (`recompilation/src/DD_ONLINE/prog/cpOcdCtrl.cpp`)
 - `rOcdImmuneParamRes::loadData` (`recompilation/src/DD_ONLINE/prog/rOcdParam.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rOcdImmuneParamRes`, which the export leaves out
 

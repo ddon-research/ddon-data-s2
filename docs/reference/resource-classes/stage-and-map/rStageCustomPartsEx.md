@@ -261,14 +261,14 @@ No data members.
 - `cScenario::copyData` (`recompilation/src/DD_ONLINE/prog/cScenario.cpp`)
 - `cScenario::getAreaShape` (`recompilation/src/DD_ONLINE/prog/cScenario.cpp`)
 - `cScenario::setAreaShape` (`recompilation/src/DD_ONLINE/prog/cScenario.cpp`)
+- `cScenario::setName` (`recompilation/src/DD_ONLINE/prog/cScenario.cpp`)
 - `cSoundLayoutInfo::getOriginalShape` (`recompilation/src/DD_ONLINE/prog/uSoundZoneBase.cpp`)
 - `cZoneMultiStack::isContactShape` (`recompilation/src/DD_ONLINE/prog/cZoneListenerMulti.cpp`)
 - `nSoundZone::getShapeFromZoneLayout` (`recompilation/src/generated/shared/nSoundZone.cpp`)
 - `nZone::ShapeInfoAABB::copy` (`recompilation/src/XFramework/nZone.cpp`)
 - `nZone::ShapeInfoAABB::movePosition` (`recompilation/src/XFramework/nZone.cpp`)
 - `nZone::ShapeInfoAABB::mulMatrix` (`recompilation/src/XFramework/nZone.cpp`)
-- `nZone::ShapeInfoArea::copy` (`recompilation/src/XFramework/nZone.cpp`)
-- and 56 more
+- and 57 more
 
 <!-- data-model:generated end -->
 

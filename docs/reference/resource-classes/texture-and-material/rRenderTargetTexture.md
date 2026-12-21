@@ -92,6 +92,7 @@ No data members.
 - `sOmManager::cClanEmblemTextureCtrl::setup` (`recompilation/src/DD_ONLINE/prog/sOmManager.cpp`)
 - `sWeatherManager::releaseEnvMapTexture` (`recompilation/src/DD_ONLINE/prog/sWeatherManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rRenderTargetTexture`, which the export leaves out
+- `uGUIArisenCard::initMockup` (`recompilation/src/DD_ONLINE/prog/uGUIArisenCard.cpp`)
 - `uGUIPawnReview::initMockUp` (`recompilation/src/DD_ONLINE/prog/uGUIPawnReview.cpp`)
 - `uMovie::setRenderTarget` (`recompilation/src/XFramework/uMovie.cpp`)
 - `uScreenSpace::createDepth` (`recompilation/src/XFramework/uScreenSpace.cpp`)

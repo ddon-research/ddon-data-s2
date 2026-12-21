@@ -44,6 +44,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
+- `cSeedGameSvConnection::OnPacket_S2C_LEADER_WARP_NTC` (`recompilation/src/DD_ONLINE/prog/cNetGameServer.cpp`)
 - `rWarpLocation::loadData` (`recompilation/src/DD_ONLINE/prog/rWarpLocation.cpp`)
 - `sGUIExt::getWarpInfo` (`recompilation/src/DD_ONLINE/prog/sGUIExt.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rWarpLocation`, which the export leaves out

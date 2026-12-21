@@ -105,6 +105,8 @@ No data members.
 
 ### Readers
 
+- `nSoundTrigger::cReverbContents::copyAToB` (`recompilation/src/DD_ONLINE/prog/uSoundTrigger.cpp`)
+- `nSoundTrigger::cReverbContents::copyBToA` (`recompilation/src/DD_ONLINE/prog/uSoundTrigger.cpp`)
 - `sSound::NativeSystemPS4::ReverbResourceWorkPS4::move` (`recompilation/src/XFramework/sSound.cpp`)
 - `sSound::getReverbResource` (`recompilation/src/XFramework/sSound.cpp`)
 - `sSound::setReverb` (`recompilation/src/XFramework/sSound.cpp`)

@@ -92,6 +92,7 @@ No data members.
 
 ### Readers
 
+- `cpEmWarpCtrl::setResource` (`recompilation/src/DD_ONLINE/prog/cpEmWarpCtrl.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rEmWarpParam`, which the export leaves out
 
 <!-- data-model:generated end -->

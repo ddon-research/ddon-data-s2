@@ -40,6 +40,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
+- `cpEnemyBloodStain::setBloodStainRes` (`recompilation/src/DD_ONLINE/prog/cpEnemyBloodStain.cpp`)
 - `rEnemyBloodStain::loadData` (`recompilation/src/DD_ONLINE/prog/rEnemyBloodStain.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rEnemyBloodStain`, which the export leaves out
 

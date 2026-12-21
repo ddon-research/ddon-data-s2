@@ -97,6 +97,7 @@ No data members.
 - `sCraftManager::getCraftElementExpData` (`recompilation/src/DD_ONLINE/prog/sCraftManager.cpp`)
 - `sCraftManager::getPawnCraftNextExp` (`recompilation/src/DD_ONLINE/prog/sCraftManager.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rCraftElementExp`, which the export leaves out
+- `uGUICharacter::loadResource` (`recompilation/src/DD_ONLINE/prog/uGUICharacter.cpp`)
 
 <!-- data-model:generated end -->
 

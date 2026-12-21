@@ -82,10 +82,12 @@ No data members.
 
 - `cOmComponent::eraseObjCollision` (`recompilation/src/DD_ONLINE/prog/cOmComponent.cpp`)
 - `cOmComponent::initObjCollision` (`recompilation/src/DD_ONLINE/prog/cOmComponent.cpp`)
+- `cOmComponent::kill` (`recompilation/src/DD_ONLINE/prog/cOmComponent.cpp`)
 - `cpJobBase::setCollision` (`recompilation/src/DD_ONLINE/prog/cpJobBase.cpp`)
 - `cpObjCollisionBase::createNodeCore` (`recompilation/src/DD_ONLINE/prog/cpObjCollision.cpp`)
 - `cpObjCollisionBase::createNodeFromIndex` (`recompilation/src/DD_ONLINE/prog/cpObjCollision.cpp`)
 - `cpObjCollisionBase::setResource` (`recompilation/src/DD_ONLINE/prog/cpObjCollision.cpp`)
+- `cpOmDoor::setTouchCol` (`recompilation/src/DD_ONLINE/prog/cpOmComponent.cpp`)
 - `sObjCollision::registResFromObjCol` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
 - `sObjCollision::releaseResFromObjCol` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rObjCollision`, which the export leaves out

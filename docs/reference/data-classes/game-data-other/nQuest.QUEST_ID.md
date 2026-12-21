@@ -18,7 +18,7 @@
 
 ## Values
 
-The reconstruction's own `load` ran over no file of the resource classes that hold `nQuest::QUEST_ID`, so no value of it is recorded. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 1 file of the resource classes that hold `nQuest::QUEST_ID`; no value of `nQuest::QUEST_ID` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
@@ -33,10 +33,12 @@ The reconstruction's own `load` ran over no file of the resource classes that ho
 - `cEndContentsManager::getMainTaskQuestId` (`recompilation/src/DD_ONLINE/prog/cEndContentsManager.cpp`)
 - `cEndContentsManager::registMainTask` (`recompilation/src/DD_ONLINE/prog/cEndContentsManager.cpp`)
 - `cEndContentsManager::setPlayStartQuestId` (`recompilation/src/DD_ONLINE/prog/cEndContentsManager.cpp`)
+- `cFSMBase::getMyQuestFlag` (`recompilation/src/DD_ONLINE/prog/cFSMBase.cpp`)
 - `cFSMBase::stateUpdateMainQuestFlagOn` (`recompilation/src/DD_ONLINE/prog/cFSMBase.cpp`)
 - `cGroupParam::isQuestLayoutFlag` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
 - `cLightQuestManager::addLightQuestInfo` (`recompilation/src/DD_ONLINE/prog/cLightQuestManager.cpp`)
 - `cLightQuestManager::getLightQuestInfo` (`recompilation/src/DD_ONLINE/prog/cLightQuestManager.cpp`)
+- `cMainQuestManager::registHelperTask` (`recompilation/src/DD_ONLINE/prog/cMainQuestManager.cpp`)
 - `cQuestManagerBase::getQuestTask` (`recompilation/src/DD_ONLINE/prog/cQuestManagerBase.cpp`)
 - `cQuestManagerBase::newInstanceTask` (`recompilation/src/DD_ONLINE/prog/cQuestManagerBase.cpp`)
 - `cQuestManagerBase::registTask` (`recompilation/src/DD_ONLINE/prog/cQuestManagerBase.cpp`)
@@ -44,10 +46,8 @@ The reconstruction's own `load` ran over no file of the resource classes that ho
 - `cQuestMarkerManager::hasMarkerNpc` (`recompilation/src/DD_ONLINE/prog/cQuestMarkerManager.cpp`)
 - `cQuestMarkerManager::loadQuestSetMarker` (`recompilation/src/DD_ONLINE/prog/cQuestMarkerManager.cpp`)
 - `cQuestMarkerManager::releaseQuestSetMarker` (`recompilation/src/DD_ONLINE/prog/cQuestMarkerManager.cpp`)
-- `cQuestResourceLoadManager::addQuestId` (`recompilation/src/DD_ONLINE/prog/cQuestResourceLoadManager.cpp`)
-- `cQuestResourceLoadManager::cLoadTask::addQuestId` (`recompilation/src/DD_ONLINE/prog/cQuestResourceLoadManager.cpp`)
-- `cQuestResourceManager::cQuestResource::init` (`recompilation/src/DD_ONLINE/prog/cQuestResourceManager.cpp`)
-- and 81 more
+- `cQuestPartyManager::addLeaderOrderedQuest` (`recompilation/src/DD_ONLINE/prog/cQuestPartyManager.cpp`)
+- and 107 more
 
 ## Related
 

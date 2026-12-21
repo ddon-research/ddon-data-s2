@@ -99,6 +99,7 @@ No data members.
 
 ### Readers
 
+- `cpHeadCtrl::initHeadCtrl` (`recompilation/src/DD_ONLINE/prog/cpHeadCtrl.cpp`)
 - `cpHeadCtrl::setResource` (`recompilation/src/DD_ONLINE/prog/cpHeadCtrl.cpp`)
 - `rTbl2<cHeadCtrl>::allocData` (`recompilation/src/DD_ONLINE/prog/rHeadCtrl.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rHeadCtrl`, which the export leaves out

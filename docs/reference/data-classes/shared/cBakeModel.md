@@ -51,7 +51,7 @@
 
 ## Values
 
-The reconstruction's own `load` ran over 2,038 files of the resource classes that hold `cBakeModel`; no value of `cBakeModel` is recorded from them. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 2,041 files of the resource classes that hold `cBakeModel`; no value of `cBakeModel` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 

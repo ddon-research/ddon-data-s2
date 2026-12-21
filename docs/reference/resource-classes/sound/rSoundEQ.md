@@ -105,6 +105,8 @@ No data members.
 
 ### Readers
 
+- `nSoundTrigger::cEQContents::copyAToB` (`recompilation/src/DD_ONLINE/prog/uSoundTrigger.cpp`)
+- `nSoundTrigger::cEQContents::copyBToA` (`recompilation/src/DD_ONLINE/prog/uSoundTrigger.cpp`)
 - `sSound::NativeSystemPS4::EQResourceWorkPS4::move` (`recompilation/src/XFramework/sSound.cpp`)
 - `sSound::setEQ` (`recompilation/src/XFramework/sSound.cpp`)
 - `sSound::setEQId` (`recompilation/src/XFramework/sSound.cpp`)

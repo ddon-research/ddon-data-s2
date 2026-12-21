@@ -14,7 +14,7 @@ The types the resource classes' data reaches that have no page of their own: the
 | `MtCollisionUtil::MtArrayEx` | 1 | 1 |
 | `MtColor` | 1 | 10 |
 | `MtCylinder` | 1 | 1 |
-| `MtDTI` | 1 | 286 |
+| `MtDTI` | 1 | 287 |
 | `MtEaseCurve` | 1 | 1 |
 | `MtFloat2` | 1 | 5 |
 | `MtFloat3` | 1 | 7 |

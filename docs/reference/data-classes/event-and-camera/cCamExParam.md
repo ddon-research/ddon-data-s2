@@ -166,19 +166,19 @@ The reconstruction's own `load` ran over 326 files of the resource classes that 
 - `cCamExParamNml2::copy` (`recompilation/src/DD_ONLINE/prog/cCameraGameNml.cpp`)
 - `cCamExParamNml::copy` (`recompilation/src/DD_ONLINE/prog/cCameraGameNml.cpp`)
 - `cCamExParamPhoto::copy` (`recompilation/src/DD_ONLINE/prog/cCameraGamePhoto.cpp`)
+- `cCamExParamPhoto::createCamImpInstance` (`recompilation/src/DD_ONLINE/prog/cCameraGamePhoto.cpp`)
 - `cCamExParamSdr::copy` (`recompilation/src/DD_ONLINE/prog/uCameraGame.cpp`)
+- `cCamExParamSdr::createCamImpInstance` (`recompilation/src/DD_ONLINE/prog/uCameraGame.cpp`)
 - `cCamExParamTarget::copy` (`recompilation/src/DD_ONLINE/prog/uCameraGame.cpp`)
 - `cCamExParamTemplate::copy` (`recompilation/src/DD_ONLINE/prog/cCameraGameTemplate.cpp`)
+- `cCamExParamTemplate::createCamImpInstance` (`recompilation/src/DD_ONLINE/prog/cCameraGameTemplate.cpp`)
 - `cCamExParamTps2::copy` (`recompilation/src/DD_ONLINE/prog/cCameraGameTps.cpp`)
+- `cCamExParamTps2::createCamImpInstance` (`recompilation/src/DD_ONLINE/prog/cCameraGameTps.cpp`)
 - `cCamExParamTps::copy` (`recompilation/src/DD_ONLINE/prog/cCameraGameTps.cpp`)
+- `cCamExParamTps::createCamImpInstance` (`recompilation/src/DD_ONLINE/prog/cCameraGameTps.cpp`)
 - `cCamImpBase::getCameraTarget` (`recompilation/src/DD_ONLINE/prog/uCameraGame.cpp`)
 - `cCamImpBase::setEndInterporate` (`recompilation/src/DD_ONLINE/prog/uCameraGame.cpp`)
-- `rCameraParamList::getParam` (`recompilation/src/DD_ONLINE/prog/rCameraParamList.cpp`)
-- `rCameraParamList::load` (`recompilation/src/DD_ONLINE/prog/rCameraParamList.cpp`)
-- `sCameraExt::getCameraParamCmnAct` (`recompilation/src/DD_ONLINE/prog/sCameraExt.cpp`)
-- `sCameraExt::getCameraParamTemplate` (`recompilation/src/DD_ONLINE/prog/sCameraExt.cpp`)
-- `sCameraExt::requestExGameCamera` (`recompilation/src/DD_ONLINE/prog/sCameraExt.cpp`)
-- and 9 more
+- and 14 more
 
 ## Related
 

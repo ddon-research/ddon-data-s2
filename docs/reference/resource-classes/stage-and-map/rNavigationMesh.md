@@ -209,6 +209,8 @@ No data members.
 - `sAI::searchTaskPerformanceInfo` (`recompilation/src/XFramework/sAI.cpp`)
 - `sAI::setTaskPerformanceInfo` (`recompilation/src/XFramework/sAI.cpp`)
 - `sAIExt::setNavigationMesh` (`recompilation/src/DD_ONLINE/prog/sAIExt.cpp`)
+- `uStageJointCtrl::uStageJointCtrl` (`recompilation/src/DD_ONLINE/prog/uStageJoint.cpp`)
+- `uStagePartsCtrl::getPartsIndexNo` (`recompilation/src/DD_ONLINE/prog/uStageParts.cpp`)
 
 <!-- data-model:generated end -->
 

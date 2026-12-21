@@ -66,12 +66,13 @@
 
 ## Values
 
-The reconstruction's own `load` ran over no file of the resource classes that hold `cCharParamEnemy`, so no value of it is recorded. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 318 files of the resource classes that hold `cCharParamEnemy`; no value of `cCharParamEnemy` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
 - `cpAltitudeFallCtrl::setCharParamEnemy` (`recompilation/src/DD_ONLINE/prog/cpAltitudeFallCtrl.cpp`)
 - `cpEmParamCtrl::update` (`recompilation/src/DD_ONLINE/prog/cpEmParamCtrl.cpp`)
+- `cpFlightCtrl::setCharParamEnemyFly` (`recompilation/src/DD_ONLINE/prog/cpFlightCtrl.cpp`)
 - `rCharParamEnemy::load` (`recompilation/src/DD_ONLINE/prog/rCharParamEnemy.cpp`)
 - `uEnemy::callbackAttackBefore` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 - `uEnemy::getCharaParamEnemyObj` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)

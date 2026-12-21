@@ -48,7 +48,7 @@
 
 ## Values
 
-The reconstruction's own `load` ran over no file of the resource classes that hold `cpEquip`, so no value of it is recorded. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 3 files of the resource classes that hold `cpEquip`; no value of `cpEquip` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
@@ -57,6 +57,7 @@ The reconstruction's own `load` ran over no file of the resource classes that ho
 - `rPlPartsInfo::setParts` (`recompilation/src/DD_ONLINE/prog/rPlPartsInfo.cpp`)
 - `rPlPartsInfo::setScar` (`recompilation/src/DD_ONLINE/prog/rPlPartsInfo.cpp`)
 - `uDDOActorModelPl::createComponent` (`recompilation/src/DD_ONLINE/prog/uDDOActorModelPl.cpp`)
+- `uDDOActorModelPl::setWeaponDisp` (`recompilation/src/DD_ONLINE/prog/uDDOActorModelPl.cpp`)
 - `uDDOModel::setupComponentPtr` (`recompilation/src/DD_ONLINE/prog/uDDOModel.cpp`)
 - `uMockUpModel::setupComponentPtr` (`recompilation/src/DD_ONLINE/prog/uMockUpModel.cpp`)
 

@@ -119,6 +119,8 @@ No data members.
 
 ### Readers
 
+- `nSoundTrigger::cPlaySeqSeContents::copyAToB` (`recompilation/src/DD_ONLINE/prog/uSoundTrigger.cpp`)
+- `nSoundTrigger::cPlaySeqSeContents::copyBToA` (`recompilation/src/DD_ONLINE/prog/uSoundTrigger.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rSoundSequenceSe`, which the export leaves out
 - `uSoundSequenceSe::playSequenceSe` (`recompilation/src/DD_ONLINE/prog/uSoundSequenceSe.cpp`)
 - `uSoundSequenceSe::requestSe` (`recompilation/src/DD_ONLINE/prog/uSoundSequenceSe.cpp`)

@@ -131,10 +131,10 @@ In `uGUIGaugeNpc.h`.
 | --- | --- | --- | --- |
 | `MODE_INVALID` | 0 | 0 |  |
 | `MODE_CHARACTER_LIFE` | 1 | 0 |  |
-| `MODE_DEFENCE` | 2 | 0 |  |
+| `MODE_DEFENCE` | 2 | 1 | `uCharacter::createEnemyNpcHeadUI` |
 | `MODE_CHARACTER` | 3 | 0 |  |
-| `MODE_NPC` | 4 | 0 |  |
-| `MODE_OM` | 5 | 0 |  |
+| `MODE_NPC` | 4 | 1 | `uCharacter::createEnemyNpcHeadUI` |
+| `MODE_OM` | 5 | 1 | `cpUIOnHead::setupOmUI` |
 | `MODE_PLAYER` | 6 | 0 |  |
 | `MODE_NUM` | 7 | 0 |  |
 <!-- feature:npcs-enums end -->

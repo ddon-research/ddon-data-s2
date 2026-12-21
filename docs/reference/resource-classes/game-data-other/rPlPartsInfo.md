@@ -198,6 +198,7 @@ No data members.
 - `aBase::final` (`recompilation/src/DD_ONLINE/prog/aBase.cpp`)
 - `aInit::final` (`recompilation/src/DD_ONLINE/prog/aInit.cpp`)
 - `aLobby::final` (`recompilation/src/DD_ONLINE/prog/aLobby.cpp`)
+- `cAcquirement::cSkillDataBase::load` (`recompilation/src/DD_ONLINE/prog/cAcquirementData.cpp`)
 - `cAcquirement::cSkillDataBase::release` (`recompilation/src/DD_ONLINE/prog/cAcquirementData.cpp`)
 - `cAcquirement::cSkillDataBase::updateLoad` (`recompilation/src/DD_ONLINE/prog/cAcquirementData.cpp`)
 - `cAsyncArc::cancelArc` (`recompilation/src/DD_ONLINE/prog/cArcLoader.cpp`)
@@ -219,8 +220,7 @@ No data members.
 - `cFSMUnit::stateUpdateSetHeadCtrl` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
 - `cFSMUnit::stateUpdateSetIK` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
 - `cFSMUnit::stateUpdateSetShadowCast` (`recompilation/src/DD_ONLINE/prog/cFSMUnit.cpp`)
-- `cGUIClanExecutor::start` (`recompilation/src/DD_ONLINE/prog/cGUIClanExecutor.cpp`)
-- and 102 more
+- and 118 more
 
 <!-- data-model:generated end -->
 

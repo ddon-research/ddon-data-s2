@@ -132,7 +132,18 @@ A struct of 32 bytes (0x20); no base.
 
 ### Readers
 
+- `cBillboard::initAnim` (`recompilation/src/XFramework/cParticle.cpp`)
+- `cBillboardStrip::initAnim` (`recompilation/src/XFramework/cParticle.cpp`)
+- `cLightShaft::initAnim` (`recompilation/src/XFramework/cParticle.cpp`)
+- `cModelParticle::initAnim` (`recompilation/src/XFramework/cParticle.cpp`)
+- `cModelParticle::interpolateModelTexUVOffset` (`recompilation/src/XFramework/cParticle.cpp`)
 - `cPolygon::initAnim` (`recompilation/src/XFramework/cParticle.cpp`)
+- `cPolygonStrip::initAnim` (`recompilation/src/XFramework/cParticle.cpp`)
+- `cPolyline::initAnim` (`recompilation/src/XFramework/cParticle.cpp`)
+- `cPrimModel::initAnim` (`recompilation/src/XFramework/cParticle.cpp`)
+- `cSizeBillboard::initAnim` (`recompilation/src/XFramework/cParticle.cpp`)
+- `cTexline::initAnim` (`recompilation/src/XFramework/cParticle.cpp`)
+- `cTrail::initAnim` (`recompilation/src/XFramework/cParticle.cpp`)
 - `rEffect2D::ResourceInfo::getAnim` (`recompilation/src/XFramework/rEffect2D.cpp`)
 - `rEffectList::ResourceInfo::createParticleResources` (`recompilation/src/XFramework/rEffectList.cpp`)
 
@@ -141,7 +152,7 @@ A struct of 32 bytes (0x20); no base.
 ### Statistics
 
 <!-- data-model:statistics begin -->
-No value source: the reconstruction's own `load` ran over no file of this class, and ddon-extractor's JSON has none. Generated from the client's files; do not edit by hand.
+No value source: the reconstruction's own `load` ran over 11,125 files of this class, and no value of them is recorded; ddon-extractor's JSON has none of them. Generated from the client's files; do not edit by hand.
 
 <!-- data-model:statistics end -->
 

@@ -27,7 +27,7 @@
 
 ## Values
 
-The reconstruction's own `load` ran over no file of the resource classes that hold `cpComponent`, so no value of it is recorded. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 3 files of the resource classes that hold `cpComponent`; no value of `cpComponent` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 
@@ -51,12 +51,12 @@ The reconstruction's own `load` ran over no file of the resource classes that ho
 - `cOmComponent::eraseObjCollision` (`recompilation/src/DD_ONLINE/prog/cOmComponent.cpp`)
 - `cOmComponent::initMotionSe` (`recompilation/src/DD_ONLINE/prog/cOmComponent.cpp`)
 - `cPawnActInterReload::isEnableActInterTarget` (`recompilation/src/DD_ONLINE/prog/cPawnActInterface.cpp`)
-- `sTalkManager::requestPawnTalk` (`recompilation/src/DD_ONLINE/prog/sTalkManager.cpp`)
-- `uArmor::createComponent` (`recompilation/src/DD_ONLINE/prog/uArmor.cpp`)
-- `uBakuenseSpark::createComponent` (`recompilation/src/DD_ONLINE/prog/uShlBakuensen.cpp`)
-- `uControl::fadeUnit` (`recompilation/src/DD_ONLINE/prog/uControl.cpp`)
-- `uDDOActorModelPl::createComponent` (`recompilation/src/DD_ONLINE/prog/uDDOActorModelPl.cpp`)
-- and 7 more
+- `cpOmDelivery::ActTouch::final` (`recompilation/src/DD_ONLINE/prog/cpOmComponent.cpp`)
+- `cpOmHakuryuu::move` (`recompilation/src/DD_ONLINE/prog/cpOmComponent.cpp`)
+- `cpOmLever::ActPull::final` (`recompilation/src/DD_ONLINE/prog/cpOmComponent.cpp`)
+- `cpOmNoticeBorad::ActTouch::final` (`recompilation/src/DD_ONLINE/prog/cpOmComponent.cpp`)
+- `cpOmOutPost::ActTouch::move` (`recompilation/src/DD_ONLINE/prog/cpOmOutPost.cpp`)
+- and 16 more
 
 ## Related
 

@@ -339,6 +339,7 @@ A struct of 24 bytes (0x18); no base.
 - `cGUIInstAnimation::createAnimation` (`recompilation/src/XFramework/cGUIInstance.cpp`)
 - `cGUIInstAnimation::init` (`recompilation/src/XFramework/cGUIInstance.cpp`)
 - `cGUIInstAnimation::setAnimationId` (`recompilation/src/XFramework/cGUIInstance.cpp`)
+- `cGUIInstMessage::getFont` (`recompilation/src/XFramework/cGUIInstMessage.cpp`)
 - `cGUIInstRoot::triggerEvent` (`recompilation/src/XFramework/cGUIInstance.cpp`)
 - `cGUIInstance::init` (`recompilation/src/XFramework/cGUIInstance.cpp`)
 - `cGUIObjChildAnimationRoot::initProperty` (`recompilation/src/XFramework/cGUIObject.cpp`)
@@ -352,8 +353,7 @@ A struct of 24 bytes (0x18); no base.
 - `nGUI::initProperty` (`recompilation/src/XFramework/nGUI.cpp`)
 - `sGUI::createClassInfo` (`recompilation/src/XFramework/sGUI.cpp`)
 - `sGUI::getFontFilter` (`recompilation/src/XFramework/sGUI.cpp`)
-- `sGUI::getPropSetter` (`recompilation/src/XFramework/sGUI.cpp`)
-- and 175 more
+- and 199 more
 
 <!-- data-model:generated end -->
 

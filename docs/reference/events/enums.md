@@ -185,8 +185,8 @@ Declared in `uGUIEventSkip.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `EVENT_SKIP_MODE` | 0 | 1 | `uGUIEventSkip::MyDTI::newInstance` |
-| `GENERAL_SKIP_MODE` | 1 | 0 |  |
+| `EVENT_SKIP_MODE` | 0 | 3 | `cOpeningMovie::initMovie`, `uGUIEventSkip::MyDTI::newInstance`, `uGUIEventSkip::updateWait` |
+| `GENERAL_SKIP_MODE` | 1 | 1 | `uGUIEventSkip::updateWait` |
 | `SKIP_MODE_NUM` | 2 | 0 |  |
 
 ### `cPrologueHmStatus::(unnamed)`
@@ -214,7 +214,7 @@ Declared in `rScheduler.h`.
 | `TYPE_VECTOR` | 8 | 1 | `rScheduler::load` |
 | `TYPE_FLOAT` | 9 | 1 | `rScheduler::load` |
 | `TYPE_FLOAT64` | 10 | 1 | `rScheduler::load` |
-| `TYPE_BOOL` | 11 | 66 | `MtCollisionUtil::MtArrayEx::createProperty`, `MtSerializer::readDynamicProperty`, `MtSerializer::writeClass` |
+| `TYPE_BOOL` | 11 | 69 | `MtCollisionUtil::MtArrayEx::createProperty`, `MtSerializer::readDynamicProperty`, `MtSerializer::writeClass` |
 | `TYPE_REF` | 12 | 1 | `rScheduler::load` |
 | `TYPE_RESOURCE` | 13 | 1 | `rScheduler::load` |
 | `TYPE_STRING` | 14 | 24 | `MtCollisionUtil::MtArrayEx::createProperty`, `MtCollisionUtil::MtDtiObject::createProperty`, `MtCollisionUtil::MtFuncBase::createProperty` |

@@ -62,7 +62,7 @@ The reconstruction's own `load` ran over 3,141 files of the resource classes tha
 - `uSoundOcclusion::checkHitHollow` (`recompilation/src/DD_ONLINE/prog/uSoundOcclusion.cpp`)
 - `uSoundOcclusion::errorCheckZoneLayout` (`recompilation/src/DD_ONLINE/prog/uSoundOcclusion.cpp`)
 - `uSoundTrigger::clearZoneHit` (`recompilation/src/DD_ONLINE/prog/uSoundTrigger.cpp`)
-- and 7 more
+- and 8 more
 
 ## Related
 

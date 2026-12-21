@@ -96,6 +96,7 @@ No data members.
 
 ### Readers
 
+- `cpEnemyBloodStain::setBloodStainRes` (`recompilation/src/DD_ONLINE/prog/cpEnemyBloodStain.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rEnemyBloodStain`, which the export leaves out
 
 <!-- data-model:generated end -->

@@ -90,6 +90,7 @@ No data members.
 
 ### Readers
 
+- `cpEmDmgTimer::setResource` (`recompilation/src/DD_ONLINE/prog/cpEmDmgTimer.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rEmDmgTimerTbl`, which the export leaves out
 
 <!-- data-model:generated end -->

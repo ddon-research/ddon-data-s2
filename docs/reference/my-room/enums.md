@@ -131,7 +131,7 @@ Declared in `uGUIMyRoom.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `CONTROL_CATEGORY_DEFAULT` | 0 | 0 |  |
+| `CONTROL_CATEGORY_DEFAULT` | 0 | 1 | `uGUIMyRoomPopup::onMoveInput` |
 
 ### `uGUIMyRoomPopup::BUTTON_ID`
 
@@ -163,7 +163,7 @@ Declared in `uGUIMyRoom.h`.
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
 | `MODE_CHECKBOX` | 0 | 1 | `uGUIMyRoomPopup::cList::cItem::onDecide` |
-| `MODE_PULLDOWN` | 1 | 2 | `uGUIMyRoomPopup::cList::cItem::moveEvent`, `uGUIMyRoomPopup::cList::cItem::onDecide` |
+| `MODE_PULLDOWN` | 1 | 3 | `uGUIMyRoomPopup::cList::cItem::moveEvent`, `uGUIMyRoomPopup::cList::cItem::onDecide`, `uGUIMyRoomPopup::onMoveInput` |
 
 ### `uGUIMyRoom::CONTROL_ID`
 
@@ -180,7 +180,7 @@ Declared in `uGUIMyRoom.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `CONTROL_CATEGORY_DEFAULT` | 0 | 0 |  |
+| `CONTROL_CATEGORY_DEFAULT` | 0 | 1 | `uGUIMyRoomPopup::onMoveInput` |
 
 ### `uGUIMyRoom::INPUTEVENT`
 

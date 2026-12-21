@@ -55,6 +55,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 - `sObjCollision::getEmDamageDirShrinkInfo` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
 - `sObjCollision::getEmDamageDirStormInfo` (`recompilation/src/DD_ONLINE/prog/sObjCollision.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rEmDamageDirInfo`, which the export leaves out
+- `uEnemy::isEnableStorm` (`recompilation/src/DD_ONLINE/prog/uEnemy.cpp`)
 
 ## Related
 

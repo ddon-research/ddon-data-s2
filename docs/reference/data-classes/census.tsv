@@ -61,6 +61,7 @@ cCalcDamageAtdmAdj	docs/reference/data-classes/game-data-tables/cCalcDamageAtdmA
 cCalcDamageAtdmAdjRate	docs/reference/data-classes/game-data-tables/cCalcDamageAtdmAdjRate.md	1	2	16	rCalcDamageAtdmAdjRate	load	1
 cCalcDamageLvAdj	docs/reference/data-classes/game-data-tables/cCalcDamageLvAdj.md	1	2	40	rCalcDamageLvAdj	load	1
 cCamExParam	docs/reference/data-classes/event-and-camera/cCamExParam.md	1	55	480	rCameraParamList	none	0
+cCamellia::MyDTI	-	1	0	56	cCamellia	none	0
 cCatchInfoParam	docs/reference/data-classes/game-data-tables/cCatchInfoParam.md	1	10	40	rCatchInfoParam	load	80
 cCaughtDamageRate	docs/reference/data-classes/game-data-tables/cCaughtDamageRate.md	1	1	16	rCaughtDamageRateTbl	load	1
 cCaughtDamageRateReference	docs/reference/data-classes/game-data-tables/cCaughtDamageRateReference.md	1	1	16	rCaughtDamageRateRefTbl	load	1
@@ -252,7 +253,7 @@ cPawnAIAction	docs/reference/data-classes/ai-and-fsm/cPawnAIAction.md	1	30	176	r
 cPawnActInterBase	docs/reference/data-classes/ai-and-fsm/cPawnActInterBase.md	1	2	16	rPawnAIAction	none	0
 cPlayerExpTable	docs/reference/data-classes/game-data-tables/cPlayerExpTable.md	1	2	16	rPlayerExpTable	load	1
 cPrioThkCmd	docs/reference/data-classes/ai-and-fsm/cPrioThkCmd.md	1	0	8	rPriorityThink	none	0
-cPrioThkCode	docs/reference/data-classes/ai-and-fsm/cPrioThkCode.md	1	6	88	rPriorityThink	none	0
+cPrioThkCode	docs/reference/data-classes/ai-and-fsm/cPrioThkCode.md	1	6	88	rPriorityThink	load	1
 cPrologueHmStatus	docs/reference/data-classes/game-data-tables/cPrologueHmStatus.md	1	17	32	rPrologueHmStatus	load	1
 cPushRate	docs/reference/data-classes/collision-and-physics/cPushRate.md	1	1	32	rPushRate	load	3
 cQuestGroup	docs/reference/data-classes/game-data-other/cQuestGroup.md	1	5	64	rQuestList	extractor	479

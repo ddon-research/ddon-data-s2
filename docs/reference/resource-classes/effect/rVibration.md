@@ -96,7 +96,9 @@ No data members.
 
 ### Readers
 
+- `cpVibration::reqVibration` (`recompilation/src/DD_ONLINE/prog/cpVibration.cpp`)
 - `cpVibration::setVibration` (`recompilation/src/DD_ONLINE/prog/cpVibration.cpp`)
+- `cpVibration::setVibrationByArc` (`recompilation/src/DD_ONLINE/prog/cpVibration.cpp`)
 - `rEffectList::ResourceInfo::createGeneratorResources` (`recompilation/src/XFramework/rEffectList.cpp`)
 - `sEventManager::loadCmnResource` (`recompilation/src/DD_ONLINE/prog/sEventManager.cpp`)
 - `sVibration::VibControl::start` (`recompilation/src/XFramework/sVibration.cpp`)

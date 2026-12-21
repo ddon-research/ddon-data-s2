@@ -46,6 +46,7 @@ The reconstruction's own `load` ran over 2,440 files of the resource classes tha
 - `cScenario::copyData` (`recompilation/src/DD_ONLINE/prog/cScenario.cpp`)
 - `cScenario::getAreaShape` (`recompilation/src/DD_ONLINE/prog/cScenario.cpp`)
 - `cScenario::setAreaShape` (`recompilation/src/DD_ONLINE/prog/cScenario.cpp`)
+- `cScenario::setName` (`recompilation/src/DD_ONLINE/prog/cScenario.cpp`)
 - `rGUIMapSetting::cData::load` (`recompilation/src/DD_ONLINE/prog/rGUIMapSetting.cpp`)
 - `rGUIMapSetting::cData::save` (`recompilation/src/DD_ONLINE/prog/rGUIMapSetting.cpp`)
 - `rLayoutGroupParamList::destruct` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)

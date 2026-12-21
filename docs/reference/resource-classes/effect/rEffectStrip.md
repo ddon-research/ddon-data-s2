@@ -116,6 +116,7 @@ A struct of 32 bytes (0x20); no base.
 
 ### Readers
 
+- `cParticleGenerator::updateParticleMovePathStripDistance` (`recompilation/src/XFramework/cParticleGenerator.cpp`)
 - `rEffectList::ResourceInfo::createGeneratorResources` (`recompilation/src/XFramework/rEffectList.cpp`)
 - `rEffectList::ResourceInfo::createMoveResources` (`recompilation/src/XFramework/rEffectList.cpp`)
 

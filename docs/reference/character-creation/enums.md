@@ -57,7 +57,7 @@ Declared in `uCharacterEdit.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `EXIT_TYPE_NONE` | 0 | 0 |  |
+| `EXIT_TYPE_NONE` | 0 | 1 | `uCharacterEdit::initEditCommon` |
 | `EXIT_TYPE_SUCCESS` | 1 | 0 |  |
 | `EXIT_TYPE_CANCEL` | 2 | 0 |  |
 
@@ -122,7 +122,7 @@ Declared in `uCharacterEdit.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `MODE_DEFAULT` | 0 | 14 | `cMenuKeyConfigSubMenuCategoryList::onShow`, `cMenuKeyConfigSubMenuKeyList::onShow`, `uCharacterEditCameraBase::move` |
+| `MODE_DEFAULT` | 0 | 16 | `cMenuKeyConfigSubMenuCategoryList::onShow`, `cMenuKeyConfigSubMenuKeyList::onShow`, `uCharacterEditCameraBase::move` |
 | `MODE_RESET` | 1 | 1 | `uCharacterEditCameraBase::setResetMode` |
 
 ### `uCharacterEdit::EDIT_LOAD_RNO`
@@ -161,16 +161,16 @@ Declared in `uCharacterEdit.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `GOLD_STONE_ROUTINE_SETUP` | 0 | 0 |  |
-| `GOLD_STONE_ROUTINE_DIALOG_WAIT` | 1 | 0 |  |
-| `GOLD_STONE_ROUTINE_CHECK` | 2 | 0 |  |
-| `GOLD_STONE_ROUTINE_SHORTAGE` | 3 | 0 |  |
-| `GOLD_STONE_ROUTINE_SHORTAGE_WAIT` | 4 | 0 |  |
-| `GOLD_STONE_ROUTINE_SHOP_INIT` | 5 | 0 |  |
-| `GOLD_STONE_ROUTINE_SHOP_WAIT` | 6 | 0 |  |
-| `GOLD_STONE_ROUTINE_EDIT_SAVE_SETUP` | 7 | 0 |  |
-| `GOLD_STONE_ROUTINE_EDIT_SAVE_MOVE` | 8 | 0 |  |
-| `GOLD_STONE_ROUTINE_END` | 9 | 0 |  |
+| `GOLD_STONE_ROUTINE_SETUP` | 0 | 1 | `uCharacterEdit::checkGoldStone` |
+| `GOLD_STONE_ROUTINE_DIALOG_WAIT` | 1 | 1 | `uCharacterEdit::checkGoldStone` |
+| `GOLD_STONE_ROUTINE_CHECK` | 2 | 1 | `uCharacterEdit::checkGoldStone` |
+| `GOLD_STONE_ROUTINE_SHORTAGE` | 3 | 1 | `uCharacterEdit::checkGoldStone` |
+| `GOLD_STONE_ROUTINE_SHORTAGE_WAIT` | 4 | 1 | `uCharacterEdit::checkGoldStone` |
+| `GOLD_STONE_ROUTINE_SHOP_INIT` | 5 | 1 | `uCharacterEdit::checkGoldStone` |
+| `GOLD_STONE_ROUTINE_SHOP_WAIT` | 6 | 1 | `uCharacterEdit::checkGoldStone` |
+| `GOLD_STONE_ROUTINE_EDIT_SAVE_SETUP` | 7 | 1 | `uCharacterEdit::checkGoldStone` |
+| `GOLD_STONE_ROUTINE_EDIT_SAVE_MOVE` | 8 | 1 | `uCharacterEdit::checkGoldStone` |
+| `GOLD_STONE_ROUTINE_END` | 9 | 1 | `uCharacterEdit::checkGoldStone` |
 
 ### `uCharacterEdit::EDIT_SAVE_LOAD_ROUTINE`
 
@@ -178,7 +178,7 @@ Declared in `uCharacterEdit.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `EDIT_SAVE_LOAD_ROUTINE_INIT` | 0 | 1 | `uCharacterEdit::checkGoldStoneSaveMove` |
+| `EDIT_SAVE_LOAD_ROUTINE_INIT` | 0 | 2 | `uCharacterEdit::checkGoldStone`, `uCharacterEdit::checkGoldStoneSaveMove` |
 | `EDIT_SAVE_LOAD_ROUTINE_WAIT` | 1 | 1 | `uCharacterEdit::checkGoldStoneSaveMove` |
 | `EDIT_SAVE_LOAD_ROUTINE_END` | 2 | 1 | `uCharacterEdit::checkGoldStoneSaveMove` |
 
@@ -200,11 +200,11 @@ Declared in `uCharacterEdit.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `GOLD_STONE_RESULT_NONE` | 0 | 0 |  |
-| `GOLD_STONE_RESULT_SUCCESS` | 1 | 0 |  |
+| `GOLD_STONE_RESULT_NONE` | 0 | 1 | `uCharacterEdit::checkGoldStone` |
+| `GOLD_STONE_RESULT_SUCCESS` | 1 | 1 | `uCharacterEdit::checkGoldStone` |
 | `GOLD_STONE_RESULT_FAILED` | 2 | 0 |  |
-| `GOLD_STONE_RESULT_CANCEL` | 3 | 0 |  |
-| `GOLD_STONE_RESULT_ERROR` | 4 | 0 |  |
+| `GOLD_STONE_RESULT_CANCEL` | 3 | 1 | `uCharacterEdit::checkGoldStone` |
+| `GOLD_STONE_RESULT_ERROR` | 4 | 1 | `uCharacterEdit::checkGoldStone` |
 
 ### `uCharacterEdit::CREATE_GUI`
 
@@ -756,7 +756,7 @@ Declared in `nCharacterEdit.h`.
 | `EDIT_TYPE_EYEBLOW_MIKEN_HABA` | 17 | 0 |  |
 | `EDIT_TYPE_SOKUTOUBU` | 18 | 0 |  |
 | `EDIT_TYPE_HITAI` | 19 | 0 |  |
-| `EDIT_TYPE_EYE` | 20 | 0 |  |
+| `EDIT_TYPE_EYE` | 20 | 1 | `uGUICharacterEdit::getEditImageOffset` |
 | `EDIT_TYPE_EYE_HITOMI_SIZE` | 21 | 0 |  |
 | `EDIT_TYPE_EYE_SIZE` | 22 | 0 |  |
 | `EDIT_TYPE_EYE_ANGLE` | 23 | 0 |  |
@@ -768,7 +768,7 @@ Declared in `nCharacterEdit.h`.
 | `EDIT_TYPE_EAR_SIZE` | 29 | 0 |  |
 | `EDIT_TYPE_EAR_DIR` | 30 | 0 |  |
 | `EDIT_TYPE_EAR_ELF` | 31 | 0 |  |
-| `EDIT_TYPE_NOSE` | 32 | 0 |  |
+| `EDIT_TYPE_NOSE` | 32 | 1 | `uGUICharacterEdit::getEditImageOffset` |
 | `EDIT_TYPE_NOSE_POS_Y` | 33 | 0 |  |
 | `EDIT_TYPE_NOSE_SIZE_X` | 34 | 0 |  |
 | `EDIT_TYPE_NOSE_HEIGHT` | 35 | 0 |  |
@@ -781,7 +781,7 @@ Declared in `nCharacterEdit.h`.
 | `EDIT_TYPE_AGOSAKI_JYOUGE` | 42 | 0 |  |
 | `EDIT_TYPE_AGOSAKI_HABA` | 43 | 0 |  |
 | `EDIT_TYPE_MOTION_FILTER` | 44 | 0 |  |
-| `EDIT_TYPE_MOUSE` | 45 | 0 |  |
+| `EDIT_TYPE_MOUSE` | 45 | 1 | `uGUICharacterEdit::getEditImageOffset` |
 | `EDIT_TYPE_HANAKUCHI_UPDOWN` | 46 | 0 |  |
 | `EDIT_TYPE_AGO_ZENGO` | 47 | 0 |  |
 | `EDIT_TYPE_KUCHI_HABA` | 48 | 0 |  |
@@ -806,7 +806,7 @@ Declared in `nCharacterEdit.h`.
 | `EDIT_TYPE_VOICE_FREQUENTLY` | 67 | 0 |  |
 | `EDIT_TYPE_REDOUNDO_INIT` | 68 | 1 | `uCharacterEdit::applyRedoUndo` |
 | `EDIT_TYPE_REDOUNDO_RANDOM` | 69 | 1 | `uCharacterEdit::randamFace` |
-| `EDIT_TYPE_LOAD` | 70 | 0 |  |
+| `EDIT_TYPE_LOAD` | 70 | 1 | `uCharacterEdit::loadEditData` |
 | `EDIT_TYPE_DEFAULT` | 71 | 1 | `uGUICharacterEdit::evInputEditDefault` |
 | `EDIT_TYPE_MAX` | 72 | 0 |  |
 
@@ -907,8 +907,8 @@ Declared in `uGUICharacterEdit.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `PR_MAIN` | 0 | 6 | `uGUICharacterEdit::evCloseSubChild`, `uGUICharacterEdit::evCtrlMouseClickEquip`, `uGUICharacterEdit::evCtrlMouseClickStage` |
-| `PR_SUB` | 1 | 3 | `uGUICharacterEdit::evCtrlMouseClickEquip`, `uGUICharacterEdit::evCtrlMouseClickStage`, `uGUICharacterEdit::evCtrlMoveV` |
+| `PR_MAIN` | 0 | 7 | `uGUICharacterEdit::evCloseSubChild`, `uGUICharacterEdit::evCtrlMouseClickEquip`, `uGUICharacterEdit::evCtrlMouseClickStage` |
+| `PR_SUB` | 1 | 4 | `uGUICharacterEdit::evCtrlMouseClickEquip`, `uGUICharacterEdit::evCtrlMouseClickStage`, `uGUICharacterEdit::evCtrlMoveV` |
 | `PR_WARNING_DECIDE` | 2 | 0 |  |
 | `PR_WARNING_EXIT` | 3 | 0 |  |
 | `PR_WARNING_INIT` | 4 | 0 |  |
@@ -956,13 +956,13 @@ Declared in `uGUICharacterEdit.h`.
 
 | Enumerator | Value | Rendered bodies naming it | For example |
 | --- | --- | --- | --- |
-| `GP_SHOP_ROUTINE_INIT` | 0 | 0 |  |
-| `GP_SHOP_ROUTINE_WAIT` | 1 | 0 |  |
-| `GP_SHOP_CHAGE_INFO_INIT` | 2 | 0 |  |
-| `GP_SHOP_CHAGE_INFO_MOVE` | 3 | 0 |  |
-| `GP_SHOP_CHAGE_INFO_FINAL` | 4 | 0 |  |
-| `GP_SHOP_ROUTINE_END` | 5 | 0 |  |
-| `GP_SHOP_ROUTINE_ERROR` | 6 | 0 |  |
+| `GP_SHOP_ROUTINE_INIT` | 0 | 1 | `uGUICharacterEdit::moveGpShop` |
+| `GP_SHOP_ROUTINE_WAIT` | 1 | 1 | `uGUICharacterEdit::moveGpShop` |
+| `GP_SHOP_CHAGE_INFO_INIT` | 2 | 1 | `uGUICharacterEdit::moveGpShop` |
+| `GP_SHOP_CHAGE_INFO_MOVE` | 3 | 1 | `uGUICharacterEdit::moveGpShop` |
+| `GP_SHOP_CHAGE_INFO_FINAL` | 4 | 1 | `uGUICharacterEdit::moveGpShop` |
+| `GP_SHOP_ROUTINE_END` | 5 | 1 | `uGUICharacterEdit::moveGpShop` |
+| `GP_SHOP_ROUTINE_ERROR` | 6 | 1 | `uGUICharacterEdit::moveGpShop` |
 
 ### `uGUICharacterEdit::EDIT_UPDATE_TYPE`
 

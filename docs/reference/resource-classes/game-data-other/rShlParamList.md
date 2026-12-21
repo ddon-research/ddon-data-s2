@@ -248,12 +248,15 @@ No data members.
 
 ### Readers
 
+- `cShlParamAlchemCol<uShlAlchemCol<uShlAlchemyTrapAttack>, cShlParamAlchemyTrapAttack>::copy` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
 - `cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::MyDTI cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::DTI` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
 - `cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::MyDTI::MyDTI` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
 - `cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::MyDTI::newInstance` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
+- `cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::copy` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
 - `cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::createProperty` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
 - `cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::createPropertyEffect` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
 - `cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::getDTI` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
+- `cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::getShlDTI` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
 - `cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::operator delete` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
 - `cShlParamAlchemCol<uShlAlchemCol<uShlBase>, cShlParamBase>::operator new` (`recompilation/src/DD_ONLINE/prog/uShlAlchemCol.cpp`)
 - `cShlParamAlchemy::copy` (`recompilation/src/DD_ONLINE/prog/uShlAlchemy.cpp`)
@@ -270,10 +273,7 @@ No data members.
 - `cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::MyDTI cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::DTI` (`recompilation/src/DD_ONLINE/prog/uShlCondition.cpp`)
 - `cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::MyDTI::MyDTI` (`recompilation/src/DD_ONLINE/prog/uShlCondition.cpp`)
 - `cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::MyDTI::newInstance` (`recompilation/src/DD_ONLINE/prog/uShlCondition.cpp`)
-- `cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::createProperty` (`recompilation/src/DD_ONLINE/prog/uShlCondition.cpp`)
-- `cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::getDTI` (`recompilation/src/DD_ONLINE/prog/uShlCondition.cpp`)
-- `cShlParamCondition<uShlCondition<uShlBase>, cShlParamBase>::operator delete` (`recompilation/src/DD_ONLINE/prog/uShlCondition.cpp`)
-- and 84 more
+- and 99 more
 
 <!-- data-model:generated end -->
 

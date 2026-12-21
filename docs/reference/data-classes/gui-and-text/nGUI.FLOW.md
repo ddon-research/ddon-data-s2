@@ -55,9 +55,11 @@ The reconstruction's own `load` ran over 484 files of the resource classes that 
 - `uGUIBase::evChangeFlow` (`recompilation/src/DD_ONLINE/prog/uGUIBase.cpp`)
 - `uGUICharacterEdit::isFlowAnimEnd` (`recompilation/src/DD_ONLINE/prog/uGUICharacterEdit.cpp`)
 - `uGUIEngageInfo::updateWait` (`recompilation/src/DD_ONLINE/prog/uGUIEngageInfo.cpp`)
+- `uGUIGachaAnnounce::evCtrlDecide` (`recompilation/src/DD_ONLINE/prog/uGUIGachaAnnounce.cpp`)
 - `uGUIGainInfo::isEndAnimation` (`recompilation/src/DD_ONLINE/prog/uGUIGainInfo.cpp`)
 - `uGUIGainInfo::updateIn` (`recompilation/src/DD_ONLINE/prog/uGUIGainInfo.cpp`)
 - `uGUIJobSelect::moveInput` (`recompilation/src/DD_ONLINE/prog/uGUIJobSelect.cpp`)
+- `uGUIRetrySelect::updateFinish` (`recompilation/src/DD_ONLINE/prog/uGUIRetrySelect.cpp`)
 - `uGUISkillLvUp::evChangeFlow` (`recompilation/src/DD_ONLINE/prog/uGUISkillLvUp.cpp`)
 - `uGUISkillLvUp::updateMove` (`recompilation/src/DD_ONLINE/prog/uGUISkillLvUp.cpp`)
 

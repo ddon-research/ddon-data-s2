@@ -130,13 +130,13 @@ No data members.
 - `cpJob02::callbackCatch_Shl` (`recompilation/src/DD_ONLINE/prog/cpJob02.cpp`)
 - `cpJob02::callbackCatch_sub` (`recompilation/src/DD_ONLINE/prog/cpJob02.cpp`)
 - `cpJob07::replaceHitInfo_CUSTOM_14` (`recompilation/src/DD_ONLINE/prog/cpJob07.cpp`)
+- `cpJob10::callbackCaughtTest` (`recompilation/src/DD_ONLINE/prog/cpjob10.cpp`)
+- `cpJob10::callbackDamageTest` (`recompilation/src/DD_ONLINE/prog/cpjob10.cpp`)
 - `cpObjCollisionBase::createNodeCore` (`recompilation/src/DD_ONLINE/prog/cpObjCollision.cpp`)
 - `cpObjCollisionBase::createNodeFromIndex` (`recompilation/src/DD_ONLINE/prog/cpObjCollision.cpp`)
 - `cpObjCollisionBase::setAttackParam` (`recompilation/src/DD_ONLINE/prog/cpObjCollision.cpp`)
 - `cpOcdCtrl::callbackDamageAfter_apply` (`recompilation/src/DD_ONLINE/prog/cpOcdCtrl.cpp`)
-- `cpShakeCtrl::shake` (`recompilation/src/DD_ONLINE/prog/cpShakeCtrl.cpp`)
-- `rObjCollision::load` (`recompilation/src/DD_ONLINE/prog/rObjCollision.cpp`)
-- and 24 more
+- and 30 more
 
 <!-- data-model:generated end -->
 

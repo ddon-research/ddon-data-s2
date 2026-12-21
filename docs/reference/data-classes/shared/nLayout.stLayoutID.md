@@ -28,6 +28,7 @@ The reconstruction's own `load` ran over 16,181 files of the resource classes th
 ## Where the code reads it
 
 - `cGroupParam::searchLayoutID` (`recompilation/src/DD_ONLINE/prog/rLayoutGroupParam.cpp`)
+- `cpOmFell::setTouch` (`recompilation/src/DD_ONLINE/prog/cpOmGather.cpp`)
 - `cpOmGather::setGatherStatus` (`recompilation/src/DD_ONLINE/prog/cpOmGather.cpp`)
 - `rLayout::filePath2LayoutID` (`recompilation/src/DD_ONLINE/prog/rLayout.cpp`)
 - `sContextManager::getContextEnemyAlive` (`recompilation/src/DD_ONLINE/prog/sContextManager.cpp`)

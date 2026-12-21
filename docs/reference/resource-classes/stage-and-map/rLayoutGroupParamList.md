@@ -141,24 +141,24 @@ No data members.
 - `AHShapePolygon::operator=` (`recompilation/src/DD_ONLINE/prog/cAreaHitElement.cpp`)
 - `AHShapeSphere::operator=` (`recompilation/src/DD_ONLINE/prog/cAreaHitElement.cpp`)
 - `AHShapeTriangle::operator=` (`recompilation/src/DD_ONLINE/prog/cAreaHitElement.cpp`)
-- `CDataItemSort::MyDTI::newInstance` (`recompilation/src/DD_ONLINE/prog/Protocol/PacketData/ItemSort.cpp`)
 - `cLayoutSetEnemy::addOmControlToDrop` (`recompilation/src/DD_ONLINE/prog/cLayoutSetEnemy.cpp`)
 - `cLayoutSetEnemy::moveSetUnitSubGroupSever` (`recompilation/src/DD_ONLINE/prog/cLayoutSetEnemy.cpp`)
 - `cScenario::copyData` (`recompilation/src/DD_ONLINE/prog/cScenario.cpp`)
 - `cScenario::createArea` (`recompilation/src/DD_ONLINE/prog/cScenario.cpp`)
 - `cScenario::getAreaShape` (`recompilation/src/DD_ONLINE/prog/cScenario.cpp`)
 - `cScenario::setAreaShape` (`recompilation/src/DD_ONLINE/prog/cScenario.cpp`)
+- `cScenario::setName` (`recompilation/src/DD_ONLINE/prog/cScenario.cpp`)
 - `cSoundLayoutInfo::getOriginalShape` (`recompilation/src/DD_ONLINE/prog/uSoundZoneBase.cpp`)
 - `cZoneMultiStack::isContactShape` (`recompilation/src/DD_ONLINE/prog/cZoneListenerMulti.cpp`)
+- `cpOmFell::setTouch` (`recompilation/src/DD_ONLINE/prog/cpOmGather.cpp`)
 - `cpOmGather::setGatherStatus` (`recompilation/src/DD_ONLINE/prog/cpOmGather.cpp`)
 - `nSoundZone::getShapeFromZoneLayout` (`recompilation/src/generated/shared/nSoundZone.cpp`)
+- `nUserSession::CPacket_S2C_GET_ENEMY_SET_LIST_RES::WritePacket` (`recompilation/src/DD_ONLINE/prog/Protocol/UserSession/S2C.cpp`)
 - `nZone::ShapeInfoCapsule::copy` (`recompilation/src/XFramework/nZone.cpp`)
 - `nZone::ShapeInfoCapsule::movePosition` (`recompilation/src/XFramework/nZone.cpp`)
 - `nZone::ShapeInfoCapsule::mulMatrix` (`recompilation/src/XFramework/nZone.cpp`)
 - `nZone::ShapeInfoCapsule::rotation` (`recompilation/src/XFramework/nZone.cpp`)
-- `nZone::ShapeInfoLine::copy` (`recompilation/src/XFramework/nZone.cpp`)
-- `nZone::ShapeInfoLine::movePosition` (`recompilation/src/XFramework/nZone.cpp`)
-- and 46 more
+- and 48 more
 
 <!-- data-model:generated end -->
 

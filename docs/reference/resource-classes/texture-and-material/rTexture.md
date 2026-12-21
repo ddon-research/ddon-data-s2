@@ -139,6 +139,8 @@ A struct of 108 bytes (0x6c); no base.
 - `cCaplinkProfIconLoader::update` (`recompilation/src/DD_ONLINE/prog/uGUICaplinkProfile.cpp`)
 - `cDDMaterialCtrl::cShaderDataStatusAilments::setTextureForMaterial` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
 - `cDDMaterialCtrl::cShaderDataWetOil::setTextureForMaterial` (`recompilation/src/DD_ONLINE/prog/cDDMaterialCtrl.cpp`)
+- `cGUIFontFilterGradationOverlay::setTexture` (`recompilation/src/XFramework/cGUIFontFilter.cpp`)
+- `cGUIFontFilterTextureBlend::setTexture` (`recompilation/src/XFramework/cGUIFontFilter.cpp`)
 - `cGUIObjTextureRef::setReferenceTexture` (`recompilation/src/DD_ONLINE/prog/cGUIObjTextureRef.cpp`)
 - `cSwingModel::setDepthBiasTexture` (`recompilation/src/XFramework/cSwing.cpp`)
 - `rEffect2D::ResourceInfo::createTexture` (`recompilation/src/XFramework/rEffect2D.cpp`)
@@ -157,9 +159,7 @@ A struct of 108 bytes (0x6c); no base.
 - `rMaterial::loadEnd` (`recompilation/src/XFramework/rMaterial.cpp`)
 - `rRenderTargetTexture::load` (`recompilation/src/XFramework/rRenderTargetTexture.cpp`)
 - `rRenderTargetTexture::save` (`recompilation/src/XFramework/rRenderTargetTexture.cpp`)
-- `rSky::load` (`recompilation/src/XFramework/rSky.cpp`)
-- `rTextureJpeg::MyDTI::newInstance` (`recompilation/src/XFramework/rTextureJpeg.cpp`)
-- and 32 more
+- and 39 more
 
 <!-- data-model:generated end -->
 

@@ -237,7 +237,10 @@ A struct of 40 bytes (0x28); no base.
 - `cpMotionSe::getChatStreamRequest` (`recompilation/src/DD_ONLINE/prog/cpMotionSe.cpp`)
 - `cpMotionSe::getStreamRequest` (`recompilation/src/DD_ONLINE/prog/cpMotionSe.cpp`)
 - `cpMotionSe::setChatVoice` (`recompilation/src/DD_ONLINE/prog/cpMotionSe.cpp`)
+- `cpTalkPartnerPawn::loadSoundData` (`recompilation/src/DD_ONLINE/prog/cpTalkPartnerPawn.cpp`)
 - `cpTalkPawn::loadSoundData` (`recompilation/src/DD_ONLINE/prog/cpTalkPawn.cpp`)
+- `nSoundTrigger::cStreamContents::copyAToB` (`recompilation/src/DD_ONLINE/prog/uSoundTrigger.cpp`)
+- `nSoundTrigger::cStreamContents::copyBToA` (`recompilation/src/DD_ONLINE/prog/uSoundTrigger.cpp`)
 - `rSoundAreaInfo::load` (`recompilation/src/DD_ONLINE/prog/rSoundAreaInfo.cpp`)
 - `sSound::NativeVoice::getSilentDetect` (`recompilation/src/XFramework/sSound.cpp`)
 - `sSound::NativeVoiceStreamPS4::getSilentDetect` (`recompilation/src/XFramework/sSound.cpp`)
@@ -255,10 +258,7 @@ A struct of 40 bytes (0x28); no base.
 - `sSound::pauseStream` (`recompilation/src/XFramework/sSound.cpp`)
 - `sSound::requestStream` (`recompilation/src/XFramework/sSound.cpp`)
 - `sSound::resumeStream` (`recompilation/src/XFramework/sSound.cpp`)
-- `sSound::setStreamEffectVolumeRatio` (`recompilation/src/XFramework/sSound.cpp`)
-- `sSound::setStreamEntry` (`recompilation/src/XFramework/sSound.cpp`)
-- `sSound::setStreamFadeIn` (`recompilation/src/XFramework/sSound.cpp`)
-- and 49 more
+- and 52 more
 
 <!-- data-model:generated end -->
 

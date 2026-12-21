@@ -26,7 +26,7 @@
 
 ## Values
 
-The reconstruction's own `load` ran over no file of the resource classes that hold `cDDMaterialCtrl::cShaderDataStatusAilments`, so no value of it is recorded. Generated from the client's files; do not edit by hand.
+The reconstruction's own `load` ran over 3 files of the resource classes that hold `cDDMaterialCtrl::cShaderDataStatusAilments`; no value of `cDDMaterialCtrl::cShaderDataStatusAilments` is recorded from them. Generated from the client's files; do not edit by hand.
 
 ## Where the code reads it
 

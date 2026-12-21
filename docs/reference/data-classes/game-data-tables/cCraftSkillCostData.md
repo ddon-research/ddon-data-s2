@@ -44,6 +44,7 @@ Over every file in which the reconstruction's own `load`, run over the client's 
 
 ## Where the code reads it
 
+- `cCraftSkill::getCostRate` (`recompilation/src/DD_ONLINE/prog/cCraftSkill.cpp`)
 - `rCraftSkillCost::loadData` (`recompilation/src/DD_ONLINE/prog/rCraftSkillCost.cpp`)
 - the reconstruction's [derived save](../../glossary.md#derived-save) of `rCraftSkillCost`, which the export leaves out
 

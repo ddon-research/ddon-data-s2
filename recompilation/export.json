@@ -1,7 +1,7 @@
 {
   "bundle": {
     "golden": null,
-    "name": "output_2026-12-19_041_export1612",
+    "name": "output_2026-12-21_041_export1694",
     "rendered": 64642
   },
   "census": {
@@ -252423,20 +252423,20 @@
       "file": "base/scr/stage_list.slt",
       "root": "rStageList"
     },
-    "date": "2026-12-19",
+    "date": "2026-12-21",
     "elf_sha256": "4236f598acc8f15893181455ed195e39dfa4dbfda4eeda8b56fcbd82312c63c0",
-    "generator_commit": "1a726c7f6347cd7b498e9dbb4f1f8f794e010e3d",
-    "golden": "golden/040-t1612",
+    "generator_commit": "b5d83e3c13059f7e03c612cdefb9343eaf2ad079",
+    "golden": "golden/041-t1694",
     "routes": [
       {
-        "compiler": "Clang 23.1.7 (C:/msys64/clang64/bin/clang++.exe)",
+        "compiler": "Clang 23.1.8 (C:/msys64/clang64/bin/clang++.exe)",
         "exit": 0,
         "route": "openorbis",
         "tests": null
       },
       {
         "canary": "passed",
-        "compiler": "Clang 23.1.7 (C:/msys64/clang64/bin/clang++.exe)",
+        "compiler": "Clang 23.1.8 (C:/msys64/clang64/bin/clang++.exe)",
         "exit": 0,
         "route": "windows",
         "tests": {

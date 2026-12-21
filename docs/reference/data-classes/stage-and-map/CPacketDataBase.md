@@ -20,7 +20,7 @@ The reconstruction's own `load` ran over 2,054 files of the resource classes tha
 
 ## Where the code reads it
 
-- `CDataItemSort::MyDTI::newInstance` (`recompilation/src/DD_ONLINE/prog/Protocol/PacketData/ItemSort.cpp`)
+No function outside the class's own methods names it.
 
 ## Related
 
